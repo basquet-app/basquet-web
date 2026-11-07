@@ -23,4 +23,6 @@ export type Basket = {
   holders: number;
   minAmount: number;
   featured?: boolean;
+  /** How hard the basket moves day to day, for side-by-side comparisons. */
+  swing?: "Low" | "Medium" | "High";
 };
