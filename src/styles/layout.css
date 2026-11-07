@@ -1,0 +1,106 @@
+@utility blob-primary {
+  position: absolute;
+  top: 0;
+  left: 0;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background-color: var(--glow);
+  filter: blur(var(--blur-glow));
+  transform: translate(-42%, -38%);
+}
+
+@utility blob-secondary {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 75%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  background-color: var(--glow-2);
+  filter: blur(var(--blur-glow));
+  transform: translate(42%, 40%);
+}
+
+@utility grid-cols-app {
+  grid-template-columns: var(--container-side) minmax(0, 1fr);
+}
+
+@utility grid-cols-rail-xs {
+  grid-template-columns: minmax(0, 1fr) 320px;
+}
+
+@utility grid-cols-rail-sm {
+  grid-template-columns: minmax(0, 1fr) var(--container-rail);
+}
+
+@utility grid-cols-rail-md {
+  grid-template-columns: minmax(0, 1fr) 440px;
+}
+
+@utility grid-cols-rail-lg {
+  grid-template-columns: minmax(0, 1fr) 460px;
+}
+
+@utility grid-cols-fill-auto {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+@utility grid-cols-my-baskets {
+  grid-template-columns: minmax(0, 1fr) 128px 120px;
+}
+
+@utility grid-cols-settings {
+  grid-template-columns: 240px minmax(0, 1fr);
+}
+
+@utility grid-cols-holdings {
+  grid-template-columns: minmax(0, 1fr) 120px 112px;
+}
+
+@utility grid-cols-positions {
+  grid-template-columns: minmax(0, 1fr) 120px 140px 88px 18px;
+}
+
+@utility grid-cols-legend {
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+}
+
+@utility w-dialog {
+  width: min(30rem, calc(100% - 2rem));
+}
+
+@utility max-w-bubble {
+  max-width: min(85%, 440px);
+}
+
+@utility h-settings-nav {
+  height: calc(100dvh - 8rem);
+}
+
+@utility min-h-stage {
+  min-height: 70dvh;
+}
+
+@utility max-h-popover {
+  max-height: min(28rem, 70dvh);
+}
+
+@utility w-dialog-md {
+  width: min(34rem, calc(100% - 2rem));
+}
+
+@utility h-wizard {
+  height: min(24rem, 52dvh);
+}
+
+@utility w-dialog-lg {
+  width: min(64rem, calc(100% - 2rem));
+}
+
+@utility max-h-dialog {
+  max-height: calc(100dvh - 2rem);
+}
+
+@utility min-h-chat {
+  min-height: calc(100dvh - 7.5rem);
+}
