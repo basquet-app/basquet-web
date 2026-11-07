@@ -20,7 +20,8 @@ export function RecurringBuyCard({ plan, basket, paused, onToggle }: RecurringBu
     <div className="group relative -mx-3 flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-glass">
       {basket ? <Spheres items={basket.allocation.slice(0, 3)} size={32} /> : null}
       <div className={cn("min-w-0 flex-1", paused && "opacity-60")}>
-        <div className="flex items-center gap-2">
+        {/* Fixed line height so the taller Paused tag doesn't push the row down. */}
+        <div className="flex h-5.5 items-center gap-2">
           {/* The whole card opens the basket; Pause stays its own button above the link. */}
           <Link href={`/baskets/${plan.basketId}`} className="font-semibold after:absolute after:inset-0 after:rounded-md focus-ring">
             {formatUsdShort(plan.amount)} {plan.cadence}
@@ -29,7 +30,7 @@ export function RecurringBuyCard({ plan, basket, paused, onToggle }: RecurringBu
         </div>
         <div className="truncate text-small text-ink-2">{details.join(" · ")}</div>
       </div>
-      <Button size="sm" variant={paused ? "primary" : "secondary"} icon={paused ? "play" : "pause"} onClick={onToggle} className="relative z-10">
+      <Button size="sm" variant={paused ? "primary" : "secondary"} icon={paused ? "play" : "pause"} onClick={onToggle} className="relative z-10 min-w-28">
         {paused ? "Resume" : "Pause"}
       </Button>
     </div>
