@@ -1,0 +1,34 @@
+import Link from "next/link";
+import { Icon } from "@/components/ui/Icon";
+import { Logo } from "@/components/brand/Logo";
+import { ProfileMenu } from "@/components/menus/ProfileMenu";
+import { NAV_ITEMS } from "@/constants/nav";
+import type { Person } from "@/types/person";
+import { GiftPromo } from "./GiftPromo";
+import { SidebarLink } from "./SidebarLink";
+
+type SidebarProps = {
+  me: Person;
+};
+
+export function Sidebar({ me }: SidebarProps) {
+  return (
+    <aside className="sticky top-0 hidden h-dvh flex-col gap-7 overflow-y-auto border-r border-line bg-canvas/60 px-4 pt-7 pb-6 lg:flex">
+      <Link href="/" className="self-start rounded-sm px-2.5 focus-ring">
+        <Logo size="md" />
+      </Link>
+      <nav aria-label="Main" className="flex flex-col gap-1">
+        {NAV_ITEMS.map((item) => (
+          <SidebarLink key={item.href} href={item.href}>
+            <Icon name={item.icon} />
+            {item.label}
+          </SidebarLink>
+        ))}
+      </nav>
+      <div className="mt-auto flex flex-col gap-3">
+        <GiftPromo />
+        <ProfileMenu me={me} />
+      </div>
+    </aside>
+  );
+}

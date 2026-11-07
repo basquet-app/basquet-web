@@ -1,0 +1,63 @@
+"use client";
+
+import { useId } from "react";
+import { Chip } from "@/components/ui/Chip";
+import { useControllableState } from "@/hooks/useControllableState";
+import { amountHint, sanitizeAmount } from "@/lib/amount";
+import { cn } from "@/lib/cn";
+
+type AmountInputProps = {
+  label?: string;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+  quick?: number[];
+  balance?: number;
+  min?: number;
+  note?: string;
+  className?: string;
+};
+
+export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, className }: AmountInputProps) {
+  const id = useId();
+  const [current, setCurrent] = useControllableState(value, defaultValue, onChange);
+  const hint = amountHint({ value: current, balance, min, note });
+  const n = parseFloat(current) || 0;
+  return (
+    <div className={cn("flex flex-col items-center gap-4 px-4 py-6", className)}>
+      <label htmlFor={id} className="text-small font-medium text-ink-2">
+        {label}
+      </label>
+      <div className="flex items-baseline justify-center rounded-md px-3 text-amount text-ink tabular-nums focus-within-ring">
+        <span aria-hidden className="text-ink-2">$</span>
+        <span className="inline-grid">
+          <span aria-hidden className="invisible col-start-1 row-start-1 pr-1 whitespace-pre">{current || "0"}</span>
+          <input
+            id={id}
+            inputMode="decimal"
+            size={1}
+            autoComplete="off"
+            placeholder="0"
+            value={current}
+            onChange={(e) => setCurrent(sanitizeAmount(e.target.value))}
+            aria-invalid={hint?.error || undefined}
+            aria-describedby={hint ? `${id}-hint` : undefined}
+            className="col-start-1 row-start-1 w-full min-w-0 bg-transparent caret-lime outline-none placeholder:text-ink-3"
+          />
+        </span>
+      </div>
+      <div className="flex flex-wrap justify-center gap-2">
+        {quick.map((q) => (
+          <Chip key={q} pressed={n === q} onClick={() => setCurrent(String(q))}>
+            ${q}
+          </Chip>
+        ))}
+      </div>
+      {hint ? (
+        <p id={`${id}-hint`} className={cn("text-center text-small", hint.error ? "text-down" : "text-ink-2")}>
+          {hint.text}
+        </p>
+      ) : null}
+    </div>
+  );
+}

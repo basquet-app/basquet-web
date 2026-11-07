@@ -1,0 +1,31 @@
+import Link from "next/link";
+import { SectionHead } from "@/components/data-display/SectionHead";
+import { Spheres } from "@/components/market/Spheres";
+import { Delta } from "@/components/ui/Delta";
+import { TextLink } from "@/components/ui/TextLink";
+import type { Basket } from "@/types/basket";
+
+type TrendingBasketsProps = {
+  baskets: Basket[];
+};
+
+// Rows mirror LeaderboardRow so the two right-column lists read as one system.
+export function TrendingBaskets({ baskets }: TrendingBasketsProps) {
+  return (
+    <section className="flex flex-col gap-2">
+      <SectionHead size="sm" title="Trending baskets" action={<TextLink href="/baskets">See all</TextLink>} />
+      <div className="-mx-4 flex flex-col">
+        {baskets.map((b) => (
+          <Link key={b.id} href={`/baskets/${b.id}`} className="flex items-center gap-3 rounded-md px-4 py-2 transition-colors hover:bg-glass focus-ring">
+            <Spheres items={b.allocation.slice(0, 3)} size={24} />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-control font-semibold">{b.name}</span>
+              <span className="block truncate text-small text-ink-2">{b.holders.toLocaleString("en-US")} holders</span>
+            </span>
+            <Delta value={b.returnPct} size="sm" />
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}

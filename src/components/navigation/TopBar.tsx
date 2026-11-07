@@ -1,0 +1,25 @@
+import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
+import { SearchBox } from "./SearchBox";
+import { DepositButton } from "@/components/wallet/DepositButton";
+import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
+
+type TopBarProps = {
+  title: ReactNode;
+  action?: ReactNode;
+  /** Set when a sticky toolbar sits right below, so only that toolbar fades. */
+  flush?: boolean;
+};
+
+export function TopBar({ title, action, flush }: TopBarProps) {
+  return (
+    <div className={cn("sticky top-0 z-20 -mx-8 hidden flex-wrap items-center gap-3 px-8 py-5 lg:flex", flush ? "bg-canvas" : "sticky-fade")}>
+      {typeof title === "string" ? <h1 className="text-heading">{title}</h1> : title}
+      <div className="ml-auto w-95">
+        <SearchBox />
+      </div>
+      <NotificationsMenu />
+      {action === undefined ? <DepositButton /> : action}
+    </div>
+  );
+}
