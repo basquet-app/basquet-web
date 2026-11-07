@@ -14,7 +14,7 @@ type LeaderboardRowProps = Leader & {
 export function LeaderboardRow({ rank, name, handle, basketName, returnPct, period, you }: LeaderboardRowProps) {
   return (
     <div className={cn("flex items-center gap-3 rounded-md px-4 py-2 transition-colors hover:bg-glass", you && "glass glass-rim")}>
-      <RankBadge rank={rank} />
+      <RankBadge rank={rank} plain />
       <Avatar name={name} size="md" />
       <div className="min-w-0 flex-1">
         <div className="flex items-center gap-2 overflow-hidden text-control font-semibold whitespace-nowrap">
