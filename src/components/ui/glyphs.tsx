@@ -34,15 +34,8 @@ export const GLYPHS: Partial<Record<IconName, ReactNode>> = {
       <path d={BASKET} />
     </>
   ),
-  check: (
-    <>
-      <Soft>
-        <circle cx="12" cy="12" r="9" />
-      </Soft>
-      <circle cx="12" cy="12" r="9" />
-      <path d="m8 12.3 2.7 2.7L16 9.5" />
-    </>
-  ),
+  // Plain tick, no ring: it already sits in a filled circle on success screens.
+  check: <path d="M5 12.5l4.5 4.5L19 7" strokeWidth="2" />,
   x: (
     <>
       <Soft>
