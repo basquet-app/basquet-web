@@ -173,10 +173,6 @@
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--lime) 55%, transparent));
 }
 
-/* Solid lime-tinted row for the current user, so a pinned row hides what scrolls under it. */
-@utility bg-you {
-  background-color: color-mix(in srgb, var(--lime) 10%, var(--canvas));
-}
 
 /* Separator that starts where a row's text begins (after its avatar or icon) instead of
    running the full width. The number is the inset in spacing units, e.g. divider-inset-13 = 52px. */

@@ -12,6 +12,7 @@ import { getLeaderboardStats, getMyRank, listAroundMe, listFollowingLeaders, lis
 
 export const metadata: Metadata = { title: "Leaderboard" };
 
+// Your rank, the full ranking and how ranking works.
 export default async function LeaderboardPage() {
   const me = await getCurrentUser();
   const [leaders, mine, stats, around, following] = await Promise.all([

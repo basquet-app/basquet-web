@@ -9,7 +9,7 @@ type TextTabsProps<T extends string> = {
   onChange: (tab: T) => void;
 };
 
-// Plain text tabs: the active one is white and bold, the rest grey; no pills or dots.
+// Plain text tabs: the active one is white and bold, the rest grey, with no pills or dots.
 export function TextTabs<T extends string>({ label, tabs, value, onChange }: TextTabsProps<T>) {
   return (
     <div role="tablist" aria-label={label} className="flex items-center gap-4">
