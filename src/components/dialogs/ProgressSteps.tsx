@@ -16,8 +16,10 @@ const DOT: Record<StepState, string> = {
 export function ProgressSteps({ steps }: ProgressStepsProps) {
   return (
     <ol className="flex w-full flex-col gap-0.5 text-left">
-      {steps.map((step) => (
-        <li key={step.label} className={cn("flex items-center gap-3 px-1 py-2.5 text-control", step.state === "todo" && "text-ink-3")}>
+      {steps.map((step, i) => (
+        <li key={step.label} className={cn("relative flex items-center gap-3 px-1 py-2.5 text-control", step.state === "todo" && "text-ink-3")}>
+          {/* Connector down to the next dot, lime once this step is done. */}
+          {i < steps.length - 1 ? <span aria-hidden className={cn("absolute top-9 -bottom-2.5 left-4 w-px -translate-x-1/2", step.state === "done" ? "bg-lime" : "bg-line")} /> : null}
           <span className={cn("grid size-6 flex-none place-items-center rounded-full", DOT[step.state])}>
             {step.state === "done" ? <Icon name="check" size={14} strokeWidth={2.4} /> : null}
           </span>
