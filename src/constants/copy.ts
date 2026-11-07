@@ -1,4 +1,3 @@
-export const DISCLAIMER = "Not financial advice. Posts are members’ own views.";
 export const ASK_NOTE = "Ask can be wrong. Not financial advice.";
 export const NOT_ADVICE = "Not financial advice.";
 export const SUPPORT_EMAIL = "help@basquet.app";

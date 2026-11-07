@@ -4,7 +4,6 @@ import { useState } from "react";
 import { AppBar } from "@/components/navigation/AppBar";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { ThesisPost } from "@/components/social/ThesisPost";
-import { DISCLAIMER } from "@/constants/copy";
 import { totalReactions } from "@/lib/reactions";
 import type { Post } from "@/types/social";
 
@@ -28,7 +27,6 @@ export function FeedTimeline({ initialPosts }: FeedTimelineProps) {
           <ThesisPost key={post.id} post={post} />
         ))}
       </section>
-      <p className="text-center text-caption text-ink-3">{DISCLAIMER}</p>
     </div>
   );
 }
