@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
-import { Panel } from "@/components/data-display/Panel";
 import { MobileDock } from "@/components/layout/MobileDock";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { AppBar } from "@/components/navigation/AppBar";
@@ -37,13 +36,11 @@ export async function BasketView({ params }: BasketViewProps) {
         mobileRail="hidden"
         stickyRail
         main={
-          <>
+          <div className="flex flex-col gap-10">
             <BasketHero basket={basket} />
-            <Panel>
-              <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" />
-            </Panel>
+            <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" />
             <BasketStocksTable basket={basket} stocks={stocks} />
-          </>
+          </div>
         }
         rail={<BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={portfolio.balance} minAmount={basket.minAmount} />}
       />

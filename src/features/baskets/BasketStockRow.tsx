@@ -11,7 +11,7 @@ type BasketStockRowProps = {
 
 export function BasketStockRow({ stock, weight }: BasketStockRowProps) {
   return (
-    <li className="grid grid-cols-fill-auto items-center gap-4 py-3.5 lg:grid-cols-holdings lg:gap-6">
+    <li className="divider-inset-13 grid grid-cols-fill-auto items-center gap-4 py-3.5 lg:grid-cols-holdings lg:gap-6">
       <span className="flex min-w-0 items-center gap-3">
         <StockIcon ticker={stock.ticker} color={stock.color} size={40} />
         <span className="min-w-0">
