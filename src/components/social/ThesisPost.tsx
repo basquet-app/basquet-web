@@ -23,7 +23,7 @@ export function ThesisPost({ post }: ThesisPostProps) {
               <span className="font-semibold">{post.author.name}</span>
               <span className="text-small text-ink-3">{post.time}</span>
             </div>
-            <div className="-mr-2 sm:-mt-1.5">
+            <div className="reveal-on-hover -mr-2 sm:-mt-1.5">
               <PostMenu handle={handle} />
             </div>
           </header>
