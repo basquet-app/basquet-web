@@ -11,8 +11,6 @@ type ComposerProps = {
   leading?: ReactNode;
   submitLabel?: string;
   onSubmit?: (text: string) => void;
-  /** Called when Escape is pressed in the field. */
-  onCancel?: () => void;
   busy?: boolean;
   autoFocus?: boolean;
   /** Outline only, no glass fill. */
@@ -20,7 +18,7 @@ type ComposerProps = {
   className?: string;
 };
 
-export function Composer({ label, placeholder, leading, submitLabel, onSubmit, onCancel, busy, autoFocus, plain, className }: ComposerProps) {
+export function Composer({ label, placeholder, leading, submitLabel, onSubmit, busy, autoFocus, plain, className }: ComposerProps) {
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const canSend = Boolean(text.trim()) && !busy;
@@ -41,9 +39,6 @@ export function Composer({ label, placeholder, leading, submitLabel, onSubmit, o
         placeholder={placeholder}
         value={text}
         onChange={(e) => setText(e.target.value)}
-        onKeyDown={(e) => {
-          if (e.key === "Escape" && onCancel) onCancel();
-        }}
         className="min-w-0 flex-1 bg-transparent text-body outline-none placeholder:text-ink-3"
       />
       {submitLabel ? (

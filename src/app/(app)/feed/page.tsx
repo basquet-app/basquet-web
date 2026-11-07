@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { TopBar } from "@/components/navigation/TopBar";
 import { TwoColumn } from "@/components/layout/TwoColumn";
+import { LeaderboardPanel } from "@/components/social/LeaderboardPanel";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { FeedTimeline } from "@/features/feed/FeedTimeline";
 import { listTrendingBaskets } from "@/services/catalog";
 import { getCurrentUser } from "@/services/session";
-import { listPosts } from "@/services/social";
+import { listLeaders, listPosts } from "@/services/social";
 
 export const metadata: Metadata = { title: "Feed" };
 
 export default async function FeedPage() {
-  const [me, posts, trending] = await Promise.all([getCurrentUser(), listPosts(), listTrendingBaskets(3)]);
+  const [me, posts, leaders, trending] = await Promise.all([getCurrentUser(), listPosts(), listLeaders(4), listTrendingBaskets(3)]);
   return (
     <>
       <TopBar title="Feed" />
@@ -19,7 +20,12 @@ export default async function FeedPage() {
         airy
         mobileRail="hidden"
         main={<FeedTimeline me={me} initialPosts={posts} />}
-        rail={<TrendingBaskets baskets={trending} />}
+        rail={
+          <>
+            <LeaderboardPanel leaders={leaders} />
+            <TrendingBaskets baskets={trending} />
+          </>
+        }
       />
     </>
   );

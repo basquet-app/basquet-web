@@ -187,18 +187,3 @@
     border-top: 1px solid var(--color-line);
   }
 }
-
-/* Quiet controls on a list item: hidden until the item (a .group) is hovered or the control has focus or an open menu.
-   Always shown on touch screens, where there is no hover. */
-@utility reveal-on-hover {
-  opacity: 0;
-  transition: opacity 150ms ease;
-  :where(.group):hover &,
-  &:focus-within,
-  &:has([aria-expanded="true"]) {
-    opacity: 1;
-  }
-  @media (hover: none) {
-    opacity: 1;
-  }
-}
