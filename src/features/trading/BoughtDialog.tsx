@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useMyPosts } from "@/features/feed/my-posts-context";
 import { formatUsd } from "@/lib/format";
+import { GasFree } from "./GasFree";
 import { TradeNoteField } from "./TradeNoteField";
 
 type BoughtDialogProps = {
@@ -45,7 +46,7 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
       details={[
         { label: "Amount", value: formatUsd(amount) },
         ...(sold ? [] : [{ label: "Repeats", value: repeats ? `Every ${repeats}` : "One time" }]),
-        { label: "Network fee", value: "$0.00 · Gas-free" },
+        { label: "Network fee", value: <GasFree /> },
       ]}
       actions={
         <>

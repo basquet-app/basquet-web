@@ -6,9 +6,9 @@ import { GiftButton } from "@/features/gifts/GiftButton";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { NOT_ADVICE } from "@/constants/copy";
-import { Icon } from "@/components/ui/Icon";
 import { formatUsdShort } from "@/lib/format";
 import { FREQUENCIES } from "./frequencies";
+import { GasFree } from "./GasFree";
 import { OrderDialogs } from "./OrderDialogs";
 import { useBuyOrder } from "./useBuyOrder";
 
@@ -33,10 +33,7 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
       <SegmentedControl label="Frequency" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
       <div className="my-4 flex items-center justify-between px-1 text-small">
         <span className="text-ink-2">Network fee</span>
-        <span className="inline-flex items-center gap-1 font-semibold text-up">
-          <Icon name="zap" size={14} />
-          Free · gas covered
-        </span>
+        <GasFree />
       </div>
       <div className="flex flex-col gap-3">
         <Button size="lg" block variant={side === "Sell" ? "danger" : "primary"} disabled={order.invalid} onClick={order.submit} loading={order.flow.is("processing")}>
