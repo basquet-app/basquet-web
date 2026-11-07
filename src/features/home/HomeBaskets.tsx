@@ -18,10 +18,10 @@ export function HomeBaskets({ positions }: HomeBasketsProps) {
     <section className="flex flex-col gap-3">
       <SectionHead title="Your baskets" action={<TextLink href="/portfolio">See all</TextLink>} />
       {/* Separators start at the basket name; hover fills sit inset between them. */}
-      <ul className="glass glass-rim flex flex-col rounded-lg p-1.5">
+      <ul className="-mx-3 flex flex-col">
         {positions.map(({ basket, value, returnPct }) => (
-          <li key={basket.id} className="divider-inset-24 sm:divider-inset-25">
-            <Link href={`/baskets/${basket.id}`} className="my-1 grid grid-cols-fill-auto items-center gap-4 rounded-md px-3 py-2 transition-colors hover:bg-glass focus-ring sm:grid-cols-my-baskets sm:gap-6 sm:px-4 sm:py-2.5">
+          <li key={basket.id} className="divider-inset-24">
+            <Link href={`/baskets/${basket.id}`} className="my-1 grid grid-cols-fill-auto items-center gap-4 rounded-md px-3 py-2 transition-colors hover:bg-glass focus-ring sm:grid-cols-my-baskets sm:gap-6 sm:py-2.5">
               <span className="flex min-w-0 items-center gap-4">
                 <Spheres items={basket.allocation.slice(0, 3)} size={28} />
                 <span className="min-w-0">

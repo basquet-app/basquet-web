@@ -27,10 +27,10 @@ export default async function HomePage() {
         airy
         className="hidden lg:grid"
         main={
-          <>
+          <div className="flex flex-col gap-10">
             <PortfolioOverview portfolio={portfolio} series={getPortfolioSeries()} />
             <HomeBaskets positions={positions} />
-          </>
+          </div>
         }
         rail={
           <>

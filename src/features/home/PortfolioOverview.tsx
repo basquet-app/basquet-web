@@ -1,6 +1,5 @@
 import { GiftButton } from "@/features/gifts/GiftButton";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import { Panel } from "@/components/data-display/Panel";
 import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
 import { DepositButton } from "@/components/wallet/DepositButton";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
@@ -13,8 +12,9 @@ type PortfolioOverviewProps = {
 };
 
 export function PortfolioOverview({ portfolio, series }: PortfolioOverviewProps) {
+  // Open on the page like Portfolio: no panel around the chart and actions.
   return (
-    <Panel>
+    <section>
       <PerformanceChart
         label="Portfolio value"
         series={series}
@@ -30,6 +30,6 @@ export function PortfolioOverview({ portfolio, series }: PortfolioOverviewProps)
           Rebalance
         </ToastButton>
       </div>
-    </Panel>
+    </section>
   );
 }
