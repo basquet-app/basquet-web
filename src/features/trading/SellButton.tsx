@@ -2,12 +2,12 @@
 
 import { Button } from "@/components/ui/Button";
 import { useFlow } from "@/hooks/useFlow";
-import { useToast } from "@/components/toasts/useToast";
-import { formatUsd } from "@/lib/format";
 import { simulateRequest } from "@/lib/simulate";
+import { BoughtDialog } from "./BoughtDialog";
 import { ConfirmSellDialog } from "./ConfirmSellDialog";
 
 type SellButtonProps = {
+  basketId: string;
   basketName: string;
   stockCount: number;
   proceeds: number;
@@ -15,15 +15,13 @@ type SellButtonProps = {
   size?: "sm" | "md";
 };
 
-export function SellButton({ basketName, stockCount, proceeds, gain, size = "md" }: SellButtonProps) {
-  const flow = useFlow<"idle" | "confirm" | "selling">("idle");
-  const toast = useToast();
+export function SellButton({ basketId, basketName, stockCount, proceeds, gain, size = "md" }: SellButtonProps) {
+  const flow = useFlow<"idle" | "confirm" | "selling" | "sold">("idle");
 
   async function confirm() {
     flow.setStep("selling");
     await simulateRequest();
-    flow.reset();
-    toast({ kind: "ok", title: `Sold ${basketName}`, description: `${formatUsd(proceeds)} is back in your balance.` });
+    flow.setStep("sold");
   }
 
   return (
@@ -32,7 +30,7 @@ export function SellButton({ basketName, stockCount, proceeds, gain, size = "md"
         Sell
       </Button>
       <ConfirmSellDialog
-        open={!flow.is("idle")}
+        open={flow.is("confirm") || flow.is("selling")}
         onClose={flow.reset}
         onConfirm={confirm}
         loading={flow.is("selling")}
@@ -41,6 +39,7 @@ export function SellButton({ basketName, stockCount, proceeds, gain, size = "md"
         proceeds={proceeds}
         gain={gain}
       />
+      <BoughtDialog open={flow.is("sold")} onClose={flow.reset} side="Sell" basketId={basketId} basketName={basketName} amount={proceeds} stockCount={stockCount} />
     </>
   );
 }

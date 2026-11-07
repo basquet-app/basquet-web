@@ -6,12 +6,14 @@ import type { BuyOrder } from "./useBuyOrder";
 
 type OrderDialogsProps = {
   order: BuyOrder;
+  basketId: string;
   basketName: string;
   stockCount: number;
+  side?: "Buy" | "Sell";
   onDone?: () => void;
 };
 
-export function OrderDialogs({ order, basketName, stockCount, onDone }: OrderDialogsProps) {
+export function OrderDialogs({ order, basketId, basketName, stockCount, side, onDone }: OrderDialogsProps) {
   const shared = { onClose: order.flow.reset, basketName, amount: order.value, stockCount };
   return (
     <>
@@ -23,7 +25,9 @@ export function OrderDialogs({ order, basketName, stockCount, onDone }: OrderDia
           order.flow.reset();
           onDone?.();
         }}
-        repeats={order.repeats}
+        repeats={side === "Sell" ? undefined : order.repeats}
+        side={side}
+        basketId={basketId}
       />
     </>
   );

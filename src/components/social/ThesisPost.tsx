@@ -27,7 +27,7 @@ export function ThesisPost({ post }: ThesisPostProps) {
               <PostMenu handle={handle} />
             </div>
           </header>
-          <p className="mt-2 text-lead whitespace-pre-wrap wrap-anywhere sm:mt-1">{post.body}</p>
+          {post.body ? <p className="mt-2 text-lead whitespace-pre-wrap wrap-anywhere sm:mt-1">{post.body}</p> : null}
         </div>
         {post.preview ? (
           <PostSubject action={post.action} subject={post.subject} preview={post.preview} />

@@ -46,7 +46,7 @@ export default async function PortfolioPage() {
               actions={
                 <>
                   <ToastButton variant="tertiary" icon="swap" toast={{ kind: "ok", title: "Rebalance queued" }}>Rebalance</ToastButton>
-                  {top ? <SellButton basketName={top.basket.name} stockCount={top.basket.allocation.length} proceeds={top.value} gain={gainFromReturn(top.value, top.returnPct)} /> : null}
+                  {top ? <SellButton basketId={top.basketId} basketName={top.basket.name} stockCount={top.basket.allocation.length} proceeds={top.value} gain={gainFromReturn(top.value, top.returnPct)} /> : null}
                 </>
               }
             />

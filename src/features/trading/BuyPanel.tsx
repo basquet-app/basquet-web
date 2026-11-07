@@ -47,7 +47,7 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
         </GiftButton>
       </div>
       <p className="mt-3.5 text-center text-small text-ink-2">{NOT_ADVICE}</p>
-      <OrderDialogs order={order} basketName={basketName} stockCount={stockCount} />
+      <OrderDialogs order={order} basketId={basketId} basketName={basketName} stockCount={stockCount} side={side === "Sell" ? "Sell" : "Buy"} />
     </section>
   );
 }

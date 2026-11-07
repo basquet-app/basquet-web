@@ -2,20 +2,14 @@ import { BASKETS } from "@/data/baskets";
 import { FOLLOWING, LEADERBOARD_STATS, LEADERS, POSTS } from "@/data/social";
 import { STOCKS } from "@/data/stocks";
 import { atHandle } from "@/lib/identity";
+import { basketPreview } from "@/lib/post-preview";
 import { stockColor } from "@/lib/stock-color";
 import type { Leader, LeaderboardStats, Post, PostSubject, SubjectPreview } from "@/types/social";
 
 function previewFor(subject: PostSubject): SubjectPreview | undefined {
   if (subject.type === "basket") {
     const basket = BASKETS.find((b) => b.id === subject.id);
-    if (!basket) return undefined;
-    return {
-      href: `/baskets/${basket.id}`,
-      caption: `${basket.allocation.length} stocks · by ${atHandle(basket.curator.handle)}`,
-      returnPct: basket.returnPct,
-      period: basket.period,
-      items: basket.allocation.slice(0, 3),
-    };
+    return basket ? basketPreview(basket) : undefined;
   }
   const stock = STOCKS[subject.id];
   if (!stock) return undefined;
@@ -29,6 +23,10 @@ function previewFor(subject: PostSubject): SubjectPreview | undefined {
 
 export async function listPosts(): Promise<Post[]> {
   return POSTS.map((post) => ({ ...post, preview: previewFor(post.subject) }));
+}
+
+export async function listPostsFor(basketId: string): Promise<Post[]> {
+  return (await listPosts()).filter((post) => post.subject.type === "basket" && post.subject.id === basketId);
 }
 
 // Attach the leader's basket (id + top holdings) so views can link and show logos.

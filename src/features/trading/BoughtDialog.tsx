@@ -1,9 +1,12 @@
 "use client";
 
+import { useState } from "react";
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
+import { useMyPosts } from "@/features/feed/my-posts-context";
 import { formatUsd } from "@/lib/format";
+import { TradeNoteField } from "./TradeNoteField";
 
 type BoughtDialogProps = {
   open: boolean;
@@ -12,20 +15,36 @@ type BoughtDialogProps = {
   amount: number;
   stockCount: number;
   repeats?: string;
+  side?: "Buy" | "Sell";
+  /** When set, closing shares the trade (and any note) to Feed. */
+  basketId?: string;
 };
 
-export function BoughtDialog({ open, onClose, basketName, amount, stockCount, repeats }: BoughtDialogProps) {
+// Success screen for a buy or sell, with an optional note that goes out with the trade.
+export function BoughtDialog({ open, onClose, basketName, amount, stockCount, repeats, side = "Buy", basketId }: BoughtDialogProps) {
+  const [note, setNote] = useState("");
+  const { share } = useMyPosts();
+  const sold = side === "Sell";
+
+  function close() {
+    if (basketId) share({ basketId, action: sold ? "Sold" : "Bought", body: note.trim() });
+    setNote("");
+    onClose();
+  }
+
   return (
     <StatusDialog
       open={open}
-      onClose={onClose}
+      onClose={close}
       kind="ok"
       icon="check"
-      title={`You own ${basketName}`}
-      description={`${formatUsd(amount)} bought across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in ${repeats}.` : ""}`}
+      title={sold ? `Sold ${formatUsd(amount)} of ${basketName}` : `You own ${basketName}`}
+      description={
+        sold ? "The cash is back in your balance." : `${formatUsd(amount)} bought across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in ${repeats}.` : ""}`
+      }
       details={[
         { label: "Amount", value: formatUsd(amount) },
-        { label: "Repeats", value: repeats ? `Every ${repeats}` : "One time" },
+        ...(sold ? [] : [{ label: "Repeats", value: repeats ? `Every ${repeats}` : "One time" }]),
         { label: "Network fee", value: "$0.00 · Gas-free" },
       ]}
       actions={
@@ -33,11 +52,13 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
           <Button size="lg" variant="secondary" leading={<BrandIcon name="x" size={16} />}>
             Share to X
           </Button>
-          <Button size="lg" onClick={onClose}>
+          <Button size="lg" onClick={close}>
             Done
           </Button>
         </>
       }
-    />
+    >
+      {basketId ? <TradeNoteField value={note} onChange={setNote} side={side} /> : null}
+    </StatusDialog>
   );
 }

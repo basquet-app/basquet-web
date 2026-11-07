@@ -100,6 +100,7 @@ export function BuyScreen({
           <MobileDock>{submit}</MobileDock>
           <OrderDialogs
             order={order}
+            basketId={basketId}
             basketName={basketName}
             stockCount={stockCount}
             onDone={() => router.push(`/baskets/${basketId}`)}
