@@ -57,7 +57,7 @@ export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
       />
       <SegmentedControl label="Feed" options={TABS} value={tab} onChange={setTab} />
       {composing ? (
-        <Composer label="Share your thesis" placeholder="Share why you bought…" autoFocus onSubmit={publish} plain />
+        <Composer label="Share your thesis" placeholder="Share why you bought…" autoFocus onSubmit={publish} onCancel={() => setComposing(false)} plain />
       ) : (
         <button type="button" onClick={() => setComposing(true)} className="flex items-center gap-3 rounded-full py-1.5 text-left text-ink-3 transition-colors hover:text-ink-2 focus-ring max-lg:hidden">
           <Avatar name={me.name} />
