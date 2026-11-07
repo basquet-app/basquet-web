@@ -14,7 +14,7 @@ export function SeasonCountdown({ season }: SeasonCountdownProps) {
     { value: pad(season.minutesLeft), unit: "Mins" },
   ];
   return (
-    <div className="glass glass-rim rounded-lg p-5">
+    <div className="glass glass-rim rounded-lg p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <div className="text-lead font-semibold">{season.name} ends in</div>

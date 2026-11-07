@@ -55,7 +55,9 @@ export default async function PortfolioPage() {
         rail={
           <>
             <ExposurePanel items={exposure} />
-            <ActivityPanel items={portfolio.activity} />
+            <div className="xl:px-6">
+              <ActivityPanel items={portfolio.activity} size="sm" />
+            </div>
           </>
         }
       />

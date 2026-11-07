@@ -7,12 +7,14 @@ import type { ActivityItem } from "@/types/portfolio";
 
 type ActivityPanelProps = {
   items: ActivityItem[];
+  /** "sm" in the side column, to match the boxed cards' titles. */
+  size?: "md" | "sm";
 };
 
-export function ActivityPanel({ items }: ActivityPanelProps) {
+export function ActivityPanel({ items, size }: ActivityPanelProps) {
   return (
     <section className="flex flex-col gap-2">
-      <SectionHead title="Activity" />
+      <SectionHead size={size} title="Activity" />
       <div className="-mx-4 flex flex-col">
         {items.map((item) => (
           <ListRow

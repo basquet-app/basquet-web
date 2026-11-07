@@ -44,7 +44,9 @@ export default async function LeaderboardPage() {
         rail={
           <>
             <SeasonCountdown season={season} />
-            <HowRankingWorks />
+            <div className="xl:px-6">
+              <HowRankingWorks />
+            </div>
           </>
         }
       />

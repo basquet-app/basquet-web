@@ -12,7 +12,7 @@ const STEPS = [
 export function HowRankingWorks() {
   return (
     <section className="flex flex-col gap-2">
-      <SectionHead title="How ranking works" />
+      <SectionHead size="sm" title="How ranking works" />
       <div className="-mx-4 flex flex-col">
         {STEPS.map((s) => (
           <ListRow

@@ -34,7 +34,9 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
         rail={
           <>
             <SendAgain people={recipients} />
-            <HowGiftsWork />
+            <div className="xl:px-6">
+              <HowGiftsWork />
+            </div>
           </>
         }
       />
