@@ -13,6 +13,8 @@ import { GiftButton } from "@/features/gifts/GiftButton";
 import { BuyPanel } from "@/features/trading/BuyPanel";
 import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
+import { listPostsFor } from "@/services/social";
+import { BasketFeed } from "./BasketFeed";
 import { BasketHero } from "./BasketHero";
 import { BasketStocksTable } from "./BasketStocksTable";
 
@@ -23,7 +25,7 @@ type BasketViewProps = {
 export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
-  const [stocks, portfolio] = await Promise.all([getBasketStocks(basket), getPortfolio()]);
+  const [stocks, portfolio, posts] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id)]);
   return (
     <>
       <TopBar
@@ -43,6 +45,8 @@ export async function BasketView({ params }: BasketViewProps) {
             <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" />
             <SectionDivider />
             <BasketStocksTable basket={basket} stocks={stocks} />
+            <SectionDivider />
+            <BasketFeed basketId={basket.id} initialPosts={posts} />
           </div>
         }
         rail={<BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={portfolio.balance} minAmount={basket.minAmount} />}
