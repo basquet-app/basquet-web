@@ -1,13 +1,12 @@
 import { GiftSparkles } from "@/features/gifts/GiftSparkles";
 
 const LEAF = "M0 -10C4.5 -5 4.5 5 0 10C-4.5 5 -4.5 -5 0 -10Z";
-// Leaves along the left branch as [x, y, angle]; the right branch mirrors them.
+// Leaves along the left branch as [x, y, angle], kept below the handles; the right branch mirrors them.
 const LEAVES: [number, number, number][] = [
-  [64, 152, -40],
-  [56, 137, -22],
-  [52, 121, -6],
-  [53, 105, 10],
-  [58, 90, 26],
+  [73, 165, -58],
+  [63, 156, -42],
+  [55, 145, -26],
+  [49, 133, -12],
 ];
 
 // Banner art for the leaderboard: a still, flat lime trophy framed by laurels, matching the gift box style.
@@ -26,9 +25,9 @@ export function TrophyIllustration() {
           </radialGradient>
         </defs>
         <ellipse cx="120" cy="178" rx="62" ry="7" fill="url(#trophy-shadow)" />
-        {/* Laurel branches either side, to frame the trophy. */}
+        {/* Laurel branches wrap the base, clear of the handles. */}
         <g className="fill-lime-pressed opacity-75">
-          <path d="M70 166c-18-20-22-48-12-76M170 166c18-20 22-48 12-76" fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-lime-pressed" />
+          <path d="M80 172C60 162 48 148 50 124M160 172C180 162 192 148 190 124" fill="none" strokeWidth="2" strokeLinecap="round" className="stroke-lime-pressed" />
           {LEAVES.map(([x, y, a]) => (
             <path key={`l${y}`} d={LEAF} transform={`translate(${x} ${y}) rotate(${a})`} />
           ))}
