@@ -29,7 +29,7 @@ export function PortfolioBasketsTable({
           {positions.map((p) => (
             <li
               key={p.basketId}
-              className="not-first:border-t not-first:border-line"
+              className="divider-inset-26"
             >
               <Link
                 href={`/baskets/${p.basketId}`}
