@@ -20,7 +20,7 @@ export function PortfolioBasketsTable({
       <div className="grid grid-cols-positions items-baseline gap-4">
         <h2 className="text-title">Baskets</h2>
         <span className="text-right text-small text-ink-3">Value</span>
-        <span className="text-right text-small text-ink-3">Return</span>
+        <span className="text-right text-small text-ink-3">1Y return</span>
         <span className="text-right text-small text-ink-3">Weight</span>
       </div>
       <div>
@@ -50,11 +50,7 @@ export function PortfolioBasketsTable({
                   <PrivateMoney value={p.value} />
                 </span>
                 <span className="text-right">
-                  <Delta
-                    value={p.returnPct}
-                    size="sm"
-                    period={p.basket.period}
-                  />
+                  <Delta value={p.returnPct} size="sm" />
                 </span>
                 <span className="flex items-center justify-end gap-2">
                   <WeightRing value={p.weight} />
