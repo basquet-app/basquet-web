@@ -44,14 +44,7 @@ export type Leader = Person & {
   holders?: number;
 };
 
-export type Season = {
-  name: string;
-  endsLabel: string;
-  /** Total length of the season in days. */
-  lengthDays: number;
-  daysLeft: number;
-  hoursLeft: number;
-  minutesLeft: number;
+export type LeaderboardStats = {
   investors: number;
   baskets: number;
 };

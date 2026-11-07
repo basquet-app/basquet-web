@@ -1,4 +1,4 @@
-import type { Leader, Post } from "@/types/social";
+import type { Leader, LeaderboardStats, Post } from "@/types/social";
 import { AMA, LEO, ME } from "./people";
 
 export const POSTS: Post[] = [
@@ -21,3 +21,5 @@ export const LEADERS: Leader[] = [
 
 // Handles the current user follows, for the Following tab on the leaderboard.
 export const FOLLOWING = ["rohanbuys", "amabuilds", "leowatches"];
+
+export const LEADERBOARD_STATS: LeaderboardStats = { investors: 1277, baskets: 255 };

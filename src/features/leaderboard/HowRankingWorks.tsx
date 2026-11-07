@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 const STEPS = [
   { icon: "basket", tone: "bg-sky/15 text-sky", title: "Hold a basket", detail: "Build your own or copy one you like" },
   { icon: "trend-up", tone: "bg-up-soft text-up", title: "We track its return", detail: "Ranked by basket return, not dollars" },
-  { icon: "trophy", tone: "bg-gold/15 text-gold", title: "Seasons reset", detail: "Everyone starts fresh each season" },
+  { icon: "trophy", tone: "bg-gold/15 text-gold", title: "Top 3 get a medal", detail: "Gold, silver and bronze by their name" },
 ] as const;
 
 export function HowRankingWorks() {

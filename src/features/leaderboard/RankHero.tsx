@@ -1,12 +1,13 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
-import type { Leader, Season } from "@/types/social";
+import type { Leader } from "@/types/social";
 import { TrophyIllustration } from "./TrophyIllustration";
 
 type RankHeroProps = {
   mine: Leader;
   /** The person one place above, so the gap feels reachable. */
   ahead?: Leader;
-  season: Season;
+  /** Everyone on the leaderboard. */
+  investors: number;
 };
 
 function movement(change = 0) {
@@ -16,7 +17,7 @@ function movement(change = 0) {
 }
 
 // Your standing as a short story: rank, how you moved, and how close the next spot is.
-export function RankHero({ mine, ahead, season }: RankHeroProps) {
+export function RankHero({ mine, ahead, investors }: RankHeroProps) {
   const gap = ahead ? (ahead.returnPct - mine.returnPct).toFixed(1) : null;
   return (
     <section className="glass glass-rim relative overflow-hidden rounded-lg p-5 sm:p-6">
@@ -25,7 +26,7 @@ export function RankHero({ mine, ahead, season }: RankHeroProps) {
         <div className="flex flex-col gap-2">
           <p className="text-caption font-semibold tracking-label text-lime uppercase">Your rank</p>
           <h2 className="text-heading">
-            #{mine.rank} of {season.investors.toLocaleString("en-US")} investors
+            #{mine.rank} of {investors.toLocaleString("en-US")} investors
           </h2>
           <p className="text-control text-ink-2">
             {movement(mine.rankChange)}

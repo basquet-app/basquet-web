@@ -1,10 +1,9 @@
 import { BASKETS } from "@/data/baskets";
-import { SEASON } from "@/data/season";
-import { FOLLOWING, LEADERS, POSTS } from "@/data/social";
+import { FOLLOWING, LEADERBOARD_STATS, LEADERS, POSTS } from "@/data/social";
 import { STOCKS } from "@/data/stocks";
 import { atHandle } from "@/lib/identity";
 import { stockColor } from "@/lib/stock-color";
-import type { Leader, Post, PostSubject, Season, SubjectPreview } from "@/types/social";
+import type { Leader, LeaderboardStats, Post, PostSubject, SubjectPreview } from "@/types/social";
 
 function previewFor(subject: PostSubject): SubjectPreview | undefined {
   if (subject.type === "basket") {
@@ -43,8 +42,8 @@ export async function listLeaders(limit?: number): Promise<Leader[]> {
   return limit ? ranked.slice(0, limit) : ranked;
 }
 
-export async function getSeason(): Promise<Season> {
-  return SEASON;
+export async function getLeaderboardStats(): Promise<LeaderboardStats> {
+  return LEADERBOARD_STATS;
 }
 
 export async function getMyRank(handle: string): Promise<Leader | undefined> {
