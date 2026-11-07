@@ -33,7 +33,7 @@ export function OrderFailedDialog({ open, onClose, onRetry, basketName, amount }
           <Button size="lg" variant="tertiary" onClick={onClose}>
             Cancel
           </Button>
-          <Button size="lg" onClick={onRetry}>
+          <Button size="lg" variant="secondary" onClick={onRetry}>
             Try at today’s price
           </Button>
         </>
