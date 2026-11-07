@@ -26,7 +26,8 @@ export function PortfolioBasketsTable({
           <span className="text-right">Return</span>
           <span>Weight</span>
         </div>
-        <ul className="-mx-3 -mb-2 flex flex-col">
+        {/* Hover fills sit inset between the dividers rather than touching them. */}
+        <ul className="-mx-3 -mb-3 flex flex-col">
           {positions.map((p) => (
             <li
               key={p.basketId}
@@ -34,7 +35,7 @@ export function PortfolioBasketsTable({
             >
               <Link
                 href={`/baskets/${p.basketId}`}
-                className="group grid grid-cols-positions items-center gap-4 rounded-md px-3 py-3.5 transition-colors hover:bg-glass focus-ring"
+                className="group my-1 grid grid-cols-positions items-center gap-4 rounded-md px-3 py-2.5 transition-colors hover:bg-glass focus-ring"
               >
                 <span className="flex min-w-0 items-center gap-3">
                   <Spheres items={p.basket.allocation.slice(0, 3)} size={32} />
@@ -66,7 +67,7 @@ export function PortfolioBasketsTable({
                 <Icon
                   name="chevron-right"
                   size={18}
-                  className="text-ink-3 transition-colors group-hover:text-ink"
+                  className="text-ink-3 transition group-hover:translate-x-0.5 group-hover:text-ink"
                 />
               </Link>
             </li>
