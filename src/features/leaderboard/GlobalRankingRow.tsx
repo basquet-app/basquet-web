@@ -16,8 +16,9 @@ type GlobalRankingRowProps = {
 export function GlobalRankingRow({ leader, you }: GlobalRankingRowProps) {
   return (
     <li className={cn("flex items-center gap-3 rounded-md px-3 py-3", you && "bg-you sticky bottom-24 z-10 shadow-xl lg:bottom-4")}>
+      {/* Small medal so medal plus rank change is about the avatar's height. */}
       <span className="flex w-7 flex-none flex-col items-center gap-0.5">
-        <RankBadge rank={leader.rank} />
+        <RankBadge rank={leader.rank} size="sm" />
         <RankMove change={leader.rankChange} />
       </span>
       <Avatar name={leader.name} size="md" />

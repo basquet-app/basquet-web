@@ -2,14 +2,18 @@ import { PODIUM_TIERS, type PodiumRank } from "./podium-tiers";
 
 type MedalProps = {
   rank: PodiumRank;
+  /** "sm" for compact rows where a rank change sits underneath. */
+  size?: "md" | "sm";
 };
 
+const SIZES = { md: "h-8.5 w-7", sm: "h-7 w-5.75" };
+
 // Ribbon plus a metallic disc with the rank stamped on it.
-export function Medal({ rank }: MedalProps) {
+export function Medal({ rank, size = "md" }: MedalProps) {
   const t = PODIUM_TIERS[rank];
   const id = `medal-${t.key}`;
   return (
-    <svg role="img" aria-label={t.label} viewBox="0 0 28 34" className="h-8.5 w-7 flex-none overflow-visible">
+    <svg role="img" aria-label={t.label} viewBox="0 0 28 34" className={`${SIZES[size]} flex-none overflow-visible`}>
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
           <stop offset="0" stopColor={t.light} />
