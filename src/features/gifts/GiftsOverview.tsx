@@ -23,7 +23,6 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
       <TwoColumn
         className="xl:gap-x-12"
         railWidth="sm"
-        stretchRail
         mobileRail="last"
         main={
           <div className="flex flex-col gap-8 lg:gap-10">
@@ -35,9 +34,7 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
         rail={
           <>
             <SendAgain people={recipients} />
-            <div className="xl:mt-auto">
-              <HowGiftsWork />
-            </div>
+            <HowGiftsWork />
           </>
         }
       />
