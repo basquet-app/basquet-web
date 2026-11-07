@@ -17,7 +17,7 @@ export function PortfolioBasketsTable({
 }: PortfolioBasketsTableProps) {
   return (
     <section className="flex flex-col gap-3">
-      <SectionHead title="Baskets" count={positions.length} />
+      <SectionHead title="Baskets" />
       <div>
         <div className="grid grid-cols-positions gap-4 pb-2 text-small text-ink-3">
           <span>Basket</span>

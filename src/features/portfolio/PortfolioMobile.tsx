@@ -29,7 +29,7 @@ export function PortfolioMobile({ portfolio, positions, exposure }: PortfolioMob
         <BalanceChange value={portfolio.changePct} amount={portfolio.change} />
       </div>
       <section className="flex flex-col gap-3">
-        <SectionHead title="Baskets" count={positions.length} />
+        <SectionHead title="Baskets" />
         <div className="glass glass-rim flex flex-col rounded-lg p-1.5">
           {positions.map((p) => (
             <Link key={p.basketId} href={`/baskets/${p.basketId}`} className="rounded-md transition-colors hover:bg-glass focus-ring">

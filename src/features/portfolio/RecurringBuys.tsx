@@ -28,7 +28,6 @@ export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
     <section className="flex flex-col gap-3">
       <SectionHead
         title="Recurring buys"
-        count={items.length}
         action={
           <ButtonLink href="/baskets" variant="ghost" size="sm" icon="plus">
             New
