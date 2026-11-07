@@ -34,7 +34,7 @@ export default async function LeaderboardPage() {
       <TwoColumn
         className="xl:gap-x-12"
         mobileRail="last"
-        stickyRail
+        stretchRail
         main={
           <div className="flex flex-col gap-8 lg:gap-10">
             {mine ? <RankHero mine={mine} ahead={ahead} season={season} /> : null}
@@ -44,7 +44,9 @@ export default async function LeaderboardPage() {
         rail={
           <>
             <SeasonCountdown season={season} />
-            <HowRankingWorks />
+            <div className="xl:mt-auto">
+              <HowRankingWorks />
+            </div>
           </>
         }
       />

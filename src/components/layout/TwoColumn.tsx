@@ -9,6 +9,8 @@ type TwoColumnProps = {
   stickyRail?: boolean;
   /** Wider gaps between the columns and between rail sections. */
   airy?: boolean;
+  /** Stretch the rail to the main column's height so a child with xl:mt-auto sits at the bottom. */
+  stretchRail?: boolean;
   className?: string;
 };
 
@@ -25,11 +27,11 @@ const MOBILE_RAIL = {
   hidden: "max-lg:hidden",
 };
 
-export function TwoColumn({ main, rail, railWidth = "sm", mobileRail = "last", stickyRail, airy, className }: TwoColumnProps) {
+export function TwoColumn({ main, rail, railWidth = "sm", mobileRail = "last", stickyRail, airy, stretchRail, className }: TwoColumnProps) {
   return (
     <div className={cn("grid items-start gap-5 lg:gap-6", airy && "xl:gap-x-12", RAILS[railWidth], className)}>
       <div className="flex min-w-0 flex-col gap-5 lg:gap-6">{main}</div>
-      <div className={cn("flex min-w-0 flex-col gap-5 lg:gap-6", airy && "lg:gap-10", MOBILE_RAIL[mobileRail], stickyRail && "xl:sticky xl:top-24")}>{rail}</div>
+      <div className={cn("flex min-w-0 flex-col gap-5 lg:gap-6", airy && "lg:gap-10", MOBILE_RAIL[mobileRail], stickyRail && "xl:sticky xl:top-24", stretchRail && "xl:self-stretch")}>{rail}</div>
     </div>
   );
 }
