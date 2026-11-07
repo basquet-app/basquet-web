@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>BasketCard preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+function walk(n, seed, drift) { var v = 100, out = [], s = seed; for (var i = 0; i < n; i++) { s = (s * 9301 + 49297) % 233280; v = v * (1 + drift + (s / 233280 - 0.5) * 0.045); out.push(+v.toFixed(2)); } return out; }
+var chip = [{label:'NVDA',weight:30},{label:'TSM',weight:22},{label:'AVGO',weight:18},{label:'AMD',weight:15},{label:'ASML',weight:10},{label:'INTC',weight:5}];
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(270px, 1fr))', gap: 16, padding: 16 } },
+  h(B.BasketCard, { name: 'Chip Kings', description: 'The six companies that design, make and print the world\u2019s chips.', curator: { name: 'Basquet', handle: 'basquet' }, allocation: chip, returnPct: 38.2, sparkline: walk(40, 5, 0.004), tags: [{ label: 'Curated', tone: 'accent' }], onClick: function () {} }),
+  h(B.BasketCard, { tone: 'accent', name: 'Coffee & Code', description: 'What developers spend on: cloud, laptops and caffeine.', curator: { name: 'Nia Okafor', handle: 'niabuilds' }, allocation: [{ label: 'MSFT', weight: 30, color: 3 }, { label: 'AMZN', weight: 25, color: 2 }, { label: 'AAPL', weight: 25, color: 4 }, { label: 'SBUX', weight: 20, color: 5 }], returnPct: 12.06, period: '6M', onClick: function () {} }),
+  h(B.BasketCard, { tone: 'inverse', name: 'Streaming Wars', description: 'Who wins your evenings.', curator: { name: 'Leo', handle: 'leowatches' }, allocation: [{ label: 'NFLX', weight: 40, color: 4 }, { label: 'DIS', weight: 30, color: 5 }, { label: 'SPOT', weight: 30, color: 6 }], returnPct: -2.15, period: '6M', onClick: function () {} })));
+</script>
+</body>
+</html>

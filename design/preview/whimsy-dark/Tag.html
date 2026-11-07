@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>Tag preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'bq-row' },
+  h(B.Tag, null, '6 stocks'), h(B.Tag, { tone: 'accent', icon: 'check' }, 'Curated'), h(B.Tag, { icon: 'zap' }, 'Gas-free'), h(B.Tag, { icon: 'repeat' }, 'DCA weekly'), h(B.Tag, { tone: 'up' }, 'Top gainer'), h(B.Tag, { tone: 'down' }, 'Rebalance due')));
+</script>
+</body>
+</html>

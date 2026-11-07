@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>LeaderboardRow preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 460, padding: 16 } },
+  h(B.LeaderboardRow, { rank: 1, handle: 'chipmaxxer', basketName: 'Fab Four', returnPct: 61.4, period: '1Y' }),
+  h(B.LeaderboardRow, { rank: 2, handle: 'niabuilds', basketName: 'Coffee & Code', returnPct: 44.02, period: '1Y' }),
+  h(B.LeaderboardRow, { rank: 14, handle: 'deeksha', basketName: 'Chip Kings', returnPct: 38.2, period: '1Y', you: true })));
+</script>
+</body>
+</html>

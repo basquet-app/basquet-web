@@ -1,0 +1,247 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Canvas check</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#aab5ad}a:hover{color:#f1f5f2}
+</style>
+<style>body{background:#222;display:flex;gap:24px;padding:24px;align-items:flex-start}.board{flex:none;border-radius:44px;overflow:hidden}</style></head><body><div class="board">
+
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #040605; color: #f1f5f2; font-family: 'Inter', system-ui, sans-serif;">
+  <div aria-hidden="true" style="position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(241,245,242,0.05) 0.9px, rgba(241,245,242,0) 1.3px); background-size: 16px 16px; background-position: 8px 8px;"></div>
+
+  <div style="position: absolute; inset: 0; padding: 20px 16px 0; display: flex; flex-direction: column; gap: 22px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22.5h36a18 18 0 0 1-36 0z" fill="#f1f5f2"></path><circle cx="14.5" cy="14.5" r="6.5" fill="#3cbf6c"></circle><circle cx="27" cy="16" r="5" fill="#f1f5f2"></circle><circle cx="37" cy="17.5" r="3.5" fill="#f1f5f2"></circle></svg>
+        <span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.05em;">basquet</span>
+      </div>
+      <button type="button" aria-label="Notifications" style="width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #111612; border: 1px solid #1e2620; color: #f1f5f2; padding: 0; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 3.6.9 5.8 1.9 7.1.4.5 0 1.4-.7 1.4H4.8c-.7 0-1.1-.9-.7-1.4C5.1 15.3 6 13.1 6 9.5z"></path><path d="M10.2 20.5a2 2 0 0 0 3.6 0"></path></svg>
+      </button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 6px;">
+      <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #aab5ad;">
+        <span>Total balance</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12C4.5 7.8 8 5.5 12 5.5s7.5 2.3 9.5 6.5c-2 4.2-5.5 6.5-9.5 6.5S4.5 16.2 2.5 12z"></path><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"></path></svg>
+      </div>
+      <div style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 50px; line-height: 52px; letter-spacing: -0.045em; font-variant-numeric: tabular-nums;">$24,087<span style="color: #aab5ad;">.83</span></div>
+      <div style="display: flex; align-items: baseline; gap: 10px; font-size: 14px; font-variant-numeric: tabular-nums;">
+        <span style="color: #3cbf6c; font-weight: 600;">↑ $4,511.65 · 18.73%</span>
+        <span style="color: #aab5ad;">this year</span>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; padding: 0 6px;">
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #1f6b3f; color: #f1f5f2;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Buy</button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 54px; height: 54px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: #111612; border: 1px solid #1e2620; color: #f1f5f2;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></span>Deposit</button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 54px; height: 54px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: #111612; border: 1px solid #1e2620; color: #f1f5f2;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"></path><path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"></path><path d="M12 8v13"></path><path d="M12 8H8.5a2.25 2.25 0 1 1 0-4.5C11 3.5 12 8 12 8z"></path><path d="M12 8h3.5a2.25 2.25 0 1 0 0-4.5C13 3.5 12 8 12 8z"></path></svg></span>Gift</button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; width: 72px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 54px; height: 54px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: #111612; border: 1px solid #1e2620; color: #f1f5f2;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="M17 20l4-4-4-4"></path><path d="M21 16H7"></path></svg></span>Rebalance</button>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 12px;">
+      <div style="display: flex; justify-content: space-between; align-items: baseline;">
+        <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.02em;">Your baskets</h2>
+        <a href="#baskets" style="font-size: 13px; text-decoration: none;">See all</a>
+      </div>
+      <div style="display: flex; gap: 12px; margin-right: -16px;">
+        <article style="flex: none; width: 272px; box-sizing: border-box; padding: 18px; border-radius: 28px; background: #0c0f0d; border: 1px solid #1b211d; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div style="display: flex; align-items: flex-end;">
+              <span style="width: 36px; height: 36px; border-radius: 50%; background: #3cbf6c; box-shadow: 0 0 0 2px #0c0f0d;"></span>
+              <span style="width: 30px; height: 30px; margin-left: -8px; border-radius: 50%; background: #dde3df; box-shadow: 0 0 0 2px #0c0f0d;"></span>
+              <span style="width: 27px; height: 27px; margin-left: -8px; border-radius: 50%; background: #9cb3a0; box-shadow: 0 0 0 2px #0c0f0d;"></span>
+              <span style="width: 25px; height: 25px; margin-left: -8px; border-radius: 50%; background: #b9aef5; box-shadow: 0 0 0 2px #0c0f0d;"></span>
+            </div>
+            <span style="padding: 4px 10px; border-radius: 999px; background: #15301f; font-size: 12px; font-weight: 600;">Curated</span>
+          </div>
+          <div>
+            <h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em;">Chip Kings</h3>
+            <p style="margin: 4px 0 0; font-size: 13px; line-height: 18px; color: #aab5ad;">The six companies that design, make and print the world’s chips.</p>
+          </div>
+          <svg width="236" height="44" viewBox="0 0 236 44" aria-hidden="true" style="overflow: visible;"><path d="M0 34 C18 32 26 36 40 30 S64 33 78 27 S104 30 118 22 S142 25 158 17 S186 18 200 11 S222 8 236 4" fill="none" stroke="#3cbf6c" stroke-width="2" stroke-linecap="round"></path></svg>
+          <div style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 12px; border-top: 1px solid #1b211d;">
+            <div><div style="font-size: 11px; color: #aab5ad;">1Y return</div><div style="font-size: 17px; font-weight: 600; color: #3cbf6c; font-variant-numeric: tabular-nums;">↑ +38.20%</div></div>
+            <span style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; color: #aab5ad;">Min $5 · 6 stocks</span>
+          </div>
+        </article>
+        <article style="flex: none; width: 272px; box-sizing: border-box; padding: 18px; border-radius: 28px; background: #0c0f0d; border: 1px solid #1f6b3f; display: flex; flex-direction: column; gap: 12px;">
+          <div style="display: flex; align-items: flex-end;">
+            <span style="width: 34px; height: 34px; border-radius: 50%; background: #9cb3a0; box-shadow: 0 0 0 2px #0c0f0d;"></span>
+            <span style="width: 31px; height: 31px; margin-left: -8px; border-radius: 50%; background: #dde3df; box-shadow: 0 0 0 2px #0c0f0d;"></span>
+          </div>
+          <h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 22px; letter-spacing: -0.02em;">Coffee &amp; Code</h3>
+        </article>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.02em;">Holdings</h2>
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 22px; background: #0c0f0d; border: 1px solid #1b211d;">
+        <span style="width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #3cbf6c; color: #04120a; font-weight: 700;">N</span>
+        <div style="flex: 1; min-width: 0;"><div style="font-size: 16px; font-weight: 600;">NVIDIA</div><div style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; color: #aab5ad;">NVDA · 0.6789 shares</div></div>
+        <div style="text-align: right; font-variant-numeric: tabular-nums;"><div style="font-size: 16px; font-weight: 600;">$182.40</div><div style="font-size: 13px; font-weight: 600; color: #3cbf6c;">↑ +2.31%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 4px; padding: 6px; border-radius: 999px; background: #0c0f0d; border: 1px solid #1e2620;">
+    <a href="#home" aria-label="Home" aria-current="page" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #f1f5f2; background: #1f6b3f;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-8.5a1.5 1.5 0 0 0-.6-1.2l-6.5-4.9a1.5 1.5 0 0 0-1.8 0L4.6 9.3a1.5 1.5 0 0 0-.6 1.2z"></path><path d="M10 20.5V17a2 2 0 0 1 4 0v3.5"></path></svg></a>
+    <a href="#baskets" aria-label="Baskets" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18"></path><path d="M4.6 10l1.3 8.2A2 2 0 0 0 7.9 20h8.2a2 2 0 0 0 2-1.8L19.4 10"></path><path d="M8 10V8.5a4 4 0 0 1 8 0V10"></path></svg></a>
+    <a href="#feed" aria-label="Feed" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"></path><path d="M15.5 4.3a3.5 3.5 0 0 1 0 6.4"></path><path d="M17.5 14.4a6.5 6.5 0 0 1 4 6.1"></path></svg></a>
+    <a href="#ask" aria-label="Ask" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 6c.7 4.2 2.8 6.8 7.5 7.5-4.7.7-6.8 3.3-7.5 7.5-.7-4.2-2.8-6.8-7.5-7.5 4.7-.7 6.8-3.3 7.5-7.5z"></path><path d="M18 2.5c.3 1.6 1 2.3 2.5 2.5-1.5.2-2.2.9-2.5 2.5-.3-1.6-1-2.3-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"></path></svg></a>
+    <a href="#portfolio" aria-label="Portfolio" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5z"></path><path d="M13.5 3a7.5 7.5 0 0 1 7.5 7.5h-7.5z"></path></svg></a>
+  </nav>
+</div>
+</div><div class="board">
+
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #040605; color: #f1f5f2; font-family: 'Inter', system-ui, sans-serif;">
+  <div aria-hidden="true" style="position: absolute; left: -40%; top: -300px; width: 150%; height: 560px; background: radial-gradient(closest-side, rgba(58,100,70,0.42), rgba(34,57,42,0.22) 55%, rgba(4,6,5,0) 100%);"></div>
+  <div aria-hidden="true" style="position: absolute; inset: 0; background-image: linear-gradient(to right, rgba(241,245,242,0.055) 1px, rgba(241,245,242,0) 1px), linear-gradient(to bottom, rgba(241,245,242,0.055) 1px, rgba(241,245,242,0) 1px), radial-gradient(circle, rgba(241,245,242,0.38) 1.3px, rgba(241,245,242,0) 1.9px); background-size: 32px 32px, 32px 32px, 128px 128px; background-position: 3px 3px, 3px 3px, -61px -61px;"></div>
+
+  <div style="position: absolute; inset: 0; padding: 20px 16px 0; display: flex; flex-direction: column; gap: 18px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22.5h36a18 18 0 0 1-36 0z" fill="#f1f5f2"></path><circle cx="14.5" cy="14.5" r="6.5" fill="#3cbf6c"></circle><circle cx="27" cy="16" r="5" fill="#f1f5f2"></circle><circle cx="37" cy="17.5" r="3.5" fill="#f1f5f2"></circle></svg>
+        <span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.05em;">basquet</span>
+      </div>
+      <span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid rgba(255,255,255,0.12); border-radius: 6px; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.06em; color: #aab5ad;"><span style="width: 6px; height: 6px; border-radius: 50%; background: #3cbf6c; box-shadow: 0 0 8px #3cbf6c;"></span>24/7 · ON BASE</span>
+    </div>
+
+    <div style="margin: 0 -16px; padding: 8px 16px; border-top: 1px solid rgba(255,255,255,0.1); border-bottom: 1px solid rgba(255,255,255,0.1); background: rgba(4,6,5,0.6); white-space: nowrap; overflow: hidden; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.02em; color: #aab5ad;">NVDA 182.40 <span style="color: #3cbf6c;">▲2.31%</span>   TSM 214.07 <span style="color: #ff8f84;">▼0.84%</span>   AVGO 341.90 <span style="color: #3cbf6c;">▲1.12%</span>   AMD 168.20 <span style="color: #3cbf6c;">▲0.48%</span></div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <div style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.08em; color: #aab5ad;">TOTAL BALANCE · USD</div>
+      <div style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 52px; line-height: 54px; letter-spacing: -0.045em; font-variant-numeric: tabular-nums;">$24,087<span style="color: #aab5ad;">.83</span></div>
+      <div style="display: flex; gap: 14px; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; color: #aab5ad;"><span style="color: #3cbf6c;">▲ +18.73%</span><span>+4,511.65</span><span>1Y</span></div>
+      <div aria-hidden="true" style="display: flex; align-items: flex-end; gap: 3px; height: 34px; margin-top: 6px;">
+        <span style="width: 5px; height: 12px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 15px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 11px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 17px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 14px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 19px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 16px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 21px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 18px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 22px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 20px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 24px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 21px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 25px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 23px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 27px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 24px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 28px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 26px; background: rgba(241,245,242,0.18);"></span><span style="width: 5px; height: 29px; background: rgba(60,191,108,0.55);"></span><span style="width: 5px; height: 27px; background: rgba(60,191,108,0.6);"></span><span style="width: 5px; height: 31px; background: rgba(60,191,108,0.7);"></span><span style="width: 5px; height: 30px; background: rgba(60,191,108,0.8);"></span><span style="width: 5px; height: 34px; background: #3cbf6c; box-shadow: 0 0 10px rgba(60,191,108,0.8);"></span>
+      </div>
+    </div>
+
+    <div style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; background: rgba(7,10,8,0.85);">
+      <span aria-hidden="true" style="position: absolute; left: -1px; top: -1px; width: 10px; height: 10px; border-left: 1.5px solid #3cbf6c; border-top: 1.5px solid #3cbf6c;"></span>
+      <span aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-right: 1.5px solid #3cbf6c; border-bottom: 1.5px solid #3cbf6c;"></span>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 12px; background: rgba(60,191,108,0.14); border: 0; border-right: 1px solid rgba(255,255,255,0.08); color: #3cbf6c; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.08em; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg>BUY</button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 12px; background: none; border: 0; border-right: 1px solid rgba(255,255,255,0.08); color: #aab5ad; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.08em; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1f5f2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg>DEPOSIT</button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 12px; background: none; border: 0; border-right: 1px solid rgba(255,255,255,0.08); color: #aab5ad; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.08em; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1f5f2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"></path><path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"></path><path d="M12 8v13"></path><path d="M12 8H8.5a2.25 2.25 0 1 1 0-4.5C11 3.5 12 8 12 8z"></path><path d="M12 8h3.5a2.25 2.25 0 1 0 0-4.5C13 3.5 12 8 12 8z"></path></svg>GIFT</button>
+      <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 14px 0 12px; background: none; border: 0; color: #aab5ad; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.08em; cursor: pointer;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#f1f5f2" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="M17 20l4-4-4-4"></path><path d="M21 16H7"></path></svg>REBALANCE</button>
+    </div>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+      <span style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.08em; color: #aab5ad;">YOUR BASKETS · 3</span>
+      <a href="#baskets" style="font-size: 13px; text-decoration: none;">See all →</a>
+    </div>
+
+    <article style="position: relative; padding: 16px; border: 1px solid rgba(255,255,255,0.1); border-radius: 6px; background: rgba(7,10,8,0.9); display: flex; flex-direction: column; gap: 12px;">
+      <span aria-hidden="true" style="position: absolute; left: -1px; top: -1px; width: 10px; height: 10px; border-left: 1.5px solid #66706a; border-top: 1.5px solid #66706a;"></span>
+      <span aria-hidden="true" style="position: absolute; right: -1px; top: -1px; width: 10px; height: 10px; border-right: 1.5px solid #66706a; border-top: 1.5px solid #66706a;"></span>
+      <span aria-hidden="true" style="position: absolute; left: -1px; bottom: -1px; width: 10px; height: 10px; border-left: 1.5px solid #66706a; border-bottom: 1.5px solid #66706a;"></span>
+      <span aria-hidden="true" style="position: absolute; right: -1px; bottom: -1px; width: 10px; height: 10px; border-right: 1.5px solid #66706a; border-bottom: 1.5px solid #66706a;"></span>
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <span style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; letter-spacing: 0.08em; color: #aab5ad;">01 · CURATED</span>
+        <span style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; color: #aab5ad;">6 STOCKS</span>
+      </div>
+      <h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 24px; letter-spacing: -0.02em;">Chip Kings</h3>
+      <div aria-label="NVDA 30%, TSM 22%, AVGO 18%, AMD 15%, ASML 10%, INTC 5%" role="img" style="display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); gap: 2px;">
+        <span style="height: 10px; background: #3cbf6c;"></span><span style="height: 10px; background: #3cbf6c;"></span><span style="height: 10px; background: #3cbf6c;"></span><span style="height: 10px; background: #3cbf6c;"></span><span style="height: 10px; background: #3cbf6c;"></span><span style="height: 10px; background: #3cbf6c;"></span><span style="height: 10px; background: #3cbf6c;"></span><span style="height: 10px; background: #dde3df;"></span><span style="height: 10px; background: #dde3df;"></span><span style="height: 10px; background: #dde3df;"></span><span style="height: 10px; background: #dde3df;"></span><span style="height: 10px; background: #dde3df;"></span><span style="height: 10px; background: #9cb3a0;"></span><span style="height: 10px; background: #9cb3a0;"></span><span style="height: 10px; background: #9cb3a0;"></span><span style="height: 10px; background: #9cb3a0;"></span><span style="height: 10px; background: #b9aef5;"></span><span style="height: 10px; background: #b9aef5;"></span><span style="height: 10px; background: #b9aef5;"></span><span style="height: 10px; background: #b9aef5;"></span><span style="height: 10px; background: #d9c89e;"></span><span style="height: 10px; background: #d9c89e;"></span><span style="height: 10px; background: #9fc2e8;"></span><span style="height: 10px; background: rgba(241,245,242,0.12);"></span>
+      </div>
+      <div style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; color: #aab5ad;">NVDA 30 · TSM 22 · AVGO 18 · AMD 15 · ASML 10 · INTC 5</div>
+      <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid rgba(255,255,255,0.08); padding-top: 10px;">
+        <div><div style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; color: #aab5ad;">1Y RETURN</div><div style="font-size: 17px; font-weight: 600; color: #3cbf6c; font-variant-numeric: tabular-nums;">+38.20%</div></div>
+        <div style="border-left: 1px solid rgba(255,255,255,0.08); padding-left: 12px;"><div style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; color: #aab5ad;">MIN</div><div style="font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums;">$5</div></div>
+        <div style="border-left: 1px solid rgba(255,255,255,0.08); padding-left: 12px;"><div style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; color: #aab5ad;">CURATOR</div><div style="font-size: 15px; font-weight: 600;">@basquet</div></div>
+      </div>
+    </article>
+
+    <div style="display: flex; flex-direction: column;">
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 90px 70px; padding: 0 0 6px; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; color: #aab5ad; border-bottom: 1px solid rgba(255,255,255,0.08);"><span>ASSET</span><span style="text-align: right;">PRICE</span><span style="text-align: right;">24H</span></div>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) 90px 70px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.08);"><span style="display: flex; align-items: center; gap: 10px;"><span style="width: 10px; height: 10px; background: #3cbf6c;"></span><span style="font-weight: 600;">NVIDIA</span></span><span style="text-align: right; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 12px;">182.40</span><span style="text-align: right; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 12px; color: #3cbf6c;">+2.31</span></div>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 16px; right: 16px; bottom: 20px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; background: rgba(7,10,8,0.82); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); overflow: hidden;">
+    <a href="#home" aria-current="page" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 9px; color: #3cbf6c; text-decoration: none; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; box-shadow: inset 0 -2px 0 #3cbf6c; background: rgba(60,191,108,0.1);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-8.5a1.5 1.5 0 0 0-.6-1.2l-6.5-4.9a1.5 1.5 0 0 0-1.8 0L4.6 9.3a1.5 1.5 0 0 0-.6 1.2z"></path><path d="M10 20.5V17a2 2 0 0 1 4 0v3.5"></path></svg>HOME</a>
+    <a href="#baskets" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 9px; color: #aab5ad; text-decoration: none; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; border-left: 1px solid rgba(255,255,255,0.08);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18"></path><path d="M4.6 10l1.3 8.2A2 2 0 0 0 7.9 20h8.2a2 2 0 0 0 2-1.8L19.4 10"></path><path d="M8 10V8.5a4 4 0 0 1 8 0V10"></path></svg>BASKETS</a>
+    <a href="#feed" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 9px; color: #aab5ad; text-decoration: none; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; border-left: 1px solid rgba(255,255,255,0.08);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"></path><path d="M15.5 4.3a3.5 3.5 0 0 1 0 6.4"></path><path d="M17.5 14.4a6.5 6.5 0 0 1 4 6.1"></path></svg>FEED</a>
+    <a href="#ask" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 9px; color: #aab5ad; text-decoration: none; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; border-left: 1px solid rgba(255,255,255,0.08);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 6c.7 4.2 2.8 6.8 7.5 7.5-4.7.7-6.8 3.3-7.5 7.5-.7-4.2-2.8-6.8-7.5-7.5 4.7-.7 6.8-3.3 7.5-7.5z"></path><path d="M18 2.5c.3 1.6 1 2.3 2.5 2.5-1.5.2-2.2.9-2.5 2.5-.3-1.6-1-2.3-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"></path></svg>ASK</a>
+    <a href="#portfolio" style="display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 10px 0 9px; color: #aab5ad; text-decoration: none; font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 9px; letter-spacing: 0.08em; border-left: 1px solid rgba(255,255,255,0.08);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5z"></path><path d="M13.5 3a7.5 7.5 0 0 1 7.5 7.5h-7.5z"></path></svg>PORTFOLIO</a>
+  </nav>
+</div>
+</div><div class="board">
+
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #040605; color: #f1f5f2; font-family: 'Inter', system-ui, sans-serif;">
+  <div aria-hidden="true" style="position: absolute; left: -20%; top: -280px; width: 140%; height: 560px; background: radial-gradient(closest-side, rgba(58,100,70,0.4), rgba(34,57,42,0.2) 55%, rgba(4,6,5,0) 100%);"></div>
+
+  <div style="position: absolute; inset: 0; padding: 20px 16px 0; display: flex; flex-direction: column; gap: 20px;">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22.5h36a18 18 0 0 1-36 0z" fill="#f1f5f2"></path><circle cx="14.5" cy="14.5" r="6.5" fill="#3cbf6c"></circle><circle cx="27" cy="16" r="5" fill="#f1f5f2"></circle><circle cx="37" cy="17.5" r="3.5" fill="#f1f5f2"></circle></svg>
+        <span style="font-family: 'Inter', sans-serif; font-weight: 700; font-size: 24px; letter-spacing: -0.05em;">basquet</span>
+      </div>
+      <button type="button" aria-label="Notifications" style="width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12); color: #f1f5f2; padding: 0; cursor: pointer;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9.5a6 6 0 0 1 12 0c0 3.6.9 5.8 1.9 7.1.4.5 0 1.4-.7 1.4H4.8c-.7 0-1.1-.9-.7-1.4C5.1 15.3 6 13.1 6 9.5z"></path><path d="M10.2 20.5a2 2 0 0 0 3.6 0"></path></svg>
+      </button>
+    </div>
+
+    <section aria-label="Balance" style="position: relative; padding: 24px 22px 20px; border-radius: 30px; background-color: #0b0e0c; background-image: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0) 38%), repeating-linear-gradient(45deg, rgba(255,255,255,0.05) 0 6px, rgba(255,255,255,0) 6px 12px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.4) 0 6px, rgba(0,0,0,0) 6px 12px); border: 1px solid rgba(255,255,255,0.09); box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), 0 24px 48px -24px rgba(0,0,0,0.9); outline: 1.5px dashed rgba(60,191,108,0.5); outline-offset: -10px; display: flex; flex-direction: column; gap: 10px;">
+      <div style="font-size: 14px; color: #aab5ad;">Total balance</div>
+      <div style="font-family: 'Inter', sans-serif; font-weight: 600; font-size: 48px; line-height: 50px; letter-spacing: -0.045em; font-variant-numeric: tabular-nums;">$24,087<span style="color: #aab5ad;">.83</span></div>
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span style="display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: 999px; background: rgba(60,191,108,0.16); box-shadow: inset 0 0 0 1px rgba(60,191,108,0.42); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums;"><span style="color: #3cbf6c;">↑</span>+$4,511.65 (+18.73%)</span>
+        <span style="font-size: 13px; color: #aab5ad;">This year</span>
+      </div>
+      <div style="display: flex; justify-content: space-between; padding-top: 14px;">
+        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: rgba(60,191,108,0.16); border: 1.5px dashed rgba(60,191,108,0.6); color: #3cbf6c;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>Buy</button>
+        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.04); border: 1.5px dashed rgba(241,245,242,0.22); color: #f1f5f2;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 7 7 17"></path><path d="M16 17H7V8"></path></svg></span>Deposit</button>
+        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.04); border: 1.5px dashed rgba(241,245,242,0.22); color: #f1f5f2;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 8h15a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1h-15a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1z"></path><path d="M5 12v7.5A1.5 1.5 0 0 0 6.5 21h11a1.5 1.5 0 0 0 1.5-1.5V12"></path><path d="M12 8v13"></path><path d="M12 8H8.5a2.25 2.25 0 1 1 0-4.5C11 3.5 12 8 12 8z"></path><path d="M12 8h3.5a2.25 2.25 0 1 0 0-4.5C13 3.5 12 8 12 8z"></path></svg></span>Gift</button>
+        <button type="button" style="display: flex; flex-direction: column; align-items: center; gap: 6px; width: 66px; background: none; border: 0; padding: 0; color: #aab5ad; font: inherit; font-size: 12px; cursor: pointer;"><span style="width: 50px; height: 50px; box-sizing: border-box; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.04); border: 1.5px dashed rgba(241,245,242,0.22); color: #f1f5f2;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4"></path><path d="M3 8h14"></path><path d="M17 20l4-4-4-4"></path><path d="M21 16H7"></path></svg></span>Rebalance</button>
+      </div>
+    </section>
+
+    <div style="display: flex; justify-content: space-between; align-items: baseline;">
+      <h2 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 20px; letter-spacing: -0.02em;">Your baskets</h2>
+      <a href="#baskets" style="font-size: 13px; text-decoration: none;">See all</a>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px;">
+      <article style="padding: 16px; border-radius: 24px; background-color: #0b0e0c; background-image: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 40%), repeating-linear-gradient(45deg, rgba(255,255,255,0.045) 0 5px, rgba(255,255,255,0) 5px 10px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.4) 0 5px, rgba(0,0,0,0) 5px 10px); border: 1px solid rgba(60,191,108,0.35); outline: 1.5px dashed rgba(60,191,108,0.55); outline-offset: -8px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: flex-end;">
+          <span style="width: 30px; height: 30px; border-radius: 50%; background: radial-gradient(120% 120% at 30% 18%, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%), #3cbf6c; box-shadow: 0 0 0 2px #0b0e0c;"></span>
+          <span style="width: 25px; height: 25px; margin-left: -7px; border-radius: 50%; background: radial-gradient(120% 120% at 30% 18%, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%), #dde3df; box-shadow: 0 0 0 2px #0b0e0c;"></span>
+          <span style="width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: radial-gradient(120% 120% at 30% 18%, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%), #9cb3a0; box-shadow: 0 0 0 2px #0b0e0c;"></span>
+        </div>
+        <h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: -0.02em;">Chip Kings</h3>
+        <div><div style="font-size: 11px; color: #aab5ad;">1Y return</div><div style="font-size: 17px; font-weight: 600; color: #3cbf6c; font-variant-numeric: tabular-nums;">↑ +38.20%</div></div>
+        <span style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; color: #aab5ad;">Min $5 · 6 stocks</span>
+      </article>
+      <article style="padding: 16px; border-radius: 24px; background-color: #0b0e0c; background-image: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0) 40%), repeating-linear-gradient(45deg, rgba(255,255,255,0.045) 0 5px, rgba(255,255,255,0) 5px 10px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.4) 0 5px, rgba(0,0,0,0) 5px 10px); border: 1px solid rgba(255,255,255,0.09); outline: 1.5px dashed rgba(241,245,242,0.16); outline-offset: -8px; display: flex; flex-direction: column; gap: 10px;">
+        <div style="display: flex; align-items: flex-end;">
+          <span style="width: 28px; height: 28px; border-radius: 50%; background: radial-gradient(120% 120% at 30% 18%, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%), #9cb3a0; box-shadow: 0 0 0 2px #0b0e0c;"></span>
+          <span style="width: 26px; height: 26px; margin-left: -7px; border-radius: 50%; background: radial-gradient(120% 120% at 30% 18%, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%), #dde3df; box-shadow: 0 0 0 2px #0b0e0c;"></span>
+          <span style="width: 26px; height: 26px; margin-left: -7px; border-radius: 50%; background: radial-gradient(120% 120% at 30% 18%, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%), #b9aef5; box-shadow: 0 0 0 2px #0b0e0c;"></span>
+        </div>
+        <h3 style="margin: 0; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 19px; letter-spacing: -0.02em;">Coffee &amp; Code</h3>
+        <div><div style="font-size: 11px; color: #aab5ad;">6M return</div><div style="font-size: 17px; font-weight: 600; color: #3cbf6c; font-variant-numeric: tabular-nums;">↑ +12.06%</div></div>
+        <span style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; color: #aab5ad;">Min $5 · 4 stocks</span>
+      </article>
+    </div>
+
+    <div style="display: flex; flex-direction: column;">
+      <div style="display: flex; align-items: center; gap: 12px; padding: 12px 2px; border-bottom: 1px solid rgba(255,255,255,0.08);">
+        <span style="width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(120% 120% at 30% 18%, rgba(255,255,255,0.55), rgba(255,255,255,0) 42%), #3cbf6c; color: #04120a; font-weight: 700;">N</span>
+        <div style="flex: 1; min-width: 0;"><div style="font-size: 16px; font-weight: 600;">NVIDIA</div><div style="font-family: 'Inter', sans-serif; font-variant-numeric: tabular-nums; font-size: 10px; color: #aab5ad;">NVDA · 0.6789 shares</div></div>
+        <div style="text-align: right; font-variant-numeric: tabular-nums;"><div style="font-size: 16px; font-weight: 600;">$182.40</div><div style="font-size: 13px; font-weight: 600; color: #3cbf6c;">↑ +2.31%</div></div>
+      </div>
+    </div>
+  </div>
+
+  <nav aria-label="Main" style="position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex; gap: 4px; padding: 7px; border-radius: 999px; background-color: #0b0e0c; background-image: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0) 45%), repeating-linear-gradient(45deg, rgba(255,255,255,0.045) 0 5px, rgba(255,255,255,0) 5px 10px), repeating-linear-gradient(-45deg, rgba(0,0,0,0.4) 0 5px, rgba(0,0,0,0) 5px 10px); border: 1px solid rgba(255,255,255,0.1); outline: 1.5px dashed rgba(241,245,242,0.16); outline-offset: -5px; box-shadow: 0 20px 48px -16px rgba(0,0,0,0.85);">
+    <a href="#home" aria-label="Home" aria-current="page" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #3cbf6c; background: rgba(60,191,108,0.16); box-shadow: inset 0 0 0 1px rgba(60,191,108,0.42), 0 0 24px -6px rgba(60,191,108,0.55);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5V19a1.5 1.5 0 0 0 1.5 1.5h13A1.5 1.5 0 0 0 20 19v-8.5a1.5 1.5 0 0 0-.6-1.2l-6.5-4.9a1.5 1.5 0 0 0-1.8 0L4.6 9.3a1.5 1.5 0 0 0-.6 1.2z"></path><path d="M10 20.5V17a2 2 0 0 1 4 0v3.5"></path></svg></a>
+    <a href="#baskets" aria-label="Baskets" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10h18"></path><path d="M4.6 10l1.3 8.2A2 2 0 0 0 7.9 20h8.2a2 2 0 0 0 2-1.8L19.4 10"></path><path d="M8 10V8.5a4 4 0 0 1 8 0V10"></path></svg></a>
+    <a href="#feed" aria-label="Feed" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"></path><path d="M2.5 20.5a6.5 6.5 0 0 1 13 0"></path><path d="M15.5 4.3a3.5 3.5 0 0 1 0 6.4"></path><path d="M17.5 14.4a6.5 6.5 0 0 1 4 6.1"></path></svg></a>
+    <a href="#ask" aria-label="Ask" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 6c.7 4.2 2.8 6.8 7.5 7.5-4.7.7-6.8 3.3-7.5 7.5-.7-4.2-2.8-6.8-7.5-7.5 4.7-.7 6.8-3.3 7.5-7.5z"></path><path d="M18 2.5c.3 1.6 1 2.3 2.5 2.5-1.5.2-2.2.9-2.5 2.5-.3-1.6-1-2.3-2.5-2.5 1.5-.2 2.2-.9 2.5-2.5z"></path></svg></a>
+    <a href="#portfolio" aria-label="Portfolio" style="width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; color: #aab5ad;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 6a7.5 7.5 0 1 0 7.5 7.5h-7.5z"></path><path d="M13.5 3a7.5 7.5 0 0 1 7.5 7.5h-7.5z"></path></svg></a>
+  </nav>
+</div>
+</div></body></html>

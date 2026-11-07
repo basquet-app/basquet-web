@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>Backdrop preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(B.Backdrop, { colors: [1, 4, 2], style: { height: 168, borderRadius: 28, padding: 20, boxSizing: 'border-box' } },
+  h('div', { style: { fontSize: 13, color: 'var(--ink-2)' } }, 'Chip Kings'), h('div', { style: { fontSize: 32, fontWeight: 600, marginTop: 6 } }, h(B.Money, { value: 1240.18 }))));
+</script>
+</body>
+</html>

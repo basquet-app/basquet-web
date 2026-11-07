@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>ThesisPost preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 480, padding: 16 } }, h(B.ThesisPost, {
+  author: { name: 'Nia Okafor', handle: 'niabuilds' }, time: '2h', action: 'Bought', subject: { type: 'basket', name: 'Chip Kings' },
+  body: 'Every AI model trains on these six companies\u2019 chips. Adding $25 a week until the cycle turns.',
+  reactions: [{ emoji: '\uD83D\uDD25', count: 24, mine: true, label: 'Fire' }, { emoji: '\uD83E\uDDE0', count: 9, label: 'Big brain' }, { emoji: '\uD83D\uDC8E', count: 3, label: 'Diamond hands' }]
+})));
+</script>
+</body>
+</html>

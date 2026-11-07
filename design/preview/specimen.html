@@ -1,0 +1,24 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Specimen</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400..700&family=Figtree:wght@300..800&family=Onest:wght@300..800&family=Host+Grotesk:wght@300..800&family=Inter+Tight:wght@300..800&family=Geist:wght@300..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,400..900,0..100,0..1&family=Corben:wght@700&family=Londrina+Solid:wght@400;900&family=Shantell+Sans:wght@400..800&family=Gochi+Hand&family=Caveat:wght@500..700&family=Sniglet:wght@400;800&family=Gluten:wght@400..800&display=swap">
+<style>
+body{margin:0;padding:16px 24px;background:#f2f3f7;color:#0b0c10;font-family:system-ui}
+h3{font:600 13px system-ui;margin:12px 0 0;color:#5d6270}
+.row{display:grid;grid-template-columns:120px 1fr;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #0001}
+.n{font:12px system-ui;color:#5d6270}
+.big{font-size:44px;font-weight:500;letter-spacing:-0.04em;font-variant-numeric:tabular-nums;line-height:1}
+.mid{font-size:20px;font-weight:600;letter-spacing:-0.02em}
+.sm{font-size:14px;color:#5d6270}
+.wm{font-size:34px;font-weight:600;letter-spacing:-0.04em}
+.w{background:#f6eedf}
+.w .big{letter-spacing:-0.01em;font-weight:800}
+</style></head><body>
+<h3>Glass candidates</h3><div id="g"></div>
+<h3>Whimsy candidates</h3><div id="w" class="w"></div>
+<script>
+function add(id,f,extra){var r=document.createElement('div');r.className='row';r.innerHTML='<div class="n">'+f+'</div><div style="font-family:\''+f+'\';'+(extra||'')+'"><div style="display:flex;gap:24px;align-items:baseline;flex-wrap:wrap"><span class="big">$12,480.36</span><span class="wm">basquet</span><span class="mid">Chip Kings +38.2%</span></div><div class="sm">Five chipmakers, weighted by what they ship. Buy for $25 · NVDA TSM</div></div>';document.getElementById(id).appendChild(r);}
+['Instrument Sans','Figtree','Onest','Host Grotesk','Inter Tight','Geist'].forEach(function(f){add('g',f)});
+add('w','Fraunces',"font-variation-settings:'SOFT' 100,'WONK' 1");
+['Corben','Londrina Solid','Shantell Sans','Gochi Hand','Caveat','Sniglet','Gluten'].forEach(function(f){add('w',f)});
+</script></body></html>

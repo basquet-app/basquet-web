@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>PerformanceChart preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+function walk(n, seed, drift) { var v = 100, out = [], s = seed; for (var i = 0; i < n; i++) { s = (s * 9301 + 49297) % 233280; v = v * (1 + drift + (s / 233280 - 0.5) * 0.045); out.push(+v.toFixed(2)); } return out; }
+var series = { '1M': walk(30, 7, 0.002), '6M': walk(90, 11, 0.0016), '1Y': walk(120, 3, 0.003) };
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 520, padding: 16 } }, h(B.PerformanceChart, { series: series, label: 'Chip Kings value', formatValue: function (v) { return '$' + (v * 12.4).toFixed(2); } })));
+</script>
+</body>
+</html>

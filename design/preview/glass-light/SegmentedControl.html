@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>SegmentedControl preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'bq-stack' },
+  h('div', null, h(B.SegmentedControl, { label: 'Time range', options: ['1D', '1W', '1M', '6M', '1Y', 'All'], defaultValue: '6M' })),
+  h(B.SegmentedControl, { label: 'Buy frequency', block: true, options: [{ value: 'once', label: 'One time' }, { value: 'weekly', label: 'Weekly' }, { value: 'monthly', label: 'Monthly' }] })));
+</script>
+</body>
+</html>

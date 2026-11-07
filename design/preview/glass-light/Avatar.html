@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>Avatar preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'bq-row' },
+  h(B.Avatar, { name: 'Deeksha R', size: 48 }), h(B.Avatar, { handle: 'chipmaxxer', size: 40 }), h(B.Avatar, { name: 'Nia Okafor', size: 40 }), h(B.Avatar, { handle: 'basedtrader', size: 32 }), h(B.Avatar, { name: 'Leo', size: 22 })));
+</script>
+</body>
+</html>

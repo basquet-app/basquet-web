@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>StockRow preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 460, padding: 16 } },
+  h(B.StockRow, { card: true, ticker: 'NVDA', name: 'NVIDIA', color: 1, shares: '0.6789', price: 182.4, change: 2.31, onClick: function () {} }),
+  h(B.StockRow, { card: true, ticker: 'TSM', name: 'Taiwan Semiconductor', color: 2, shares: '0.4567', price: 214.07, change: -0.84, onClick: function () {} }),
+  h(B.StockRow, { ticker: 'AVGO', name: 'Broadcom', color: 3, weight: 18, price: 341.9, change: 0, onClick: function () {} })));
+</script>
+</body>
+</html>

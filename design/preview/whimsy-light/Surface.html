@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>Surface preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(B.Backdrop, { colors: [1, 4], style: { padding: 20, borderRadius: 28 } },
+  h('div', { style: { display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(150px, 1fr))', gap: 12 } },
+    ['regular', 'strong', 'accent', 'inverse'].map(function (v) { return h(B.Surface, { key: v, variant: v, radius: 'md', padding: 16 },
+      h('div', { style: { fontSize: 13, color: 'var(--ink-2)' } }, v), h('div', { style: { fontSize: 22, fontWeight: 600, marginTop: 4 } }, h(B.Money, { value: 4564 })), h(B.Delta, { value: 4.56, size: 'sm' })); }))));
+</script>
+</body>
+</html>

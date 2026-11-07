@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>Delta preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { className: 'bq-stack' },
+  h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 20 } }, h(B.Delta, { value: 12.4, period: '1Y' }), h(B.Delta, { value: -3.18, period: 'Today' }), h(B.Delta, { value: 0 })),
+  h('div', { style: { display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' } }, h(B.Delta, { value: 18.73, amount: 4511.65, pill: true }), h(B.Delta, { value: -1.54, pill: true }), h(B.Delta, { value: 4.56, size: 'lg' }))));
+</script>
+</body>
+</html>

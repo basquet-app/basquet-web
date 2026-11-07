@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>AskBubble preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { display: 'grid', gap: 14, maxWidth: 480, padding: 16 } },
+  h(B.AskBubble, { role: 'user' }, 'What\u2019s the difference between Chip Kings and just buying NVDA?'),
+  h(B.AskBubble, { role: 'assistant', note: 'Ask can be wrong. Not financial advice.' }, 'NVDA is 30% of Chip Kings. The other 70% is spread across five chipmakers, so one bad quarter at NVIDIA moves the basket less than it moves the stock.')));
+</script>
+</body>
+</html>

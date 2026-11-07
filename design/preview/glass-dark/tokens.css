@@ -1,0 +1,123 @@
+:root, [data-theme="dark"] {
+  --canvas: #0b0c09;
+  --surface: #151613;
+  --surface-2: #1d1e1a;
+  --surface-3: #272822;
+  --glow: #2f302a;
+  --glow-2: #232a0e;
+  --glass: rgba(255,255,255,0.06);
+  --glass-2: rgba(255,255,255,0.08);
+  --glass-3: rgba(255,255,255,0.13);
+  --glass-strong: rgba(29,30,26,0.82);
+  --glass-line: rgba(255,255,255,0.08);
+  --glass-rim: rgba(255,255,255,0.24);
+  --line: rgba(255,255,255,0.07);
+  --ink: #f4f5f0;
+  --ink-2: #a6a99e;
+  --ink-3: #5f6259;
+  --lime: #d4f36b;
+  --lime-strong: #e0f88c;
+  --on-lime: #0b0c09;
+  --on-lime-2: #3e4a14;
+  --paper: #f4f5f0;
+  --on-paper: #0b0c09;
+  --on-paper-2: #5c5f55;
+  --paper-up: #3d6a08;
+  --paper-down: #b8321f;
+  --accent: #d4f36b;
+  --up: #d4f36b;
+  --up-soft: rgba(212,243,107,0.12);
+  --down: #ff7a6b;
+  --down-soft: rgba(255,122,107,0.13);
+  --on-down: #0b0c09;
+  --chart-muted: #3f413a;
+  --stock-1: #d4f36b;
+  --stock-2: #f4f5f0;
+  --stock-3: #a8b38a;
+  --stock-4: #8f9b55;
+  --stock-5: #d9c89e;
+  --stock-6: #8a8d84;
+  --stock-other: #3f413a;
+  --on-stock: #0b0c09;
+  --shadow-glass: inset 0 1px 0 0 rgba(255,255,255,0.06), 0 24px 48px -28px rgba(0,0,0,0.9);
+  --shadow-float: 0 20px 48px -16px rgba(0,0,0,0.8);
+  --focus-ring: 0 0 0 2px #0b0c09, 0 0 0 4px #d4f36b;
+}
+[data-theme="light"] {
+  --canvas: #f2f3ee;
+  --surface: #ffffff;
+  --surface-2: #e9ebe3;
+  --surface-3: #dfe1d8;
+  --glow: #e1e3d9;
+  --glow-2: #e7eec8;
+  --glass: rgba(255,255,255,0.62);
+  --glass-2: rgba(255,255,255,0.78);
+  --glass-3: rgba(255,255,255,0.94);
+  --glass-strong: rgba(255,255,255,0.86);
+  --glass-line: rgba(11,12,9,0.07);
+  --glass-rim: rgba(255,255,255,1);
+  --line: rgba(11,12,9,0.08);
+  --ink: #0b0c09;
+  --ink-2: #5c5f55;
+  --ink-3: #9a9d92;
+  --lime: #d4f36b;
+  --lime-strong: #c6ea52;
+  --on-lime: #0b0c09;
+  --on-lime-2: #3e4a14;
+  --paper: #1d1e1a;
+  --on-paper: #f4f5f0;
+  --on-paper-2: #a6a99e;
+  --paper-up: #d4f36b;
+  --paper-down: #ff8073;
+  --accent: #4a6b0e;
+  --up: #4a6b0e;
+  --up-soft: rgba(74,107,14,0.12);
+  --down: #a32f24;
+  --down-soft: rgba(163,47,36,0.1);
+  --on-down: #ffffff;
+  --chart-muted: #c9ccc2;
+  --stock-1: #c4e54f;
+  --stock-2: #b8bbb0;
+  --stock-3: #9aa77a;
+  --stock-4: #8f9b55;
+  --stock-5: #cdbb8c;
+  --stock-6: #8a8d84;
+  --stock-other: #c9ccc2;
+  --on-stock: #0b0c09;
+  --shadow-glass: inset 0 1px 0 0 rgba(255,255,255,0.9), 0 24px 48px -28px rgba(11,12,9,0.2);
+  --shadow-float: 0 20px 48px -18px rgba(11,12,9,0.28);
+  --focus-ring: 0 0 0 2px #f2f3ee, 0 0 0 4px #0b0c09;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --radius-xs: 10px;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 28px;
+  --radius-xl: 36px;
+  --radius-full: 9999px;
+  --blur-glass: 24px;
+  --blur-lg: 40px;
+  --blur-glow: 90px;
+  --size-control-sm: 36px;
+  --size-control-md: 48px;
+  --size-control-lg: 56px;
+  --size-tap: 44px;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+.display-xl { font-family: var(--font-sans); font-size: 44px; line-height: 48px; font-weight: 600; letter-spacing: -0.035em; }
+.amount { font-family: var(--font-sans); font-size: 56px; line-height: 60px; font-weight: 600; letter-spacing: -0.04em; }
+.display { font-family: var(--font-sans); font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.03em; }
+.title { font-family: var(--font-sans); font-size: 20px; line-height: 26px; font-weight: 600; letter-spacing: -0.02em; }
+.headline { font-family: var(--font-sans); font-size: 16px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.body { font-family: var(--font-sans); font-size: 15px; line-height: 22px; font-weight: 400; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 500; }
+.ticker { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.02em; }

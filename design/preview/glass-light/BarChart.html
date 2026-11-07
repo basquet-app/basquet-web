@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>BarChart preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h('div', { style: { maxWidth: 420, padding: 16 } }, h(B.BarChart, { label: 'Invested and growth by day this week', legend: ['Invested', 'Growth'], data: [{ label: 'M', a: 62, b: 28 }, { label: 'T', a: 80, b: 41 }, { label: 'W', a: 55, b: 22 }, { label: 'T', a: 70, b: 36 }, { label: 'F', a: 88, b: 52 }, { label: 'S', a: 64, b: 30 }, { label: 'S', a: 76, b: 44 }] })));
+</script>
+</body>
+</html>

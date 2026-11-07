@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>Home test</title>
+<style>body{background:#2a2a2a;display:flex;gap:16px;align-items:flex-start} .phone{width:390px;height:1040px;margin:16px;border-radius:44px;overflow:hidden;position:relative;background:var(--canvas)} .col{display:flex;flex-direction:column;gap:16px;padding:20px 16px 120px} .top{display:flex;justify-content:space-between;align-items:center} .scroll{display:flex;gap:12px;margin-right:-16px} .scroll > *{flex:none;width:272px} .tb{position:absolute;left:0;right:0;bottom:24px}</style></head>
+<body><div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+function walk(n, seed, drift) { var v = 100, out = [], s = seed; for (var i = 0; i < n; i++) { s = (s * 9301 + 49297) % 233280; v = v * (1 + drift + (s / 233280 - 0.5) * 0.045); out.push(+v.toFixed(2)); } return out; }
+var chip = [{label:'NVDA',weight:30},{label:'TSM',weight:22},{label:'AVGO',weight:18},{label:'AMD',weight:15},{label:'ASML',weight:10},{label:'INTC',weight:5}];
+function screen(full) {
+ return h('div', { className: 'phone' },
+  h(B.Backdrop, { style: full ? { position: 'absolute', inset: 0 } : { position: 'absolute', left: 0, right: 0, top: 0, height: 460 } }),
+  h('div', { className: 'col', style: { position: 'relative' } },
+   h('div', { className: 'top' }, h(B.Logo, { size: 30 }), h(B.Button, { variant: 'tertiary', icon: 'bell', 'aria-label': 'Notifications' })),
+   h(B.PortfolioHeader, { value: 24087.83, change: 4511.65, changePct: 18.73, period: 'This year' }),
+   h(B.ActionRow, { items: [{ icon: 'plus', label: 'Buy' }, { icon: 'arrow-down-left', label: 'Deposit' }, { icon: 'gift', label: 'Gift' }, { icon: 'swap', label: 'Rebalance' }] }),
+   h(B.SegmentedControl, { label: 'Time range', options: ['1D', '1W', '1M', '6M', '1Y', 'All'], defaultValue: '6M' }),
+   h('div', { className: 'scroll' },
+     h(B.BasketCard, { name: 'Chip Kings', description: 'The six companies that design, make and print the world’s chips.', curator: { name: 'Basquet', handle: 'basquet' }, allocation: chip, returnPct: 38.2, sparkline: walk(40, 5, 0.004), tags: [{ label: 'Curated', tone: 'accent' }], onClick: function () {} }),
+     h(B.BasketCard, { tone: 'accent', name: 'Coffee & Code', description: 'What developers spend on.', curator: { name: 'Nia Okafor', handle: 'niabuilds' }, allocation: [{ label: 'MSFT', weight: 30, color: 3 }, { label: 'AMZN', weight: 25, color: 2 }], returnPct: 12.06, period: '6M', onClick: function () {} })),
+   h(B.StockRow, { card: true, ticker: 'NVDA', name: 'NVIDIA', color: 1, shares: '0.6789', price: 182.4, change: 2.31, onClick: function () {} }),
+   h(B.StockRow, { card: true, ticker: 'TSM', name: 'Taiwan Semiconductor', color: 2, shares: '0.4567', price: 214.07, change: -0.84, onClick: function () {} })),
+  h('div', { className: 'tb' }, h(B.TabBar, { defaultActive: 'home' })));
+}
+ReactDOM.createRoot(document.getElementById('root')).render(h(React.Fragment, null, screen(false), screen(true)));
+</script></body></html>

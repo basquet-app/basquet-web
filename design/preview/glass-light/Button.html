@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head><link rel="stylesheet" href="tokens.css"><link rel="stylesheet" href="bundle.css"><script src="../lib/react.production.min.js"></script><script src="../lib/react-dom.production.min.js"></script><script src="bundle.js"></script><meta charset="utf-8"><title>Button preview</title></head>
+<body>
+<div id="root"></div>
+<script>
+var B = window.Basquet, h = React.createElement;
+ReactDOM.createRoot(document.getElementById('root')).render(h(B.Backdrop, { colors: [1, 4], style: { padding: 20, borderRadius: 28 } },
+  h('div', { className: 'bq-row', style: { padding: 0 } }, h(B.Button, null, 'Buy basket'), h(B.Button, { variant: 'secondary' }, 'Sell'), h(B.Button, { variant: 'tertiary', icon: 'copy' }, 'Copy basket'), h(B.Button, { variant: 'ghost' }, 'Learn more')),
+  h('div', { className: 'bq-row', style: { padding: '14px 0 0' } }, h(B.Button, { size: 'sm', variant: 'tertiary', icon: 'plus' }, 'Add stock'), h(B.Button, { loading: true, size: 'sm' }, 'Buying\u2026'), h(B.Button, { variant: 'tertiary', icon: 'share', 'aria-label': 'Share basket' }), h(B.Button, { variant: 'tertiary', icon: 'bell', 'aria-label': 'Notifications' }), h(B.Button, { variant: 'danger', size: 'sm' }, 'Sell all')),
+  h('div', { style: { display: 'flex', gap: 12, paddingTop: 14 } }, h(B.Button, { variant: 'secondary', size: 'lg', block: true }, 'Sell'), h(B.Button, { size: 'lg', block: true }, 'Buy for $25'))));
+</script>
+</body>
+</html>
