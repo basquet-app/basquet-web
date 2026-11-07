@@ -18,8 +18,8 @@ export function Toast({ kind, title, description, onDismiss, surface = true }: T
       role={kind === "err" ? "alert" : "status"}
       className={cn("flex w-full max-w-95 items-center gap-3 py-3 pr-3.5 pl-3", surface && TOAST_SURFACE[kind])}
     >
-      <span aria-hidden className={cn("grid size-6 flex-none place-items-center rounded-full", kind === "err" ? "bg-down-soft text-down" : "bg-lime text-on-lime")}>
-        <Icon name={kind === "err" ? "alert" : "check"} size={14} strokeWidth={2.5} />
+      <span aria-hidden className={cn("grid size-6 flex-none place-items-center rounded-full", kind === "err" ? "bg-down text-on-down" : "bg-lime text-on-lime")}>
+        <Icon name={kind === "err" ? "exclaim" : "check"} size={14} strokeWidth={2.5} />
       </span>
       <div className="min-w-0 flex-1">
         <div className="text-control font-semibold">{title}</div>
