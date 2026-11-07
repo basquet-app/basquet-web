@@ -34,7 +34,7 @@ export default async function PortfolioPage() {
       />
       <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} />
       <TwoColumn
-        className="hidden lg:grid"
+        className="hidden lg:grid xl:gap-x-12"
         main={
           <>
             <PortfolioSummary

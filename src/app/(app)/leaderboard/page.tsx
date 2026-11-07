@@ -32,6 +32,7 @@ export default async function LeaderboardPage() {
         right={<ToastButton variant="tertiary" icon="share" aria-label="Share leaderboard" toast={{ kind: "ok", title: "Link copied" }} />}
       />
       <TwoColumn
+        className="xl:gap-x-12"
         mobileRail="last"
         stickyRail
         main={
