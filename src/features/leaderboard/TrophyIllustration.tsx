@@ -31,7 +31,7 @@ export function TrophyIllustration() {
           <rect x="84" y="156" width="72" height="3" rx="1.5" className="fill-lime-strong" />
           <rect x="106" y="161" width="28" height="5" rx="2" className="fill-on-lime opacity-20" />
         </g>
-        <GiftSparkles animated={false} />
+        <GiftSparkles animated={false} leftOffset={32} />
       </svg>
     </div>
   );
