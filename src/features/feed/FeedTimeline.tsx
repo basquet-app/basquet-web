@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { AppBar } from "@/components/navigation/AppBar";
 import { Composer } from "@/components/forms/Composer";
@@ -55,15 +56,14 @@ export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
         }
       />
       <SegmentedControl label="Feed" options={TABS} value={tab} onChange={setTab} />
-      <Composer
-        key={composing ? "open" : "closed"}
-        label="Share your thesis"
-        placeholder="Share why you bought…"
-        autoFocus={composing}
-        onSubmit={publish}
-        plain
-        className={composing ? undefined : "max-lg:hidden"}
-      />
+      {composing ? (
+        <Composer label="Share your thesis" placeholder="Share why you bought…" autoFocus onSubmit={publish} plain />
+      ) : (
+        <button type="button" onClick={() => setComposing(true)} className="flex items-center gap-3 rounded-full py-1.5 text-left text-ink-3 transition-colors hover:text-ink-2 focus-ring max-lg:hidden">
+          <Avatar name={me.name} />
+          Share why you bought…
+        </button>
+      )}
       <section aria-label="Posts" className="-mt-1 flex flex-col">
         {visible.map((post) => (
           <ThesisPost key={post.id} post={post} />
