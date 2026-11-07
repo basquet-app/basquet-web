@@ -7,6 +7,8 @@ import { AskBubble } from "@/components/social/AskBubble";
 import { Composer } from "@/components/forms/Composer";
 import type { Basket } from "@/types/basket";
 import type { AskMessage } from "./ask-replies";
+import { ReplayOnHover } from "@/components/motion/ReplayOnHover";
+import { AskIllustration } from "./AskIllustration";
 import { AskSuggestions } from "./AskSuggestions";
 import { CompareCard } from "./CompareCard";
 import { PlanCard } from "./PlanCard";
@@ -37,6 +39,9 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
       />
       {empty ? (
         <div className="flex min-h-stage flex-col items-center justify-center gap-6 text-center">
+          <ReplayOnHover>
+            <AskIllustration />
+          </ReplayOnHover>
           <div className="flex flex-col gap-2">
             <h2 className="text-status">What do you want to know?</h2>
             <p className="text-ink-2">Ask about any basket, stock or your portfolio.</p>
