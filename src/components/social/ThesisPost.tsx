@@ -13,7 +13,7 @@ type ThesisPostProps = {
 export function ThesisPost({ post }: ThesisPostProps) {
   const handle = atHandle(post.author.handle);
   return (
-    <article className="relative flex gap-3 py-5">
+    <article className="relative flex gap-3 py-5 max-sm:not-first:border-t max-sm:not-first:border-line sm:divider-inset-13">
       <Avatar name={post.author.name} className="max-sm:hidden" />
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div>

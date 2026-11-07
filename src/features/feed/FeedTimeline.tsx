@@ -64,7 +64,7 @@ export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
         plain
         className={composing ? undefined : "max-lg:hidden"}
       />
-      <section aria-label="Posts" className="-mt-1 flex flex-col divide-y divide-line">
+      <section aria-label="Posts" className="-mt-1 flex flex-col">
         {visible.map((post) => (
           <ThesisPost key={post.id} post={post} />
         ))}
