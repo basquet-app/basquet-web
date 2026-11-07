@@ -35,7 +35,7 @@ export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
           </ButtonLink>
         }
       />
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col">
         {items.map((plan) => {
           const basket = baskets.find((b) => b.id === plan.basketId);
           return <RecurringBuyCard key={plan.id} plan={plan} basket={basket} paused={paused.includes(plan.id)} onToggle={() => toggle(plan, basket?.name ?? plan.basketId)} />;

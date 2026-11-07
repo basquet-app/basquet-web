@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { WeightRing } from "@/components/charts/WeightRing";
-import { Panel } from "@/components/data-display/Panel";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
@@ -19,7 +18,7 @@ export function PortfolioBasketsTable({
   return (
     <section className="flex flex-col gap-3">
       <SectionHead title="Baskets" count={positions.length} />
-      <Panel>
+      <div>
         <div className="grid grid-cols-positions gap-4 pb-2 text-small text-ink-3">
           <span>Basket</span>
           <span className="text-right">Value</span>
@@ -27,7 +26,7 @@ export function PortfolioBasketsTable({
           <span className="text-right">Weight</span>
         </div>
         {/* Hover fills sit inset between the dividers rather than touching them. */}
-        <ul className="-mx-3 -mb-3 flex flex-col">
+        <ul className="-mx-3 flex flex-col">
           {positions.map((p) => (
             <li
               key={p.basketId}
@@ -73,7 +72,7 @@ export function PortfolioBasketsTable({
             </li>
           ))}
         </ul>
-      </Panel>
+      </div>
     </section>
   );
 }

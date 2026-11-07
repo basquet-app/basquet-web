@@ -17,12 +17,12 @@ type RecurringBuyCardProps = {
 export function RecurringBuyCard({ plan, basket, paused, onToggle }: RecurringBuyCardProps) {
   const details = [basket?.name ?? plan.basketId, paused ? "On hold" : `Next ${plan.nextBuy}`, `${formatUsd(plan.amount * plan.buys)} invested`];
   return (
-    <div className="group glass glass-rim flex items-center gap-3 rounded-lg p-4 transition-colors hover:bg-glass-2 sm:px-5">
+    <div className="group relative -mx-3 flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-glass">
       {basket ? <Spheres items={basket.allocation.slice(0, 3)} size={32} /> : null}
       <div className={cn("min-w-0 flex-1", paused && "opacity-60")}>
         <div className="flex items-center gap-2">
           {/* The whole card opens the basket; Pause stays its own button above the link. */}
-          <Link href={`/baskets/${plan.basketId}`} className="font-semibold after:absolute after:inset-0 after:rounded-lg focus-ring">
+          <Link href={`/baskets/${plan.basketId}`} className="font-semibold after:absolute after:inset-0 after:rounded-md focus-ring">
             {formatUsdShort(plan.amount)} {plan.cadence}
           </Link>
           {paused ? <Tag>Paused</Tag> : null}
