@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { Spheres } from "@/components/market/Spheres";
 import { Button } from "@/components/ui/Button";
-import { cn } from "@/lib/cn";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import type { RecurringBuy } from "@/types/portfolio";
@@ -18,7 +17,7 @@ export function RecurringBuyCard({ plan, basket, paused, onToggle }: RecurringBu
   return (
     <div className="group relative -mx-3 flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-glass">
       {basket ? <Spheres items={basket.allocation.slice(0, 3)} size={32} /> : null}
-      <div className={cn("min-w-0 flex-1", paused && "opacity-60")}>
+      <div className="min-w-0 flex-1">
         {/* The whole card opens the basket; Pause stays its own button above the link. */}
         <Link href={`/baskets/${plan.basketId}`} className="block font-semibold after:absolute after:inset-0 after:rounded-md focus-ring">
           {formatUsdShort(plan.amount)} {plan.cadence}
