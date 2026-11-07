@@ -29,7 +29,7 @@ export function RecurringBuyCard({ plan, basket, paused, onToggle }: RecurringBu
         </div>
         <div className="truncate text-small text-ink-2">{details.join(" · ")}</div>
       </div>
-      <Button size="sm" variant="tertiary" icon={paused ? "repeat" : undefined} onClick={onToggle} className="relative z-10">
+      <Button size="sm" variant={paused ? "primary" : "secondary"} icon={paused ? "play" : "pause"} onClick={onToggle} className="relative z-10">
         {paused ? "Resume" : "Pause"}
       </Button>
     </div>
