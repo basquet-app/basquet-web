@@ -5,6 +5,7 @@ import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
 import { BalanceChange } from "@/components/wallet/BalanceChange";
 import { PrivateMoney } from "@/components/wallet/PrivateMoney";
+import { countStocks } from "@/lib/holdings";
 import type { Basket } from "@/types/basket";
 import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
 import type { AllocationItem } from "@/types/stock";
@@ -52,7 +53,7 @@ export function PortfolioMobile({ portfolio, positions, exposure }: PortfolioMob
         </div>
       </section>
       <RecurringBuys items={portfolio.recurring} baskets={positions.map((p) => p.basket)} />
-      <ExposurePanel items={exposure} />
+      <ExposurePanel items={exposure} stockCount={countStocks(positions.map((p) => p.basket))} />
       <ActivityPanel items={portfolio.activity} />
     </div>
   );

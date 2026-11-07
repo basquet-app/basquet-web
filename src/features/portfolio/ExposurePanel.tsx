@@ -8,20 +8,19 @@ import type { AllocationItem } from "@/types/stock";
 
 type ExposurePanelProps = {
   items: AllocationItem[];
+  /** Different stocks across all held baskets, shown in the donut centre. */
+  stockCount: number;
 };
 
-export function ExposurePanel({ items }: ExposurePanelProps) {
-  const top = items[0];
+export function ExposurePanel({ items, stockCount }: ExposurePanelProps) {
   return (
     <Panel title="By stock">
       <div className="flex items-center gap-6">
         <AllocationDonut items={items}>
-          {top ? (
-            <span>
-              <span className="block text-caption text-ink-2">Top</span>
-              <span className="block text-section font-semibold">{top.label}</span>
-            </span>
-          ) : null}
+          <span>
+            <span className="block text-section font-semibold tabular-nums">{stockCount}</span>
+            <span className="block text-caption text-ink-2">stocks</span>
+          </span>
         </AllocationDonut>
         <ul className="flex min-w-0 flex-1 flex-col gap-2.5">
           {items.map((it, i) => (

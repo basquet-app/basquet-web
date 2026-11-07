@@ -12,6 +12,7 @@ import { PortfolioSummary } from "@/features/portfolio/PortfolioSummary";
 import { RecurringBuys } from "@/features/portfolio/RecurringBuys";
 import { SellButton } from "@/features/trading/SellButton";
 import { gainFromReturn } from "@/lib/returns";
+import { countStocks } from "@/lib/holdings";
 import { getBasketsByIds } from "@/services/catalog";
 import { getExposure, getPortfolio } from "@/services/portfolio";
 
@@ -55,7 +56,7 @@ export default async function PortfolioPage() {
         }
         rail={
           <>
-            <ExposurePanel items={exposure} />
+            <ExposurePanel items={exposure} stockCount={countStocks(baskets)} />
             <ActivityPanel items={portfolio.activity} />
           </>
         }
