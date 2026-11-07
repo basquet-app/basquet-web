@@ -158,3 +158,56 @@
     animation: none;
   }
 }
+
+/* Allocation donut: each slice draws in clockwise after the one before it, then the centre label fades up.
+   Only a "from" frame, so each slice animates to its own dash length. */
+@keyframes donut-draw {
+  from {
+    stroke-dasharray: 0 264;
+  }
+}
+
+@keyframes donut-label-in {
+  from {
+    opacity: 0;
+    scale: 0.9;
+  }
+}
+
+@utility donut-arc {
+  animation: donut-draw 0.45s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+  &:nth-child(1) {
+    animation-delay: 0.10s;
+  }
+  &:nth-child(2) {
+    animation-delay: 0.19s;
+  }
+  &:nth-child(3) {
+    animation-delay: 0.28s;
+  }
+  &:nth-child(4) {
+    animation-delay: 0.37s;
+  }
+  &:nth-child(5) {
+    animation-delay: 0.46s;
+  }
+  &:nth-child(6) {
+    animation-delay: 0.55s;
+  }
+  &:nth-child(7) {
+    animation-delay: 0.64s;
+  }
+  &:nth-child(8) {
+    animation-delay: 0.73s;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@utility donut-label {
+  animation: donut-label-in 0.4s var(--ease-snappy) 0.5s both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

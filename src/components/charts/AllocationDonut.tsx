@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import { STOCK_STROKE } from "@/constants/stock-colors";
 import { colorAt } from "@/lib/stock-color";
 import type { AllocationItem } from "@/types/stock";
@@ -23,17 +24,17 @@ function toArcs(items: AllocationItem[]) {
   }));
 }
 
-// Ring of weighted arcs with a small gap between each; children sit in the hole.
+// Ring of weighted arcs with a small gap between each; slices draw in once on load, children sit in the hole.
 export function AllocationDonut({ items, children }: AllocationDonutProps) {
   const arcs = toArcs(items);
   return (
     <div className="relative size-36 flex-none">
       <svg viewBox="0 0 100 100" aria-hidden className="size-full -rotate-90">
         {arcs.map((a) => (
-          <circle key={a.key} cx="50" cy="50" r={R} fill="none" strokeWidth="11" strokeDasharray={`${a.dash} ${C}`} strokeDashoffset={-a.offset} className={STOCK_STROKE[a.color]} />
+          <circle key={a.key} cx="50" cy="50" r={R} fill="none" strokeWidth="11" strokeDasharray={`${a.dash} ${C}`} strokeDashoffset={-a.offset} className={cn("donut-arc", STOCK_STROKE[a.color])} />
         ))}
       </svg>
-      {children ? <div className="absolute inset-0 grid place-items-center text-center">{children}</div> : null}
+      {children ? <div className="donut-label absolute inset-0 grid place-items-center text-center">{children}</div> : null}
     </div>
   );
 }
