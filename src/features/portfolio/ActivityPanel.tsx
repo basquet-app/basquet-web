@@ -13,7 +13,7 @@ export function ActivityPanel({ items }: ActivityPanelProps) {
   return (
     <section className="flex flex-col gap-2">
       <SectionHead title="Activity" />
-      <div className="-ml-4 flex flex-col">
+      <div className="-mx-4 flex flex-col">
         {items.map((item) => (
           <ListRow
             key={item.id}
