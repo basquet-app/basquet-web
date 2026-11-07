@@ -6,11 +6,11 @@ type RankBadgeProps = {
   size?: "md" | "sm";
 };
 
-// Number slots match the medal box, with the number level with the medal's disc.
-const SLOTS = { md: "h-8.5 w-7 pt-3", sm: "h-7 w-5.75 pt-2" };
+// Number slots match the wreath box, with the number level with the wreath's number.
+const SLOTS = { md: "size-8 pt-1.5", sm: "size-7 pt-1" };
 
-// Top three get a medal in place of the number. Plain numbers sit in a medal-sized slot,
-// level with the number on the medal, so ranks and anything under them line up.
+// Top three get a laurel wreath in place of the plain number. Plain numbers sit in a
+// wreath-sized slot, level with the wreath's number, so ranks and anything under them line up.
 export function RankBadge({ rank, size = "md" }: RankBadgeProps) {
   if (isPodiumRank(rank)) return <Medal rank={rank} size={size} />;
   return (

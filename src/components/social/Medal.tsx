@@ -6,26 +6,31 @@ type MedalProps = {
   size?: "md" | "sm";
 };
 
-const SIZES = { md: "h-8.5 w-7", sm: "h-7 w-5.75" };
+const SIZES = { md: "size-8", sm: "size-7" };
 
-// Ribbon plus a metallic disc with the rank stamped on it.
+const LEAF = "M0 -3.4C1.7 -1.7 1.7 1.7 0 3.4C-1.7 1.7 -1.7 -1.7 0 -3.4Z";
+// Leaves up the left side of the wreath as [x, y, angle]; the right side mirrors them.
+const LEAVES: [number, number, number][] = [
+  [11.5, 25.5, -62],
+  [8, 22, -38],
+  [6.2, 17.4, -14],
+  [6.6, 12.4, 12],
+  [8.8, 7.8, 36],
+];
+
+// A laurel wreath in the tier's metal with the rank in the middle; no background.
 export function Medal({ rank, size = "md" }: MedalProps) {
   const t = PODIUM_TIERS[rank];
-  const id = `medal-${t.key}`;
   return (
-    <svg role="img" aria-label={t.label} viewBox="0 0 28 34" className={`${SIZES[size]} flex-none overflow-visible`}>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor={t.light} />
-          <stop offset="0.5" stopColor={t.mid} />
-          <stop offset="1" stopColor={t.dark} />
-        </linearGradient>
-      </defs>
-      <path d="M6 0h6.5l4 13h-6.5z" className="fill-lime" />
-      <path d="M22 0h-6.5l-4 13h6.5z" className="fill-lime opacity-70" />
-      <circle cx="14" cy="22.5" r="10" fill={`url(#${id})`} />
-      <circle cx="14" cy="22.5" r="7.25" fill="none" stroke={t.light} strokeOpacity="0.6" strokeWidth="1" />
-      <text x="14" y="26" textAnchor="middle" fontSize="10" fontWeight="800" fill={t.ink}>
+    <svg role="img" aria-label={t.label} viewBox="0 0 32 32" className={`${SIZES[size]} flex-none`}>
+      <path d="M15 27.5C8.5 26 4.5 19 7.5 7M17 27.5C23.5 26 27.5 19 24.5 7" fill="none" stroke={t.dark} strokeWidth="1" strokeLinecap="round" />
+      {LEAVES.map(([x, y, a]) => (
+        <path key={`l${y}`} d={LEAF} transform={`translate(${x} ${y}) rotate(${a})`} fill={t.mid} />
+      ))}
+      {LEAVES.map(([x, y, a]) => (
+        <path key={`r${y}`} d={LEAF} transform={`translate(${32 - x} ${y}) rotate(${-a})`} fill={t.mid} />
+      ))}
+      <text x="16" y="20" textAnchor="middle" fontSize="11" fontWeight="800" fill={t.light}>
         {rank}
       </text>
     </svg>
