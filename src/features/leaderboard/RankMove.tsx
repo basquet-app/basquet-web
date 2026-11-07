@@ -4,12 +4,16 @@ type RankMoveProps = {
   change?: number;
 };
 
-// Places gained or lost since last week: ▲2 green, ▼2 red, a dash when unchanged.
+// Places gained or lost since last week, under the return: "▲ 2" green, "▼ 2" red, nothing when unchanged.
 export function RankMove({ change = 0 }: RankMoveProps) {
-  const label = change > 0 ? `Up ${change} since last week` : change < 0 ? `Down ${-change} since last week` : "No change since last week";
+  if (change === 0) return null;
+  const up = change > 0;
   return (
-    <span aria-label={label} className={cn("text-micro font-bold tabular-nums", change > 0 ? "text-up" : change < 0 ? "text-down" : "text-ink-3")}>
-      {change > 0 ? `▲${change}` : change < 0 ? `▼${-change}` : "–"}
+    <span className={cn("text-caption font-semibold tabular-nums", up ? "text-up" : "text-down")}>
+      <span aria-hidden>{up ? "▲" : "▼"} </span>
+      <span className="sr-only">{up ? "Up" : "Down"} </span>
+      {Math.abs(change)}
+      <span className="sr-only"> since last week</span>
     </span>
   );
 }

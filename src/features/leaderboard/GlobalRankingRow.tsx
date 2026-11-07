@@ -16,10 +16,7 @@ type GlobalRankingRowProps = {
 export function GlobalRankingRow({ leader, you }: GlobalRankingRowProps) {
   return (
     <li className={cn("flex items-center gap-3 rounded-md px-3 py-3", you && "bg-you sticky bottom-24 z-10 shadow-xl lg:bottom-4")}>
-      <span className="flex w-7 flex-none flex-col items-center gap-0.5">
-        <RankBadge rank={leader.rank} />
-        <RankMove change={leader.rankChange} />
-      </span>
+      <RankBadge rank={leader.rank} />
       <Avatar name={leader.name} size="md" />
       <span className="min-w-0 flex-1">
         <span className="flex items-center gap-2">
@@ -31,7 +28,10 @@ export function GlobalRankingRow({ leader, you }: GlobalRankingRowProps) {
           <span className="truncate">{leader.basketName}</span>
         </Link>
       </span>
-      <span className="flex-none text-control font-semibold text-up tabular-nums">{formatPct(leader.returnPct)}</span>
+      <span className="flex flex-none flex-col items-end">
+        <span className="text-control font-semibold text-up tabular-nums">{formatPct(leader.returnPct)}</span>
+        <RankMove change={leader.rankChange} />
+      </span>
     </li>
   );
 }
