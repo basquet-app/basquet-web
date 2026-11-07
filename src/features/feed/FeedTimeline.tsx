@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { AppBar } from "@/components/navigation/AppBar";
 import { Composer } from "@/components/forms/Composer";
@@ -15,23 +16,17 @@ import type { Post } from "@/types/social";
 type FeedTimelineProps = {
   me: Person;
   initialPosts: Post[];
+  /** Subject and preview for posts you write here. */
+  draftAbout: Pick<Post, "action" | "subject" | "preview">;
 };
 
 const TABS = ["Following", "Everyone", "Top"];
 
-function draftPost(me: Person, body: string): Post {
-  return {
-    id: `draft-${Date.now()}`,
-    author: me,
-    time: "now",
-    action: "Holding",
-    subject: { type: "basket", id: "chip-kings", name: "Chip Kings" },
-    body,
-    reactions: [],
-  };
+function draftPost(me: Person, about: FeedTimelineProps["draftAbout"], body: string): Post {
+  return { id: `draft-${Date.now()}`, author: me, time: "now", ...about, body, reactions: [] };
 }
 
-export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
+export function FeedTimeline({ me, initialPosts, draftAbout }: FeedTimelineProps) {
   const [tab, setTab] = useState(TABS[0]);
   const [posts, setPosts] = useState(initialPosts);
   const [composing, setComposing] = useState(false);
@@ -39,7 +34,7 @@ export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
   const visible = tab === "Top" ? [...posts].sort((a, b) => totalReactions(b.reactions) - totalReactions(a.reactions)) : posts;
 
   function publish(body: string) {
-    setPosts([draftPost(me, body), ...posts]);
+    setPosts([draftPost(me, draftAbout, body), ...posts]);
     setComposing(false);
     toast({ kind: "ok", title: "Posted to your followers" });
   }
@@ -61,7 +56,8 @@ export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
         placeholder="Share why you bought…"
         autoFocus={composing}
         onSubmit={publish}
-        plain
+        leading={<Avatar name={me.name} />}
+        soft
         className={composing ? undefined : "max-lg:hidden"}
       />
       <section aria-label="Posts" className="-mt-1 flex flex-col">

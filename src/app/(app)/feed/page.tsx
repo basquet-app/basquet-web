@@ -6,12 +6,12 @@ import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { FeedTimeline } from "@/features/feed/FeedTimeline";
 import { listTrendingBaskets } from "@/services/catalog";
 import { getCurrentUser } from "@/services/session";
-import { listLeaders, listPosts } from "@/services/social";
+import { getDraftSubject, listLeaders, listPosts } from "@/services/social";
 
 export const metadata: Metadata = { title: "Feed" };
 
 export default async function FeedPage() {
-  const [me, posts, leaders, trending] = await Promise.all([getCurrentUser(), listPosts(), listLeaders(4), listTrendingBaskets(3)]);
+  const [me, posts, leaders, trending, draftAbout] = await Promise.all([getCurrentUser(), listPosts(), listLeaders(4), listTrendingBaskets(3), getDraftSubject()]);
   return (
     <>
       <TopBar title="Feed" />
@@ -19,7 +19,7 @@ export default async function FeedPage() {
         railWidth="xs"
         airy
         mobileRail="hidden"
-        main={<FeedTimeline me={me} initialPosts={posts} />}
+        main={<FeedTimeline me={me} initialPosts={posts} draftAbout={draftAbout} />}
         rail={
           <>
             <LeaderboardPanel leaders={leaders} />

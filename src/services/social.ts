@@ -27,6 +27,12 @@ function previewFor(subject: PostSubject): SubjectPreview | undefined {
   };
 }
 
+// What a new post from you is about: your largest basket, with the same preview other posts get.
+export async function getDraftSubject(): Promise<Pick<Post, "action" | "subject" | "preview">> {
+  const subject: PostSubject = { type: "basket", id: "chip-kings", name: "Chip Kings" };
+  return { action: "Holding", subject, preview: previewFor(subject) };
+}
+
 export async function listPosts(): Promise<Post[]> {
   return POSTS.map((post) => ({ ...post, preview: previewFor(post.subject) }));
 }

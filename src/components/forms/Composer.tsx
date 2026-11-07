@@ -15,10 +15,12 @@ type ComposerProps = {
   autoFocus?: boolean;
   /** Outline only, no glass fill. */
   plain?: boolean;
+  /** Soft fill, no outline; the send button appears only once there is text. */
+  soft?: boolean;
   className?: string;
 };
 
-export function Composer({ label, placeholder, leading, submitLabel, onSubmit, busy, autoFocus, plain, className }: ComposerProps) {
+export function Composer({ label, placeholder, leading, submitLabel, onSubmit, busy, autoFocus, plain, soft, className }: ComposerProps) {
   const [text, setText] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const canSend = Boolean(text.trim()) && !busy;
@@ -30,7 +32,7 @@ export function Composer({ label, placeholder, leading, submitLabel, onSubmit, b
     input.current?.focus();
   }
   return (
-    <form onSubmit={submit} className={cn("flex items-center gap-3 rounded-full py-2 pr-2 pl-5 focus-within-ring", plain ? "border border-line" : "glass glass-rim", leading && "pl-2", className)}>
+    <form onSubmit={submit} className={cn("flex items-center gap-3 rounded-full py-2 pr-2 pl-5 focus-within-ring", soft ? "min-h-14 bg-glass" : plain ? "border border-line" : "glass glass-rim", leading && "pl-2", className)}>
       {leading}
       <input
         ref={input}
@@ -45,7 +47,7 @@ export function Composer({ label, placeholder, leading, submitLabel, onSubmit, b
         <Button type="submit" size="sm" disabled={!canSend}>
           {submitLabel}
         </Button>
-      ) : (
+      ) : soft && !text ? null : (
         <button
           type="submit"
           aria-label="Send"
