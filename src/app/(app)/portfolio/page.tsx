@@ -34,9 +34,10 @@ export default async function PortfolioPage() {
       />
       <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} />
       <TwoColumn
-        className="hidden lg:grid xl:gap-x-12"
+        className="hidden lg:grid"
+        airy
         main={
-          <>
+          <div className="flex flex-col gap-10">
             <PortfolioSummary
               value={portfolio.value}
               change={portfolio.change}
@@ -50,7 +51,7 @@ export default async function PortfolioPage() {
             />
             <PortfolioBasketsTable positions={positions} />
             <RecurringBuys items={portfolio.recurring} baskets={baskets} />
-          </>
+          </div>
         }
         rail={
           <>
