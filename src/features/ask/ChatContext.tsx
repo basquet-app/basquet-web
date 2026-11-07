@@ -25,7 +25,7 @@ export function ChatContext({ recent, activeId, onNewChat, onOpen }: ChatContext
             type="button"
             onClick={() => onOpen(chat)}
             aria-current={chat.id === activeId ? "true" : undefined}
-            className={cn("group -ml-3 flex flex-col gap-0.5 rounded-md px-3 py-2.5 text-left transition-colors focus-ring", chat.id === activeId ? "bg-glass-2 shadow-hairline" : "hover:bg-glass")}
+            className={cn("group flex flex-col gap-0.5 rounded-md px-3 py-2.5 text-left transition-colors focus-ring", chat.id === activeId ? "bg-glass-2" : "hover:bg-glass")}
           >
             <span className={cn("truncate text-control transition-colors", chat.id === activeId ? "font-semibold text-ink" : "text-ink-2 group-hover:text-ink")}>{chat.title}</span>
             <span className="text-caption text-ink-3">{chat.when}</span>
