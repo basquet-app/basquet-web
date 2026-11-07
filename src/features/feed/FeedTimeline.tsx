@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { AppBar } from "@/components/navigation/AppBar";
 import { Composer } from "@/components/forms/Composer";
-import { SegmentedControl } from "@/components/forms/SegmentedControl";
+import { TextTabs } from "@/components/forms/TextTabs";
 import { ThesisPost } from "@/components/social/ThesisPost";
 import { DISCLAIMER } from "@/constants/copy";
 import { totalReactions } from "@/lib/reactions";
@@ -17,7 +17,7 @@ type FeedTimelineProps = {
   initialPosts: Post[];
 };
 
-const TABS = ["Following", "Everyone", "Top"];
+const TABS = ["Following", "Everyone", "Top"] as const;
 
 function draftPost(me: Person, body: string): Post {
   return {
@@ -32,7 +32,7 @@ function draftPost(me: Person, body: string): Post {
 }
 
 export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
-  const [tab, setTab] = useState(TABS[0]);
+  const [tab, setTab] = useState<(typeof TABS)[number]>(TABS[0]);
   const [posts, setPosts] = useState(initialPosts);
   const [composing, setComposing] = useState(false);
   const toast = useToast();
@@ -54,7 +54,7 @@ export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
           </Button>
         }
       />
-      <SegmentedControl label="Feed" options={TABS} value={tab} onChange={setTab} />
+      <TextTabs label="Feed" tabs={TABS} value={tab} onChange={setTab} />
       <Composer
         key={composing ? "open" : "closed"}
         label="Share your thesis"
