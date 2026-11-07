@@ -41,7 +41,7 @@ export function Medal({ rank, size = "md" }: MedalProps) {
   const t = PODIUM_TIERS[rank];
   return (
     <svg role="img" aria-label={t.label} viewBox="0 0 32 32" className={`${SIZES[size]} flex-none`}>
-      <path d="M14.4 27.5C8.6 26 5.8 20 7.3 11M17.6 27.5C23.4 26 26.2 20 24.7 11" fill="none" stroke={t.dark} strokeWidth="0.7" strokeLinecap="round" />
+      <path d="M14.6 28.2C8.6 26.6 5.6 20 8.2 7.2M17.4 28.2C23.4 26.6 26.4 20 23.8 7.2" fill="none" stroke={t.dark} strokeWidth="0.7" strokeLinecap="round" />
       {LEFT.map((l) => (
         <path key={`l${l.x}${l.y}`} d={LEAF} transform={`translate(${l.x.toFixed(2)} ${l.y.toFixed(2)}) rotate(${l.a})`} fill={t.mid} />
       ))}
