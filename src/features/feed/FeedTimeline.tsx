@@ -54,7 +54,7 @@ export function FeedTimeline({ me, initialPosts }: FeedTimelineProps) {
           </Button>
         }
       />
-      <SegmentedControl label="Feed" block options={TABS} value={tab} onChange={setTab} className="w-full max-w-sm" />
+      <SegmentedControl label="Feed" block options={TABS} value={tab} onChange={setTab} className="w-72 self-start" />
       <Composer
         key={composing ? "open" : "closed"}
         label="Share your thesis"
