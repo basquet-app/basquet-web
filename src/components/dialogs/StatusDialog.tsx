@@ -26,12 +26,12 @@ type StatusDialogProps = {
 export function StatusDialog({ open, onClose, kind, icon, kicker, title, description, details, dismissible, visual, children, actions }: StatusDialogProps) {
   const error = kind === "err";
   return (
-    <Dialog open={open} onClose={onClose} label={title} tone={error ? "error" : "default"} dismissible={dismissible}>
-      {visual ?? <StatusIcon kind={kind} icon={icon} size={error ? "lg" : "md"} />}
+    <Dialog open={open} onClose={onClose} label={title} dismissible={dismissible}>
+      {visual ?? <StatusIcon kind={kind} icon={icon} />}
       {kicker ? <Kicker tone={error ? "error" : "muted"}>{kicker}</Kicker> : null}
       <h2 className={error ? "text-heading" : "text-status"}>{title}</h2>
       <p className="max-w-85 text-body text-ink-2">{description}</p>
-      {details ? <DetailRows rows={details} tone={error ? "error" : "default"} /> : null}
+      {details ? <DetailRows rows={details} /> : null}
       {children}
       <div className={cn("mt-2.5 flex w-full flex-col-reverse gap-2.5 sm:flex-row", "[&>*]:sm:flex-1")}>{actions}</div>
     </Dialog>
