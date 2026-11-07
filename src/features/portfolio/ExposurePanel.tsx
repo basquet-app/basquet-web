@@ -13,7 +13,7 @@ type ExposurePanelProps = {
 export function ExposurePanel({ items }: ExposurePanelProps) {
   const top = items[0];
   return (
-    <Panel title="By stock">
+    <Panel>
       <div className="flex items-center gap-6">
         <AllocationDonut items={items}>
           {top ? (
