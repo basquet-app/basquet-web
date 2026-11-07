@@ -47,6 +47,8 @@ export type Leader = Person & {
 export type Season = {
   name: string;
   endsLabel: string;
+  /** Total length of the season in days. */
+  lengthDays: number;
   daysLeft: number;
   hoursLeft: number;
   minutesLeft: number;
