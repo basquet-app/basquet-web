@@ -8,29 +8,48 @@ type MedalProps = {
 
 const SIZES = { md: "size-8", sm: "size-7" };
 
-const LEAF = "M0 -3.4C1.7 -1.7 1.7 1.7 0 3.4C-1.7 1.7 -1.7 -1.7 0 -3.4Z";
-// Leaves up the left side of the wreath as [x, y, angle]; the right side mirrors them.
-const LEAVES: [number, number, number][] = [
-  [11.5, 25.5, -62],
-  [8, 22, -38],
-  [6.2, 17.4, -14],
-  [6.6, 12.4, 12],
-  [8.8, 7.8, 36],
+const LEAF = "M0 -2.7C1.2 -1.35 1.2 1.35 0 2.7C-1.2 1.35 -1.2 -1.35 0 -2.7Z";
+// Points up the left stem as [x, y, lean in degrees]; each gets a leaf either side, fanned out like a feather.
+const STEM: [number, number, number][] = [
+  [12.6, 25.6, -52],
+  [9.4, 21.2, -26],
+  [8.4, 16, -2],
+  [8.9, 11, 20],
 ];
+const FAN = 40;
+const OFFSET = 1.6;
 
-// A laurel wreath in the tier's metal with the rank in the middle; no background.
+type Leaf = { x: number; y: number; a: number };
+
+function sideLeaves(): Leaf[] {
+  const leaves = STEM.flatMap(([x, y, lean]) => {
+    const rad = (lean * Math.PI) / 180;
+    // Unit vector pointing outward (left) from the stem at this point.
+    const nx = -Math.cos(rad);
+    const ny = -Math.sin(rad);
+    return [
+      { x: x + nx * OFFSET, y: y + ny * OFFSET, a: lean - FAN },
+      { x: x - nx * OFFSET * 0.55, y: y - ny * OFFSET * 0.55, a: lean + FAN },
+    ];
+  });
+  return [...leaves, { x: 10.2, y: 7.4, a: 30 }];
+}
+
+const LEFT = sideLeaves();
+
+// Two laurel branches in the tier's metal, open at the top, with the rank between them; no background.
 export function Medal({ rank, size = "md" }: MedalProps) {
   const t = PODIUM_TIERS[rank];
   return (
     <svg role="img" aria-label={t.label} viewBox="0 0 32 32" className={`${SIZES[size]} flex-none`}>
-      <path d="M15 27.5C8.5 26 4.5 19 7.5 7M17 27.5C23.5 26 27.5 19 24.5 7" fill="none" stroke={t.dark} strokeWidth="1" strokeLinecap="round" />
-      {LEAVES.map(([x, y, a]) => (
-        <path key={`l${y}`} d={LEAF} transform={`translate(${x} ${y}) rotate(${a})`} fill={t.mid} />
+      <path d="M15 27.5C10 26 7.4 20 9.4 9M17 27.5C22 26 24.6 20 22.6 9" fill="none" stroke={t.dark} strokeWidth="0.7" strokeLinecap="round" />
+      {LEFT.map((l) => (
+        <path key={`l${l.x}${l.y}`} d={LEAF} transform={`translate(${l.x.toFixed(2)} ${l.y.toFixed(2)}) rotate(${l.a})`} fill={t.mid} />
       ))}
-      {LEAVES.map(([x, y, a]) => (
-        <path key={`r${y}`} d={LEAF} transform={`translate(${32 - x} ${y}) rotate(${-a})`} fill={t.mid} />
+      {LEFT.map((l) => (
+        <path key={`r${l.x}${l.y}`} d={LEAF} transform={`translate(${(32 - l.x).toFixed(2)} ${l.y.toFixed(2)}) rotate(${-l.a})`} fill={t.mid} />
       ))}
-      <text x="16" y="20" textAnchor="middle" fontSize="11" fontWeight="800" fill={t.light}>
+      <text x="16" y="19.6" textAnchor="middle" fontSize="10" fontWeight="800" fill={t.light}>
         {rank}
       </text>
     </svg>
