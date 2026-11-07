@@ -1,5 +1,5 @@
 import { ListRow } from "@/components/data-display/ListRow";
-import { Panel } from "@/components/data-display/Panel";
+import { SectionHead } from "@/components/data-display/SectionHead";
 import { Glyph } from "@/components/ui/Glyph";
 import { ICON_TONES, NEUTRAL_TONE } from "@/constants/icon-tones";
 import { cn } from "@/lib/cn";
@@ -11,7 +11,8 @@ type ActivityPanelProps = {
 
 export function ActivityPanel({ items }: ActivityPanelProps) {
   return (
-    <Panel title="Activity">
+    <section className="flex flex-col gap-2">
+      <SectionHead title="Activity" />
       <div className="-mx-4 flex flex-col">
         {items.map((item) => (
           <ListRow
@@ -26,6 +27,6 @@ export function ActivityPanel({ items }: ActivityPanelProps) {
           />
         ))}
       </div>
-    </Panel>
+    </section>
   );
 }

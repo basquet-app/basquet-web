@@ -1,5 +1,5 @@
 import { ListRow } from "@/components/data-display/ListRow";
-import { Panel } from "@/components/data-display/Panel";
+import { SectionHead } from "@/components/data-display/SectionHead";
 import { Glyph } from "@/components/ui/Glyph";
 import { cn } from "@/lib/cn";
 
@@ -11,7 +11,8 @@ const STEPS = [
 
 export function HowRankingWorks() {
   return (
-    <Panel title="How ranking works">
+    <section className="flex flex-col gap-2">
+      <SectionHead title="How ranking works" />
       <div className="-mx-4 flex flex-col">
         {STEPS.map((s) => (
           <ListRow
@@ -26,6 +27,6 @@ export function HowRankingWorks() {
           />
         ))}
       </div>
-    </Panel>
+    </section>
   );
 }
