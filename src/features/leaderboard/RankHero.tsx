@@ -1,5 +1,6 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { Leader } from "@/types/social";
+import { ReplayOnHover } from "@/components/motion/ReplayOnHover";
 import { TrophyIllustration } from "./TrophyIllustration";
 
 type RankHeroProps = {
@@ -39,7 +40,9 @@ export function RankHero({ mine, ahead, investors }: RankHeroProps) {
           </div>
         </div>
         <div className="-my-4 pr-2 max-sm:hidden lg:pr-4">
-          <TrophyIllustration />
+          <ReplayOnHover>
+            <TrophyIllustration />
+          </ReplayOnHover>
         </div>
       </div>
     </section>
