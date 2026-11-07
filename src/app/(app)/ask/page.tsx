@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
 import { AskMark } from "@/components/brand/AskMark";
 import { TopBar } from "@/components/navigation/TopBar";
-import { TwoColumn } from "@/components/layout/TwoColumn";
-import { AskThread } from "@/features/ask/AskThread";
-import { ChatContext } from "@/features/ask/ChatContext";
-import { getBasket } from "@/services/catalog";
+import { AskWorkspace } from "@/features/ask/AskWorkspace";
+import { getBasketsByIds } from "@/services/catalog";
 
 export const metadata: Metadata = { title: "Ask" };
 
 export default async function AskPage() {
-  const basket = await getBasket("big-tech-seven");
+  const baskets = await getBasketsByIds(["big-tech-seven", "chip-kings"]);
   return (
     <>
       <TopBar
@@ -20,14 +18,7 @@ export default async function AskPage() {
           </div>
         }
       />
-      <TwoColumn
-        mobileRail="hidden"
-        stickyRail
-        main={<AskThread basket={basket} />}
-        railWidth="xs"
-        airy
-        rail={<ChatContext basket={basket} />}
-      />
+      <AskWorkspace baskets={baskets} focusId="big-tech-seven" />
     </>
   );
 }

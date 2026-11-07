@@ -6,20 +6,24 @@ import { AppBar } from "@/components/navigation/AppBar";
 import { AskBubble } from "@/components/social/AskBubble";
 import { Composer } from "@/components/forms/Composer";
 import type { Basket } from "@/types/basket";
+import type { AskMessage } from "./ask-replies";
 import { AskSuggestions } from "./AskSuggestions";
+import { CompareCard } from "./CompareCard";
 import { PlanCard } from "./PlanCard";
-import { useChat } from "./useChat";
 import { useScrollToEnd } from "./useScrollToEnd";
 
 type AskThreadProps = {
-  /** The basket this chat is about, used for plan cards. */
-  basket?: Basket;
+  chat: { messages: AskMessage[]; thinking: boolean; ask: (question: string) => void };
+  /** Baskets that reply cards (plans, comparisons) can show. */
+  baskets: Basket[];
+  onNewChat: () => void;
 };
 
-export function AskThread({ basket }: AskThreadProps) {
-  const { messages, thinking, ask, reset } = useChat();
+export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
+  const { messages, thinking, ask } = chat;
   const end = useScrollToEnd<HTMLDivElement>(`${messages.length}-${thinking}`);
   const empty = messages.length === 0;
+  const find = (id: string) => baskets.find((b) => b.id === id);
   return (
     <div className="flex flex-col gap-5 lg:min-h-chat">
       <AppBar
@@ -29,7 +33,7 @@ export function AskThread({ basket }: AskThreadProps) {
             <h1 className="text-title">Ask</h1>
           </div>
         }
-        right={<Button variant="tertiary" icon="plus" aria-label="New chat" onClick={reset} disabled={empty} />}
+        right={<Button variant="tertiary" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={empty} />}
       />
       {empty ? (
         <div className="flex min-h-stage flex-col items-center justify-center gap-4 text-center">
@@ -40,12 +44,17 @@ export function AskThread({ basket }: AskThreadProps) {
         </div>
       ) : (
         <div role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col gap-5">
-          {messages.map((m) => (
-            <AskBubble key={m.id} role={m.role} note={m.note}>
-              {m.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
-              {m.plan && basket?.id === m.plan.basketId ? <PlanCard plan={m.plan} basket={basket} /> : null}
-            </AskBubble>
-          ))}
+          {messages.map((m) => {
+            const pair = m.compare ? m.compare.map(find) : [];
+            const plan = m.plan ? find(m.plan.basketId) : undefined;
+            return (
+              <AskBubble key={m.id} role={m.role} note={m.note}>
+                {m.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+                {pair[0] && pair[1] ? <CompareCard baskets={[pair[0], pair[1]]} /> : null}
+                {m.plan && plan ? <PlanCard plan={m.plan} basket={plan} /> : null}
+              </AskBubble>
+            );
+          })}
           {thinking ? (
             <AskBubble role="assistant">
               <p className="text-ink-2">Thinking…</p>
@@ -53,9 +62,10 @@ export function AskThread({ basket }: AskThreadProps) {
           ) : null}
         </div>
       )}
-      {empty ? null : <AskSuggestions onPick={ask} disabled={thinking} />}
-      <div ref={end} aria-hidden className="h-px scroll-mb-44 max-lg:mb-16 lg:scroll-mb-28" />
-      <div className="max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
+      <div ref={end} aria-hidden className="h-px scroll-mb-56 max-lg:mb-16 lg:scroll-mb-40" />
+      {/* Suggestions ride with the input so they read as quick prompts for it. */}
+      <div className="flex flex-col gap-3 max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
+        {empty ? null : <AskSuggestions onPick={ask} disabled={thinking} />}
         <Composer
           label="Ask Basquet"
           placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"}
