@@ -36,14 +36,16 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
         right={<Button variant="tertiary" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={empty} />}
       />
       {empty ? (
-        <div className="flex min-h-stage flex-col items-center justify-center gap-4 text-center">
-          <AskMark />
-          <h2 className="text-status">What do you want to know?</h2>
-          <p className="max-w-85 text-ink-2">Ask about any basket, stock or your portfolio. Ask explains things; it never trades without you.</p>
+        <div className="flex min-h-stage flex-col items-center justify-center gap-6 text-center">
+          <div className="flex flex-col gap-2">
+            <h2 className="text-status">What do you want to know?</h2>
+            <p className="text-ink-2">Ask about any basket, stock or your portfolio.</p>
+          </div>
+          <Composer label="Ask Basquet" placeholder="Ask about any basket or stock" onSubmit={ask} className="w-full max-w-152" />
           <AskSuggestions onPick={ask} wrap />
         </div>
       ) : (
-        <div role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col gap-5">
+        <div role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col gap-5 lg:pt-4">
           {messages.map((m) => {
             const pair = m.compare ? m.compare.map(find) : [];
             const plan = m.plan ? find(m.plan.basketId) : undefined;
@@ -60,24 +62,20 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
               <p className="text-ink-2">Thinking…</p>
             </AskBubble>
           ) : null}
-          {/* Follow-up prompts under the latest reply, indented to the reply text. */}
-          {thinking ? null : (
-            <div className="sm:pl-11">
-              <AskSuggestions onPick={ask} />
-            </div>
-          )}
         </div>
       )}
       <div ref={end} aria-hidden className="h-px scroll-mb-44 max-lg:mb-16 lg:scroll-mb-28" />
-      <div className="max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
-        <Composer
-          label="Ask Basquet"
-          placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"}
-          busy={thinking}
-          onSubmit={ask}
-          className="max-lg:fixed max-lg:inset-x-4 max-lg:bottom-24 max-lg:z-30 max-lg:mx-auto max-lg:max-w-152"
-        />
-      </div>
+      {empty ? null : (
+        <div className="max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
+          <Composer
+            label="Ask Basquet"
+            placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"}
+            busy={thinking}
+            onSubmit={ask}
+            className="max-lg:fixed max-lg:inset-x-4 max-lg:bottom-24 max-lg:z-30 max-lg:mx-auto max-lg:max-w-152"
+          />
+        </div>
+      )}
     </div>
   );
 }

@@ -13,12 +13,10 @@ type ChatContextProps = {
 // Ask's side column: just your chats, with a quiet way to start a new one.
 export function ChatContext({ recent, activeId, onNewChat, onOpen }: ChatContextProps) {
   return (
-    <section className="flex flex-col gap-2">
+    <section className="flex flex-col gap-3">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-section">Chats</h2>
-        <Button variant="ghost" size="sm" icon="plus" onClick={onNewChat} disabled={!activeId} className="-mr-3 text-ink-2">
-          New
-        </Button>
+        <Button variant="tertiary" size="sm" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={!activeId} />
       </div>
       <div className="flex flex-col">
         {recent.map((chat) => (
@@ -27,10 +25,10 @@ export function ChatContext({ recent, activeId, onNewChat, onOpen }: ChatContext
             type="button"
             onClick={() => onOpen(chat)}
             aria-current={chat.id === activeId ? "true" : undefined}
-            className={cn("-mx-2 flex items-baseline justify-between gap-3 rounded-md px-2 py-2 text-left transition-colors focus-ring", chat.id === activeId ? "bg-glass-2" : "hover:bg-glass")}
+            className={cn("-mx-3 flex flex-col gap-0.5 rounded-md px-3 py-2.5 text-left transition-colors focus-ring", chat.id === activeId ? "bg-glass-2" : "hover:bg-glass")}
           >
-            <span className={cn("min-w-0 truncate text-control", chat.id === activeId ? "font-semibold text-ink" : "text-ink-2")}>{chat.title}</span>
-            <span className="flex-none text-caption text-ink-3">{chat.when}</span>
+            <span className={cn("truncate text-control", chat.id === activeId ? "font-semibold text-ink" : "text-ink-2")}>{chat.title}</span>
+            <span className="text-caption text-ink-3">{chat.when}</span>
           </button>
         ))}
       </div>
