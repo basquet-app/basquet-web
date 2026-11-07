@@ -22,6 +22,7 @@ export function ActivityPanel({ items }: ActivityPanelProps) {
             }
             title={item.title}
             subtitle={item.detail}
+            compact
           />
         ))}
       </div>
