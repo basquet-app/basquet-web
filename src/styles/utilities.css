@@ -177,3 +177,17 @@
 @utility bg-you {
   background-color: color-mix(in srgb, var(--lime) 10%, var(--canvas));
 }
+
+/* Separator that starts where a row's text begins (after its avatar or icon) instead of
+   running the full width. The number is the inset in spacing units, e.g. divider-inset-13 = 52px. */
+@utility divider-inset-* {
+  position: relative;
+  &:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: calc(var(--spacing) * --value(integer));
+    border-top: 1px solid var(--color-line);
+  }
+}

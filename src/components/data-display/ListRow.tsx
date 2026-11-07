@@ -17,7 +17,7 @@ type ListRowProps = {
 
 export function ListRow({ icon, leading, title, subtitle, end, chevron = false, wrap = false, className }: ListRowProps) {
   return (
-    <div className={cn("flex min-h-15 items-center gap-3 px-4 py-2.5 not-first:border-t not-first:border-line", className)}>
+    <div className={cn("flex min-h-15 items-center gap-3 px-4 py-2.5", icon || leading ? "divider-inset-17" : "not-first:border-t not-first:border-line", className)}>
       {icon ? (
         <span className="grid size-10 flex-none place-items-center rounded-full bg-glass-2 text-ink shadow-hairline">
           <Icon name={icon} />

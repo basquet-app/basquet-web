@@ -13,9 +13,9 @@ export function PopularGifts({ baskets }: PopularGiftsProps) {
   return (
     <section className="flex flex-col gap-2">
       <SectionHead title="Popular to gift" />
-      <ul className="flex flex-col divide-y divide-line">
+      <ul className="flex flex-col">
         {baskets.map((b) => (
-          <li key={b.id} className="flex items-center gap-3 py-3.5">
+          <li key={b.id} className="divider-inset-20 flex items-center gap-3 py-3.5">
             <Spheres items={b.allocation.slice(0, 3)} size={28} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-control font-semibold">{b.name}</span>

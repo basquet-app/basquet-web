@@ -9,7 +9,7 @@ type SentGiftsProps = {
 
 export function SentGifts({ gifts }: SentGiftsProps) {
   return (
-    <ul className="flex flex-col divide-y divide-line">
+    <ul className="flex flex-col">
       {gifts.map((g) => (
         <GiftRow
           key={g.id}

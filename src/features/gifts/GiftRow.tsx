@@ -25,7 +25,7 @@ type GiftRowProps = {
 export function GiftRow({ person, headline, basketName, items, when, amount, value, pendingNote, action }: GiftRowProps) {
   const gain = value != null ? ((value - amount) / amount) * 100 : null;
   return (
-    <li className="flex items-center gap-3 py-3.5">
+    <li className="divider-inset-13 flex items-center gap-3 py-3.5">
       <Avatar name={person.name} />
       <span className="min-w-0 flex-1">
         <span className="block truncate text-control font-semibold">{headline}</span>

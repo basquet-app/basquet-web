@@ -31,7 +31,7 @@ export function SettingsRow({ icon, title, detail, end, href, danger }: Settings
   );
   const row = "flex items-center gap-4 py-4";
   return (
-    <li className="not-first:border-t not-first:border-line">
+    <li className="divider-inset-14">
       {href ? (
         <a href={href} className={cn(row, "rounded-sm transition-colors hover:text-lime focus-ring")}>
           {body}

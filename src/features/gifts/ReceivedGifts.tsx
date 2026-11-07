@@ -28,7 +28,7 @@ export function ReceivedGifts({ gifts }: ReceivedGiftsProps) {
   }
 
   return (
-    <ul className="flex flex-col divide-y divide-line">
+    <ul className="flex flex-col">
       {gifts.map((g) => {
         const done = claimed.has(g.id);
         return (
