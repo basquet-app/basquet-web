@@ -1,6 +1,8 @@
 import { ListRow } from "@/components/data-display/ListRow";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { Glyph } from "@/components/ui/Glyph";
+import { ICON_TONES, NEUTRAL_TONE } from "@/constants/icon-tones";
+import { cn } from "@/lib/cn";
 import type { ActivityItem } from "@/types/portfolio";
 
 type ActivityPanelProps = {
@@ -16,7 +18,7 @@ export function ActivityPanel({ items }: ActivityPanelProps) {
           <ListRow
             key={item.id}
             leading={
-              <span className="grid size-10 flex-none place-items-center rounded-full bg-glass-2 text-ink-2 shadow-hairline">
+              <span className={cn("grid size-10 flex-none place-items-center rounded-full", ICON_TONES[item.icon] ?? NEUTRAL_TONE)}>
                 <Glyph icon={item.icon} />
               </span>
             }
