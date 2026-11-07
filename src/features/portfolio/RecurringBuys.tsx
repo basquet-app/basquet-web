@@ -29,7 +29,7 @@ export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
       <SectionHead
         title="Recurring buys"
         action={
-          <ButtonLink href="/baskets" variant="ghost" size="sm" icon="plus">
+          <ButtonLink href="/baskets" variant="ghost" size="sm" icon="plus" className="-mr-4">
             New
           </ButtonLink>
         }
