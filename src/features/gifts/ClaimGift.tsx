@@ -1,0 +1,64 @@
+"use client";
+
+import { Button } from "@/components/ui/Button";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { GiftCard } from "@/components/wallet/GiftCard";
+import { useFlow } from "@/hooks/useFlow";
+import { useToast } from "@/components/toasts/useToast";
+import { formatUsdShort } from "@/lib/format";
+import { claimGift } from "@/services/gifts";
+import type { Gift } from "@/types/gift";
+import type { AllocationItem } from "@/types/stock";
+
+type ClaimGiftProps = {
+  gift: Gift;
+  items?: AllocationItem[];
+};
+
+export function ClaimGift({ gift, items }: ClaimGiftProps) {
+  const flow = useFlow<"ready" | "claiming" | "claimed">("ready");
+  const toast = useToast();
+
+  async function claim() {
+    flow.setStep("claiming");
+    const { ok } = await claimGift(gift.code);
+    if (ok) return flow.setStep("claimed");
+    flow.reset();
+    toast({ kind: "err", title: "Couldn’t claim this gift", description: "Try again in a minute." });
+  }
+
+  const claimed = flow.is("claimed");
+  return (
+    <div className="flex w-full max-w-110 flex-col gap-4">
+      <div className="flex flex-col gap-1">
+        <p className="text-small text-ink-2">{claimed ? "It’s yours" : "You got a gift"}</p>
+        <h1 className="text-display">
+          {formatUsdShort(gift.amount)} of {gift.basketName}
+        </h1>
+      </div>
+      <div className="text-left">
+        <GiftCard
+          from={gift.from}
+          amount={gift.amount}
+          basketName={gift.basketName}
+          items={items}
+          message={gift.message}
+          status={claimed ? "claimed" : "ready"}
+          action={
+            <Button variant="contrast" size="lg" icon="gift" loading={flow.is("claiming")} onClick={claim}>
+              Claim gift
+            </Button>
+          }
+        />
+      </div>
+      {claimed ? (
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:[&>*]:flex-1">
+          <ButtonLink href="/portfolio" size="lg">Go to portfolio</ButtonLink>
+          <ButtonLink href={`/baskets/${gift.basketId}`} size="lg" variant="tertiary">See what’s inside</ButtonLink>
+        </div>
+      ) : (
+        <p className="text-small text-ink-2">Claiming creates your wallet. It’s free.</p>
+      )}
+    </div>
+  );
+}

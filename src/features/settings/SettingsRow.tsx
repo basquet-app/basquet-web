@@ -1,0 +1,44 @@
+import type { ReactNode } from "react";
+import { Glyph } from "@/components/ui/Glyph";
+import { Icon } from "@/components/ui/Icon";
+import { ICON_TONES, NEUTRAL_TONE } from "@/constants/icon-tones";
+import type { IconName } from "@/constants/icons";
+import { cn } from "@/lib/cn";
+
+type SettingsRowProps = {
+  icon: IconName;
+  title: string;
+  detail?: ReactNode;
+  end?: ReactNode;
+  href?: string;
+  danger?: boolean;
+};
+
+// Flush settings row: tinted duotone icon like notifications, title and detail, with an optional control at the end.
+export function SettingsRow({ icon, title, detail, end, href, danger }: SettingsRowProps) {
+  const body = (
+    <>
+      <span className={cn("grid size-10 flex-none place-items-center rounded-full", danger ? "bg-down-soft text-down" : (ICON_TONES[icon] ?? NEUTRAL_TONE))}>
+        <Glyph icon={icon} />
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className={cn("block text-control font-semibold", danger && "text-down")}>{title}</span>
+        {detail ? <span className="block text-small text-ink-2">{detail}</span> : null}
+      </span>
+      {end}
+      {href ? <Icon name="chevron-right" size={18} className="text-ink-3" /> : null}
+    </>
+  );
+  const row = "flex items-center gap-4 py-4";
+  return (
+    <li className="not-first:border-t not-first:border-line">
+      {href ? (
+        <a href={href} className={cn(row, "rounded-sm transition-colors hover:text-lime focus-ring")}>
+          {body}
+        </a>
+      ) : (
+        <div className={row}>{body}</div>
+      )}
+    </li>
+  );
+}

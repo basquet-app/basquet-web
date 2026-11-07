@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { Avatar } from "@/components/ui/Avatar";
+import { Logo } from "@/components/brand/Logo";
+import { TextLink } from "@/components/ui/TextLink";
+import { AppBar } from "@/components/navigation/AppBar";
+import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
+import { SectionHead } from "@/components/data-display/SectionHead";
+import { StockRow } from "@/components/market/StockRow";
+import { TrendingBaskets } from "@/components/market/TrendingBaskets";
+import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
+import type { Basket } from "@/types/basket";
+import type { Person } from "@/types/person";
+import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
+import type { Holding } from "@/types/stock";
+import { HomeActions } from "./HomeActions";
+import { HomeBaskets } from "./HomeBaskets";
+
+type HomeMobileProps = {
+  me: Person;
+  portfolio: Portfolio;
+  positions: (PortfolioPosition & { basket: Basket })[];
+  trending: Basket[];
+  holdings: Holding[];
+};
+
+export function HomeMobile({ me, portfolio, positions, holdings, trending }: HomeMobileProps) {
+  return (
+    <div className="flex flex-col gap-5 lg:hidden">
+      <AppBar
+        left={
+          <Link href="/" className="rounded-sm focus-ring">
+            <Logo size="md" />
+          </Link>
+        }
+        right={
+          <div className="flex items-center gap-2">
+            <NotificationsMenu />
+            <Link href="/settings" aria-label="Account settings" className="rounded-full focus-ring">
+              <Avatar name={me.name} />
+            </Link>
+          </div>
+        }
+      />
+      <PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />
+      <HomeActions />
+      <HomeBaskets positions={positions} />
+      <section className="flex flex-col gap-2">
+        <SectionHead title="Holdings" action={<TextLink href="/portfolio">See all</TextLink>} />
+        <div className="-mx-4 flex flex-col">
+          {holdings.slice(0, 2).map((h) => (
+            <StockRow key={h.ticker} {...h} meta={`${h.shares} shares`} />
+          ))}
+        </div>
+      </section>
+      <TrendingBaskets baskets={trending} />
+    </div>
+  );
+}

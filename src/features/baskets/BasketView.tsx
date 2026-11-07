@@ -1,0 +1,62 @@
+import { notFound } from "next/navigation";
+import { PerformanceChart } from "@/components/charts/PerformanceChart";
+import { Panel } from "@/components/data-display/Panel";
+import { MobileDock } from "@/components/layout/MobileDock";
+import { TwoColumn } from "@/components/layout/TwoColumn";
+import { AppBar } from "@/components/navigation/AppBar";
+import { BackButton } from "@/components/navigation/BackButton";
+import { BackLink } from "@/components/navigation/BackLink";
+import { TopBar } from "@/components/navigation/TopBar";
+import { ToastButton } from "@/components/toasts/ToastButton";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { GiftButton } from "@/features/gifts/GiftButton";
+import { BuyPanel } from "@/features/trading/BuyPanel";
+import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
+import { getPortfolio } from "@/services/portfolio";
+import { BasketHero } from "./BasketHero";
+import { BasketStocksTable } from "./BasketStocksTable";
+
+type BasketViewProps = {
+  params: PageProps<"/baskets/[id]">["params"];
+};
+
+export async function BasketView({ params }: BasketViewProps) {
+  const basket = await getBasket((await params).id);
+  if (!basket) notFound();
+  const [stocks, portfolio] = await Promise.all([getBasketStocks(basket), getPortfolio()]);
+  return (
+    <>
+      <TopBar
+        title={<BackLink href="/baskets">Baskets</BackLink>}
+      />
+      <AppBar
+        left={<BackButton href="/baskets" label="Back to baskets" />}
+        right={<ToastButton variant="tertiary" icon="share" aria-label="Share basket" toast={{ kind: "ok", title: "Link copied" }} />}
+      />
+      <TwoColumn
+        mobileRail="hidden"
+        stickyRail
+        main={
+          <>
+            <BasketHero basket={basket} />
+            <Panel>
+              <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" />
+            </Panel>
+            <BasketStocksTable basket={basket} stocks={stocks} />
+          </>
+        }
+        rail={<BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={portfolio.balance} minAmount={basket.minAmount} />}
+      />
+      <MobileDock>
+        <div className="flex gap-2.5 [&>*]:flex-1">
+          <GiftButton basketId={basket.id} variant="secondary" size="lg">
+            Gift
+          </GiftButton>
+          <ButtonLink href={`/baskets/${basket.id}/buy`} size="lg">
+            Buy
+          </ButtonLink>
+        </div>
+      </MobileDock>
+    </>
+  );
+}

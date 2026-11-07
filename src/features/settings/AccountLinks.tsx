@@ -1,0 +1,41 @@
+"use client";
+
+import { Button } from "@/components/ui/Button";
+import { Tag } from "@/components/ui/Tag";
+import { useToast } from "@/components/toasts/useToast";
+import { atHandle, shortAddress } from "@/lib/identity";
+import { SettingsRow } from "./SettingsRow";
+import { SettingsSection } from "./SettingsSection";
+
+type AccountLinksProps = {
+  handle: string;
+  wallet: string;
+};
+
+// Connected X account and the Base wallet tied to the profile.
+export function AccountLinks({ handle, wallet }: AccountLinksProps) {
+  const toast = useToast();
+
+  function copyWallet() {
+    navigator.clipboard?.writeText(wallet).catch(() => undefined);
+    toast({ kind: "ok", title: "Wallet address copied" });
+  }
+
+  return (
+    <SettingsSection title="Connected" description="Your X account and the wallet that holds your stocks.">
+      <ul className="flex flex-col">
+        <SettingsRow icon="x-logo" title="X" detail={atHandle(handle)} end={<Tag tone="up">Connected</Tag>} />
+        <SettingsRow
+          icon="wallet"
+          title="Base wallet"
+          detail={shortAddress(wallet)}
+          end={
+            <Button variant="tertiary" size="sm" icon="copy" onClick={copyWallet}>
+              Copy
+            </Button>
+          }
+        />
+      </ul>
+    </SettingsSection>
+  );
+}
