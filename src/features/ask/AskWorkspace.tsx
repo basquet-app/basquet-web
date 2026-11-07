@@ -11,12 +11,10 @@ import { useChat } from "./useChat";
 type AskWorkspaceProps = {
   /** Baskets the conversation can show as cards (plans, comparisons). */
   baskets: Basket[];
-  /** The basket the open chat is about. */
-  focusId: string;
 };
 
 // Conversation and side column share one chat, so New chat and Recent drive the thread.
-export function AskWorkspace({ baskets, focusId }: AskWorkspaceProps) {
+export function AskWorkspace({ baskets }: AskWorkspaceProps) {
   const chat = useChat();
   const [activeId, setActiveId] = useState<string | undefined>(ASK_RECENT[0]?.id);
 
@@ -39,7 +37,7 @@ export function AskWorkspace({ baskets, focusId }: AskWorkspaceProps) {
       railWidth="xs"
       airy
       main={<AskThread chat={chat} baskets={baskets} onNewChat={newChat} />}
-      rail={<ChatContext basket={baskets.find((b) => b.id === focusId)} recent={ASK_RECENT} activeId={activeId} onNewChat={newChat} onOpen={open} />}
+      rail={<ChatContext recent={ASK_RECENT} activeId={activeId} onNewChat={newChat} onOpen={open} />}
     />
   );
 }

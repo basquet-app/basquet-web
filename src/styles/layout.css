@@ -105,6 +105,3 @@
   min-height: calc(100dvh - 7.5rem);
 }
 
-@utility grid-cols-compare {
-  grid-template-columns: 5rem repeat(2, minmax(0, 1fr));
-}

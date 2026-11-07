@@ -60,12 +60,16 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
               <p className="text-ink-2">Thinking…</p>
             </AskBubble>
           ) : null}
+          {/* Follow-up prompts under the latest reply, indented to the reply text. */}
+          {thinking ? null : (
+            <div className="sm:pl-11">
+              <AskSuggestions onPick={ask} />
+            </div>
+          )}
         </div>
       )}
-      <div ref={end} aria-hidden className="h-px scroll-mb-56 max-lg:mb-16 lg:scroll-mb-40" />
-      {/* Suggestions ride with the input so they read as quick prompts for it. */}
-      <div className="flex flex-col gap-3 max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
-        {empty ? null : <AskSuggestions onPick={ask} disabled={thinking} />}
+      <div ref={end} aria-hidden className="h-px scroll-mb-44 max-lg:mb-16 lg:scroll-mb-28" />
+      <div className="max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
         <Composer
           label="Ask Basquet"
           placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"}

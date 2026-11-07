@@ -18,7 +18,7 @@ export default async function AskPage() {
           </div>
         }
       />
-      <AskWorkspace baskets={baskets} focusId="big-tech-seven" />
+      <AskWorkspace baskets={baskets} />
     </>
   );
 }
