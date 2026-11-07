@@ -22,7 +22,7 @@ const OFFSET = 1.6;
 type Leaf = { x: number; y: number; a: number };
 
 function sideLeaves(): Leaf[] {
-  const leaves = STEM.flatMap(([x, y, lean]) => {
+  return STEM.flatMap(([x, y, lean]) => {
     const rad = (lean * Math.PI) / 180;
     // Unit vector pointing outward (left) from the stem at this point.
     const nx = -Math.cos(rad);
@@ -32,7 +32,6 @@ function sideLeaves(): Leaf[] {
       { x: x - nx * OFFSET * 0.55, y: y - ny * OFFSET * 0.55, a: lean + FAN },
     ];
   });
-  return [...leaves, { x: 8.6, y: 7.4, a: 30 }];
 }
 
 const LEFT = sideLeaves();
@@ -42,7 +41,7 @@ export function Medal({ rank, size = "md" }: MedalProps) {
   const t = PODIUM_TIERS[rank];
   return (
     <svg role="img" aria-label={t.label} viewBox="0 0 32 32" className={`${SIZES[size]} flex-none`}>
-      <path d="M14.4 27.5C8.6 26 5.8 20 7.8 9M17.6 27.5C23.4 26 26.2 20 24.2 9" fill="none" stroke={t.dark} strokeWidth="0.7" strokeLinecap="round" />
+      <path d="M14.4 27.5C8.6 26 5.8 20 7.3 11M17.6 27.5C23.4 26 26.2 20 24.7 11" fill="none" stroke={t.dark} strokeWidth="0.7" strokeLinecap="round" />
       {LEFT.map((l) => (
         <path key={`l${l.x}${l.y}`} d={LEAF} transform={`translate(${l.x.toFixed(2)} ${l.y.toFixed(2)}) rotate(${l.a})`} fill={t.mid} />
       ))}
