@@ -1,8 +1,12 @@
+export type AskPlan = { basketId: string; amount: number; cadence: string; firstBuy: string };
+
 export type AskMessage = {
   id: string;
   role: "user" | "assistant";
   paragraphs: string[];
   note?: string;
+  /** A recurring buy Ask proposes, shown as a card the user can confirm. */
+  plan?: AskPlan;
 };
 
 export const ASK_SUGGESTIONS = ["What’s inside Big Tech Seven?", "Show my returns this month", "Explain tokenized stocks"];
@@ -19,7 +23,12 @@ export const ASK_HISTORY: AskMessage[] = [
     ],
   },
   { id: "m3", role: "user", paragraphs: ["Set up $10 a week into Big Tech Seven"] },
-  { id: "m4", role: "assistant", paragraphs: ["Here’s the plan: $10 every Monday into Big Tech Seven, from your Basquet balance. Confirm it in the next step."] },
+  {
+    id: "m4",
+    role: "assistant",
+    paragraphs: ["Here’s the plan. Confirm it and the first buy goes through on Monday."],
+    plan: { basketId: "big-tech-seven", amount: 10, cadence: "every Monday", firstBuy: "Mon, Nov 10" },
+  },
 ];
 
 export function dummyReply(question: string): AskMessage {

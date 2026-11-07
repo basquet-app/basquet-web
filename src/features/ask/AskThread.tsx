@@ -5,11 +5,18 @@ import { Button } from "@/components/ui/Button";
 import { AppBar } from "@/components/navigation/AppBar";
 import { AskBubble } from "@/components/social/AskBubble";
 import { Composer } from "@/components/forms/Composer";
+import type { Basket } from "@/types/basket";
 import { AskSuggestions } from "./AskSuggestions";
+import { PlanCard } from "./PlanCard";
 import { useChat } from "./useChat";
 import { useScrollToEnd } from "./useScrollToEnd";
 
-export function AskThread() {
+type AskThreadProps = {
+  /** The basket this chat is about, used for plan cards. */
+  basket?: Basket;
+};
+
+export function AskThread({ basket }: AskThreadProps) {
   const { messages, thinking, ask, reset } = useChat();
   const end = useScrollToEnd<HTMLDivElement>(`${messages.length}-${thinking}`);
   const empty = messages.length === 0;
@@ -36,6 +43,7 @@ export function AskThread() {
           {messages.map((m) => (
             <AskBubble key={m.id} role={m.role} note={m.note}>
               {m.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+              {m.plan && basket?.id === m.plan.basketId ? <PlanCard plan={m.plan} basket={basket} /> : null}
             </AskBubble>
           ))}
           {thinking ? (

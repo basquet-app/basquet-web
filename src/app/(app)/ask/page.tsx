@@ -23,7 +23,7 @@ export default async function AskPage() {
       <TwoColumn
         mobileRail="hidden"
         stickyRail
-        main={<AskThread />}
+        main={<AskThread basket={basket} />}
         railWidth="xs"
         airy
         rail={<ChatContext basket={basket} />}
