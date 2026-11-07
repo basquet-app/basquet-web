@@ -1,6 +1,7 @@
 import { AllocationDonut } from "@/components/charts/AllocationDonut";
 import { Panel } from "@/components/data-display/Panel";
 import { SectionHead } from "@/components/data-display/SectionHead";
+import { StockIcon } from "@/components/market/StockIcon";
 import { STOCK_FILL } from "@/constants/stock-colors";
 import { cn } from "@/lib/cn";
 import { colorAt } from "@/lib/stock-color";
@@ -31,16 +32,20 @@ export function ExposurePanel({ items }: ExposurePanelProps) {
             {items.map((it, i) => (
               <li
                 key={it.label}
-                className="flex items-center gap-3 text-small"
+                className="flex items-center gap-2.5 text-small"
               >
-                {/* A small dot keys each row to its donut slice; logos would double up on it. */}
                 <span
                   className={cn(
-                    "size-2 flex-none rounded-full",
+                    "h-4 w-1 flex-none rounded-full",
                     STOCK_FILL[colorAt(i, it.color)],
                   )}
                 />
-                <span className="min-w-0 flex-1 truncate font-medium tracking-ticker">
+                <StockIcon
+                  ticker={it.label}
+                  color={colorAt(i, it.color)}
+                  size={20}
+                />
+                <span className="min-w-0 flex-1 truncate font-semibold tracking-ticker">
                   {it.label}
                 </span>
                 <span className="text-ink-2 tabular-nums">{it.weight}%</span>
