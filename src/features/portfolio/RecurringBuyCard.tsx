@@ -14,36 +14,22 @@ type RecurringBuyCardProps = {
 };
 
 export function RecurringBuyCard({ plan, basket, paused, onToggle }: RecurringBuyCardProps) {
-  const stats = [
-    { label: "Next buy", value: paused ? "On hold" : plan.nextBuy },
-    { label: "Buys so far", value: String(plan.buys) },
-    { label: "Invested", value: formatUsd(plan.amount * plan.buys) },
-  ];
+  const details = [basket?.name ?? plan.basketId, paused ? "On hold" : `Next ${plan.nextBuy}`, `${formatUsd(plan.amount * plan.buys)} invested`];
   return (
-    <div className="glass glass-rim rounded-lg p-4 sm:p-5">
-      <div className="flex items-center gap-3">
-        {basket ? <Spheres items={basket.allocation.slice(0, 3)} size={32} /> : null}
-        <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2">
-            <span className="text-lead font-semibold">
-              {formatUsdShort(plan.amount)} {plan.cadence}
-            </span>
-            {paused ? <Tag>Paused</Tag> : null}
-          </div>
-          <div className="truncate text-small text-ink-2">{basket?.name ?? plan.basketId}</div>
+    <div className="glass glass-rim flex items-center gap-3 rounded-lg p-4 sm:px-5">
+      {basket ? <Spheres items={basket.allocation.slice(0, 3)} size={32} /> : null}
+      <div className={cn("min-w-0 flex-1", paused && "opacity-60")}>
+        <div className="flex items-center gap-2">
+          <span className="font-semibold">
+            {formatUsdShort(plan.amount)} {plan.cadence}
+          </span>
+          {paused ? <Tag>Paused</Tag> : null}
         </div>
-        <Button size="sm" variant="tertiary" icon={paused ? "repeat" : undefined} onClick={onToggle}>
-          {paused ? "Resume" : "Pause"}
-        </Button>
+        <div className="truncate text-small text-ink-2">{details.join(" · ")}</div>
       </div>
-      <dl className={cn("mt-4 grid grid-cols-3 divide-x divide-line border-t border-line pt-3", paused && "opacity-60")}>
-        {stats.map((s) => (
-          <div key={s.label} className="px-3 first:pl-0">
-            <dt className="text-caption text-ink-2">{s.label}</dt>
-            <dd className="text-control font-semibold tabular-nums sm:text-body">{s.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Button size="sm" variant="tertiary" icon={paused ? "repeat" : undefined} onClick={onToggle}>
+        {paused ? "Resume" : "Pause"}
+      </Button>
     </div>
   );
 }

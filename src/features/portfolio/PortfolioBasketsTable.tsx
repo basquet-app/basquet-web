@@ -24,7 +24,7 @@ export function PortfolioBasketsTable({
           <span>Basket</span>
           <span className="text-right">Value</span>
           <span className="text-right">Return</span>
-          <span>Weight</span>
+          <span className="text-right">Weight</span>
         </div>
         {/* Hover fills sit inset between the dividers rather than touching them. */}
         <ul className="-mx-3 -mb-3 flex flex-col">
@@ -58,7 +58,7 @@ export function PortfolioBasketsTable({
                     period={p.basket.period}
                   />
                 </span>
-                <span className="flex items-center gap-2">
+                <span className="flex items-center justify-end gap-2">
                   <WeightRing value={p.weight} />
                   <span className="text-small font-semibold tabular-nums">
                     {p.weight}%
