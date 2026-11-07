@@ -12,7 +12,7 @@ const STEPS = [
 export function HowGiftsWork() {
   return (
     <section className="flex flex-col gap-2">
-      <SectionHead size="sm" title="How gifts work" />
+      <SectionHead title="How gifts work" />
       <div className="-mx-4 flex flex-col">
         {STEPS.map((s) => (
           <ListRow
