@@ -6,8 +6,7 @@
 @import "../styles/layout.css";
 @import "../styles/toasts.css";
 
-/* Allocation bars size segments by integer weight */
-@source inline("grow-{1..100}");
+/* Segmented control thumb width and position */
 @source inline("seg-count-{1..6}");
 @source inline("seg-index-{0..5}");
 

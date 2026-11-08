@@ -27,12 +27,6 @@
   }
 }
 
-@utility glass-flat {
-  position: relative;
-  background-color: var(--glass);
-  box-shadow: var(--elevation-glass);
-}
-
 @utility glass-strong {
   position: relative;
   background-color: var(--glass-strong);

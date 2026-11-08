@@ -49,10 +49,6 @@
   grid-template-columns: minmax(0, 1fr) 120px 140px 88px 18px;
 }
 
-@utility grid-cols-legend {
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-}
-
 @utility w-dialog {
   width: min(30rem, calc(100% - 2rem));
 }
