@@ -8,6 +8,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
 import { BuyButton } from "@/features/trading/BuyButton";
 import { GasFree } from "@/features/trading/GasFree";
+import { SellSheetButton } from "@/features/trading/SellSheetButton";
 import { BuyPanel } from "@/features/trading/BuyPanel";
 import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
@@ -26,6 +27,7 @@ export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
   const [stocks, portfolio, posts, holders] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id), listHolders(basket.id)]);
+  const held = portfolio.positions.find((p) => p.basketId === basket.id)?.value;
   return (
     <>
       <TopBar
@@ -60,9 +62,13 @@ export async function BasketView({ params }: BasketViewProps) {
         }
       />
       <MobileDock>
-        <BuyButton basketId={basket.id} size="lg" block>
-          Buy
-        </BuyButton>
+        {/* Sell shows only when you own the basket, beside Buy. */}
+        <div className="flex gap-2.5 [&>*]:flex-1">
+          {held ? <SellSheetButton basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} held={held} minAmount={basket.minAmount} size="lg" /> : null}
+          <BuyButton basketId={basket.id} size="lg">
+            Buy
+          </BuyButton>
+        </div>
         <p className="flex justify-center text-small">
           <GasFree />
         </p>

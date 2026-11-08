@@ -12,12 +12,15 @@ type AmountCheck = {
   balance?: number;
   min?: number;
   note?: string;
+  /** Selling checks against what you hold, not your cash balance. */
+  side?: "Buy" | "Sell";
 };
 
-export function amountHint({ value, balance, min = 1, note }: AmountCheck) {
+export function amountHint({ value, balance, min = 1, note, side = "Buy" }: AmountCheck) {
   const n = parseFloat(value) || 0;
   if (balance != null && n > balance) {
-    return { text: `That’s more than your ${formatUsd(balance)} balance. Lower the amount or add funds.`, error: true };
+    const text = side === "Sell" ? `You hold ${formatUsd(balance)} of this basket. Lower the amount.` : `That’s more than your ${formatUsd(balance)} balance. Lower the amount or add funds.`;
+    return { text, error: true };
   }
   if (value !== "" && n < min) return { text: `The minimum is ${formatUsd(min)}.`, error: true };
   if (note) return { text: note, error: false };
