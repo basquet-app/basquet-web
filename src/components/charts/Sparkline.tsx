@@ -1,3 +1,4 @@
+import { useId } from "react";
 import { cn } from "@/lib/cn";
 import { areaPath, scalePoints, smoothPath } from "@/lib/chart";
 
@@ -15,8 +16,8 @@ const FILLS = { ink: "var(--ink)", up: "var(--up)", down: "var(--down)" };
 
 export function Sparkline({ values, tone = "ink", className }: SparklineProps) {
   const path = smoothPath(scalePoints(values, VIEW_WIDTH, VIEW_HEIGHT, 4));
-  // One gradient per tone; identical copies across sparklines are harmless.
-  const fill = `spark-fill-${tone}`;
+  // Unique per sparkline: a shared id can point at a copy inside a hidden layout, which then paints nothing.
+  const fill = `spark-${useId().replace(/:/g, "")}`;
   return (
     <svg viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`} preserveAspectRatio="none" aria-hidden className={cn("block h-13 w-full overflow-visible", className)}>
       <defs>
