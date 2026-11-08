@@ -32,7 +32,7 @@ export function HomeMobile({ portfolio, positions, holdings, trending }: HomeMob
           ))}
         </div>
       </section>
-      <TrendingBaskets baskets={trending} />
+      <TrendingBaskets baskets={trending} size="md" />
     </div>
   );
 }

@@ -7,13 +7,15 @@ import type { Basket } from "@/types/basket";
 
 type TrendingBasketsProps = {
   baskets: Basket[];
+  /** "sm" in the desktop right column; "md" when it sits among the main sections (phone Home). */
+  size?: "sm" | "md";
 };
 
 // Rows mirror LeaderboardRow so the two right-column lists read as one system.
-export function TrendingBaskets({ baskets }: TrendingBasketsProps) {
+export function TrendingBaskets({ baskets, size = "sm" }: TrendingBasketsProps) {
   return (
     <section className="flex flex-col gap-2">
-      <SectionHead size="sm" title="Trending baskets" action={<TextLink href="/baskets">See all</TextLink>} />
+      <SectionHead size={size} title="Trending baskets" action={<TextLink href="/baskets">See all</TextLink>} />
       <div className="-mx-4 flex flex-col">
         {baskets.map((b) => (
           <Link key={b.id} href={`/baskets/${b.id}`} className="flex items-center gap-3 rounded-md px-4 py-2 transition-colors hover:bg-glass focus-ring">
