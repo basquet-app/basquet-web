@@ -18,7 +18,8 @@ export function SendAgain({ people }: SendAgainProps) {
   return (
     <section className="flex flex-col gap-4">
       <SectionHead title="Send again" />
-      <div className="flex flex-wrap gap-4">
+      {/* Each 64px tile centres a 40px circle; pull the row left so the first circle lines up with the heading. */}
+      <div className="-ml-3 flex flex-wrap gap-4">
         <button type="button" onClick={() => gift.open()} className="flex w-16 flex-col items-center gap-1.5 rounded-md focus-ring">
           <span className="grid size-10 place-items-center rounded-full border border-dashed border-ink-3 text-ink-2">
             <Icon name="plus" size={18} />
