@@ -17,22 +17,22 @@ type BasketCardProps = {
 
 export function BasketCard({ basket, showDescription = true, className }: BasketCardProps) {
   const top = basket.allocation.slice(0, 4);
-  const extra = basket.allocation.length - top.length;
   return (
     <Link
       href={`/baskets/${basket.id}`}
       className={cn(
         "relative isolate flex h-full w-full min-w-0 flex-col overflow-hidden rounded-lg p-5 text-ink transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 focus-ring",
-        basket.featured ? "glass ring-1 ring-lime/50" : "glass glass-rim",
+        basket.featured ? "tone-paper" : "glass glass-rim",
         className,
       )}
     >
-      <Backdrop className="opacity-60" />
+      {basket.featured ? null : <Backdrop className="opacity-60" />}
       <div className="flex flex-1 flex-col gap-3">
         <div className="flex min-h-8 items-center justify-between gap-3">
           <div className="flex items-center">
             <Spheres items={top} size={32} />
-            {extra > 0 ? <span className="ml-2 self-center text-caption font-semibold text-ink-2">+{extra}</span> : null}
+            {/* The count replaces "+N": it says how many stocks in total, not how many are hidden. */}
+            <span className="ml-2.5 self-center text-small font-semibold text-ink-2">{basket.allocation.length} stocks</span>
           </div>
           <div className="flex flex-wrap justify-end gap-1">
             {basket.tags?.map((t) => <Tag key={t.label} tone={t.tone}>{t.label}</Tag>)}
@@ -42,7 +42,7 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
           <h3 className="text-title text-balance">{basket.name}</h3>
           {showDescription ? <p className="line-clamp-2 min-h-two-lines text-control text-ink-2">{basket.description}</p> : null}
         </div>
-        <Sparkline values={basket.spark} tone={basket.returnPct >= 0 ? "up" : "down"} className="h-10" />
+        <Sparkline values={basket.spark} className="h-10" />
         <div className="mt-auto flex items-end justify-between gap-3 pt-1">
           <div className="flex flex-col gap-0.5">
             <span className="text-caption text-ink-2">{basket.period} return</span>
@@ -50,7 +50,7 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
           </div>
           <span className="flex items-center gap-2 text-small text-ink-2">
             <Avatar name={basket.curator.name} size="xs" />
-            {atHandle(basket.curator.handle)} · {basket.allocation.length} stocks
+            {atHandle(basket.curator.handle)}
           </span>
         </div>
       </div>
