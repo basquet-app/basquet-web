@@ -19,10 +19,14 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
   return (
     <TwoColumn
       airy
-      mobileRail="first"
+      mobileRail="hidden"
       main={
         <div className="flex flex-col gap-8 lg:gap-10">
           <GiftHero sent={sent} />
+          {/* On phones Send again sits under the banner; desktop shows it in the right column. */}
+          <div className="lg:hidden">
+            <SendAgain people={recipients} />
+          </div>
           <GiftHistory sent={sent} received={received} />
           <PopularGifts baskets={popular} />
         </div>
