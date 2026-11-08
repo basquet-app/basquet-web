@@ -66,11 +66,11 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
           ) : null}
         </div>
       )}
-      <div ref={end} aria-hidden className="h-px scroll-mb-52 max-lg:mb-24 lg:scroll-mb-32" />
+      <div ref={end} aria-hidden className="h-px scroll-mb-60 max-lg:mb-28 lg:scroll-mb-32" />
       {empty ? null : (
-        <div className="max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
-          {/* Said once, under the input, instead of after every answer. */}
-          <div className="flex flex-col gap-2 max-lg:fixed max-lg:inset-x-4 max-lg:bottom-above-tab-bar max-lg:z-30 max-lg:mx-auto max-lg:max-w-152">
+        <div className="max-lg:fixed max-lg:inset-x-0 max-lg:bottom-0 max-lg:z-30 max-lg:bg-fade-up max-lg:px-4 max-lg:pt-8 max-lg:pb-above-tab-bar lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
+          {/* Phones pin the input above the tab bar on a canvas backdrop so messages scroll under it; the disclaimer is said once, here. */}
+          <div className="flex flex-col gap-2 max-lg:mx-auto max-lg:max-w-152">
             <Composer label="Ask Basquet" placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"} busy={thinking} onSubmit={ask} />
             <AskDisclaimer />
           </div>

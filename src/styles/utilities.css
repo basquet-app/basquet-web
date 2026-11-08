@@ -192,3 +192,8 @@
   }
 }
 
+
+/* Canvas behind a bottom-pinned bar that fades out at its top edge, so content scrolls under it cleanly. */
+@utility bg-fade-up {
+  background: linear-gradient(to top, var(--canvas) 75%, transparent);
+}
