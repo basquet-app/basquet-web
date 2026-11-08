@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { ListRow } from "@/components/data-display/ListRow";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { BasketCard } from "@/components/market/BasketCard";
 import { BuildBasketDialog, type BuilderSeed } from "@/features/builder/BuildBasketDialog";
 import type { Basket } from "@/types/basket";
 import { BasketListRow } from "./BasketListRow";
@@ -22,9 +21,8 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
   const [sort, setSort] = useState<BasketSort>("best");
   const [building, setBuilding] = useState(false);
   const visible = filterBaskets(baskets, tab, sort, myHandle);
-  // The featured basket keeps its lime card on top; everything else is an open list, like Home and Portfolio.
-  const featured = visible.find((b) => b.featured);
-  const rest = visible.filter((b) => b !== featured);
+  // Featured first, then the rest, all as open rows like Home and Portfolio; its tag marks it out.
+  const rows = [...visible].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   return (
     <div className="flex flex-col gap-2">
       <div className="sticky-fade sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-21.5 lg:-mx-8 lg:px-8">
@@ -40,17 +38,14 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
       </div>
       {visible.length ? (
         <div className="flex flex-col gap-6">
-          {featured ? <BasketCard basket={featured} /> : null}
           <button type="button" onClick={() => setBuilding(true)} className="glass glass-rim rounded-md text-left transition-colors hover:bg-glass-2 focus-ring lg:hidden">
             <ListRow icon="plus" title="Build your own basket" subtitle="Pick up to 10 stocks and set the weights" chevron />
           </button>
-          {rest.length ? (
-            <ul className="-mx-3 flex flex-col">
-              {rest.map((b) => (
-                <BasketListRow key={b.id} basket={b} />
-              ))}
-            </ul>
-          ) : null}
+          <ul className="-mx-3 flex flex-col">
+            {rows.map((b) => (
+              <BasketListRow key={b.id} basket={b} />
+            ))}
+          </ul>
         </div>
       ) : (
         <div className="glass glass-rim rounded-lg px-6 py-16">
