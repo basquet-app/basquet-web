@@ -19,7 +19,7 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
   return (
     <TwoColumn
       airy
-      mobileRail="last"
+      mobileRail="first"
       main={
         <div className="flex flex-col gap-8 lg:gap-10">
           <GiftHero sent={sent} />
@@ -30,7 +30,9 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
       rail={
         <>
           <SendAgain people={recipients} />
-          <HowGiftsWork />
+          <div className="max-lg:hidden">
+            <HowGiftsWork />
+          </div>
         </>
       }
     />
