@@ -29,7 +29,7 @@ export function SellSheetButton({ basketId, basketName, stockCount, held, minAmo
 
   return (
     <>
-      <Button variant="tertiary" onClick={() => setOpen(true)} {...button}>
+      <Button variant="danger" onClick={() => setOpen(true)} {...button}>
         Sell
       </Button>
       <Dialog open={open} onClose={() => setOpen(false)} label={`Sell ${basketName}`}>
