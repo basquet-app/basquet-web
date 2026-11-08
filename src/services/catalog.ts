@@ -1,6 +1,6 @@
 import { allocation, BASKETS } from "@/data/baskets";
 import { CHIP_RESULTS, SEARCH_TAGS, STOCKS } from "@/data/stocks";
-import { fitToEnd, priceWalk } from "@/data/walk";
+import { fitToEnd, priceWalk, smoothWalk } from "@/data/walk";
 import { hashString } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
 import type { Stock, StockColor } from "@/types/stock";
@@ -45,7 +45,7 @@ export function getBasketSeries(basket: Basket) {
   const seed = hashString(basket.id) % 97;
   const drift = basket.returnPct / 9000;
   const fit = (length: number, offset: number, share: number) => {
-    const walk = priceWalk(length, seed + offset, drift);
+    const walk = smoothWalk(priceWalk(length, seed + offset, drift));
     return fitToEnd(walk, walk[0] * (1 + (basket.returnPct * share) / 100));
   };
   return { "1M": fit(30, 1, 1 / 12), "6M": fit(60, 2, 1 / 2), "1Y": fit(90, 3, 1) };

@@ -18,3 +18,11 @@ export function fitToEnd(values: number[], target: number) {
   const factor = target / values[n - 1];
   return values.map((v, i) => Number((v * factor ** (i / (n - 1))).toFixed(2)));
 }
+
+// Moving average over a few neighbours, so demo lines read as trends instead of noise
+export function smoothWalk(values: number[], radius = 2) {
+  return values.map((_, i) => {
+    const window = values.slice(Math.max(0, i - radius), i + radius + 1);
+    return Number((window.reduce((sum, v) => sum + v, 0) / window.length).toFixed(2));
+  });
+}
