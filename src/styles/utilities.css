@@ -204,3 +204,57 @@
     display: none;
   }
 }
+
+/* Ruler slider: tick marks for the track and a solid lime knob you drag along it (TickSlider). */
+@utility range-ruler {
+  appearance: none;
+  height: 2.5rem;
+  background: transparent;
+  cursor: grab;
+  touch-action: pan-y;
+
+  &:active {
+    cursor: grabbing;
+  }
+
+  &::-webkit-slider-runnable-track {
+    height: 1.25rem;
+    background: repeating-linear-gradient(to right, var(--ink-3) 0 1px, transparent 1px 12px) center / 100% 0.75rem no-repeat;
+  }
+
+  &::-moz-range-track {
+    height: 1.25rem;
+    background: repeating-linear-gradient(to right, var(--ink-3) 0 1px, transparent 1px 12px) center / 100% 0.75rem no-repeat;
+  }
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 2rem;
+    height: 2rem;
+    margin-top: -0.375rem;
+    border-radius: 9999px;
+    background: var(--lime);
+    box-shadow: 0 0 0 4px var(--canvas);
+  }
+
+  &::-moz-range-thumb {
+    width: 2rem;
+    height: 2rem;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--lime);
+    box-shadow: 0 0 0 4px var(--canvas);
+  }
+
+  &:focus-visible {
+    outline: none;
+  }
+
+  &:focus-visible::-webkit-slider-thumb {
+    box-shadow: 0 0 0 4px var(--canvas), 0 0 0 6px var(--lime);
+  }
+
+  &:focus-visible::-moz-range-thumb {
+    box-shadow: 0 0 0 4px var(--canvas), 0 0 0 6px var(--lime);
+  }
+}

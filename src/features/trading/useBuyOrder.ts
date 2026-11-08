@@ -8,11 +8,12 @@ type BuyOrderOptions = {
   balance: number;
   minAmount: number;
   initialFrequency?: string;
+  initialAmount?: number;
 };
 
-export function useBuyOrder({ balance, minAmount, initialFrequency = "once" }: BuyOrderOptions) {
+export function useBuyOrder({ balance, minAmount, initialFrequency = "once", initialAmount = 25 }: BuyOrderOptions) {
   const flow = useFlow<"idle" | "processing" | "bought">("idle");
-  const [amount, setAmount] = useState("25");
+  const [amount, setAmount] = useState(String(initialAmount));
   const [frequency, setFrequency] = useState(initialFrequency);
   const value = parseFloat(amount) || 0;
 

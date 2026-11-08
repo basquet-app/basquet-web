@@ -2,6 +2,7 @@
 
 import { useId } from "react";
 import { Chip } from "@/components/ui/Chip";
+import { TickSlider } from "./TickSlider";
 import { useControllableState } from "@/hooks/useControllableState";
 import { amountHint, sanitizeAmount } from "@/lib/amount";
 import { cn } from "@/lib/cn";
@@ -19,12 +20,14 @@ type AmountInputProps = {
   neutral?: boolean;
   /** "Sell" treats balance as what you hold, for the over-limit message. */
   side?: "Buy" | "Sell";
+  /** A ruler slider in place of the quick-amount chips. */
+  slider?: { min: number; max: number; step: number };
   /** Keep the label for screen readers only, when the big number speaks for itself. */
   hideLabel?: boolean;
   className?: string;
 };
 
-export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, side, hideLabel, className }: AmountInputProps) {
+export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, side, slider, hideLabel, className }: AmountInputProps) {
   const id = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue, onChange);
   const hint = amountHint({ value: current, balance, min, note, side });
@@ -52,13 +55,17 @@ export function AmountInput({ label = "Amount", value, defaultValue = "", onChan
           />
         </span>
       </div>
-      <div className="flex flex-wrap justify-center gap-2">
-        {quick.map((q) => (
-          <Chip key={q} pressed={n === q} neutral={neutral} onClick={() => setCurrent(String(q))}>
-            ${q}
-          </Chip>
-        ))}
-      </div>
+      {slider ? (
+        <TickSlider label={`${label}, drag to change`} value={n} onChange={(v) => setCurrent(String(v))} {...slider} />
+      ) : (
+        <div className="flex flex-wrap justify-center gap-2">
+          {quick.map((q) => (
+            <Chip key={q} pressed={n === q} neutral={neutral} onClick={() => setCurrent(String(q))}>
+              ${q}
+            </Chip>
+          ))}
+        </div>
+      )}
       {hint ? (
         <p id={`${id}-hint`} className={cn("text-center text-small", hint.error ? "text-down" : "text-ink-2")}>
           {hint.text}
