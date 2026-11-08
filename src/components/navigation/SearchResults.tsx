@@ -3,6 +3,7 @@ import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
 import { cn } from "@/lib/cn";
 import type { SearchHit } from "@/services/search";
+import { MatchText } from "./MatchText";
 
 type SearchResultsProps = {
   id: string;
@@ -11,34 +12,48 @@ type SearchResultsProps = {
   active: number;
   onHover: (index: number) => void;
   onPick: () => void;
+  /** Plain list inside the search window instead of a floating dropdown. */
+  inline?: boolean;
 };
 
-export function SearchResults({ id, query, hits, active, onHover, onPick }: SearchResultsProps) {
+const LABELS = { basket: "Baskets", stock: "Stocks" } as const;
+
+// Search results (a dropdown, or a plain list inside the search window): results grouped into Baskets and Stocks, matches in bold, a keyboard hint below.
+export function SearchResults({ id, query, hits, active, onHover, onPick, inline = false }: SearchResultsProps) {
   return (
-    <div className="surface-popover glass-rim absolute inset-x-0 top-full z-30 mt-2 max-h-popover overflow-y-auto rounded-lg p-1.5">
+    <div className={cn("flex flex-col", inline ? "-mx-2" : "surface-popover glass-rim absolute inset-x-0 top-full z-30 mt-2 max-h-popover rounded-lg")}>
       {hits.length === 0 ? (
         <p className="px-3 py-6 text-center text-small text-ink-2">No baskets or stocks match “{query}”</p>
       ) : (
-        <ul id={id} role="listbox" aria-label="Search results">
-          {hits.map((hit, i) => (
-            <li key={hit.id} role="option" aria-selected={i === active} id={`${id}-${i}`}>
-              <Link
-                href={hit.href}
-                onClick={onPick}
-                onMouseEnter={() => onHover(i)}
-                className={cn("flex items-center gap-3 rounded-md px-2.5 py-2", i === active && "bg-glass-3")}
-              >
-                <Spheres items={hit.items} size={28} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate text-control font-semibold">{hit.title}</span>
-                  <span className="block truncate text-small text-ink-2">{hit.caption}</span>
-                </span>
-                <Delta value={hit.change} size="sm" />
-              </Link>
-            </li>
-          ))}
+        <ul id={id} role="listbox" aria-label="Search results" className={cn("overflow-y-auto", inline ? "max-h-popover" : "p-1.5")}>
+          {/* Groups follow the order the search returned them in, so the closer match leads. */}
+          {[...new Set(hits.map((h) => h.kind))].map((kind) => {
+            const rows = hits.map((hit, i) => ({ hit, i })).filter((r) => r.hit.kind === kind);
+            return (
+              <li key={kind} role="presentation">
+                <p className="px-2.5 pt-2 pb-1 text-caption font-semibold tracking-label text-ink-3 uppercase">{query ? LABELS[kind] : "Trending"}</p>
+                <ul role="presentation">
+                  {rows.map(({ hit, i }) => (
+                    <li key={hit.id} role="option" aria-selected={i === active} id={`${id}-${i}`}>
+                      <Link href={hit.href} onClick={onPick} onMouseEnter={() => onHover(i)} className={cn("flex items-center gap-3 rounded-md px-2.5 py-1.5", i === active && "bg-glass-3")}>
+                        <Spheres items={hit.items} size={24} />
+                        <span className="min-w-0 flex-1">
+                          <span className="block truncate text-control font-medium">
+                            <MatchText text={hit.title} query={query} />
+                          </span>
+                          <span className="block truncate text-small text-ink-2">{hit.caption}</span>
+                        </span>
+                        <Delta value={hit.change} size="sm" />
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            );
+          })}
         </ul>
       )}
+      <p className={cn("border-t border-line py-2 text-caption text-ink-3", inline ? "mt-2 px-2.5" : "px-4")}>↑↓ to move · ↵ to open · esc to close</p>
     </div>
   );
 }
