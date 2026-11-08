@@ -238,3 +238,17 @@
     animation: none;
   }
 }
+
+/* Phone bottom sheets slide up from the bottom edge. */
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@utility animate-sheet-up {
+  animation: sheet-up 0.32s var(--ease-snappy);
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}

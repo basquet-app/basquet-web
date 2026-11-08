@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
+import { SheetHandle } from "@/components/dialogs/SheetHandle";
+import { useSheetDrag } from "@/hooks/useSheetDrag";
 import { cn } from "@/lib/cn";
 
 type DialogProps = {
@@ -18,15 +20,21 @@ type DialogProps = {
 
 const SIZES = { sm: "w-dialog", md: "w-dialog-md", lg: "w-dialog-lg" };
 
+/** Centred on tablet and desktop; on phones it is a bottom sheet you can drag down to close. */
 export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
+  const sheet = useRef<HTMLDivElement>(null);
+  const { reset, ...drag } = useSheetDrag(sheet, onClose);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (open && !el.open) el.showModal();
+    if (open && !el.open) {
+      reset();
+      el.showModal();
+    }
     if (!open && el.open) el.close();
-  }, [open]);
+  }, [open, reset]);
 
   return (
     <dialog
@@ -39,19 +47,27 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
       onClick={(e) => {
         if (dismissible && e.target === e.currentTarget) onClose();
       }}
-      className={cn("m-auto max-h-dialog overflow-hidden bg-transparent p-0 text-ink backdrop:bg-scrim", SIZES[size])}
+      className={cn(
+        "m-auto max-h-dialog overflow-hidden bg-transparent p-0 text-ink backdrop:bg-scrim",
+        SIZES[size],
+        "max-sm:mx-0 max-sm:mt-auto max-sm:mb-0 max-sm:max-h-sheet max-sm:w-full max-sm:max-w-full",
+      )}
     >
       {/* The glass lives on this wrapper: glass utilities set position: relative, which would unpin the modal. */}
-      <div className={"max-h-dialog overflow-hidden rounded-xl glass-strong glass-rim"}>
+      <div
+        ref={sheet}
+        className="max-h-dialog translate-y-sheet-drag overflow-hidden rounded-xl glass-strong glass-rim transition-transform duration-200 ease-snappy data-dragging:transition-none max-sm:max-h-sheet max-sm:animate-sheet-up max-sm:rounded-b-none"
+      >
+        {dismissible ? <SheetHandle {...drag} /> : null}
         {dismissible && !hideClose ? (
-          <span className={cn("absolute z-10", size === "sm" ? "top-4 right-4" : "top-5 right-5 sm:top-6 sm:right-6")}>
+          <span className={cn("absolute z-10 max-sm:hidden", size === "sm" ? "top-4 right-4" : "top-5 right-5 sm:top-6 sm:right-6")}>
             <Button variant="tertiary" size="sm" icon="x" aria-label="Close" onClick={onClose} />
           </span>
         ) : null}
         <div
           className={cn(
-            "flex max-h-dialog flex-col overflow-y-auto overscroll-contain",
-            size === "sm" ? "items-center gap-3.5 px-6 pt-9 pb-7 text-center sm:px-8" : "gap-5 p-5 text-left sm:p-6",
+            "flex max-h-dialog flex-col overflow-y-auto overscroll-contain max-sm:max-h-sheet max-sm:pb-safe-sheet",
+            size === "sm" ? "items-center gap-3.5 px-6 pt-9 pb-7 text-center sm:px-8" : "gap-5 p-5 text-left max-sm:pt-8 sm:p-6",
           )}
         >
           {children}

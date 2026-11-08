@@ -97,3 +97,17 @@
 @utility h-search {
   height: min(24rem, 55dvh);
 }
+
+/* Phone bottom sheets: a little room above so the page peeks through, and clear of the home indicator. */
+@utility max-h-sheet {
+  max-height: calc(100dvh - 3rem);
+}
+
+@utility pb-safe-sheet {
+  padding-bottom: max(1.75rem, calc(env(safe-area-inset-bottom) + 1rem));
+}
+
+/* Follows the finger while a sheet is dragged by its handle (set by useSheetDrag). */
+@utility translate-y-sheet-drag {
+  transform: translateY(var(--sheet-drag, 0px));
+}
