@@ -18,7 +18,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/gifts", label: "Gifts", icon: "gift" },
 ];
 
-// The phone tab bar, and the pages that get the shared phone header.
+// The phone tab bar.
 export const MOBILE_TABS = NAV_ITEMS.filter((item) => item.mobile);
 
 export const SITE_LINKS = ["Baskets", "How it works", "Gifting", "Leaderboard"];

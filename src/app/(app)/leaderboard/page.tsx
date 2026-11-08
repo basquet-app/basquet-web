@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { PageTitle } from "@/components/navigation/PageTitle";
+import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { TopBar } from "@/components/navigation/TopBar";
 import { ToastButton } from "@/components/toasts/ToastButton";
@@ -25,7 +25,7 @@ export default async function LeaderboardPage() {
   return (
     <>
       <TopBar title="Leaderboard" />
-      <PageTitle title="Leaderboard" action={<ToastButton variant="ghost" icon="share" aria-label="Share leaderboard" toast={{ kind: "ok", title: "Link copied" }} />} />
+      <MainAppBar title="Leaderboard" />
       <TwoColumn
         className="xl:gap-x-12"
         mobileRail="hidden"

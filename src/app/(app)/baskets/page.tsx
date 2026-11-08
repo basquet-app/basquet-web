@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TopBar } from "@/components/navigation/TopBar";
-import { PageTitle } from "@/components/navigation/PageTitle";
+import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { BasketExplorer } from "@/features/baskets/BasketExplorer";
 import { BuildBasketButton } from "@/features/builder/BuildBasketButton";
 import { getBuilderSeed, listBaskets } from "@/services/catalog";
@@ -13,7 +13,7 @@ export default async function BasketsPage() {
   return (
     <>
       <TopBar title="Baskets" flush />
-      <PageTitle title="Baskets" action={<BuildBasketButton seed={seed} />} />
+      <MainAppBar flush title="Baskets" action={<BuildBasketButton seed={seed} />} />
       <BasketExplorer baskets={baskets} myHandle={me.handle} builderSeed={seed} />
     </>
   );
