@@ -21,7 +21,7 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
   return (
     <>
       <TwoColumn
-        className="xl:gap-x-12"
+        airy
         railWidth="sm"
         mobileRail="last"
         main={
