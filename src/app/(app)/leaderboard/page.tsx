@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { TopBar } from "@/components/navigation/TopBar";
-import { ToastButton } from "@/components/toasts/ToastButton";
 import { HowRankingWorks } from "@/features/leaderboard/HowRankingWorks";
 import { RankHero } from "@/features/leaderboard/RankHero";
 import { RankingList } from "@/features/leaderboard/RankingList";

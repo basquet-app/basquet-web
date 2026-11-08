@@ -1,6 +1,5 @@
 "use client";
 
-import { AskMark } from "@/components/brand/AskMark";
 import { Button } from "@/components/ui/Button";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { AskBubble } from "@/components/social/AskBubble";
