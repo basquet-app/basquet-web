@@ -198,9 +198,9 @@
   background: linear-gradient(to top, var(--canvas) 75%, transparent);
 }
 
-/* Single settings screen on phones: the section name moves up into the app bar, so its first heading hides here. */
+/* Single settings screen on phones: the section name moves up into the app bar, so its first heading and description hide here. */
 @utility hide-lead-heading {
-  & section:first-of-type > div:first-child > h2 {
+  & section:first-of-type > div:first-child {
     display: none;
   }
 }
