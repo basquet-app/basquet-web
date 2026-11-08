@@ -2,6 +2,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
 import { Spheres } from "@/components/market/Spheres";
 import { atHandle } from "@/lib/identity";
+import { cn } from "@/lib/cn";
 import type { Basket } from "@/types/basket";
 import { BasketShareMenu } from "./BasketShareMenu";
 
@@ -9,26 +10,44 @@ type BasketHeroProps = {
   basket: Basket;
 };
 
+function BasketTags({ basket, className }: BasketHeroProps & { className?: string }) {
+  if (!basket.tags?.length) return null;
+  return (
+    <span className={cn("flex gap-1.5", className)}>
+      {basket.tags.map((t) => (
+        <Tag key={t.label} tone={t.tone}>
+          {t.label}
+        </Tag>
+      ))}
+    </span>
+  );
+}
+
 export function BasketHero({ basket }: BasketHeroProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
         <Spheres items={basket.allocation} size={32} />
         <span className="flex-1" />
+        {/* Phones keep the tag up here so the name gets its own line; desktop shows it beside the name. */}
+        <BasketTags basket={basket} className="lg:hidden" />
         <BasketShareMenu basketId={basket.id} basketName={basket.name} className="max-lg:hidden" />
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-page sm:text-page-lg">{basket.name}</h1>
-        {basket.tags?.length ? (
-          <span className="flex -translate-y-1.5 gap-1.5">
-            {basket.tags.map((t) => <Tag key={t.label} tone={t.tone}>{t.label}</Tag>)}
-          </span>
-        ) : null}
+        <BasketTags basket={basket} className="-translate-y-1.5 max-lg:hidden" />
       </div>
       <p className="max-w-140 text-lead text-ink-2">{basket.description}</p>
-      <div className="flex items-center gap-2 text-small text-ink-2">
-        <Avatar name={basket.curator.name} size="sm" />
-        Made by {atHandle(basket.curator.handle)} · {basket.holders.toLocaleString("en-US")} holders · Rebalanced every quarter
+      {/* One line on desktop; on phones the curator and the stats each get a clean line. */}
+      <div className="flex flex-col gap-1 text-small text-ink-2 lg:flex-row lg:items-center lg:gap-2">
+        <span className="flex items-center gap-2">
+          <Avatar name={basket.curator.name} size="sm" />
+          Made by {atHandle(basket.curator.handle)}
+        </span>
+        <span aria-hidden className="max-lg:hidden">
+          ·
+        </span>
+        <span>{basket.holders.toLocaleString("en-US")} holders · Rebalanced every quarter</span>
       </div>
     </div>
   );
