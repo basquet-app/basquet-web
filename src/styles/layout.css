@@ -97,3 +97,7 @@
 @utility grid-cols-basket-list {
   grid-template-columns: minmax(0, 1fr) 96px 128px 104px 64px;
 }
+
+@utility h-search {
+  height: min(24rem, 55dvh);
+}
