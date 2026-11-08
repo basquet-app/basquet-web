@@ -42,7 +42,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   }
 
   return (
-    <Dialog open={open} onClose={close} label="Search" size="md">
+    <Dialog open={open} onClose={close} label="Search" size="md" hideClose>
       <TextField
         aria-label="Search baskets and stocks"
         role="combobox"
@@ -59,7 +59,6 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
           setActive(0);
         }}
         onKeyDown={onKeyDown}
-        className="mr-12"
       />
       <SearchResults inline id={listId} query={typed ? query.trim() : ""} hits={hits} active={active} onHover={setActive} onPick={close} />
     </Dialog>

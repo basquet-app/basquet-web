@@ -11,12 +11,14 @@ type DialogProps = {
   dismissible?: boolean;
   /** "md" and "lg" are left-aligned sheets for full flows like building a basket. */
   size?: "sm" | "md" | "lg";
+  /** Still closes on Esc and backdrop click, just without the X (e.g. the search window). */
+  hideClose?: boolean;
   children: ReactNode;
 };
 
 const SIZES = { sm: "w-dialog", md: "w-dialog-md", lg: "w-dialog-lg" };
 
-export function Dialog({ open, onClose, label, dismissible = true, size = "sm", children }: DialogProps) {
+export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -41,7 +43,7 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
     >
       {/* The glass lives on this wrapper: glass utilities set position: relative, which would unpin the modal. */}
       <div className={"max-h-dialog overflow-hidden rounded-xl glass-strong glass-rim"}>
-        {dismissible ? (
+        {dismissible && !hideClose ? (
           <span className={cn("absolute z-10", size === "sm" ? "top-4 right-4" : "top-5 right-5 sm:top-6 sm:right-6")}>
             <Button variant="tertiary" size="sm" icon="x" aria-label="Close" onClick={onClose} />
           </span>
