@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { AppBar } from "@/components/navigation/AppBar";
-import { BackButton } from "@/components/navigation/BackButton";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { TopBar } from "@/components/navigation/TopBar";
 import { ToastButton } from "@/components/toasts/ToastButton";
@@ -27,8 +26,7 @@ export default async function LeaderboardPage() {
     <>
       <TopBar title="Leaderboard" />
       <AppBar
-        left={<BackButton href="/" label="Back to home" />}
-        title="Leaderboard"
+        left={<h1 className="text-page">Leaderboard</h1>}
         right={<ToastButton variant="tertiary" icon="share" aria-label="Share leaderboard" toast={{ kind: "ok", title: "Link copied" }} />}
       />
       <TwoColumn

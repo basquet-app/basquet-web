@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TopBar } from "@/components/navigation/TopBar";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { AppBar } from "@/components/navigation/AppBar";
+import { BackButton } from "@/components/navigation/BackButton";
 import { ToastButton } from "@/components/toasts/ToastButton";
 import { ActivityPanel } from "@/features/portfolio/ActivityPanel";
 import { ExposurePanel } from "@/features/portfolio/ExposurePanel";
@@ -30,7 +31,8 @@ export default async function PortfolioPage() {
     <>
       <TopBar title="Portfolio" action={<ButtonLink href="/baskets" icon="plus">Buy</ButtonLink>} />
       <AppBar
-        left={<h1 className="text-page">Portfolio</h1>}
+        left={<BackButton href="/menu" label="Back to menu" />}
+        title="Portfolio"
         right={<ToastButton variant="tertiary" icon="sliders" aria-label="Rebalance" toast={{ kind: "ok", title: "Rebalance queued" }} />}
       />
       <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} />
