@@ -252,3 +252,14 @@
     animation: none;
   }
 }
+
+/* ...and slide back down when they close (see useSheetExit). */
+@keyframes sheet-down {
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@utility animate-sheet-down {
+  animation: sheet-down 0.24s cubic-bezier(0.4, 0, 1, 1) forwards;
+}

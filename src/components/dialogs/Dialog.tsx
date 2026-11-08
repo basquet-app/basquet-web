@@ -4,6 +4,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { SheetHandle } from "@/components/dialogs/SheetHandle";
 import { useSheetDrag } from "@/hooks/useSheetDrag";
+import { useSheetExit } from "@/hooks/useSheetExit";
 import { cn } from "@/lib/cn";
 
 type DialogProps = {
@@ -27,7 +28,10 @@ const PHONE = "(max-width: 39.99rem)";
 export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, focusField = false, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
-  const { reset, ...drag } = useSheetDrag(sheet, onClose);
+  const exit = useSheetExit(ref, sheet);
+  // Every way the user closes it (drag, backdrop, Esc, X) slides the sheet down first on phones.
+  const dismiss = () => exit(onClose);
+  const { reset, ...drag } = useSheetDrag(sheet, dismiss);
 
   useEffect(() => {
     const el = ref.current;
@@ -43,8 +47,8 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
         el.scrollTop = 0;
       }
     }
-    if (!open && el.open) el.close();
-  }, [open, reset, focusField]);
+    if (!open && el.open) exit();
+  }, [open, reset, focusField, exit]);
 
   return (
     <dialog
@@ -52,10 +56,10 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
       aria-label={label}
       onCancel={(e) => {
         e.preventDefault();
-        if (dismissible) onClose();
+        if (dismissible) dismiss();
       }}
       onClick={(e) => {
-        if (dismissible && e.target === e.currentTarget) onClose();
+        if (dismissible && e.target === e.currentTarget) dismiss();
       }}
       className={cn(
         "m-auto max-h-dialog overflow-hidden bg-transparent p-0 text-ink backdrop:bg-scrim",
@@ -68,12 +72,12 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
       <div
         ref={sheet}
         tabIndex={-1}
-        className="outline-none max-h-dialog translate-y-sheet-drag overflow-hidden rounded-xl glass-strong glass-rim transition-transform duration-200 ease-snappy data-dragging:transition-none max-sm:max-h-sheet max-sm:animate-sheet-up max-sm:rounded-b-none"
+        className="outline-none max-h-dialog translate-y-sheet-drag overflow-hidden rounded-xl glass-strong glass-rim transition-transform duration-200 ease-snappy data-dragging:transition-none max-sm:max-h-sheet max-sm:animate-sheet-up max-sm:rounded-b-none max-sm:data-closing:animate-sheet-down"
       >
         {dismissible ? <SheetHandle {...drag} /> : null}
         {dismissible && !hideClose ? (
           <span className={cn("absolute z-10 max-sm:hidden", size === "sm" ? "top-4 right-4" : "top-5 right-5 sm:top-6 sm:right-6")}>
-            <Button variant="tertiary" size="sm" icon="x" aria-label="Close" onClick={onClose} />
+            <Button variant="tertiary" size="sm" icon="x" aria-label="Close" onClick={dismiss} />
           </span>
         ) : null}
         <div
