@@ -16,13 +16,17 @@ export type SettingsSectionTab = {
 
 type SettingsTabsProps = {
   sections: SettingsSectionTab[];
+  /** Section to open first, e.g. when arriving from a phone Menu row. */
+  initial?: string;
+  /** The scrolling tab row on phones; off on a single-section screen opened from the Menu. */
+  phoneTabs?: boolean;
 };
 
 const TAB = "flex h-10 items-center gap-3 rounded-sm px-3 text-left text-control transition-colors focus-ring";
 
 // Vertical tabs with sign-out pinned to the bottom on desktop, a scrolling tab row on phones; one section shows at a time.
-export function SettingsTabs({ sections }: SettingsTabsProps) {
-  const [active, setActive] = useState(sections[0]?.key ?? "");
+export function SettingsTabs({ sections, initial, phoneTabs = true }: SettingsTabsProps) {
+  const [active, setActive] = useState(initial ?? sections[0]?.key ?? "");
   const current = sections.find((s) => s.key === active) ?? sections[0];
   return (
     <div className="grid items-start gap-6 lg:grid-cols-settings lg:gap-x-14">
@@ -46,7 +50,7 @@ export function SettingsTabs({ sections }: SettingsTabsProps) {
         options={sections.map((s) => ({ value: s.key, label: s.label }))}
         value={current?.key}
         onChange={setActive}
-        className="-mx-4 flex-nowrap overflow-x-auto px-4 lg:hidden"
+        className={cn("-mx-4 flex-nowrap overflow-x-auto px-4 lg:hidden", !phoneTabs && "hidden")}
       />
       <div className="min-w-0 max-w-160">{current?.content}</div>
     </div>

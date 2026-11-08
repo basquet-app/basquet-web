@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Logo } from "@/components/brand/Logo";
+import { Avatar } from "@/components/ui/Avatar";
 import { TextLink } from "@/components/ui/TextLink";
 import { AppBar } from "@/components/navigation/AppBar";
 import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
@@ -8,7 +9,6 @@ import { StockRow } from "@/components/market/StockRow";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
 import { SearchButton } from "@/components/navigation/SearchButton";
-import { AccountMenu } from "@/components/navigation/AccountMenu";
 import { DepositButton } from "@/components/wallet/DepositButton";
 import type { Basket } from "@/types/basket";
 import type { Person } from "@/types/person";
@@ -37,7 +37,9 @@ export function HomeMobile({ me, portfolio, positions, holdings, trending }: Hom
           <div className="flex items-center gap-2">
             <SearchButton />
             <NotificationsMenu />
-            <AccountMenu me={me} />
+            <Link href="/menu" aria-label="Menu" className="rounded-full focus-ring">
+              <Avatar name={me.name} />
+            </Link>
           </div>
         }
       />

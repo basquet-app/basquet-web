@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import { Avatar } from "@/components/ui/Avatar";
+import { TopBar } from "@/components/navigation/TopBar";
+import { AppBar } from "@/components/navigation/AppBar";
+import { BackButton } from "@/components/navigation/BackButton";
+import { SETTINGS_SECTIONS } from "@/constants/settings";
+import { SettingsRow } from "@/features/settings/SettingsRow";
+import { SettingsSection } from "@/features/settings/SettingsSection";
+import { atHandle } from "@/lib/identity";
+import { getCurrentUser } from "@/services/session";
+
+export const metadata: Metadata = { title: "Menu" };
+
+const SETTINGS = SETTINGS_SECTIONS.filter((s) => s.key !== "help");
+const HELP = SETTINGS_SECTIONS.filter((s) => s.key === "help");
+
+// The phone avatar opens this: you, the pages that aren't tabs, every settings section, help and sign out.
+export default async function MenuPage() {
+  const me = await getCurrentUser();
+  return (
+    <>
+      <TopBar title="Menu" />
+      <AppBar left={<BackButton href="/" label="Back to home" />} title="Menu" />
+      <div className="flex w-full max-w-160 flex-col gap-10 pt-2">
+        <div className="flex items-center gap-4">
+          <Avatar name={me.name} size="xl" />
+          <div className="min-w-0">
+            <h1 className="truncate text-title">{me.name}</h1>
+            <p className="truncate text-small text-ink-2">{atHandle(me.handle)}</p>
+          </div>
+        </div>
+        <SettingsSection title="Explore">
+          <ul className="flex flex-col">
+            <SettingsRow icon="trophy" title="Leaderboard" detail="Top investors by basket return" href="/leaderboard" />
+            <SettingsRow icon="gift" title="Gifts" detail="Send baskets and claim yours" href="/gifts" />
+          </ul>
+        </SettingsSection>
+        <SettingsSection title="Settings">
+          <ul className="flex flex-col">
+            {SETTINGS.map((s) => (
+              <SettingsRow key={s.key} icon={s.icon} title={s.label} detail={s.detail} href={`/settings/${s.key}`} />
+            ))}
+          </ul>
+        </SettingsSection>
+        <SettingsSection title="Support">
+          <ul className="flex flex-col">
+            {HELP.map((s) => (
+              <SettingsRow key={s.key} icon={s.icon} title={s.label} detail={s.detail} href={`/settings/${s.key}`} />
+            ))}
+            <SettingsRow icon="log-out" title="Sign out" href="/sign-in" danger />
+          </ul>
+        </SettingsSection>
+      </div>
+    </>
+  );
+}

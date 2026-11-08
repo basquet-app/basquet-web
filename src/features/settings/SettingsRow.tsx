@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Glyph } from "@/components/ui/Glyph";
 import { Icon } from "@/components/ui/Icon";
@@ -33,9 +34,9 @@ export function SettingsRow({ icon, title, detail, end, href, danger }: Settings
   return (
     <li className="divider-inset-14">
       {href ? (
-        <a href={href} className={cn(row, "rounded-sm transition-colors hover:text-lime focus-ring")}>
+        <Link href={href} className={cn(row, "rounded-sm transition-colors hover:text-lime focus-ring")}>
           {body}
-        </a>
+        </Link>
       ) : (
         <div className={row}>{body}</div>
       )}
