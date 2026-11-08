@@ -26,9 +26,3 @@ export function smoothWalk(values: number[], radius = 2) {
     return Number((window.reduce((sum, v) => sum + v, 0) / window.length).toFixed(2));
   });
 }
-
-// A walk that ends exactly `pct` percent from where it starts, so a card's line agrees with its return
-export function trendWalk(length: number, seed: number, pct: number) {
-  const walk = priceWalk(length, seed, pct / 4000);
-  return fitToEnd(walk, walk[0] * (1 + pct / 100));
-}
