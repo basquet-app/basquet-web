@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { SheetHandle } from "@/components/dialogs/SheetHandle";
 import { useSheetDrag } from "@/hooks/useSheetDrag";
 import { useSheetExit } from "@/hooks/useSheetExit";
+import { PHONE_QUERY } from "@/constants/breakpoints";
 import { cn } from "@/lib/cn";
 
 type DialogProps = {
@@ -22,7 +23,6 @@ type DialogProps = {
 };
 
 const SIZES = { sm: "w-dialog", md: "w-dialog-md", lg: "w-dialog-lg" };
-const PHONE = "(max-width: 39.99rem)";
 
 /** Centred on tablet and desktop; on phones it is a bottom sheet you can drag down to close. */
 export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, focusField = false, children }: DialogProps) {
@@ -39,7 +39,7 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
     if (open && !el.open) {
       reset();
       el.showModal();
-      if (window.matchMedia(PHONE).matches) {
+      if (window.matchMedia(PHONE_QUERY).matches) {
         // showModal focuses the first field and scrolls to it while the sheet is still below the screen, which made it bounce.
         // Refocus without scrolling: the field when typing is the point (search), else the sheet so the keyboard stays down.
         const field = focusField ? sheet.current?.querySelector<HTMLElement>("input, textarea") : null;

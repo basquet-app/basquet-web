@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { NO_HOVER_FILL } from "@/components/ui/button-styles";
+import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TopBar } from "@/components/navigation/TopBar";
 import { TwoColumn } from "@/components/layout/TwoColumn";
@@ -33,7 +35,7 @@ export default async function PortfolioPage() {
       <AppBar
         left={<BackButton href="/menu" label="Back to menu" />}
         title="Portfolio"
-        right={<ToastButton variant="ghost" icon="sliders" className="-mr-3.5" aria-label="Rebalance" toast={{ kind: "ok", title: "Rebalance queued" }} />}
+        right={<ToastButton variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" toast={{ kind: "ok", title: "Rebalance queued" }} />}
       />
       <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} />
       <TwoColumn

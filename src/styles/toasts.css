@@ -1,7 +1,13 @@
-/* Sonner overrides: toasts enter and leave from the right; stacked toasts keep their surface and hide their text */
+/* Sonner overrides: on desktop toasts enter and leave from the right; stacked toasts keep their surface and hide their text */
 [data-sonner-toaster] [data-sonner-toast][data-mounted="false"],
 [data-sonner-toaster] [data-sonner-toast][data-removed="true"][data-front="true"][data-swipe-out="false"] {
   --y: translateX(calc(100% + 32px));
+}
+
+/* Phones drop toasts from the top instead */
+[data-sonner-toaster][data-y-position="top"] [data-sonner-toast][data-mounted="false"],
+[data-sonner-toaster][data-y-position="top"] [data-sonner-toast][data-removed="true"][data-front="true"][data-swipe-out="false"] {
+  --y: translateY(calc(-100% - 16px));
 }
 
 [data-sonner-toaster] [data-sonner-toast] [data-toast] {

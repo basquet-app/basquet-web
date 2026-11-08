@@ -2,18 +2,21 @@
 
 import type { ReactNode } from "react";
 import { Toaster } from "sonner";
+import { PHONE_QUERY } from "@/constants/breakpoints";
+import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const TOAST_MS = 5000;
 const DESKTOP_OFFSET = 32;
-// Phones keep toasts above the floating tab bar and the bottom action bars
-const MOBILE_OFFSET = { bottom: 128, left: 16, right: 16 };
+// Phones drop toasts from the top, clear of the tab bar, bottom bars and sheets
+const MOBILE_OFFSET = { top: 16, left: 16, right: 16 };
 
 export function ToastProvider({ children }: { children: ReactNode }) {
+  const phone = useMediaQuery(PHONE_QUERY);
   return (
     <>
       {children}
       <Toaster
-        position="bottom-right"
+        position={phone ? "top-center" : "bottom-right"}
         theme="dark"
         offset={DESKTOP_OFFSET}
         mobileOffset={MOBILE_OFFSET}
