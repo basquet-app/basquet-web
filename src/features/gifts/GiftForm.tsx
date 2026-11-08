@@ -59,7 +59,7 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
       <TextField label="Message" placeholder="Optional" value={message} onChange={(e) => setMessage(e.target.value)} />
       <footer className="flex items-center justify-between gap-3">
         <span className="text-small text-ink-2">
-          Paid from your balance · <span className="font-semibold text-up">No fees</span>
+          Paid from your balance · <span className="font-semibold text-ink">No fees</span>
         </span>
         <Button icon="gift" disabled={!ready} loading={sending} onClick={send}>
           Send {formatUsdShort(amount)}

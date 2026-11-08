@@ -9,7 +9,8 @@ const BASE =
   "disabled:cursor-not-allowed disabled:opacity-45";
 
 const VARIANTS: Record<ButtonVariant, string> = {
-  primary: "bg-lime text-on-lime not-disabled:hover:bg-lime-strong not-disabled:active:bg-lime-pressed",
+  // Disabled primary turns neutral grey instead of a faded, muddy lime.
+  primary: "bg-lime text-on-lime not-disabled:hover:bg-lime-strong not-disabled:active:bg-lime-pressed disabled:bg-glass-2 disabled:text-ink-3 disabled:opacity-100",
   secondary: "bg-paper text-on-paper not-disabled:hover:opacity-90 not-disabled:active:opacity-80",
   tertiary: "bg-glass-2 text-ink shadow-hairline not-disabled:hover:bg-glass-3 not-disabled:active:bg-glass-3",
   ghost: "bg-transparent text-ink not-disabled:hover:bg-glass-2 not-disabled:active:bg-glass-3",
