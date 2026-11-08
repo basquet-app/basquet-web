@@ -1,0 +1,58 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { Dialog } from "@/components/dialogs/Dialog";
+import { AmountInput } from "@/components/forms/AmountInput";
+import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
+import { SegmentedControl } from "@/components/forms/SegmentedControl";
+import { BrandIcon } from "@/components/ui/BrandIcon";
+import { Button } from "@/components/ui/Button";
+import type { PaymentMethod, PaymentMethodId } from "@/constants/payment-methods";
+import { formatUsd, formatUsdShort } from "@/lib/format";
+import type { Basket } from "@/types/basket";
+import { FREQUENCIES, frequencyCta } from "./frequencies";
+import { OrderDialogs } from "./OrderDialogs";
+import { useBuyOrder } from "./useBuyOrder";
+
+type BuyFlowProps = {
+  basket: Basket;
+  balance: number;
+  onClose: () => void;
+};
+
+// The buy modal for one basket, then the processing and success screens once you buy.
+export function BuyFlow({ basket, balance, onClose }: BuyFlowProps) {
+  const order = useBuyOrder({ balance, minAmount: basket.minAmount });
+  const [source, setSource] = useState<PaymentMethodId>("balance");
+  const [submitted, setSubmitted] = useState(false);
+  const stockCount = basket.allocation.length;
+  const sources: PaymentMethod[] = [
+    { id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "" },
+    { id: "apple-pay", title: "Apple Pay", detail: "Top up as you buy", cta: "" },
+  ];
+
+  // Once the order screens close, the whole flow is done.
+  useEffect(() => {
+    if (submitted && order.flow.is("idle")) onClose();
+  }, [submitted, order.flow, onClose]);
+
+  function submit() {
+    setSubmitted(true);
+    order.submit();
+  }
+
+  return (
+    <>
+      <Dialog open={!submitted} onClose={onClose} label={`Buy ${basket.name}`} size="md">
+        <h2 className="text-heading">Buy {basket.name}</h2>
+        <AmountInput hideLabel value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={balance} min={basket.minAmount} note={`Gas-free. Spread across ${stockCount} stocks by weight.`} className="-mx-2" />
+        <SegmentedControl label="Frequency" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
+        <PaymentMethodList methods={sources} value={source} onChange={setSource} />
+        <Button size="lg" block disabled={order.invalid} onClick={submit} leading={source === "apple-pay" ? <BrandIcon name="apple" /> : undefined}>
+          {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
+        </Button>
+      </Dialog>
+      <OrderDialogs order={order} basketId={basket.id} basketName={basket.name} stockCount={stockCount} />
+    </>
+  );
+}

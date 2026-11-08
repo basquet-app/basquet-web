@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Sparkline } from "@/components/charts/Sparkline";
 import { Spheres } from "@/components/market/Spheres";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { BuyButton } from "@/features/trading/BuyButton";
 import { Delta } from "@/components/ui/Delta";
 import { atHandle } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
@@ -38,9 +38,9 @@ export function BasketListRow({ basket }: BasketListRowProps) {
           <Delta value={basket.returnPct} size="sm" />
         </span>
         <span className="reveal-on-hover relative z-10 flex justify-end max-sm:hidden">
-          <ButtonLink href={`/baskets/${basket.id}/buy`} size="sm">
+          <BuyButton basketId={basket.id} size="sm">
             Buy
-          </ButtonLink>
+          </BuyButton>
         </span>
       </div>
     </li>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Spheres } from "@/components/market/Spheres";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { BuyButton } from "@/features/trading/BuyButton";
 import { Icon } from "@/components/ui/Icon";
 import { formatUsdShort } from "@/lib/format";
 import { simulateRequest } from "@/lib/simulate";
@@ -51,9 +51,9 @@ export function PlanCard({ plan, basket }: PlanCardProps) {
           <Button size="sm" loading={state === "saving"} onClick={confirm}>
             Confirm
           </Button>
-          <ButtonLink href={`/baskets/${basket.id}/buy`} variant="ghost" size="sm">
+          <BuyButton basketId={basket.id} variant="ghost" size="sm">
             Edit
-          </ButtonLink>
+          </BuyButton>
         </div>
       )}
     </div>

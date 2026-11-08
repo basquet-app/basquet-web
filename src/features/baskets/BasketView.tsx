@@ -7,7 +7,7 @@ import { BackButton } from "@/components/navigation/BackButton";
 import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
 import { ToastButton } from "@/components/toasts/ToastButton";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { BuyButton } from "@/features/trading/BuyButton";
 import { GiftButton } from "@/features/gifts/GiftButton";
 import { BuyPanel } from "@/features/trading/BuyPanel";
 import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
@@ -64,9 +64,9 @@ export async function BasketView({ params }: BasketViewProps) {
           <GiftButton basketId={basket.id} variant="secondary" size="lg">
             Gift
           </GiftButton>
-          <ButtonLink href={`/baskets/${basket.id}/buy`} size="lg">
+          <BuyButton basketId={basket.id} size="lg">
             Buy
-          </ButtonLink>
+          </BuyButton>
         </div>
       </MobileDock>
     </>
