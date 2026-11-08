@@ -25,7 +25,7 @@ export function BasketShareMenu({ basketId, basketName }: BasketShareMenuProps) 
 
   return (
     <div ref={ref} className="relative max-lg:hidden">
-      <Button variant="tertiary" icon="more" aria-label="Share, copy or gift basket" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} />
+      <Button variant="ghost" icon="more" aria-label="Share, copy or gift basket" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} />
       {open ? (
         <MenuPanel label="Share, copy or gift basket" className="top-14 right-0">
           <MenuItem icon="share" onSelect={() => choose("Link copied", "Share it anywhere. It unfurls as a card.")}>
