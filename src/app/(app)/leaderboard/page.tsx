@@ -34,7 +34,6 @@ export default async function LeaderboardPage() {
       <TwoColumn
         className="xl:gap-x-12"
         mobileRail="last"
-        stickyRail
         main={
           <div className="flex flex-col gap-8 lg:gap-10">
             {mine ? <RankHero mine={mine} ahead={ahead} investors={stats.investors} /> : null}

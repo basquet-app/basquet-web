@@ -37,7 +37,6 @@ export async function BasketView({ params }: BasketViewProps) {
       />
       <TwoColumn
         mobileRail="hidden"
-        stickyRail
         main={
           <div className="flex flex-col gap-8">
             <BasketHero basket={basket} />
