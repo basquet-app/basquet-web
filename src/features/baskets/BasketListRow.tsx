@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Sparkline } from "@/components/charts/Sparkline";
 import { Spheres } from "@/components/market/Spheres";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Delta } from "@/components/ui/Delta";
 import { atHandle } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
@@ -9,18 +10,17 @@ type BasketListRowProps = {
   basket: Basket;
 };
 
-// One open row on the Baskets page, laid out like Your baskets on Home; the line starts at the name.
+// One open row on the Baskets page. The name link covers the row; Buy sits above it and shows on hover.
 export function BasketListRow({ basket }: BasketListRowProps) {
   return (
-    <li className="divider-inset-24">
-      <Link
-        href={`/baskets/${basket.id}`}
-        className="my-1 grid grid-cols-fill-auto items-center gap-4 rounded-md px-3 py-2 transition-colors hover:bg-glass focus-ring sm:grid-cols-my-baskets sm:gap-6 sm:py-2.5"
-      >
+    <li className="group relative divider-inset-24">
+      <div className="my-1 grid grid-cols-fill-auto items-center gap-4 rounded-md px-3 py-2 transition-colors group-hover:bg-glass sm:grid-cols-basket-list sm:gap-6 sm:py-2.5">
         <span className="flex min-w-0 items-center gap-4">
           <Spheres items={basket.allocation.slice(0, 3)} size={28} />
           <span className="min-w-0">
-            <span className="block truncate font-semibold">{basket.name}</span>
+            <Link href={`/baskets/${basket.id}`} className="block truncate font-semibold after:absolute after:inset-0 after:rounded-md focus-ring">
+              {basket.name}
+            </Link>
             {/* Tags lead the second line as lime text, so every name sits on the same line. */}
             <span className="block truncate text-small text-ink-2">
               {basket.tags?.map((t) => (
@@ -32,12 +32,17 @@ export function BasketListRow({ basket }: BasketListRowProps) {
             </span>
           </span>
         </span>
+        <span className="text-right text-small text-ink-2 tabular-nums max-sm:hidden">{basket.holders.toLocaleString("en-US")}</span>
         <Sparkline values={basket.spark} className="h-9 max-sm:hidden" />
-        <span className="flex flex-col items-end">
+        <span className="text-right">
           <Delta value={basket.returnPct} size="sm" />
-          <span className="text-caption text-ink-3">{basket.period}</span>
         </span>
-      </Link>
+        <span className="reveal-on-hover relative z-10 flex justify-end max-sm:hidden">
+          <ButtonLink href={`/baskets/${basket.id}/buy`} size="sm">
+            Buy
+          </ButtonLink>
+        </span>
+      </div>
     </li>
   );
 }

@@ -105,3 +105,7 @@
   min-height: calc(100dvh - 7.5rem);
 }
 
+
+@utility grid-cols-basket-list {
+  grid-template-columns: minmax(0, 1fr) 96px 128px 104px 64px;
+}

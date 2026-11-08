@@ -41,11 +41,19 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
           <button type="button" onClick={() => setBuilding(true)} className="glass glass-rim rounded-md text-left transition-colors hover:bg-glass-2 focus-ring lg:hidden">
             <ListRow icon="plus" title="Build your own basket" subtitle="Pick up to 10 stocks and set the weights" chevron />
           </button>
-          <ul className="-mx-3 flex flex-col">
-            {rows.map((b) => (
-              <BasketListRow key={b.id} basket={b} />
-            ))}
-          </ul>
+          <div className="-mx-3 flex flex-col">
+            <div className="hidden grid-cols-basket-list gap-6 px-3 text-small text-ink-3 sm:grid">
+              <span>Basket</span>
+              <span className="text-right">Holders</span>
+              <span />
+              <span className="text-right">1Y return</span>
+            </div>
+            <ul className="flex flex-col">
+              {rows.map((b) => (
+                <BasketListRow key={b.id} basket={b} />
+              ))}
+            </ul>
+          </div>
         </div>
       ) : (
         <div className="glass glass-rim rounded-lg px-6 py-16">
