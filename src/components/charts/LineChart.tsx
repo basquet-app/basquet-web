@@ -20,23 +20,18 @@ type LineChartProps = {
   /** One label per point; enables the date axis and hover readout. */
   labels?: string[];
   formatValue?: (value: number) => string;
-  /** Tints the fill under the line: lime when up, red when down. Neutral when unset. */
-  tone?: "up" | "down";
 };
-
-const AREA = { up: { color: "var(--up)", opacity: 0.16 }, down: { color: "var(--down)", opacity: 0.16 }, none: { color: "var(--ink)", opacity: 0.07 } };
 
 const PAD = 14;
 const GRID = [0.25, 0.5, 0.75];
 const TIP_BOX = { width: 200, height: 28, edge: 56, gap: 14 };
 const TICKS = 4;
 
-export function LineChart({ values, height = "md", tip, label, labels, formatValue, tone }: LineChartProps) {
+export function LineChart({ values, height = "md", tip, label, labels, formatValue }: LineChartProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const uid = useId().replace(/:/g, "");
   const h = HEIGHTS[height].px;
-  const area = AREA[tone ?? "none"];
   const points = scalePoints(values, width, h, PAD);
   const line = smoothPath(points);
   const active = hover ?? points.length - 1;
@@ -60,8 +55,8 @@ export function LineChart({ values, height = "md", tip, label, labels, formatVal
           <svg width={width} height={h} viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label} className="block touch-pan-y overflow-visible" onPointerMove={track} onPointerLeave={() => setHover(null)}>
             <defs>
               <linearGradient id={`area${uid}`} x1={0} y1={0} x2={0} y2={1}>
-                <stop offset="0%" stopColor={area.color} stopOpacity={area.opacity} />
-                <stop offset="100%" stopColor={area.color} stopOpacity={0} />
+                <stop offset="0%" stopColor="var(--ink)" stopOpacity={0.07} />
+                <stop offset="100%" stopColor="var(--ink)" stopOpacity={0} />
               </linearGradient>
             </defs>
             {GRID.map((f) => (
