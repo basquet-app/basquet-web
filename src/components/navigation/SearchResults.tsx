@@ -11,13 +11,11 @@ type SearchResultsProps = {
   active: number;
   onHover: (index: number) => void;
   onPick: () => void;
-  /** Plain list inside the search window instead of a floating dropdown. */
-  inline?: boolean;
 };
 
-export function SearchResults({ id, query, hits, active, onHover, onPick, inline = false }: SearchResultsProps) {
+export function SearchResults({ id, query, hits, active, onHover, onPick }: SearchResultsProps) {
   return (
-    <div className={inline ? "-mx-2.5" : "surface-popover glass-rim absolute inset-x-0 top-full z-30 mt-2 max-h-popover overflow-y-auto rounded-lg p-1.5"}>
+    <div className="surface-popover glass-rim absolute inset-x-0 top-full z-30 mt-2 max-h-popover overflow-y-auto rounded-lg p-1.5">
       {hits.length === 0 ? (
         <p className="px-3 py-6 text-center text-small text-ink-2">No baskets or stocks match “{query}”</p>
       ) : (
