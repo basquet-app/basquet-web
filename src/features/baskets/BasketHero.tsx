@@ -13,7 +13,7 @@ export function BasketHero({ basket }: BasketHeroProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
-        <Spheres items={basket.allocation} size={44} />
+        <Spheres items={basket.allocation} size={32} />
         <span className="flex-1" />
         <BasketShareMenu basketName={basket.name} />
       </div>
