@@ -1,5 +1,4 @@
 import { ToastButton } from "@/components/toasts/ToastButton";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SettingsRow } from "./SettingsRow";
 import { SettingsSection } from "./SettingsSection";
 
@@ -29,9 +28,6 @@ export function SecuritySettings() {
           }
         />
       </ul>
-      <ButtonLink href="/sign-in" variant="ghost" icon="log-out" className="self-start text-down lg:hidden">
-        Sign out
-      </ButtonLink>
     </SettingsSection>
   );
 }
