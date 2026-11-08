@@ -22,12 +22,8 @@ export function HomeMobile({ portfolio, positions, series, trending }: HomeMobil
         series={series}
         defaultRange="1Y"
         tipValue
-        header={
-          <div className="flex w-full items-start justify-between gap-3">
-            <PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />
-            <DepositButton compact size="sm" />
-          </div>
-        }
+        header={<PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
+        rangeAction={<DepositButton size="sm" />}
       />
       <HomeBaskets positions={positions} />
       <TrendingBaskets baskets={trending} size="md" />
