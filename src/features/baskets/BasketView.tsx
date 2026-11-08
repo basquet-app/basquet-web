@@ -14,6 +14,7 @@ import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog"
 import { getPortfolio } from "@/services/portfolio";
 import { listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
+import { BasketPosition } from "./BasketPosition";
 import { BasketTabs } from "./BasketTabs";
 import { BasketHero } from "./BasketHero";
 import { BasketStocksTable } from "./BasketStocksTable";
@@ -26,6 +27,7 @@ export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
   const [stocks, portfolio, posts] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id)]);
+  const position = portfolio.positions.find((p) => p.basketId === basket.id);
   return (
     <>
       <TopBar
@@ -49,7 +51,12 @@ export async function BasketView({ params }: BasketViewProps) {
             />
           </div>
         }
-        rail={<BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={portfolio.balance} minAmount={basket.minAmount} />}
+        rail={
+          <>
+            <BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={portfolio.balance} minAmount={basket.minAmount} />
+            {position ? <BasketPosition position={position} /> : null}
+          </>
+        }
       />
       <MobileDock>
         <div className="flex gap-2.5 [&>*]:flex-1">
