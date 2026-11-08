@@ -1,6 +1,6 @@
 "use client";
 
-import { Panel } from "@/components/data-display/Panel";
+import { SectionHead } from "@/components/data-display/SectionHead";
 import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/ui/Icon";
 import { atHandle } from "@/lib/identity";
@@ -16,7 +16,8 @@ export function SendAgain({ people }: SendAgainProps) {
   const gift = useGiftModal();
   if (people.length === 0) return null;
   return (
-    <Panel title="Send again">
+    <section className="flex flex-col gap-4">
+      <SectionHead title="Send again" />
       <div className="flex flex-wrap gap-4">
         <button type="button" onClick={() => gift.open()} className="flex w-16 flex-col items-center gap-1.5 rounded-md focus-ring">
           <span className="grid size-10 place-items-center rounded-full border border-dashed border-ink-3 text-ink-2">
@@ -31,6 +32,6 @@ export function SendAgain({ people }: SendAgainProps) {
           </button>
         ))}
       </div>
-    </Panel>
+    </section>
   );
 }
