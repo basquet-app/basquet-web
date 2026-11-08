@@ -3,8 +3,10 @@ export type AskPlan = { basketId: string; amount: number; cadence: string; first
 export type AskMessage = {
   id: string;
   role: "user" | "assistant";
+  /** Assistant answers lead with one bold sentence, then a few points; paragraphs become the "Show more" detail. */
+  takeaway?: string;
+  points?: string[];
   paragraphs: string[];
-  note?: string;
   /** A recurring buy Ask proposes, shown as a card the user can confirm. */
   plan?: AskPlan;
   /** Basket ids to show side by side under the reply. */
@@ -28,18 +30,19 @@ export const ASK_HISTORY: AskMessage[] = [
   {
     id: "m2",
     role: "assistant",
-    note: "Ask can be wrong. Not financial advice.",
+    takeaway: "Chip Kings returned more over the past year, but it swung about twice as hard.",
+    points: ["Chip Kings holds only chip makers, so it moves with one industry.", "Big Tech Seven spreads across phones, search, cloud, social and cars."],
     compare: ["chip-kings", "big-tech-seven"],
     paragraphs: [
-      "Chip Kings holds only chip makers, so it rises and falls with one industry. Big Tech Seven spreads across phones, search, cloud, social and cars.",
-      "Over the past year Chip Kings returned 38.20% and Big Tech Seven 24.60%, but Chip Kings swung about twice as hard on the way. Many people hold a broad basket first and add a focused one on top.",
+      "A basket that holds one industry tends to move more on that industry’s news, in both directions. Big Tech Seven’s seven companies earn money in different ways, so a bad month for one is often softened by the others.",
+      "Swings are measured from daily moves over the past year. Past returns don’t predict future ones.",
     ],
   },
   { id: "m3", role: "user", paragraphs: ["Set up $10 a week into Big Tech Seven"] },
   {
     id: "m4",
     role: "assistant",
-    paragraphs: ["Here’s the plan. Confirm it and the first buy goes through on Monday."],
+    paragraphs: ["Here’s the plan you asked for. Review it, and the first buy goes through on Monday."],
     plan: { basketId: "big-tech-seven", amount: 10, cadence: "every Monday", firstBuy: "Mon, Nov 10" },
   },
 ];
@@ -48,7 +51,6 @@ export function dummyReply(question: string): AskMessage {
   return {
     id: `a-${Date.now()}`,
     role: "assistant",
-    note: "Ask can be wrong. Not financial advice.",
     paragraphs: [`Good question. Here’s a short take on “${question}”: this is placeholder data until Ask is connected to the real model.`],
   };
 }

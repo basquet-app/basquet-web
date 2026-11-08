@@ -9,6 +9,8 @@ import type { Basket } from "@/types/basket";
 import type { AskMessage } from "./ask-replies";
 import { ReplayOnHover } from "@/components/motion/ReplayOnHover";
 import { AskIllustration } from "./AskIllustration";
+import { AskAnswer } from "./AskAnswer";
+import { AskDisclaimer } from "./AskDisclaimer";
 import { AskSuggestions } from "./AskSuggestions";
 import { CompareCard } from "./CompareCard";
 import { PlanCard } from "./PlanCard";
@@ -46,7 +48,10 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
             <h2 className="text-status">What do you want to know?</h2>
             <p className="text-ink-2">Ask about any basket, stock or your portfolio.</p>
           </div>
-          <Composer label="Ask Basquet" placeholder="Ask about any basket or stock" onSubmit={ask} className="w-full max-w-152" />
+          <div className="flex w-full max-w-152 flex-col gap-2">
+            <Composer label="Ask Basquet" placeholder="Ask about any basket or stock" onSubmit={ask} />
+            <AskDisclaimer />
+          </div>
           <AskSuggestions onPick={ask} wrap />
         </div>
       ) : (
@@ -55,8 +60,8 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
             const pair = m.compare ? m.compare.map(find) : [];
             const plan = m.plan ? find(m.plan.basketId) : undefined;
             return (
-              <AskBubble key={m.id} role={m.role} note={m.note}>
-                {m.paragraphs.map((p, i) => <p key={i}>{p}</p>)}
+              <AskBubble key={m.id} role={m.role}>
+                <AskAnswer takeaway={m.takeaway} points={m.points} paragraphs={m.paragraphs} />
                 {pair[0] && pair[1] ? <CompareCard baskets={[pair[0], pair[1]]} /> : null}
                 {m.plan && plan ? <PlanCard plan={m.plan} basket={plan} /> : null}
               </AskBubble>
@@ -69,16 +74,14 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
           ) : null}
         </div>
       )}
-      <div ref={end} aria-hidden className="h-px scroll-mb-44 max-lg:mb-16 lg:scroll-mb-28" />
+      <div ref={end} aria-hidden className="h-px scroll-mb-52 max-lg:mb-24 lg:scroll-mb-32" />
       {empty ? null : (
         <div className="max-lg:contents lg:sticky lg:bottom-0 lg:z-10 lg:-mb-8 lg:mt-auto lg:bg-canvas lg:pt-2 lg:pb-6">
-          <Composer
-            label="Ask Basquet"
-            placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"}
-            busy={thinking}
-            onSubmit={ask}
-            className="max-lg:fixed max-lg:inset-x-4 max-lg:bottom-above-tab-bar max-lg:z-30 max-lg:mx-auto max-lg:max-w-152"
-          />
+          {/* Said once, under the input, instead of after every answer. */}
+          <div className="flex flex-col gap-2 max-lg:fixed max-lg:inset-x-4 max-lg:bottom-above-tab-bar max-lg:z-30 max-lg:mx-auto max-lg:max-w-152">
+            <Composer label="Ask Basquet" placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"} busy={thinking} onSubmit={ask} />
+            <AskDisclaimer />
+          </div>
         </div>
       )}
     </div>

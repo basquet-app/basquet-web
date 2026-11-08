@@ -4,11 +4,10 @@ import { cn } from "@/lib/cn";
 
 type AskBubbleProps = {
   role: "user" | "assistant";
-  note?: string;
   children: ReactNode;
 };
 
-export function AskBubble({ role, note, children }: AskBubbleProps) {
+export function AskBubble({ role, children }: AskBubbleProps) {
   const isUser = role === "user";
   return (
     <div className={cn("flex items-start gap-3", isUser && "justify-end")}>
@@ -22,7 +21,6 @@ export function AskBubble({ role, note, children }: AskBubbleProps) {
         >
           {children}
         </div>
-        {note ? <span className="text-caption text-ink-2">{note}</span> : null}
       </div>
     </div>
   );
