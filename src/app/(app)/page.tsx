@@ -6,12 +6,12 @@ import { HomeBaskets } from "@/features/home/HomeBaskets";
 import { HomeMobile } from "@/features/home/HomeMobile";
 import { PortfolioOverview } from "@/features/home/PortfolioOverview";
 import { getBasketsByIds, listTrendingBaskets } from "@/services/catalog";
-import { getHoldings, getPortfolio, getPortfolioSeries } from "@/services/portfolio";
+import { getPortfolio, getPortfolioSeries } from "@/services/portfolio";
 import { getCurrentUser } from "@/services/session";
 import { listLeaders } from "@/services/social";
 
 export default async function HomePage() {
-  const [me, portfolio, leaders, holdings] = await Promise.all([getCurrentUser(), getPortfolio(), listLeaders(4), getHoldings()]);
+  const [me, portfolio, leaders] = await Promise.all([getCurrentUser(), getPortfolio(), listLeaders(4)]);
   const ownedIds = portfolio.positions.map((p) => p.basketId);
   const [baskets, trending] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds)]);
   const positions = portfolio.positions.flatMap((p) => {
@@ -21,7 +21,7 @@ export default async function HomePage() {
   return (
     <>
       <TopBar title={<h1 className="text-title font-medium text-ink-2">Good morning, <span className="text-ink">{me.name.split(" ")[0]}</span></h1>} />
-      <HomeMobile portfolio={portfolio} positions={positions} holdings={holdings} trending={trending} />
+      <HomeMobile portfolio={portfolio} positions={positions} series={getPortfolioSeries()} trending={trending} />
       <TwoColumn
         airy
         className="hidden lg:grid"
