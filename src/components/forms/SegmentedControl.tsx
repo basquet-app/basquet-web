@@ -18,10 +18,12 @@ type SegmentedControlProps = {
   block?: boolean;
   /** Show only each option's icon; the label stays for screen readers. */
   iconOnly?: boolean;
+  /** White instead of lime for the selected option. */
+  neutral?: boolean;
   className?: string;
 };
 
-export function SegmentedControl({ label, options, value, defaultValue, onChange, block, iconOnly, className }: SegmentedControlProps) {
+export function SegmentedControl({ label, options, value, defaultValue, onChange, block, iconOnly, neutral, className }: SegmentedControlProps) {
   const opts = options.map((o) => (typeof o === "string" ? { value: o, label: o, tone: undefined, icon: undefined } : o));
   const [current, setCurrent] = useControllableState(value, defaultValue ?? opts[0]?.value ?? "", onChange);
 
@@ -38,10 +40,10 @@ export function SegmentedControl({ label, options, value, defaultValue, onChange
 
   return (
     <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={cn(block ? "relative isolate flex gap-1 rounded-full bg-glass-2 p-1 shadow-hairline" : "inline-flex flex-wrap gap-0.5", className)}>
-      {block ? <span aria-hidden className={cn("seg-thumb -z-10 rounded-full motion-reduce:transition-none", `seg-count-${opts.length}`, `seg-index-${index}`, down ? "bg-down" : "bg-lime")} /> : null}
+      {block ? <span aria-hidden className={cn("seg-thumb -z-10 rounded-full motion-reduce:transition-none", `seg-count-${opts.length}`, `seg-index-${index}`, down ? "bg-down" : neutral ? "bg-paper" : "bg-lime")} /> : null}
       {opts.map((o) => {
         const on = o.value === current;
-        const onText = o.tone === "down" ? "text-on-down" : "text-on-lime";
+        const onText = o.tone === "down" ? "text-on-down" : neutral ? "text-on-paper" : "text-on-lime";
         return (
           <button
             key={o.value}
@@ -58,7 +60,7 @@ export function SegmentedControl({ label, options, value, defaultValue, onChange
               iconOnly && "w-10 px-0",
               block
                 ? "flex-1 transition-colors"
-                : on && (o.tone === "down" ? "bg-down" : "bg-lime"),
+                : on && (o.tone === "down" ? "bg-down" : neutral ? "bg-paper" : "bg-lime"),
             )}
           >
             {o.icon ? <Icon name={o.icon} size={16} /> : null}

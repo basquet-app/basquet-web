@@ -15,10 +15,12 @@ type AmountInputProps = {
   balance?: number;
   min?: number;
   note?: string;
+  /** White instead of lime for the picked quick amount. */
+  neutral?: boolean;
   className?: string;
 };
 
-export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, className }: AmountInputProps) {
+export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, className }: AmountInputProps) {
   const id = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue, onChange);
   const hint = amountHint({ value: current, balance, min, note });
@@ -48,7 +50,7 @@ export function AmountInput({ label = "Amount", value, defaultValue = "", onChan
       </div>
       <div className="flex flex-wrap justify-center gap-2">
         {quick.map((q) => (
-          <Chip key={q} pressed={n === q} onClick={() => setCurrent(String(q))}>
+          <Chip key={q} pressed={n === q} neutral={neutral} onClick={() => setCurrent(String(q))}>
             ${q}
           </Chip>
         ))}
