@@ -3,6 +3,7 @@ import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
 import { cn } from "@/lib/cn";
 import type { SearchHit } from "@/services/search";
+import { KeyHints } from "./KeyHints";
 import { MatchText } from "./MatchText";
 
 type SearchResultsProps = {
@@ -41,7 +42,7 @@ export function SearchResults({
       <div
         className={cn(
           "overflow-y-auto",
-          inline ? "h-search" : "max-h-popover p-1.5",
+          inline ? "h-search fade-bottom pb-6" : "max-h-popover p-1.5",
         )}
       >
         {hits.length === 0 ? (
@@ -97,14 +98,9 @@ export function SearchResults({
           </ul>
         )}
       </div>
-      <p
-        className={cn(
-          "border-t border-line py-2 text-caption text-ink-3",
-          inline ? "mt-2 px-2.5" : "px-4",
-        )}
-      >
-        ↑↓ to move · ↵ to open · esc to close
-      </p>
+      <div className={cn(inline ? "-mb-2 px-2.5 pt-2" : "border-t border-line px-4 py-2")}>
+        <KeyHints />
+      </div>
     </div>
   );
 }
