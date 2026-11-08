@@ -30,7 +30,7 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
   const find = (id: string) => baskets.find((b) => b.id === id);
   return (
     <div className="flex flex-col gap-5 lg:min-h-chat">
-      <MainAppBar title="Ask" action={<Button variant="ghost" size="sm" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={empty} />} />
+      <MainAppBar title="Ask" action={<Button variant="tertiary" size="sm" icon="plus" onClick={onNewChat} disabled={empty} className="px-3.5">New chat</Button>} />
       {empty ? (
         <div className="flex min-h-stage flex-col items-center justify-center gap-6 text-center">
           <ReplayOnHover>
