@@ -46,11 +46,7 @@ export async function BasketView({ params }: BasketViewProps) {
             <SectionDivider />
             <BasketTabs
               tabs={[
-                {
-                  label: "What’s inside",
-                  meta: <span className="text-small text-ink-2">{basket.allocation.length} stocks<span className="max-sm:hidden"> · rebalanced quarterly</span></span>,
-                  content: <BasketStocksTable basket={basket} stocks={stocks} />,
-                },
+                { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} /> },
                 { label: "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} /> },
               ]}
             />
