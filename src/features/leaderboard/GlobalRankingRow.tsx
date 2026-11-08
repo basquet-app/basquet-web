@@ -16,7 +16,7 @@ type GlobalRankingRowProps = {
 export function GlobalRankingRow({ leader, you }: GlobalRankingRowProps) {
   return (
     // Your row is a sticky wrapper around a glass card (glass sets position, so it can't be the sticky element itself).
-    <li className={cn(you && "sticky bottom-above-tab-bar z-10 lg:bottom-4")}>
+    <li className={cn(you && "sticky bottom-tab-bar z-10 lg:bottom-4")}>
       <div
         className={cn(
           "flex items-center gap-3 rounded-md px-3 py-3",

@@ -15,13 +15,16 @@ type DialogProps = {
   size?: "sm" | "md" | "lg";
   /** Still closes on Esc and backdrop click, just without the X (e.g. the search window). */
   hideClose?: boolean;
+  /** Focus the first field on open even on phones, where that pops the keyboard (e.g. search). */
+  focusField?: boolean;
   children: ReactNode;
 };
 
 const SIZES = { sm: "w-dialog", md: "w-dialog-md", lg: "w-dialog-lg" };
+const PHONE = "(max-width: 39.99rem)";
 
 /** Centred on tablet and desktop; on phones it is a bottom sheet you can drag down to close. */
-export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, children }: DialogProps) {
+export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, focusField = false, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const { reset, ...drag } = useSheetDrag(sheet, onClose);
@@ -32,9 +35,11 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
     if (open && !el.open) {
       reset();
       el.showModal();
+      // showModal focuses the first field; on phones focus the sheet instead so the keyboard stays down.
+      if (!focusField && window.matchMedia(PHONE).matches) sheet.current?.focus();
     }
     if (!open && el.open) el.close();
-  }, [open, reset]);
+  }, [open, reset, focusField]);
 
   return (
     <dialog
@@ -56,7 +61,8 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
       {/* The glass lives on this wrapper: glass utilities set position: relative, which would unpin the modal. */}
       <div
         ref={sheet}
-        className="max-h-dialog translate-y-sheet-drag overflow-hidden rounded-xl glass-strong glass-rim transition-transform duration-200 ease-snappy data-dragging:transition-none max-sm:max-h-sheet max-sm:animate-sheet-up max-sm:rounded-b-none"
+        tabIndex={-1}
+        className="outline-none max-h-dialog translate-y-sheet-drag overflow-hidden rounded-xl glass-strong glass-rim transition-transform duration-200 ease-snappy data-dragging:transition-none max-sm:max-h-sheet max-sm:animate-sheet-up max-sm:rounded-b-none"
       >
         {dismissible ? <SheetHandle {...drag} /> : null}
         {dismissible && !hideClose ? (

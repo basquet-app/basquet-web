@@ -42,7 +42,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   }
 
   return (
-    <Dialog open={open} onClose={close} label="Search" size="md" hideClose>
+    <Dialog open={open} onClose={close} label="Search" size="md" hideClose focusField>
       <TextField
         aria-label="Search baskets and stocks"
         role="combobox"

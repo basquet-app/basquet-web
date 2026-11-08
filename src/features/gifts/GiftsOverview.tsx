@@ -1,8 +1,6 @@
 import { TwoColumn } from "@/components/layout/TwoColumn";
-import { MobileDock } from "@/components/layout/MobileDock";
 import type { Basket } from "@/types/basket";
 import type { ReceivedGift, SentGift } from "@/types/gift";
-import { GiftButton } from "./GiftButton";
 import { GiftHero } from "./GiftHero";
 import { HowGiftsWork } from "./HowGiftsWork";
 import { PopularGifts } from "./PopularGifts";
@@ -19,29 +17,22 @@ type GiftsOverviewProps = {
 export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
   const recipients = sent.map((g) => g.to).filter((p, i, all) => all.findIndex((q) => q.handle === p.handle) === i);
   return (
-    <>
-      <TwoColumn
-        airy
-        mobileRail="last"
-        main={
-          <div className="flex flex-col gap-8 lg:gap-10">
-            <GiftHero sent={sent} />
-            <GiftHistory sent={sent} received={received} />
-            <PopularGifts baskets={popular} />
-          </div>
-        }
-        rail={
-          <>
-            <SendAgain people={recipients} />
-            <HowGiftsWork />
-          </>
-        }
-      />
-      <MobileDock>
-        <GiftButton size="lg" block>
-          New gift
-        </GiftButton>
-      </MobileDock>
-    </>
+    <TwoColumn
+      airy
+      mobileRail="last"
+      main={
+        <div className="flex flex-col gap-8 lg:gap-10">
+          <GiftHero sent={sent} />
+          <GiftHistory sent={sent} received={received} />
+          <PopularGifts baskets={popular} />
+        </div>
+      }
+      rail={
+        <>
+          <SendAgain people={recipients} />
+          <HowGiftsWork />
+        </>
+      }
+    />
   );
 }
