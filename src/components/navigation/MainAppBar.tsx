@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar } from "@/components/ui/Avatar";
-import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
+import { NotificationsLink } from "@/components/notifications/NotificationsLink";
 import { MOBILE_TABS } from "@/constants/nav";
 import type { Person } from "@/types/person";
 import { AppBar } from "./AppBar";
@@ -27,7 +27,7 @@ export function MainAppBar({ me }: { me: Person }) {
         <div className="flex items-center gap-2">
           {/* Same 36px as the avatar. */}
           <SearchButton size="sm" />
-          <NotificationsMenu size="sm" />
+          <NotificationsLink />
           <Link href="/menu" aria-label="Menu" className="rounded-full focus-ring">
             <Avatar name={me.name} />
           </Link>

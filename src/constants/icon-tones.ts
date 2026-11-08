@@ -18,6 +18,8 @@ export const ICON_TONES: Partial<Record<IconName, string>> = {
   mail: "bg-sky/15 text-sky",
   sliders: "bg-violet/15 text-violet",
   zap: "bg-lime/15 text-lime",
+  pie: "bg-lime/15 text-lime",
+  bell: "bg-gold/15 text-gold",
 };
 
 export const NEUTRAL_TONE = "bg-glass-2 text-ink";
