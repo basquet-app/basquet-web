@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/Button";
 import { GiftButton } from "@/features/gifts/GiftButton";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { NOT_ADVICE } from "@/constants/copy";
 import { formatUsdShort } from "@/lib/format";
 import { FREQUENCIES } from "./frequencies";
 import { GasFree } from "./GasFree";
@@ -39,8 +38,8 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
           Gift this basket
         </GiftButton>
       </div>
-      <p className="mt-3.5 flex items-center justify-center gap-1.5 text-small text-ink-2">
-        <GasFree /> · {NOT_ADVICE}
+      <p className="mt-3.5 flex justify-center text-small">
+        <GasFree />
       </p>
       <OrderDialogs order={order} basketId={basketId} basketName={basketName} stockCount={stockCount} side={side === "Sell" ? "Sell" : "Buy"} />
     </section>
