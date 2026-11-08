@@ -15,6 +15,7 @@ import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog"
 import { getPortfolio } from "@/services/portfolio";
 import { listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
+import { BasketTabs } from "./BasketTabs";
 import { BasketHero } from "./BasketHero";
 import { BasketStocksTable } from "./BasketStocksTable";
 
@@ -43,9 +44,16 @@ export async function BasketView({ params }: BasketViewProps) {
             <SectionDivider />
             <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" tipValue />
             <SectionDivider />
-            <BasketStocksTable basket={basket} stocks={stocks} />
-            <SectionDivider />
-            <BasketFeed basketId={basket.id} initialPosts={posts} />
+            <BasketTabs
+              tabs={[
+                {
+                  label: "What’s inside",
+                  meta: <span className="text-small text-ink-2">{basket.allocation.length} stocks<span className="max-sm:hidden"> · rebalanced quarterly</span></span>,
+                  content: <BasketStocksTable basket={basket} stocks={stocks} />,
+                },
+                { label: "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} /> },
+              ]}
+            />
           </div>
         }
         rail={<BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={portfolio.balance} minAmount={basket.minAmount} />}
