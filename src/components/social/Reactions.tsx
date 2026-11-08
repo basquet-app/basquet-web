@@ -33,7 +33,9 @@ export function Reactions({ initial }: ReactionsProps) {
           {r.count}
         </button>
       ))}
-      <ReactionPicker mine={reactions.filter((r) => r.mine).map((r) => r.emoji)} onPick={react} />
+      <div className="reveal-on-hover">
+        <ReactionPicker mine={reactions.filter((r) => r.mine).map((r) => r.emoji)} onPick={react} />
+      </div>
     </div>
   );
 }
