@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { NO_HOVER_FILL } from "@/components/ui/button-styles";
 import { cn } from "@/lib/cn";
 import { MenuItem } from "@/components/menus/MenuItem";
 import { MenuPanel } from "@/components/menus/MenuPanel";
@@ -29,7 +30,7 @@ export function BasketShareMenu({ basketId, basketName, variant = "ghost", class
 
   return (
     <div ref={ref} className={cn("relative", className)}>
-      <Button variant={variant} icon="more" aria-label="Share, copy or gift basket" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} />
+      <Button variant={variant} icon="more" className={NO_HOVER_FILL} aria-label="Share, copy or gift basket" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)} />
       {open ? (
         <MenuPanel label="Share, copy or gift basket" className="top-14 right-0">
           <MenuItem icon="share" onSelect={() => choose("Link copied", "Share it anywhere. It unfurls as a card.")}>

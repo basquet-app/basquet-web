@@ -43,3 +43,6 @@ type ButtonClassOptions = {
 export function buttonClasses({ variant = "primary", size = "md", block, iconOnly, className }: ButtonClassOptions) {
   return cn(BASE, VARIANTS[variant], SIZES[size], iconOnly && ICON_ONLY[size], block && "flex w-full", className);
 }
+
+/** For quiet icon buttons (Back, the ⋯ menus): no hover fill, just a dim. */
+export const NO_HOVER_FILL = "not-disabled:hover:bg-transparent not-disabled:hover:opacity-70 not-disabled:active:bg-transparent";
