@@ -34,13 +34,13 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
         <Button size="lg" block variant={side === "Sell" ? "danger" : "primary"} disabled={order.invalid} onClick={order.submit} loading={order.flow.is("processing")}>
           {side} for {formatUsdShort(order.value)}
         </Button>
+        <p className="flex justify-center text-small">
+          <GasFree />
+        </p>
         <GiftButton basketId={basketId} variant="ghost" block>
           Gift this basket
         </GiftButton>
       </div>
-      <p className="mt-3.5 flex justify-center text-small">
-        <GasFree />
-      </p>
       <OrderDialogs order={order} basketId={basketId} basketName={basketName} stockCount={stockCount} side={side === "Sell" ? "Sell" : "Buy"} />
     </section>
   );
