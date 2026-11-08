@@ -2,7 +2,6 @@ import Link from "next/link";
 import { Sparkline } from "@/components/charts/Sparkline";
 import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
-import { Tag } from "@/components/ui/Tag";
 import { atHandle } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
 
@@ -21,11 +20,14 @@ export function BasketListRow({ basket }: BasketListRowProps) {
         <span className="flex min-w-0 items-center gap-4">
           <Spheres items={basket.allocation.slice(0, 3)} size={28} />
           <span className="min-w-0">
-            <span className="flex items-center gap-2">
-              <span className="truncate font-semibold">{basket.name}</span>
-              {basket.tags?.map((t) => <Tag key={t.label} tone={t.tone}>{t.label}</Tag>)}
-            </span>
+            <span className="block truncate font-semibold">{basket.name}</span>
+            {/* Tags lead the second line as lime text, so every name sits on the same line. */}
             <span className="block truncate text-small text-ink-2">
+              {basket.tags?.map((t) => (
+                <span key={t.label}>
+                  <span className="font-semibold text-lime">{t.label}</span> ·{" "}
+                </span>
+              ))}
               {atHandle(basket.curator.handle)} · {basket.allocation.length} stocks
             </span>
           </span>
