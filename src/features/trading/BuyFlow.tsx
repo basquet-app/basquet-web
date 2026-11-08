@@ -3,14 +3,12 @@
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { AmountInput } from "@/components/forms/AmountInput";
-import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Button } from "@/components/ui/Button";
-import type { PaymentMethod, PaymentMethodId } from "@/constants/payment-methods";
-import { formatUsd, formatUsdShort } from "@/lib/format";
+import { formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { FREQUENCIES, frequencyCta } from "./frequencies";
+import { GasFree } from "./GasFree";
 import { OrderDialogs } from "./OrderDialogs";
 import { useBuyOrder } from "./useBuyOrder";
 
@@ -20,18 +18,12 @@ type BuyFlowProps = {
   onClose: () => void;
 };
 
-// The buy modal for one basket, then the processing and success screens once you buy.
+// Minimal buy modal, laid out like the basket page's buy panel; pays from your balance.
 export function BuyFlow({ basket, balance, onClose }: BuyFlowProps) {
   const order = useBuyOrder({ balance, minAmount: basket.minAmount });
-  const [source, setSource] = useState<PaymentMethodId>("balance");
   const [submitted, setSubmitted] = useState(false);
-  const stockCount = basket.allocation.length;
-  const sources: PaymentMethod[] = [
-    { id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "" },
-    { id: "apple-pay", title: "Apple Pay", detail: "Top up as you buy", cta: "" },
-  ];
 
-  // Once the order screens close, the whole flow is done.
+  // Once the processing and success screens close, the whole flow is done.
   useEffect(() => {
     if (submitted && order.flow.is("idle")) onClose();
   }, [submitted, order.flow, onClose]);
@@ -44,15 +36,19 @@ export function BuyFlow({ basket, balance, onClose }: BuyFlowProps) {
   return (
     <>
       <Dialog open={!submitted} onClose={onClose} label={`Buy ${basket.name}`} size="md">
-        <h2 className="text-heading">Buy {basket.name}</h2>
-        <AmountInput hideLabel value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={balance} min={basket.minAmount} note={`Gas-free. Spread across ${stockCount} stocks by weight.`} className="-mx-2" />
+        <h2 className="pr-12 text-title">Buy {basket.name}</h2>
+        <AmountInput hideLabel value={order.amount} onChange={order.setAmount} balance={balance} min={basket.minAmount} className="-mx-2 py-2" />
         <SegmentedControl label="Frequency" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
-        <PaymentMethodList methods={sources} value={source} onChange={setSource} />
-        <Button size="lg" block disabled={order.invalid} onClick={submit} leading={source === "apple-pay" ? <BrandIcon name="apple" /> : undefined}>
-          {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
-        </Button>
+        <div className="flex flex-col gap-3">
+          <Button size="lg" block disabled={order.invalid} onClick={submit}>
+            {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
+          </Button>
+          <p className="flex justify-center text-small">
+            <GasFree />
+          </p>
+        </div>
       </Dialog>
-      <OrderDialogs order={order} basketId={basket.id} basketName={basket.name} stockCount={stockCount} />
+      <OrderDialogs order={order} basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} />
     </>
   );
 }
