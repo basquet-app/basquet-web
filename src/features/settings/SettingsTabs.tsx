@@ -52,7 +52,7 @@ export function SettingsTabs({ sections, initial, phoneTabs = true }: SettingsTa
         onChange={setActive}
         className={cn("-mx-4 flex-nowrap overflow-x-auto px-4 lg:hidden", !phoneTabs && "hidden")}
       />
-      <div className="min-w-0 max-w-160">{current?.content}</div>
+      <div className={cn("min-w-0 max-w-160", !phoneTabs && "max-lg:hide-lead-heading")}>{current?.content}</div>
     </div>
   );
 }

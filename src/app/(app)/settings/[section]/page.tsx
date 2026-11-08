@@ -24,7 +24,7 @@ export default async function SettingsSectionPage({ params }: PageProps<"/settin
   return (
     <>
       <TopBar title="Settings" />
-      <AppBar left={<BackButton href="/menu" label="Back to menu" />} />
+      <AppBar left={<BackButton href="/menu" label="Back to menu" />} title={section.label} />
       <div className="w-full max-w-240">
         <SettingsTabs sections={sections} initial={section.key} phoneTabs={false} />
       </div>
