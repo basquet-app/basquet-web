@@ -17,6 +17,7 @@ type BasketCardProps = {
 
 export function BasketCard({ basket, showDescription = true, className }: BasketCardProps) {
   const top = basket.allocation.slice(0, 4);
+  const extra = basket.allocation.length - top.length;
   return (
     <Link
       href={`/baskets/${basket.id}`}
@@ -31,8 +32,7 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
         <div className="flex min-h-8 items-center justify-between gap-3">
           <div className="flex items-center">
             <Spheres items={top} size={32} />
-            {/* The count replaces "+N": it says how many stocks in total, not how many are hidden. */}
-            <span className="ml-2.5 self-center text-small font-semibold text-ink-2">{basket.allocation.length} stocks</span>
+            {extra > 0 ? <span className="ml-2 self-center text-caption font-semibold text-ink-2">+{extra}</span> : null}
           </div>
           <div className="flex flex-wrap justify-end gap-1">
             {basket.tags?.map((t) => <Tag key={t.label} tone={t.tone}>{t.label}</Tag>)}
@@ -48,9 +48,12 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
             <span className="text-caption text-ink-2">{basket.period} return</span>
             <Delta value={basket.returnPct} size="lg" />
           </div>
-          <span className="flex items-center gap-2 text-small text-ink-2">
-            <Avatar name={basket.curator.name} size="xs" />
-            {atHandle(basket.curator.handle)}
+          <span className="flex flex-col items-end gap-0.5 text-small text-ink-2">
+            <span className="flex items-center gap-2">
+              <Avatar name={basket.curator.name} size="xs" />
+              {atHandle(basket.curator.handle)}
+            </span>
+            <span className="text-caption">{basket.allocation.length} stocks</span>
           </span>
         </div>
       </div>
