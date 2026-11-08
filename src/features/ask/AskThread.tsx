@@ -77,7 +77,7 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
             placeholder={thinking ? "Ask is thinking…" : "Ask about any basket or stock"}
             busy={thinking}
             onSubmit={ask}
-            className="max-lg:fixed max-lg:inset-x-4 max-lg:bottom-24 max-lg:z-30 max-lg:mx-auto max-lg:max-w-152"
+            className="max-lg:fixed max-lg:inset-x-4 max-lg:bottom-above-tab-bar max-lg:z-30 max-lg:mx-auto max-lg:max-w-152"
           />
         </div>
       )}

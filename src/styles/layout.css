@@ -111,3 +111,16 @@
 @utility translate-y-sheet-drag {
   transform: translateY(var(--sheet-drag, 0px));
 }
+
+/* Installed app: bottom bars clear the phone's home indicator. */
+@utility bottom-tab-bar {
+  bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+@utility bottom-above-tab-bar {
+  bottom: calc(max(1rem, env(safe-area-inset-bottom)) + 5rem);
+}
+
+@utility pb-safe-dock {
+  padding-bottom: max(1.5rem, calc(env(safe-area-inset-bottom) + 0.5rem));
+}

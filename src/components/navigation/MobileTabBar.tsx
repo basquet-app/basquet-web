@@ -32,7 +32,7 @@ export function MobileTabBar() {
   const pathname = usePathname();
   if (!TABS.some((t) => t.href === pathname)) return null;
   return (
-    <nav aria-label="Main" className="glass-strong glass-rim fixed bottom-4 left-1/2 z-40 flex -translate-x-1/2 gap-1.5 rounded-full p-2 lg:hidden">
+    <nav aria-label="Main" className="glass-strong glass-rim fixed bottom-tab-bar left-1/2 z-40 flex -translate-x-1/2 gap-1.5 rounded-full p-2 lg:hidden">
       {TABS.map((item) => (
         <Tab key={item.href} item={item} />
       ))}
