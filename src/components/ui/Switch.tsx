@@ -8,6 +8,8 @@ type SwitchProps = {
   disabled?: boolean;
   /** "sm" for compact side-column lists. */
   size?: "md" | "sm";
+  /** Grey track with a lime knob when on, for lists where several switches sit together. */
+  quiet?: boolean;
 };
 
 const SIZES = {
@@ -15,7 +17,9 @@ const SIZES = {
   sm: { track: "h-6 w-10", knob: "size-4", on: "translate-x-4" },
 };
 
-export function Switch({ checked, onChange, label, disabled, size = "md" }: SwitchProps) {
+export function Switch({ checked, onChange, label, disabled, size = "md", quiet = false }: SwitchProps) {
+  const track = checked && !quiet ? "bg-lime" : "bg-glass-3 shadow-hairline hover:bg-glass-2";
+  const knob = checked ? (quiet ? "bg-lime" : "bg-on-lime") : quiet ? "bg-ink-3" : "bg-ink";
   return (
     <button
       type="button"
@@ -24,14 +28,9 @@ export function Switch({ checked, onChange, label, disabled, size = "md" }: Swit
       aria-label={label}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={cn(
-        "flex flex-none items-center rounded-full p-1 focus-ring disabled:opacity-45",
-        SIZES[size].track,
-        PRESSABLE,
-        checked ? "bg-lime" : "bg-glass-3 shadow-hairline hover:bg-glass-2",
-      )}
+      className={cn("flex flex-none items-center rounded-full p-1 focus-ring disabled:opacity-45", SIZES[size].track, PRESSABLE, track)}
     >
-      <span className={cn("rounded-full transition duration-200 ease-snappy", SIZES[size].knob, checked ? cn(SIZES[size].on, "bg-on-lime") : "bg-ink")} />
+      <span className={cn("rounded-full transition duration-200 ease-snappy", SIZES[size].knob, knob, checked && SIZES[size].on)} />
     </button>
   );
 }
