@@ -10,7 +10,7 @@ export const PORTFOLIO: Portfolio = {
   balance: 140.5,
   positions: [
     { basketId: "chip-kings", value: 12480.2, returnPct: 38.2, weight: 52 },
-    { basketId: "coffee-and-code", value: 6903.4, returnPct: 12.06, weight: 29 },
+    { basketId: "coffee-and-code", value: 6903.4, returnPct: -4.12, weight: 29 },
     { basketId: "big-tech-seven", value: 4704.23, returnPct: 24.6, weight: 19 },
   ],
   activity: [
