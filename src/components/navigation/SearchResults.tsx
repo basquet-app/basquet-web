@@ -3,7 +3,6 @@ import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
 import { cn } from "@/lib/cn";
 import type { SearchHit } from "@/services/search";
-import { KeyHints } from "./KeyHints";
 import { MatchText } from "./MatchText";
 
 type SearchResultsProps = {
@@ -18,8 +17,9 @@ type SearchResultsProps = {
 };
 
 const LABELS = { basket: "Baskets", stock: "Stocks" } as const;
+const EMPTY_LABELS = { basket: "Trending baskets", stock: "Popular stocks" } as const;
 
-// Search results (a dropdown, or a plain list inside the search window): results grouped into Baskets and Stocks, matches in bold, a keyboard hint below.
+// Search results (a dropdown, or a plain list inside the search window): grouped into Baskets and Stocks, matches in bold.
 export function SearchResults({
   id,
   query,
@@ -59,7 +59,7 @@ export function SearchResults({
               return (
                 <li key={kind} role="presentation">
                   <p className="px-2.5 pt-2 pb-1 text-caption font-semibold tracking-label text-ink-3 uppercase">
-                    {query ? LABELS[kind] : "Trending"}
+                    {(query ? LABELS : EMPTY_LABELS)[kind]}
                   </p>
                   <ul role="presentation">
                     {rows.map(({ hit, i }) => (
@@ -97,9 +97,6 @@ export function SearchResults({
             })}
           </ul>
         )}
-      </div>
-      <div className={cn(inline ? "-mb-2 px-2.5 pt-2" : "border-t border-line px-4 py-2")}>
-        <KeyHints />
       </div>
     </div>
   );

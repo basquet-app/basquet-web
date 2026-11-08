@@ -1,7 +1,7 @@
 import { BASKETS } from "@/data/baskets";
 import { STOCKS } from "@/data/stocks";
 import type { Basket } from "@/types/basket";
-import type { AllocationItem } from "@/types/stock";
+import type { AllocationItem, Stock } from "@/types/stock";
 
 export type SearchHit = {
   id: string;
@@ -49,9 +49,25 @@ function basketHit(b: Basket): SearchHit {
   };
 }
 
-// Shown when the field is focused but empty: the most-held baskets.
+function stockHit(s: Pick<Stock, "ticker" | "name" | "change">): SearchHit[] {
+  const home = BASKETS.find((b) => b.allocation.some((a) => a.label === s.ticker));
+  if (!home) return [];
+  return [{
+    id: `stock:${s.ticker}`,
+    kind: "stock",
+    title: s.name,
+    caption: `${s.ticker} · in ${home.name}`,
+    href: `/baskets/${home.id}`,
+    change: s.change,
+    items: [{ label: s.ticker, weight: 100 }],
+  }];
+}
+
+// Shown before you type: the most-held baskets, then today's biggest stock gainers.
 export function trendingHits(count = 3): SearchHit[] {
-  return [...BASKETS].sort((a, b) => b.holders - a.holders).slice(0, count).map(basketHit);
+  const baskets = [...BASKETS].sort((a, b) => b.holders - a.holders).slice(0, count).map(basketHit);
+  const stocks = Object.values(STOCKS).sort((a, b) => b.change - a.change).flatMap(stockHit).slice(0, count);
+  return [...baskets, ...stocks];
 }
 
 // Sync, in-memory search over the dummy catalog; swap for an API call later.
@@ -61,21 +77,7 @@ export function searchCatalog(raw: string): SearchHit[] {
   const basketMatches = best(BASKETS, (b) => rank(query, [b.name], [b.description, ...(b.tags ?? []).map((t) => t.label)]));
   const stockMatches = best(Object.values(STOCKS), (s) => rank(query, [s.ticker, s.name]));
   const baskets = basketMatches.items.slice(0, LIMIT).map(basketHit);
-  const stocks: SearchHit[] = stockMatches.items
-    .flatMap((s) => {
-      const home = BASKETS.find((b) => b.allocation.some((a) => a.label === s.ticker));
-      if (!home) return [];
-      return [{
-        id: `stock:${s.ticker}`,
-        kind: "stock" as const,
-        title: s.name,
-        caption: `${s.ticker} · in ${home.name}`,
-        href: `/baskets/${home.id}`,
-        change: s.change,
-        items: [{ label: s.ticker, weight: 100 }],
-      }];
-    })
-    .slice(0, LIMIT);
+  const stocks = stockMatches.items.flatMap(stockHit).slice(0, LIMIT);
   // Whichever group has the closer match leads, e.g. "h" puts Robinhood (HOOD) above loose basket matches.
   return stockMatches.top < basketMatches.top ? [...stocks, ...baskets] : [...baskets, ...stocks];
 }
