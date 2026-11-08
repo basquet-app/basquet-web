@@ -6,7 +6,7 @@ import { useState } from "react";
 import { TextButton } from "@/components/ui/TextButton";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { NotificationItem } from "@/components/notifications/NotificationItem";
-import { Panel } from "@/components/data-display/Panel";
+import { SectionHead } from "@/components/data-display/SectionHead";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { useNotifications } from "@/hooks/useNotifications";
 
@@ -33,22 +33,26 @@ export function NotificationsList() {
         </div>
       </div>
       {visible.length ? (
-        GROUPS.map((group) => {
-          const list = visible.filter((n) => n.when === group.key);
-          return list.length ? (
-            <Panel key={group.key} title={group.label}>
-              <div className="-mx-3 flex flex-col gap-1">
-                {list.map((n) => (
-                  <NotificationItem key={n.id} notification={n} onOpen={() => markRead(n.id)} />
-                ))}
-              </div>
-            </Panel>
-          ) : null;
-        })
+        // Open groups like the rest of the app: a heading, then rows, with room between groups.
+        <div className="flex flex-col gap-10">
+          {GROUPS.map((group) => {
+            const list = visible.filter((n) => n.when === group.key);
+            return list.length ? (
+              <section key={group.key} className="flex flex-col gap-3">
+                <SectionHead title={group.label} />
+                <div className="-mx-3 flex flex-col gap-1">
+                  {list.map((n) => (
+                    <NotificationItem key={n.id} notification={n} onOpen={() => markRead(n.id)} />
+                  ))}
+                </div>
+              </section>
+            ) : null;
+          })}
+        </div>
       ) : (
-        <Panel className="py-14">
+        <div className="py-14">
           <EmptyState kind="ok" icon="check" title="You’re all caught up" description="New gifts, buys and price moves will show up here." />
-        </Panel>
+        </div>
       )}
     </div>
   );
