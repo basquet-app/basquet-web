@@ -20,6 +20,8 @@ type LineChartProps = {
   /** One label per point; enables the date axis and hover readout. */
   labels?: string[];
   formatValue?: (value: number) => string;
+  /** Marker, guide and price tag turn red, for a range that ended in a loss. */
+  down?: boolean;
 };
 
 const PAD = 14;
@@ -27,7 +29,7 @@ const GRID = [0.25, 0.5, 0.75];
 const TIP_BOX = { width: 200, height: 28, edge: 56, gap: 14 };
 const TICKS = 4;
 
-export function LineChart({ values, height = "md", tip, label, labels, formatValue }: LineChartProps) {
+export function LineChart({ values, height = "md", tip, label, labels, formatValue, down = false }: LineChartProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const uid = useId().replace(/:/g, "");
@@ -64,12 +66,12 @@ export function LineChart({ values, height = "md", tip, label, labels, formatVal
             ))}
             <path d={areaPath(line, width, h)} fill={`url(#area${uid})`} />
             <path d={line} fill="none" className="stroke-ink" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
-            {point ? <line x1={point[0]} x2={point[0]} y1={point[1]} y2={h} className="stroke-lime" strokeWidth={1.5} strokeDasharray="3 4" /> : null}
-            {point ? <circle cx={point[0]} cy={point[1]} r={5} className="fill-lime stroke-canvas" strokeWidth={2} /> : null}
+            {point ? <line x1={point[0]} x2={point[0]} y1={point[1]} y2={h} className={down ? "stroke-down" : "stroke-lime"} strokeWidth={1.5} strokeDasharray="3 4" /> : null}
+            {point ? <circle cx={point[0]} cy={point[1]} r={5} className={cn(down ? "fill-down" : "fill-lime", "stroke-canvas")} strokeWidth={2} /> : null}
             {point && text ? (
               <foreignObject x={tipX} y={tipY} width={TIP_BOX.width} height={TIP_BOX.height} className="pointer-events-none overflow-visible">
                 <div className="flex justify-center">
-                  <span className="rounded-full bg-lime px-2.5 py-1 text-caption font-semibold whitespace-nowrap text-on-lime tabular-nums">{text}</span>
+                  <span className={cn("rounded-full px-2.5 py-1 text-caption font-semibold whitespace-nowrap tabular-nums", down ? "bg-down text-on-down" : "bg-lime text-on-lime")}>{text}</span>
                 </div>
               </foreignObject>
             ) : null}

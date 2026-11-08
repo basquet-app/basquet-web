@@ -29,7 +29,7 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
         {header ?? <Delta value={changePct(values)} size="lg" period={period} />}
         <SegmentedControl label="Time range" options={Object.keys(series)} value={range} onChange={setRange} />
       </div>
-      <LineChart values={values} height={height} labels={rangeLabels(range, values.length)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} />
+      <LineChart values={values} height={height} labels={rangeLabels(range, values.length)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
     </div>
   );
 }
