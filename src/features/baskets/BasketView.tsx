@@ -52,10 +52,14 @@ export async function BasketView({ params }: BasketViewProps) {
           </div>
         }
         rail={
-          <>
-            <BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={portfolio.balance} minAmount={basket.minAmount} />
-            {position ? <BasketPosition position={position} /> : null}
-          </>
+          <BuyPanel
+            basketId={basket.id}
+            basketName={basket.name}
+            stockCount={basket.allocation.length}
+            balance={portfolio.balance}
+            minAmount={basket.minAmount}
+            top={position ? <BasketPosition position={position} /> : undefined}
+          />
         }
       />
       <MobileDock>
