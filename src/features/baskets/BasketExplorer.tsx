@@ -6,7 +6,6 @@ import { EmptyState } from "@/components/data-display/EmptyState";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { BuildBasketDialog, type BuilderSeed } from "@/features/builder/BuildBasketDialog";
 import type { Basket } from "@/types/basket";
-import { BasketCard } from "@/components/market/BasketCard";
 import { BasketListRow } from "./BasketListRow";
 import { BasketSortMenu } from "./BasketSortMenu";
 import { BASKET_TABS, filterBaskets, type BasketSort, type BasketTab } from "./filter-baskets";
@@ -37,15 +36,7 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
       </div>
       {visible.length ? (
         <div className="flex flex-col gap-6">
-          {/* Phones show full cards like the mobile app design; tablets and desktop keep the compact rows. */}
-          <ul className="flex flex-col gap-3 sm:hidden">
-            {rows.map((b) => (
-              <li key={b.id}>
-                <BasketCard basket={b} />
-              </li>
-            ))}
-          </ul>
-          <div className="-mx-3 flex flex-col max-sm:hidden">
+          <div className="-mx-3 flex flex-col">
             <div className="hidden grid-cols-basket-list gap-6 px-3 text-small text-ink-3 sm:grid">
               <span>Basket</span>
               <span className="text-right">Holders</span>
