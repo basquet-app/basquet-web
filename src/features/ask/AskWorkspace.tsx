@@ -33,7 +33,6 @@ export function AskWorkspace({ baskets }: AskWorkspaceProps) {
   return (
     <TwoColumn
       mobileRail="hidden"
-      railWidth="xs"
       airy
       main={<AskThread chat={chat} baskets={baskets} onNewChat={newChat} />}
       rail={<ChatContext recent={ASK_RECENT} activeId={activeId} onNewChat={newChat} onOpen={open} />}

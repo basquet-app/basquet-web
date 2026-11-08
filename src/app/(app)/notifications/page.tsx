@@ -13,7 +13,7 @@ export default function NotificationsPage() {
     <>
       <TopBar title="Notifications" />
       <AppBar left={<BackButton href="/" />} title="Notifications" />
-      <TwoColumn railWidth="xs" airy mobileRail="hidden" main={<NotificationsList />} rail={<NotifyMeAbout />} />
+      <TwoColumn airy mobileRail="hidden" main={<NotificationsList />} rail={<NotifyMeAbout />} />
     </>
   );
 }

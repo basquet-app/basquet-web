@@ -15,7 +15,6 @@ export default async function FeedPage() {
     <>
       <TopBar title="Feed" />
       <TwoColumn
-        railWidth="xs"
         airy
         mobileRail="hidden"
         main={<FeedTimeline initialPosts={posts} />}

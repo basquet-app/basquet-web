@@ -23,7 +23,6 @@ export default async function HomePage() {
       <TopBar title={<h1 className="text-title font-medium text-ink-2">Good morning, <span className="text-ink">{me.name.split(" ")[0]}</span></h1>} />
       <HomeMobile me={me} portfolio={portfolio} positions={positions} holdings={holdings} trending={trending} />
       <TwoColumn
-        railWidth="xs"
         airy
         className="hidden lg:grid"
         main={

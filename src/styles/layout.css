@@ -25,20 +25,8 @@
   grid-template-columns: var(--container-side) minmax(0, 1fr);
 }
 
-@utility grid-cols-rail-xs {
-  grid-template-columns: minmax(0, 1fr) 320px;
-}
-
-@utility grid-cols-rail-sm {
+@utility grid-cols-rail {
   grid-template-columns: minmax(0, 1fr) var(--container-rail);
-}
-
-@utility grid-cols-rail-md {
-  grid-template-columns: minmax(0, 1fr) 440px;
-}
-
-@utility grid-cols-rail-lg {
-  grid-template-columns: minmax(0, 1fr) 460px;
 }
 
 @utility grid-cols-fill-auto {

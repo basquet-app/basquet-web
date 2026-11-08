@@ -22,7 +22,6 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
     <>
       <TwoColumn
         airy
-        railWidth="sm"
         mobileRail="last"
         main={
           <div className="flex flex-col gap-8 lg:gap-10">

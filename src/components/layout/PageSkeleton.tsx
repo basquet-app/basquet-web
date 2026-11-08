@@ -11,7 +11,7 @@ export function PageSkeleton({ rail = true }: PageSkeletonProps) {
         <Skeleton className="size-12 rounded-full" />
         <Skeleton className="h-6 w-40 rounded-full" />
       </div>
-      <div className="grid items-start gap-5 lg:gap-6 xl:grid-cols-rail-sm">
+      <div className="grid items-start gap-5 lg:gap-6 xl:grid-cols-rail xl:gap-x-12">
         <div className="flex flex-col gap-5 lg:gap-6">
           <Skeleton className="h-10 w-2/3 rounded-full" />
           <Skeleton className="h-72" />
