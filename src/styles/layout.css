@@ -98,6 +98,11 @@
   height: min(24rem, 55dvh);
 }
 
+/* On phones search is a near full-height sheet, since the keyboard covers the lower half. */
+@utility h-search-sheet {
+  height: calc(100dvh - 11rem);
+}
+
 /* Phone bottom sheets: a little room above so the page peeks through, and clear of the home indicator. */
 @utility max-h-sheet {
   max-height: calc(100dvh - 3rem);

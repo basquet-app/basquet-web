@@ -8,11 +8,12 @@ import { SectionHead } from "@/components/data-display/SectionHead";
 import { StockRow } from "@/components/market/StockRow";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
+import { SearchButton } from "@/components/navigation/SearchButton";
+import { DepositButton } from "@/components/wallet/DepositButton";
 import type { Basket } from "@/types/basket";
 import type { Person } from "@/types/person";
 import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
 import type { Holding } from "@/types/stock";
-import { HomeActions } from "./HomeActions";
 import { HomeBaskets } from "./HomeBaskets";
 
 type HomeMobileProps = {
@@ -34,6 +35,7 @@ export function HomeMobile({ me, portfolio, positions, holdings, trending }: Hom
         }
         right={
           <div className="flex items-center gap-2">
+            <SearchButton />
             <NotificationsMenu />
             <Link href="/settings" aria-label="Account settings" className="rounded-full focus-ring">
               <Avatar name={me.name} />
@@ -41,8 +43,10 @@ export function HomeMobile({ me, portfolio, positions, holdings, trending }: Hom
           </div>
         }
       />
-      <PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />
-      <HomeActions />
+      <div className="flex flex-col items-start gap-4">
+        <PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />
+        <DepositButton size="sm" />
+      </div>
       <HomeBaskets positions={positions} />
       <section className="flex flex-col gap-2">
         <SectionHead title="Holdings" action={<TextLink href="/portfolio">See all</TextLink>} />

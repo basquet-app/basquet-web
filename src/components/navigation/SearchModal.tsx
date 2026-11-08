@@ -53,7 +53,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         autoFocus
         placeholder="Search baskets and stocks"
         prefix={<Icon name="search" size={18} />}
-        suffix={<kbd className="rounded-sm bg-glass-2 px-1.5 py-0.5 font-sans text-caption text-ink-3 shadow-hairline">esc</kbd>}
+        suffix={<kbd className="max-sm:hidden rounded-sm bg-glass-2 px-1.5 py-0.5 font-sans text-caption text-ink-3 shadow-hairline">esc</kbd>}
         value={query}
         onChange={(e) => {
           setQuery(e.target.value);

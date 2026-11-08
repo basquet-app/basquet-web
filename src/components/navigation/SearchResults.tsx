@@ -42,7 +42,7 @@ export function SearchResults({
       <div
         className={cn(
           "overflow-y-auto",
-          inline ? "h-search fade-bottom pb-6" : "max-h-popover p-1.5",
+          inline ? "h-search fade-bottom pb-6 max-sm:h-search-sheet" : "max-h-popover p-1.5",
         )}
       >
         {hits.length === 0 ? (
