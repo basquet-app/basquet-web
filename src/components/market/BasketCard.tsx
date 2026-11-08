@@ -23,7 +23,7 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
       href={`/baskets/${basket.id}`}
       className={cn(
         "relative isolate flex h-full w-full min-w-0 flex-col overflow-hidden rounded-lg p-5 text-ink transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0 focus-ring",
-        basket.featured ? "tone-paper" : "glass glass-rim",
+        basket.featured ? "tone-accent" : "glass glass-rim",
         className,
       )}
     >

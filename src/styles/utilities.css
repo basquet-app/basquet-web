@@ -198,17 +198,3 @@
   }
 }
 
-/* White card (e.g. Basket of the week): flips ink and lines to dark so the same card markup reads on paper. */
-@utility tone-paper {
-  background-color: var(--paper);
-  color: var(--on-paper);
-  --ring-bg: var(--paper);
-  --ink: var(--on-paper);
-  --ink-2: color-mix(in srgb, var(--on-paper) 62%, transparent);
-  --up: color-mix(in srgb, var(--lime) 35%, var(--on-paper));
-  --down: color-mix(in srgb, var(--down) 70%, var(--on-paper));
-  --line: color-mix(in srgb, var(--on-paper) 12%, transparent);
-  --glass-2: color-mix(in srgb, var(--on-paper) 7%, transparent);
-  --glass-line: transparent;
-  --elevation-glass: none;
-}
