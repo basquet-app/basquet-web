@@ -1,7 +1,5 @@
 "use client";
 
-import Link from "next/link";
-import { Icon } from "@/components/ui/Icon";
 import { useState } from "react";
 import { TextButton } from "@/components/ui/TextButton";
 import { EmptyState } from "@/components/data-display/EmptyState";
@@ -23,14 +21,9 @@ export function NotificationsList() {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <SegmentedControl label="Show" options={["All", "Unread"]} value={filter} onChange={setFilter} />
-        <div className="flex items-center gap-3">
-          <TextButton onClick={markAllRead} disabled={!unreadCount}>
-            Mark all read
-          </TextButton>
-          <Link href="/settings" aria-label="Notification settings" className="grid place-items-center rounded-sm text-ink-2 transition-colors hover:text-ink focus-ring">
-            <Icon name="sliders" size={20} />
-          </Link>
-        </div>
+        <TextButton onClick={markAllRead} disabled={!unreadCount}>
+          Mark all read
+        </TextButton>
       </div>
       {visible.length ? (
         // Open groups like the rest of the app: a heading, then rows, with room between groups.
