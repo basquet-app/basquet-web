@@ -1,5 +1,5 @@
 import { AllocationDonut } from "@/components/charts/AllocationDonut";
-import { Panel } from "@/components/data-display/Panel";
+import { SectionHead } from "@/components/data-display/SectionHead";
 import { StockIcon } from "@/components/market/StockIcon";
 import { STOCK_FILL } from "@/constants/stock-colors";
 import { cn } from "@/lib/cn";
@@ -14,7 +14,8 @@ type ExposurePanelProps = {
 
 export function ExposurePanel({ items, stockCount }: ExposurePanelProps) {
   return (
-    <Panel title="By stock">
+    <section className="flex flex-col gap-4">
+      <SectionHead title="By stock" />
       <div className="flex items-center gap-6">
         <AllocationDonut items={items}>
           <span>
@@ -33,6 +34,6 @@ export function ExposurePanel({ items, stockCount }: ExposurePanelProps) {
           ))}
         </ul>
       </div>
-    </Panel>
+    </section>
   );
 }
