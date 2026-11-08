@@ -17,7 +17,7 @@ export function OrderDialogs({ order, basketId, basketName, stockCount, side, on
   const shared = { onClose: order.flow.reset, basketName, amount: order.value, stockCount };
   return (
     <>
-      <ProcessingDialog open={order.flow.is("processing")} {...shared} />
+      <ProcessingDialog open={order.flow.is("processing")} {...shared} side={side} />
       <BoughtDialog
         open={order.flow.is("bought")}
         {...shared}

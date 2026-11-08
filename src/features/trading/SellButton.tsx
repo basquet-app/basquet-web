@@ -5,6 +5,7 @@ import { useFlow } from "@/hooks/useFlow";
 import { simulateRequest } from "@/lib/simulate";
 import { BoughtDialog } from "./BoughtDialog";
 import { ConfirmSellDialog } from "./ConfirmSellDialog";
+import { ProcessingDialog } from "./ProcessingDialog";
 
 type SellButtonProps = {
   basketId: string;
@@ -20,7 +21,7 @@ export function SellButton({ basketId, basketName, stockCount, proceeds, gain, s
 
   async function confirm() {
     flow.setStep("selling");
-    await simulateRequest();
+    await simulateRequest(2200);
     flow.setStep("sold");
   }
 
@@ -30,15 +31,15 @@ export function SellButton({ basketId, basketName, stockCount, proceeds, gain, s
         Sell
       </Button>
       <ConfirmSellDialog
-        open={flow.is("confirm") || flow.is("selling")}
+        open={flow.is("confirm")}
         onClose={flow.reset}
         onConfirm={confirm}
-        loading={flow.is("selling")}
         basketName={basketName}
         stockCount={stockCount}
         proceeds={proceeds}
         gain={gain}
       />
+      <ProcessingDialog open={flow.is("selling")} onClose={flow.reset} side="Sell" basketName={basketName} amount={proceeds} stockCount={stockCount} />
       <BoughtDialog open={flow.is("sold")} onClose={flow.reset} side="Sell" basketId={basketId} basketName={basketName} amount={proceeds} stockCount={stockCount} />
     </>
   );
