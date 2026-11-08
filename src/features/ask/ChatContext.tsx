@@ -1,3 +1,4 @@
+import { SectionHead } from "@/components/data-display/SectionHead";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
 import type { RecentChat } from "./ask-replies";
@@ -14,10 +15,7 @@ type ChatContextProps = {
 export function ChatContext({ recent, activeId, onNewChat, onOpen }: ChatContextProps) {
   return (
     <section className="flex flex-col gap-3">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-section">Chats</h2>
-        <Button variant="tertiary" size="sm" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={!activeId} />
-      </div>
+      <SectionHead size="sm" title="Chats" action={<Button variant="tertiary" size="sm" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={!activeId} />} />
       {/* Rows bleed out evenly so titles line up with the heading while the fill keeps its padding. */}
       <div className="-mx-4 flex flex-col">
         {recent.map((chat) => (

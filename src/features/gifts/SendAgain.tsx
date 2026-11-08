@@ -17,7 +17,7 @@ export function SendAgain({ people }: SendAgainProps) {
   if (people.length === 0) return null;
   return (
     <section className="flex flex-col gap-4">
-      <SectionHead title="Send again" />
+      <SectionHead size="sm" title="Send again" />
       {/* Each 64px tile centres a 40px circle; pull the row left so the first circle lines up with the heading. */}
       <div className="-ml-3 flex flex-wrap gap-4">
         <button type="button" onClick={() => gift.open()} className="flex w-16 flex-col items-center gap-1.5 rounded-md focus-ring">
