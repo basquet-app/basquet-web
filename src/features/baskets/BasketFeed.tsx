@@ -1,18 +1,21 @@
 "use client";
 
-import { EmptyState } from "@/components/data-display/EmptyState";
 import { ThesisPost } from "@/components/social/ThesisPost";
 import { useMyPosts } from "@/features/feed/my-posts-context";
+import type { Person } from "@/types/person";
 import type { Post } from "@/types/social";
+import { BasketFeedEmpty } from "./BasketFeedEmpty";
 
 type BasketFeedProps = {
   basketId: string;
   basketName: string;
   initialPosts: Post[];
+  holders: Person[];
+  holderCount: number;
 };
 
 // Posts about this basket, including any trade you just shared; the Feed tab on the basket page.
-export function BasketFeed({ basketId, basketName, initialPosts }: BasketFeedProps) {
+export function BasketFeed({ basketId, basketName, initialPosts, holders, holderCount }: BasketFeedProps) {
   const { posts: mine } = useMyPosts();
   const posts = [...mine.filter((p) => p.subject.id === basketId), ...initialPosts];
   return (
@@ -24,9 +27,7 @@ export function BasketFeed({ basketId, basketName, initialPosts }: BasketFeedPro
           ))}
         </div>
       ) : (
-        <div className="py-12">
-          <EmptyState kind="info" icon="users" title="No posts yet" description={`When people buy or sell ${basketName}, their trades and notes show up here. Yours could be first.`} />
-        </div>
+        <BasketFeedEmpty basketName={basketName} holders={holders} holderCount={holderCount} />
       )}
     </div>
   );

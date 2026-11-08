@@ -25,6 +25,12 @@ export async function listPosts(): Promise<Post[]> {
   return POSTS.map((post) => ({ ...post, preview: previewFor(post.subject) }));
 }
 
+// A few people who hold the basket, for the empty feed; picked deterministically per basket.
+export async function listHolders(basketId: string, count = 4) {
+  const start = basketId.length % LEADERS.length;
+  return [...LEADERS.slice(start), ...LEADERS.slice(0, start)].slice(0, count).map(({ name, handle }) => ({ name, handle }));
+}
+
 export async function listPostsFor(basketId: string): Promise<Post[]> {
   return (await listPosts()).filter((post) => post.subject.type === "basket" && post.subject.id === basketId);
 }

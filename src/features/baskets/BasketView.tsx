@@ -12,7 +12,7 @@ import { GiftButton } from "@/features/gifts/GiftButton";
 import { BuyPanel } from "@/features/trading/BuyPanel";
 import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
-import { listPostsFor } from "@/services/social";
+import { listHolders, listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
 import { BasketPosition } from "./BasketPosition";
 import { BasketTabs } from "./BasketTabs";
@@ -26,7 +26,7 @@ type BasketViewProps = {
 export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
-  const [stocks, portfolio, posts] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id)]);
+  const [stocks, portfolio, posts, holders] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id), listHolders(basket.id)]);
   const position = portfolio.positions.find((p) => p.basketId === basket.id);
   return (
     <>
@@ -46,7 +46,7 @@ export async function BasketView({ params }: BasketViewProps) {
             <BasketTabs
               tabs={[
                 { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} /> },
-                { label: "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} /> },
+                { label: posts.length ? `Feed · ${posts.length}` : "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} holders={holders} holderCount={basket.holders} /> },
               ]}
             />
           </div>
