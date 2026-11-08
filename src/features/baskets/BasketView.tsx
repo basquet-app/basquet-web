@@ -46,7 +46,7 @@ export async function BasketView({ params }: BasketViewProps) {
             <BasketTabs
               tabs={[
                 { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} /> },
-                { label: posts.length ? `Feed · ${posts.length}` : "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} holders={holders} holderCount={basket.holders} /> },
+                { label: "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} holders={holders} holderCount={basket.holders} /> },
               ]}
             />
           </div>
