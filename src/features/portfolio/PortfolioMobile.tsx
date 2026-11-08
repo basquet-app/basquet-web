@@ -9,7 +9,6 @@ import { countStocks } from "@/lib/holdings";
 import type { Basket } from "@/types/basket";
 import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
 import type { AllocationItem } from "@/types/stock";
-import { ActivityPanel } from "./ActivityPanel";
 import { ExposurePanel } from "./ExposurePanel";
 import { RecurringBuys } from "./RecurringBuys";
 
@@ -31,12 +30,12 @@ export function PortfolioMobile({ portfolio, positions, exposure }: PortfolioMob
       </div>
       <section className="flex flex-col gap-3">
         <SectionHead title="Baskets" />
-        <div className="glass glass-rim flex flex-col rounded-lg p-1.5">
+        <div className="-mx-2 flex flex-col">
           {positions.map((p) => (
             <Link key={p.basketId} href={`/baskets/${p.basketId}`} className="rounded-md transition-colors hover:bg-glass focus-ring">
               <ListRow
-                className="px-2.5"
-                leading={<Spheres items={p.basket.allocation.slice(0, 3)} size={26} />}
+                className="px-2"
+                leading={<Spheres items={p.basket.allocation.slice(0, 3)} size={32} />}
                 title={p.basket.name}
                 subtitle={`${p.basket.allocation.length} stocks · ${p.weight}%`}
                 end={
@@ -54,7 +53,6 @@ export function PortfolioMobile({ portfolio, positions, exposure }: PortfolioMob
       </section>
       <RecurringBuys items={portfolio.recurring} baskets={positions.map((p) => p.basket)} />
       <ExposurePanel items={exposure} stockCount={countStocks(positions.map((p) => p.basket))} />
-      <ActivityPanel items={portfolio.activity} />
     </div>
   );
 }

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/data-display/EmptyState";
-import { ListRow } from "@/components/data-display/ListRow";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { BuildBasketDialog, type BuilderSeed } from "@/features/builder/BuildBasketDialog";
 import type { Basket } from "@/types/basket";
@@ -26,7 +25,7 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
   const rows = [...visible].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   return (
     <div className="flex flex-col gap-2">
-      <div className="sticky-fade sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-21.5 lg:-mx-8 lg:px-8">
+      <div className="sticky-fade sticky top-18 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-21.5 lg:-mx-8 lg:px-8">
         <SegmentedControl label="Basket type" options={[...BASKET_TABS]} value={tab} onChange={(v) => setTab(v as BasketTab)} className="max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4" />
         <div className="hidden flex-wrap gap-2.5 lg:flex">
           <BasketSortMenu value={sort} onChange={setSort} />
@@ -37,9 +36,6 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
       </div>
       {visible.length ? (
         <div className="flex flex-col gap-6">
-          <button type="button" onClick={() => setBuilding(true)} className="glass glass-rim rounded-md text-left transition-colors hover:bg-glass-2 focus-ring lg:hidden">
-            <ListRow icon="plus" title="Build your own basket" subtitle="Pick up to 10 stocks and set the weights" chevron />
-          </button>
           <div className="-mx-3 flex flex-col">
             <div className="hidden grid-cols-basket-list gap-6 px-3 text-small text-ink-3 sm:grid">
               <span>Basket</span>

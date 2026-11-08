@@ -7,12 +7,14 @@ import type { ActivityItem } from "@/types/portfolio";
 
 type ActivityPanelProps = {
   items: ActivityItem[];
+  /** Off on the phone Activity screen, where the app bar already says it. */
+  showTitle?: boolean;
 };
 
-export function ActivityPanel({ items }: ActivityPanelProps) {
+export function ActivityPanel({ items, showTitle = true }: ActivityPanelProps) {
   return (
     <section className="flex flex-col gap-2">
-      <SectionHead size="sm" title="Activity" />
+      {showTitle ? <SectionHead size="sm" title="Activity" /> : null}
       <div className="-mx-4 flex flex-col">
         {items.map((item) => (
           <ListRow
