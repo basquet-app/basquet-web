@@ -2,6 +2,7 @@
 
 import { useState, type ReactNode } from "react";
 import { Delta } from "@/components/ui/Delta";
+import { Money } from "@/components/ui/Money";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { HIDDEN_AMOUNT } from "@/constants/copy";
 import { useBalanceVisibility } from "@/hooks/useBalanceVisibility";
@@ -16,9 +17,11 @@ type PerformanceChartProps = {
   tipValue?: boolean;
   height?: ChartHeight;
   label: string;
+  /** Show the latest value above the change, e.g. a basket's price. */
+  priced?: boolean;
 };
 
-export function PerformanceChart({ series, defaultRange, header, tipValue, height, label }: PerformanceChartProps) {
+export function PerformanceChart({ series, defaultRange, header, tipValue, height, label, priced }: PerformanceChartProps) {
   const [range, setRange] = useState(defaultRange);
   const { hidden } = useBalanceVisibility();
   const values = series[range] ?? [];
@@ -26,7 +29,12 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
-        {header ?? <Delta value={changePct(values)} size="lg" period={period} />}
+        {header ?? (
+          <div className="flex flex-col gap-1">
+            {priced ? <Money value={values[values.length - 1] ?? 0} className="text-display" /> : null}
+            <Delta value={changePct(values)} size={priced ? "md" : "lg"} period={period} />
+          </div>
+        )}
         <SegmentedControl label="Time range" options={Object.keys(series)} value={range} onChange={setRange} />
       </div>
       <LineChart values={values} height={height} labels={rangeLabels(range, values.length)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
