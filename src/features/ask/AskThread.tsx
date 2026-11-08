@@ -35,7 +35,7 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
             <h1 className="text-title">Ask</h1>
           </div>
         }
-        right={<Button variant="tertiary" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={empty} />}
+        right={<Button variant="ghost" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={empty} />}
       />
       {empty ? (
         <div className="flex min-h-stage flex-col items-center justify-center gap-6 text-center">
