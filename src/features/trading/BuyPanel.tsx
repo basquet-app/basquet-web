@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { GiftButton } from "@/features/gifts/GiftButton";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { formatUsdShort } from "@/lib/format";
@@ -37,9 +36,6 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
         <p className="flex justify-center text-small">
           <GasFree />
         </p>
-        <GiftButton basketId={basketId} variant="ghost" block>
-          Gift this basket
-        </GiftButton>
       </div>
       <OrderDialogs order={order} basketId={basketId} basketName={basketName} stockCount={stockCount} side={side === "Sell" ? "Sell" : "Buy"} />
     </section>
