@@ -15,6 +15,7 @@ import { getPortfolio } from "@/services/portfolio";
 import { listHolders, listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
 import { BasketTabs } from "./BasketTabs";
+import { WhatIfCalculator } from "./WhatIfCalculator";
 import { BasketHero } from "./BasketHero";
 import { BasketShareMenu } from "./BasketShareMenu";
 import { BasketStocksTable } from "./BasketStocksTable";
@@ -28,6 +29,7 @@ export async function BasketView({ params }: BasketViewProps) {
   if (!basket) notFound();
   const [stocks, portfolio, posts, holders] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id), listHolders(basket.id)]);
   const held = portfolio.positions.find((p) => p.basketId === basket.id)?.value;
+  const series = getBasketSeries(basket);
   return (
     <>
       <TopBar
@@ -42,7 +44,8 @@ export async function BasketView({ params }: BasketViewProps) {
         main={
           <div className="flex flex-col gap-10">
             <BasketHero basket={basket} />
-            <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" tipValue priced />
+            <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced />
+            <WhatIfCalculator basketId={basket.id} series={series} />
             <BasketTabs
               tabs={[
                 { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} /> },
