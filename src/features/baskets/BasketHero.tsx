@@ -15,7 +15,7 @@ export function BasketHero({ basket }: BasketHeroProps) {
       <div className="flex flex-wrap items-center gap-3">
         <Spheres items={basket.allocation} size={32} />
         <span className="flex-1" />
-        <BasketShareMenu basketId={basket.id} basketName={basket.name} />
+        <BasketShareMenu basketId={basket.id} basketName={basket.name} className="max-lg:hidden" />
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-page sm:text-page-lg">{basket.name}</h1>

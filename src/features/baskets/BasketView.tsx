@@ -6,9 +6,8 @@ import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
-import { ToastButton } from "@/components/toasts/ToastButton";
 import { BuyButton } from "@/features/trading/BuyButton";
-import { GiftButton } from "@/features/gifts/GiftButton";
+import { GasFree } from "@/features/trading/GasFree";
 import { BuyPanel } from "@/features/trading/BuyPanel";
 import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
@@ -16,6 +15,7 @@ import { listHolders, listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
 import { BasketTabs } from "./BasketTabs";
 import { BasketHero } from "./BasketHero";
+import { BasketShareMenu } from "./BasketShareMenu";
 import { BasketStocksTable } from "./BasketStocksTable";
 
 type BasketViewProps = {
@@ -33,7 +33,7 @@ export async function BasketView({ params }: BasketViewProps) {
       />
       <AppBar
         left={<BackButton href="/baskets" label="Back to baskets" />}
-        right={<ToastButton variant="tertiary" icon="share" aria-label="Share basket" toast={{ kind: "ok", title: "Link copied" }} />}
+        right={<BasketShareMenu basketId={basket.id} basketName={basket.name} variant="tertiary" />}
       />
       <TwoColumn
         mobileRail="hidden"
@@ -60,14 +60,12 @@ export async function BasketView({ params }: BasketViewProps) {
         }
       />
       <MobileDock>
-        <div className="flex gap-2.5 [&>*]:flex-1">
-          <GiftButton basketId={basket.id} variant="secondary" size="lg">
-            Gift
-          </GiftButton>
-          <BuyButton basketId={basket.id} size="lg">
-            Buy
-          </BuyButton>
-        </div>
+        <BuyButton basketId={basket.id} size="lg" block>
+          Buy
+        </BuyButton>
+        <p className="flex justify-center text-small">
+          <GasFree />
+        </p>
       </MobileDock>
     </>
   );
