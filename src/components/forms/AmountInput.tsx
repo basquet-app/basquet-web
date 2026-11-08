@@ -17,17 +17,19 @@ type AmountInputProps = {
   note?: string;
   /** White instead of lime for the picked quick amount. */
   neutral?: boolean;
+  /** Keep the label for screen readers only, when the big number speaks for itself. */
+  hideLabel?: boolean;
   className?: string;
 };
 
-export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, className }: AmountInputProps) {
+export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, hideLabel, className }: AmountInputProps) {
   const id = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue, onChange);
   const hint = amountHint({ value: current, balance, min, note });
   const n = parseFloat(current) || 0;
   return (
     <div className={cn("flex flex-col items-center gap-4 px-4 py-6", className)}>
-      <label htmlFor={id} className="text-small font-medium text-ink-2">
+      <label htmlFor={id} className={hideLabel ? "sr-only" : "text-small font-medium text-ink-2"}>
         {label}
       </label>
       <div className="flex items-baseline justify-center rounded-md px-3 text-amount text-ink tabular-nums focus-within-ring">

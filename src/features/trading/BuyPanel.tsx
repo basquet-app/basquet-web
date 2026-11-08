@@ -29,13 +29,9 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={setSide} />
-      <AmountInput neutral={side === "Sell"} value={order.amount} onChange={order.setAmount} balance={balance} min={minAmount} className="-mx-2" />
+      <AmountInput hideLabel neutral={side === "Sell"} value={order.amount} onChange={order.setAmount} balance={balance} min={minAmount} className="-mx-2" />
       <SegmentedControl label="Frequency" block neutral={side === "Sell"} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
-      <div className="my-4 flex items-center justify-between px-1 text-small">
-        <span className="text-ink-2">Network fee</span>
-        <GasFree />
-      </div>
-      <div className="flex flex-col gap-3">
+      <div className="mt-5 flex flex-col gap-3">
         <Button size="lg" block variant={side === "Sell" ? "danger" : "primary"} disabled={order.invalid} onClick={order.submit} loading={order.flow.is("processing")}>
           {side} for {formatUsdShort(order.value)}
         </Button>
@@ -43,7 +39,9 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
           Gift this basket
         </GiftButton>
       </div>
-      <p className="mt-3.5 text-center text-small text-ink-2">{NOT_ADVICE}</p>
+      <p className="mt-3.5 flex items-center justify-center gap-1.5 text-small text-ink-2">
+        <GasFree /> · {NOT_ADVICE}
+      </p>
       <OrderDialogs order={order} basketId={basketId} basketName={basketName} stockCount={stockCount} side={side === "Sell" ? "Sell" : "Buy"} />
     </section>
   );
