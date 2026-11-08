@@ -24,7 +24,7 @@ export function RankingList({ top, around, following, myHandle }: RankingListPro
   return (
     <section className="flex flex-col gap-2">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h2 className="text-title">Ranking</h2>
+        <h2 className="text-title max-lg:hidden">Ranking</h2>
         <TextTabs label="Ranking" tabs={TABS} value={tab} onChange={setTab} />
       </div>
       <ol className="-mx-3 flex flex-col">
