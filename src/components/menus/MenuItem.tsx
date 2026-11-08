@@ -9,13 +9,16 @@ type MenuItemProps = {
   tone?: "default" | "danger";
   href?: string;
   onSelect?: () => void;
+  /** Marks the current choice in a pick-one menu with a filled row. */
+  selected?: boolean;
   children: ReactNode;
 };
 
-export function MenuItem({ icon, tone = "default", href, onSelect, children }: MenuItemProps) {
+export function MenuItem({ icon, tone = "default", href, onSelect, selected, children }: MenuItemProps) {
   const className = cn(
     "flex min-h-11 items-center gap-3 rounded-sm px-4 text-left text-body font-medium transition-colors hover:bg-glass-3 focus-ring",
     tone === "danger" && "text-down",
+    selected && "bg-glass-2 font-semibold",
   );
   const content = (
     <>
@@ -28,7 +31,7 @@ export function MenuItem({ icon, tone = "default", href, onSelect, children }: M
       {content}
     </Link>
   ) : (
-    <button type="button" role="menuitem" className={className} onClick={onSelect}>
+    <button type="button" role={selected === undefined ? "menuitem" : "menuitemradio"} aria-checked={selected} className={className} onClick={onSelect}>
       {content}
     </button>
   );

@@ -11,7 +11,7 @@ type BasketSortMenuProps = {
   onChange: (sort: BasketSort) => void;
 };
 
-// Sort button that opens a short menu of orders, with the current one ticked.
+// Sort button that opens a short menu of orders, with the current one filled.
 export function BasketSortMenu({ value, onChange }: BasketSortMenuProps) {
   const { open, setOpen, ref } = useDismissable<HTMLDivElement>();
   return (
@@ -24,7 +24,7 @@ export function BasketSortMenu({ value, onChange }: BasketSortMenuProps) {
           {(Object.keys(BASKET_SORTS) as BasketSort[]).map((key) => (
             <MenuItem
               key={key}
-              icon={key === value ? "check" : undefined}
+              selected={key === value}
               onSelect={() => {
                 onChange(key);
                 setOpen(false);
