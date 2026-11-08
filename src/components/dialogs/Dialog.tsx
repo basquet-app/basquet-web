@@ -35,8 +35,13 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
     if (open && !el.open) {
       reset();
       el.showModal();
-      // showModal focuses the first field; on phones focus the sheet instead so the keyboard stays down.
-      if (!focusField && window.matchMedia(PHONE).matches) sheet.current?.focus();
+      if (window.matchMedia(PHONE).matches) {
+        // showModal focuses the first field and scrolls to it while the sheet is still below the screen, which made it bounce.
+        // Refocus without scrolling: the field when typing is the point (search), else the sheet so the keyboard stays down.
+        const field = focusField ? sheet.current?.querySelector<HTMLElement>("input, textarea") : null;
+        (field ?? sheet.current)?.focus({ preventScroll: true });
+        el.scrollTop = 0;
+      }
     }
     if (!open && el.open) el.close();
   }, [open, reset, focusField]);
@@ -55,7 +60,8 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
       className={cn(
         "m-auto max-h-dialog overflow-hidden bg-transparent p-0 text-ink backdrop:bg-scrim",
         SIZES[size],
-        "max-sm:mx-0 max-sm:mt-auto max-sm:mb-0 max-sm:max-h-sheet max-sm:w-full max-sm:max-w-full",
+        // On phones the dialog box must not clip: the sheet slides up from below it, and a clipping box also became scrollable.
+        "max-sm:mx-0 max-sm:mt-auto max-sm:mb-0 max-sm:max-h-sheet max-sm:w-full max-sm:max-w-full max-sm:overflow-visible",
       )}
     >
       {/* The glass lives on this wrapper: glass utilities set position: relative, which would unpin the modal. */}
