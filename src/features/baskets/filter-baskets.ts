@@ -3,7 +3,7 @@ import type { Basket } from "@/types/basket";
 export const BASKET_TABS = ["All", "Curated", "Trending", "Community", "Yours"] as const;
 export type BasketTab = (typeof BASKET_TABS)[number];
 
-export const BASKET_SORTS = { best: "Best 1Y", holders: "Most holders" } as const;
+export const BASKET_SORTS = { best: "Best 1Y", holders: "Most holders", name: "A to Z" } as const;
 export type BasketSort = keyof typeof BASKET_SORTS;
 
 const isCurated = (b: Basket) => Boolean(b.tags?.some((t) => t.label === "Curated"));
@@ -16,6 +16,7 @@ export function filterBaskets(baskets: Basket[], tab: BasketTab, sort: BasketSor
     return true;
   });
   // Trending ranks by popularity; every other tab follows the sort menu.
+  if (tab !== "Trending" && sort === "name") return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
   const key = tab === "Trending" || sort === "holders" ? "holders" : "returnPct";
   return [...filtered].sort((a, b) => b[key] - a[key]);
 }

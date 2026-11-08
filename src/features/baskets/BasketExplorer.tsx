@@ -8,7 +8,8 @@ import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { BuildBasketDialog, type BuilderSeed } from "@/features/builder/BuildBasketDialog";
 import type { Basket } from "@/types/basket";
 import { BasketListRow } from "./BasketListRow";
-import { BASKET_SORTS, BASKET_TABS, filterBaskets, type BasketSort, type BasketTab } from "./filter-baskets";
+import { BasketSortMenu } from "./BasketSortMenu";
+import { BASKET_TABS, filterBaskets, type BasketSort, type BasketTab } from "./filter-baskets";
 
 type BasketExplorerProps = {
   baskets: Basket[];
@@ -28,9 +29,7 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
       <div className="sticky-fade sticky top-0 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-21.5 lg:-mx-8 lg:px-8">
         <SegmentedControl label="Basket type" options={[...BASKET_TABS]} value={tab} onChange={(v) => setTab(v as BasketTab)} className="max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4" />
         <div className="hidden flex-wrap gap-2.5 lg:flex">
-          <Button variant="tertiary" icon="grid" onClick={() => setSort(sort === "best" ? "holders" : "best")}>
-            Sort: {BASKET_SORTS[sort]}
-          </Button>
+          <BasketSortMenu value={sort} onChange={setSort} />
           <Button icon="plus" onClick={() => setBuilding(true)}>
             Build your own
           </Button>
