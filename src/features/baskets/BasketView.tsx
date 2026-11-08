@@ -14,7 +14,6 @@ import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog"
 import { getPortfolio } from "@/services/portfolio";
 import { listHolders, listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
-import { BasketPosition } from "./BasketPosition";
 import { BasketTabs } from "./BasketTabs";
 import { BasketHero } from "./BasketHero";
 import { BasketStocksTable } from "./BasketStocksTable";
@@ -27,7 +26,6 @@ export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
   const [stocks, portfolio, posts, holders] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id), listHolders(basket.id)]);
-  const position = portfolio.positions.find((p) => p.basketId === basket.id);
   return (
     <>
       <TopBar
@@ -58,7 +56,6 @@ export async function BasketView({ params }: BasketViewProps) {
             stockCount={basket.allocation.length}
             balance={portfolio.balance}
             minAmount={basket.minAmount}
-            top={position ? <BasketPosition position={position} /> : undefined}
           />
         }
       />

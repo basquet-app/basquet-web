@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
@@ -18,17 +18,14 @@ type BuyPanelProps = {
   stockCount: number;
   balance: number;
   minAmount: number;
-  /** Shown above the Buy/Sell switch, e.g. what you already own. */
-  top?: ReactNode;
 };
 
-export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount, top }: BuyPanelProps) {
+export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount }: BuyPanelProps) {
   const order = useBuyOrder({ balance, minAmount });
   const [side, setSide] = useState("Buy");
 
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
-      {top}
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={setSide} />
       <AmountInput hideLabel neutral={side === "Sell"} value={order.amount} onChange={order.setAmount} balance={balance} min={minAmount} className="-mx-2" />
       <SegmentedControl label="Frequency" block neutral={side === "Sell"} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
