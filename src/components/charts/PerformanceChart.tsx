@@ -16,9 +16,11 @@ type PerformanceChartProps = {
   tipValue?: boolean;
   height?: ChartHeight;
   label: string;
+  /** Tint the fill green or red by the selected range's direction. */
+  toned?: boolean;
 };
 
-export function PerformanceChart({ series, defaultRange, header, tipValue, height, label }: PerformanceChartProps) {
+export function PerformanceChart({ series, defaultRange, header, tipValue, height, label, toned }: PerformanceChartProps) {
   const [range, setRange] = useState(defaultRange);
   const { hidden } = useBalanceVisibility();
   const values = series[range] ?? [];
@@ -29,7 +31,7 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
         {header ?? <Delta value={changePct(values)} size="lg" period={period} />}
         <SegmentedControl label="Time range" options={Object.keys(series)} value={range} onChange={setRange} />
       </div>
-      <LineChart values={values} height={height} labels={rangeLabels(range, values.length)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} />
+      <LineChart values={values} height={height} labels={rangeLabels(range, values.length)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} tone={toned ? (changePct(values) >= 0 ? "up" : "down") : undefined} />
     </div>
   );
 }

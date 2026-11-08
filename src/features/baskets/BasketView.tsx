@@ -42,7 +42,7 @@ export async function BasketView({ params }: BasketViewProps) {
           <div className="flex flex-col gap-8">
             <BasketHero basket={basket} />
             <SectionDivider />
-            <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" />
+            <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" tipValue toned />
             <SectionDivider />
             <BasketStocksTable basket={basket} stocks={stocks} />
             <SectionDivider />
