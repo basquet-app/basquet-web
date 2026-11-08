@@ -1,5 +1,14 @@
 import type { AllocationItem, Stock, StockColor } from "@/types/stock";
 
+// What the builder is editing: name, description, visibility and the picked stocks with weights.
+export type Draft = {
+  name: string;
+  description: string;
+  isPublic: boolean;
+  items: AllocationItem[];
+};
+
+
 export const MAX_STOCKS = 10;
 const NEW_STOCK_WEIGHT = 10;
 

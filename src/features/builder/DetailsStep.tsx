@@ -1,6 +1,6 @@
 import { TextField } from "@/components/forms/TextField";
 import { Switch } from "@/components/ui/Switch";
-import type { Draft } from "./BasketDraftPanel";
+import type { Draft } from "./draft";
 
 type DetailsStepProps = {
   draft: Draft;

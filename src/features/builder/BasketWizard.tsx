@@ -6,7 +6,7 @@ import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
 import { simulateRequest } from "@/lib/simulate";
 import type { Stock } from "@/types/stock";
-import type { Draft } from "./BasketDraftPanel";
+import type { Draft } from "./draft";
 import { DetailsStep } from "./DetailsStep";
 import { addToDraft, MAX_STOCKS, nudgeWeight, removeFromDraft } from "./draft";
 import { PickStep } from "./PickStep";
