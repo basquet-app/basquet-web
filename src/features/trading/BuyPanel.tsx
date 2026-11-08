@@ -39,7 +39,7 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, minAmount 
         <Button size="lg" block variant={side === "Sell" ? "danger" : "primary"} disabled={order.invalid} onClick={order.submit} loading={order.flow.is("processing")}>
           {side} for {formatUsdShort(order.value)}
         </Button>
-        <GiftButton basketId={basketId} variant="secondary" size="lg" block>
+        <GiftButton basketId={basketId} variant="ghost" block>
           Gift this basket
         </GiftButton>
       </div>
