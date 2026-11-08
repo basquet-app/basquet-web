@@ -9,7 +9,7 @@ export function BuildBasketButton({ seed }: { seed: BuilderSeed }) {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="ghost" size="sm" icon="plus" aria-label="Build your own basket" onClick={() => setOpen(true)} />
+      <Button variant="primary" size="sm" icon="plus" aria-label="Build your own basket" onClick={() => setOpen(true)} />
       <BuildBasketDialog open={open} onClose={() => setOpen(false)} seed={seed} />
     </>
   );
