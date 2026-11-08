@@ -1,9 +1,9 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
 import { Spheres } from "@/components/market/Spheres";
-import { ToastButton } from "@/components/toasts/ToastButton";
 import { atHandle } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
+import { BasketShareMenu } from "./BasketShareMenu";
 
 type BasketHeroProps = {
   basket: Basket;
@@ -15,8 +15,7 @@ export function BasketHero({ basket }: BasketHeroProps) {
       <div className="flex flex-wrap items-center gap-3">
         <Spheres items={basket.allocation} size={44} />
         <span className="flex-1" />
-        <ToastButton variant="tertiary" icon="share" aria-label="Share basket" className="max-lg:hidden" toast={{ kind: "ok", title: "Link copied", description: "Share it anywhere. It unfurls as a card." }} />
-        <ToastButton variant="tertiary" icon="copy" aria-label="Copy basket" className="max-lg:hidden" toast={{ kind: "ok", title: `Copied ${basket.name}`, description: "Edit it in Build a basket." }} />
+        <BasketShareMenu basketName={basket.name} />
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-page sm:text-page-lg">{basket.name}</h1>
