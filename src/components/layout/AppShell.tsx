@@ -3,6 +3,7 @@ import { NotificationsProvider } from "@/components/notifications/NotificationsP
 import { BalanceVisibilityProvider } from "@/components/wallet/BalanceVisibilityProvider";
 import type { AppNotification } from "@/types/notification";
 import type { Person } from "@/types/person";
+import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { MobileTabBar } from "@/components/navigation/MobileTabBar";
 import { Sidebar } from "@/components/navigation/Sidebar";
 
@@ -19,6 +20,7 @@ export function AppShell({ me, notifications, children }: AppShellProps) {
       <div className="relative isolate min-h-dvh lg:grid lg:grid-cols-app">
         <Sidebar me={me} />
         <main className="relative isolate mx-auto w-full max-w-160 min-w-0 overflow-x-clip px-4 pb-36 sm:px-6 lg:max-w-none lg:px-8 lg:pb-8">
+          <MainAppBar me={me} />
           {children}
         </main>
         <MobileTabBar />

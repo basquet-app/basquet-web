@@ -2,7 +2,7 @@
 
 import { AskMark } from "@/components/brand/AskMark";
 import { Button } from "@/components/ui/Button";
-import { AppBar } from "@/components/navigation/AppBar";
+import { PageTitle } from "@/components/navigation/PageTitle";
 import { AskBubble } from "@/components/social/AskBubble";
 import { Composer } from "@/components/forms/Composer";
 import type { Basket } from "@/types/basket";
@@ -28,14 +28,14 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
   const find = (id: string) => baskets.find((b) => b.id === id);
   return (
     <div className="flex flex-col gap-5 lg:min-h-chat">
-      <AppBar
-        left={
+      <PageTitle
+        title={
           <div className="flex items-center gap-2.5">
             <AskMark />
             <h1 className="text-title">Ask</h1>
           </div>
         }
-        right={<Button variant="ghost" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={empty} />}
+        action={<Button variant="ghost" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={empty} />}
       />
       {empty ? (
         <div className="flex min-h-stage flex-col items-center justify-center gap-6 text-center">

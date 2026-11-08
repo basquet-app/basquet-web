@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { AppBar } from "@/components/navigation/AppBar";
+import { PageTitle } from "@/components/navigation/PageTitle";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { ThesisPost } from "@/components/social/ThesisPost";
 import { totalReactions } from "@/lib/reactions";
@@ -23,7 +23,7 @@ export function FeedTimeline({ initialPosts }: FeedTimelineProps) {
 
   return (
     <div className="flex flex-col gap-4">
-      <AppBar left={<h1 className="text-page">Feed</h1>} />
+      <PageTitle title="Feed" />
       <SegmentedControl label="Feed" options={TABS} value={tab} onChange={setTab} />
       <section aria-label="Posts" className="-mt-1 flex flex-col">
         {visible.map((post) => (
