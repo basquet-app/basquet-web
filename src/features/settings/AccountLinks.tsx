@@ -30,7 +30,8 @@ export function AccountLinks({ handle, wallet }: AccountLinksProps) {
           title="Base wallet"
           detail={shortAddress(wallet)}
           end={
-            <Button variant="tertiary" size="sm" icon="copy" onClick={copyWallet}>
+            // Same height as the Connected tag above, so the two rows line up.
+            <Button variant="tertiary" size="sm" icon="copy" onClick={copyWallet} className="h-6.5 gap-1 px-2.5 text-caption">
               Copy
             </Button>
           }
