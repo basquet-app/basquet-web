@@ -33,7 +33,7 @@ export default async function PortfolioPage() {
       <AppBar
         left={<BackButton href="/menu" label="Back to menu" />}
         title="Portfolio"
-        right={<ToastButton variant="tertiary" icon="sliders" aria-label="Rebalance" toast={{ kind: "ok", title: "Rebalance queued" }} />}
+        right={<ToastButton variant="ghost" icon="sliders" aria-label="Rebalance" toast={{ kind: "ok", title: "Rebalance queued" }} />}
       />
       <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} />
       <TwoColumn

@@ -33,7 +33,7 @@ export async function BasketView({ params }: BasketViewProps) {
       />
       <AppBar
         left={<BackButton href="/baskets" label="Back to baskets" />}
-        right={<BasketShareMenu basketId={basket.id} basketName={basket.name} variant="tertiary" />}
+        right={<BasketShareMenu basketId={basket.id} basketName={basket.name} />}
       />
       <TwoColumn
         mobileRail="hidden"

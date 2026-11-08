@@ -6,5 +6,5 @@ type BackButtonProps = {
 };
 
 export function BackButton({ href, label = "Back" }: BackButtonProps) {
-  return <ButtonLink href={href} variant="tertiary" icon="chevron-left" aria-label={label} />;
+  return <ButtonLink href={href} variant="ghost" icon="chevron-left" aria-label={label} />;
 }

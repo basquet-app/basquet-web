@@ -9,7 +9,7 @@ export function SearchButton() {
   const [open, setOpen] = useState(false);
   return (
     <>
-      <Button variant="tertiary" icon="search" aria-label="Search baskets and stocks" onClick={() => setOpen(true)} />
+      <Button variant="ghost" icon="search" aria-label="Search baskets and stocks" onClick={() => setOpen(true)} />
       <SearchModal open={open} onClose={() => setOpen(false)} />
     </>
   );

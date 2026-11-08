@@ -36,7 +36,7 @@ export function HomeMobile({ me, portfolio, positions, holdings, trending }: Hom
         right={
           <div className="flex items-center gap-2">
             <SearchButton />
-            <NotificationsMenu />
+            <NotificationsMenu variant="ghost" />
             <Link href="/menu" aria-label="Menu" className="rounded-full focus-ring">
               <Avatar name={me.name} />
             </Link>

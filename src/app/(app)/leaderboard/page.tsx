@@ -27,14 +27,14 @@ export default async function LeaderboardPage() {
       <TopBar title="Leaderboard" />
       <AppBar
         left={<h1 className="text-page">Leaderboard</h1>}
-        right={<ToastButton variant="tertiary" icon="share" aria-label="Share leaderboard" toast={{ kind: "ok", title: "Link copied" }} />}
+        right={<ToastButton variant="ghost" icon="share" aria-label="Share leaderboard" toast={{ kind: "ok", title: "Link copied" }} />}
       />
       <TwoColumn
         className="xl:gap-x-12"
-        mobileRail="last"
+        mobileRail="hidden"
         main={
           <div className="flex flex-col gap-8 lg:gap-10">
-            {mine ? <RankHero mine={mine} ahead={ahead} investors={stats.investors} /> : null}
+            {mine ? <div className="max-lg:hidden"><RankHero mine={mine} ahead={ahead} investors={stats.investors} /></div> : null}
             <RankingList top={leaders} around={around} following={following} myHandle={me.handle} />
           </div>
         }

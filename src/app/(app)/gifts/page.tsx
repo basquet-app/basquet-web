@@ -13,7 +13,7 @@ export default async function GiftsPage() {
   return (
     <>
       <TopBar title="Gifts" />
-      <AppBar left={<BackButton href="/" />} title="Gifts" />
+      <AppBar left={<BackButton href="/menu" label="Back to menu" />} title="Gifts" />
       <GiftsOverview sent={sent} received={received} popular={popular} />
     </>
   );

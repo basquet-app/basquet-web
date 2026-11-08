@@ -12,16 +12,18 @@ const PREVIEW_COUNT = 5;
 
 type NotificationsMenuProps = {
   size?: "sm" | "md";
+  /** Quiet in the phone app bar; a round button in the desktop top bar. */
+  variant?: "tertiary" | "ghost";
   className?: string;
 };
 
-export function NotificationsMenu({ size = "md", className }: NotificationsMenuProps) {
+export function NotificationsMenu({ size = "md", variant = "tertiary", className }: NotificationsMenuProps) {
   const { open, setOpen, ref } = useDismissable<HTMLDivElement>();
   const { items, unreadCount, markRead, markAllRead } = useNotifications();
   const label = unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications";
   return (
     <div ref={ref} className={cn("relative", className)}>
-      <Button variant="tertiary" size={size} icon="bell" aria-label={label} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} />
+      <Button variant={variant} size={size} icon="bell" aria-label={label} aria-haspopup="dialog" aria-expanded={open} onClick={() => setOpen(!open)} />
       {unreadCount ? (
         <span aria-hidden className="pointer-events-none absolute -top-0.5 -right-0.5 grid h-4.5 min-w-4.5 place-items-center rounded-full bg-lime px-1 text-tiny font-bold text-on-lime">
           {unreadCount}
