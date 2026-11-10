@@ -21,7 +21,7 @@ export function ProfileHeader({ person, rank, followers, created, held }: Profil
     { label: "Holding", value: count(held) },
   ];
   return (
-    <section className="flex flex-col gap-6">
+    <section className="flex flex-col gap-6 border-b border-glass-3 pb-10">
       <div className="flex items-center gap-4 sm:gap-5">
         <Avatar name={person.name} size="2xl" />
         <div className="min-w-0 flex-1">
