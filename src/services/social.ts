@@ -1,9 +1,11 @@
 import { BASKETS } from "@/data/baskets";
+import { FRIENDS_HOLDING } from "@/data/friends";
+import * as PEOPLE from "@/data/people";
 import { FOLLOWING, LEADERBOARD_STATS, LEADERS, POSTS } from "@/data/social";
 import { STOCKS } from "@/data/stocks";
-import { atHandle } from "@/lib/identity";
 import { basketPreview } from "@/lib/post-preview";
 import { stockColor } from "@/lib/stock-color";
+import type { Person } from "@/types/person";
 import type { Leader, LeaderboardStats, Post, PostSubject, SubjectPreview } from "@/types/social";
 
 function previewFor(subject: PostSubject): SubjectPreview | undefined {
@@ -65,4 +67,39 @@ export async function listAroundMe(handle: string): Promise<Leader[]> {
 // People the current user follows, and the user themself, in rank order.
 export async function listFollowingLeaders(handle: string): Promise<Leader[]> {
   return LEADERS.filter((l) => l.handle === handle || FOLLOWING.includes(l.handle)).map(withBasket);
+}
+
+// Everyone the app knows, once each: post authors, leaders and the people seed.
+function listPeople(): Person[] {
+  const all = [...POSTS.map((p) => p.author), ...LEADERS.map(({ name, handle }) => ({ name, handle })), ...Object.values(PEOPLE)];
+  return all.filter((p, i) => all.findIndex((q) => q.handle === p.handle) === i);
+}
+
+export async function getPerson(handle: string): Promise<Person | undefined> {
+  return listPeople().find((p) => p.handle === handle);
+}
+
+export async function listPostsBy(handle: string): Promise<Post[]> {
+  return (await listPosts()).filter((post) => post.author.handle === handle);
+}
+
+// The people behind the given handles, in that order; unknown handles are dropped.
+export async function listPeopleByHandle(handles: string[]): Promise<Person[]> {
+  const people = listPeople();
+  return handles.flatMap((h) => people.filter((p) => p.handle === h));
+}
+
+// The whole ranked table, for filtering by who you follow on the client.
+export async function listAllLeaders(): Promise<Leader[]> {
+  return LEADERS.map(withBasket);
+}
+
+// Friends (people you follow) who hold a basket, for the social line on baskets.
+export async function friendsHolding(basketId: string): Promise<Person[]> {
+  return FRIENDS_HOLDING[basketId] ?? [];
+}
+
+// Baskets a person holds, from the same dummy social graph.
+export async function listBasketIdsHeldBy(handle: string): Promise<string[]> {
+  return Object.keys(FRIENDS_HOLDING).filter((id) => FRIENDS_HOLDING[id]?.some((p) => p.handle === handle));
 }

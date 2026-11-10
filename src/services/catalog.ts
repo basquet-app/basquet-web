@@ -20,6 +20,10 @@ export async function listTrendingBaskets(limit: number, exclude: string[] = [])
     .slice(0, limit);
 }
 
+export async function listBasketsBy(handle: string): Promise<Basket[]> {
+  return BASKETS.filter((b) => b.curator.handle === handle);
+}
+
 export async function getBasketsByIds(ids: string[]): Promise<Basket[]> {
   return ids.flatMap((id) => BASKETS.find((b) => b.id === id) ?? []);
 }
