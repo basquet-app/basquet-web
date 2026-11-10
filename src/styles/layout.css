@@ -46,7 +46,7 @@
 }
 
 @utility grid-cols-positions {
-  grid-template-columns: minmax(0, 1fr) 120px 140px 88px 18px;
+  grid-template-columns: minmax(0, 1fr) 120px 140px 88px 64px;
 }
 
 @utility w-dialog {

@@ -14,8 +14,6 @@ import { PortfolioMobile } from "@/features/portfolio/PortfolioMobile";
 import { PortfolioSummary } from "@/features/portfolio/PortfolioSummary";
 import { RecurringBuys } from "@/features/portfolio/RecurringBuys";
 import { TodayMovers } from "@/features/portfolio/TodayMovers";
-import { SellButton } from "@/features/trading/SellButton";
-import { gainFromReturn } from "@/lib/returns";
 import { countStocks } from "@/lib/holdings";
 import { getBasketsByIds } from "@/services/catalog";
 import { getExposure, getPortfolio, todaysMovers } from "@/services/portfolio";
@@ -30,7 +28,6 @@ export default async function PortfolioPage() {
     const basket = baskets.find((b) => b.id === p.basketId);
     return basket ? [{ ...p, basket }] : [];
   });
-  const top = positions[0];
   return (
     <>
       <TopBar title="Portfolio" action={<ButtonLink href="/baskets" icon="plus">Buy</ButtonLink>} />
@@ -50,12 +47,7 @@ export default async function PortfolioPage() {
               change={portfolio.change}
               changePct={portfolio.changePct}
               below={<TodayMovers stocks={movers} />}
-              actions={
-                <>
-                  <ToastButton variant="tertiary" icon="swap" toast={{ kind: "ok", title: "Rebalance queued" }}>Rebalance</ToastButton>
-                  {top ? <SellButton basketId={top.basketId} basketName={top.basket.name} stockCount={top.basket.allocation.length} proceeds={top.value} gain={gainFromReturn(top.value, top.returnPct)} /> : null}
-                </>
-              }
+              actions={<ToastButton variant="tertiary" icon="swap" toast={{ kind: "ok", title: "Rebalance queued" }}>Rebalance</ToastButton>}
             />
             <PortfolioBasketsTable positions={positions} />
             <RecurringBuys items={portfolio.recurring} baskets={baskets} />
