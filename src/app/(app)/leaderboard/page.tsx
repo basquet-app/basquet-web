@@ -6,19 +6,19 @@ import { HowRankingWorks } from "@/features/leaderboard/HowRankingWorks";
 import { RankHero } from "@/features/leaderboard/RankHero";
 import { RankingList } from "@/features/leaderboard/RankingList";
 import { getCurrentUser } from "@/services/session";
-import { getLeaderboardStats, getMyRank, listAroundMe, listFollowingLeaders, listLeaders } from "@/services/social";
+import { getLeaderboardStats, getMyRank, listAllLeaders, listAroundMe, listLeaders } from "@/services/social";
 
 export const metadata: Metadata = { title: "Leaderboard" };
 
 // Your rank, the full ranking and how ranking works.
 export default async function LeaderboardPage() {
   const me = await getCurrentUser();
-  const [leaders, mine, stats, around, following] = await Promise.all([
+  const [leaders, mine, stats, around, everyone] = await Promise.all([
     listLeaders(),
     getMyRank(me.handle),
     getLeaderboardStats(),
     listAroundMe(me.handle),
-    listFollowingLeaders(me.handle),
+    listAllLeaders(),
   ]);
   const ahead = mine ? around.find((l) => l.rank === mine.rank - 1) : undefined;
   return (
@@ -31,7 +31,7 @@ export default async function LeaderboardPage() {
         main={
           <div className="flex flex-col gap-8 lg:gap-10">
             {mine ? <div className="max-lg:hidden"><RankHero mine={mine} ahead={ahead} investors={stats.investors} /></div> : null}
-            <RankingList top={leaders} around={around} following={following} myHandle={me.handle} />
+            <RankingList top={leaders} around={around} everyone={everyone} myHandle={me.handle} />
           </div>
         }
         rail={

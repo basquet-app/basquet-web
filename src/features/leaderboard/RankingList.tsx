@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { TextTabs } from "@/components/forms/TextTabs";
+import { useFollowing } from "@/hooks/useFollowing";
 import type { Leader } from "@/types/social";
 import { GlobalRankingRow } from "./GlobalRankingRow";
 
@@ -17,13 +18,16 @@ type RankingListProps = {
   top: Leader[];
   /** You and the people one place either side, listed after the top of the table. */
   around: Leader[];
-  following: Leader[];
+  /** The whole table, filtered here to you and the people you follow. */
+  everyone: Leader[];
   myHandle: string;
 };
 
 // Ranking: everyone (top of the table, then the spots around you) or just the people you follow.
-export function RankingList({ top, around, following, myHandle }: RankingListProps) {
+export function RankingList({ top, around, everyone, myHandle }: RankingListProps) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("everyone");
+  const { items: followed } = useFollowing();
+  const following = everyone.filter((l) => l.handle === myHandle || followed.includes(l.handle));
   const nearby = around.filter((l) => !top.some((t) => t.handle === l.handle));
   const rows = (list: Leader[]) => list.map((l) => <GlobalRankingRow key={l.handle} leader={l} you={l.handle === myHandle} />);
   return (

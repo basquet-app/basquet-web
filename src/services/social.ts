@@ -1,7 +1,7 @@
 import { BASKETS } from "@/data/baskets";
 import { FRIENDS_HOLDING } from "@/data/friends";
 import * as PEOPLE from "@/data/people";
-import { FOLLOWING, LEADERBOARD_STATS, LEADERS, POSTS } from "@/data/social";
+import { LEADERBOARD_STATS, LEADERS, POSTS } from "@/data/social";
 import { STOCKS } from "@/data/stocks";
 import { basketPreview } from "@/lib/post-preview";
 import { stockColor } from "@/lib/stock-color";
@@ -64,15 +64,14 @@ export async function listAroundMe(handle: string): Promise<Leader[]> {
   return LEADERS.filter((l) => Math.abs(l.rank - mine.rank) <= 1).map(withBasket);
 }
 
-// People the current user follows, and the user themself, in rank order.
-export async function listFollowingLeaders(handle: string): Promise<Leader[]> {
-  return LEADERS.filter((l) => l.handle === handle || FOLLOWING.includes(l.handle)).map(withBasket);
-}
-
 // Everyone the app knows, once each: post authors, leaders and the people seed.
 function listPeople(): Person[] {
   const all = [...POSTS.map((p) => p.author), ...LEADERS.map(({ name, handle }) => ({ name, handle })), ...Object.values(PEOPLE)];
   return all.filter((p, i) => all.findIndex((q) => q.handle === p.handle) === i);
+}
+
+export async function listAllPeople(): Promise<Person[]> {
+  return listPeople();
 }
 
 export async function getPerson(handle: string): Promise<Person | undefined> {
