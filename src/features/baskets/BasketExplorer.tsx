@@ -8,6 +8,7 @@ import { BuildBasketDialog, type BuilderSeed } from "@/features/builder/BuildBas
 import type { Basket } from "@/types/basket";
 import { BasketListRow } from "./BasketListRow";
 import { BasketSortMenu } from "./BasketSortMenu";
+import { useBookmarks } from "@/hooks/useBookmarks";
 import { BASKET_TABS, filterBaskets, type BasketSort, type BasketTab } from "./filter-baskets";
 
 type BasketExplorerProps = {
@@ -20,7 +21,8 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
   const [tab, setTab] = useState<BasketTab>("All");
   const [sort, setSort] = useState<BasketSort>("best");
   const [building, setBuilding] = useState(false);
-  const visible = filterBaskets(baskets, tab, sort, myHandle);
+  const { items: saved } = useBookmarks();
+  const visible = filterBaskets(baskets, tab, sort, myHandle, saved);
   // Featured first, then the rest, all as open rows like Home and Portfolio; its tag marks it out.
   const rows = [...visible].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   return (
@@ -56,8 +58,8 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
             kind="info"
             icon="basket"
             title="No baskets here yet"
-            description="Build your own from any stocks you like. It takes a minute."
-            actions={<Button icon="plus" onClick={() => setBuilding(true)}>Build a basket</Button>}
+            description={tab === "Saved" ? "Tap the bookmark on any basket to keep it here." : "Build your own from any stocks you like. It takes a minute."}
+            actions={tab === "Saved" ? undefined : <Button icon="plus" onClick={() => setBuilding(true)}>Build a basket</Button>}
           />
         </div>
       )}

@@ -1,6 +1,6 @@
 import type { Basket } from "@/types/basket";
 
-export const BASKET_TABS = ["All", "Curated", "Trending", "Community", "Yours"] as const;
+export const BASKET_TABS = ["All", "Saved", "Curated", "Trending", "Community", "Yours"] as const;
 export type BasketTab = (typeof BASKET_TABS)[number];
 
 export const BASKET_SORTS = { best: "Best 1Y", holders: "Most holders", name: "A to Z" } as const;
@@ -8,8 +8,9 @@ export type BasketSort = keyof typeof BASKET_SORTS;
 
 const isCurated = (b: Basket) => Boolean(b.tags?.some((t) => t.label === "Curated"));
 
-export function filterBaskets(baskets: Basket[], tab: BasketTab, sort: BasketSort, myHandle: string) {
+export function filterBaskets(baskets: Basket[], tab: BasketTab, sort: BasketSort, myHandle: string, savedIds: string[]) {
   const filtered = baskets.filter((b) => {
+    if (tab === "Saved") return savedIds.includes(b.id);
     if (tab === "Curated") return isCurated(b);
     if (tab === "Community") return !isCurated(b);
     if (tab === "Yours") return b.curator.handle === myHandle;
