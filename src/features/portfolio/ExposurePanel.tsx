@@ -1,10 +1,15 @@
+"use client";
+
+import { useState } from "react";
 import { AllocationDonut } from "@/components/charts/AllocationDonut";
 import { Panel } from "@/components/data-display/Panel";
 import { StockIcon } from "@/components/market/StockIcon";
-import { STOCK_FILL } from "@/constants/stock-colors";
-import { cn } from "@/lib/cn";
 import { colorAt } from "@/lib/stock-color";
 import type { AllocationItem } from "@/types/stock";
+import { ExposureLegendRow } from "./ExposureLegendRow";
+import { MoreBadge } from "./MoreBadge";
+
+const OTHER = "Other";
 
 type ExposurePanelProps = {
   items: AllocationItem[];
@@ -12,24 +17,40 @@ type ExposurePanelProps = {
   stockCount: number;
 };
 
+// By stock: donut beside a legend; picking a slice or a row focuses it in both.
 export function ExposurePanel({ items, stockCount }: ExposurePanelProps) {
+  const [selected, setSelected] = useState<string | null>(null);
+  const rest = stockCount - items.filter((it) => it.label !== OTHER).length;
+  const focusIndex = items.findIndex((it) => it.label === selected);
+  const focus = items[focusIndex];
   return (
     <Panel title="By stock">
-      <div className="flex items-center gap-6">
-        <AllocationDonut items={items}>
-          <span>
-            <span className="block text-section font-semibold tabular-nums">{stockCount}</span>
-            <span className="block text-caption text-ink-2">stocks</span>
-          </span>
+      <div className="flex items-center gap-4">
+        <AllocationDonut items={items} selected={selected} onSelect={setSelected}>
+          {focus ? (
+            <span className="flex flex-col items-center gap-1">
+              {focus.label === OTHER ? <MoreBadge count={rest} size="md" /> : <StockIcon ticker={focus.label} color={colorAt(focusIndex, focus.color)} size={28} />}
+              <span className="text-title font-semibold tabular-nums">{focus.weight}%</span>
+            </span>
+          ) : (
+            <span>
+              <span className="block text-heading font-semibold tabular-nums">{stockCount}</span>
+              <span className="block text-caption text-ink-2">stocks</span>
+            </span>
+          )}
         </AllocationDonut>
-        <ul className="flex min-w-0 flex-1 flex-col gap-2.5">
+        <ul className="flex min-w-0 flex-1 flex-col">
           {items.map((it, i) => (
-            <li key={it.label} className="flex items-center gap-2.5 text-small">
-              <span className={cn("h-4 w-1 flex-none rounded-full", STOCK_FILL[colorAt(i, it.color)])} />
-              <StockIcon ticker={it.label} color={colorAt(i, it.color)} size={20} />
-              <span className="min-w-0 flex-1 truncate font-semibold tracking-ticker">{it.label}</span>
-              <span className="text-ink-2 tabular-nums">{it.weight}%</span>
-            </li>
+            <ExposureLegendRow
+              key={it.label}
+              label={it.label}
+              weight={it.weight}
+              color={colorAt(i, it.color)}
+              rest={it.label === OTHER ? rest : undefined}
+              active={selected === it.label}
+              muted={selected != null && selected !== it.label}
+              onClick={() => setSelected(selected === it.label ? null : it.label)}
+            />
           ))}
         </ul>
       </div>
