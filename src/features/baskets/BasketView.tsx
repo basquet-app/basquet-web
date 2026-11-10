@@ -12,7 +12,7 @@ import { SellSheetButton } from "@/features/trading/SellSheetButton";
 import { BuyPanel } from "@/features/trading/BuyPanel";
 import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
-import { listHolders, listPostsFor } from "@/services/social";
+import { friendsHolding, listHolders, listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
 import { BasketTabs } from "./BasketTabs";
 import { BasketHero } from "./BasketHero";
@@ -27,7 +27,13 @@ type BasketViewProps = {
 export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
-  const [stocks, portfolio, posts, holders] = await Promise.all([getBasketStocks(basket), getPortfolio(), listPostsFor(basket.id), listHolders(basket.id)]);
+  const [stocks, portfolio, posts, holders, friends] = await Promise.all([
+    getBasketStocks(basket),
+    getPortfolio(),
+    listPostsFor(basket.id),
+    listHolders(basket.id),
+    friendsHolding(basket.id),
+  ]);
   const held = portfolio.positions.find((p) => p.basketId === basket.id)?.value;
   return (
     <>
@@ -47,7 +53,7 @@ export async function BasketView({ params }: BasketViewProps) {
         mobileRail="hidden"
         main={
           <div className="flex flex-col gap-10">
-            <BasketHero basket={basket} />
+            <BasketHero basket={basket} friends={friends} />
             <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" tipValue priced />
             <BasketTabs
               tabs={[

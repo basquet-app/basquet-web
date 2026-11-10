@@ -1,3 +1,4 @@
+import { FriendsHolding } from "@/components/social/FriendsHolding";
 import { PersonLink } from "@/components/social/PersonLink";
 import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
@@ -5,14 +6,17 @@ import { Spheres } from "@/components/market/Spheres";
 import { atHandle } from "@/lib/identity";
 import { cn } from "@/lib/cn";
 import type { Basket } from "@/types/basket";
+import type { Person } from "@/types/person";
 import { BasketShareMenu } from "./BasketShareMenu";
 import { BookmarkButton } from "./BookmarkButton";
 
 type BasketHeroProps = {
   basket: Basket;
+  /** People you follow who hold it. */
+  friends: Person[];
 };
 
-function BasketTags({ basket, className }: BasketHeroProps & { className?: string }) {
+function BasketTags({ basket, className }: { basket: Basket; className?: string }) {
   if (!basket.tags?.length) return null;
   return (
     <span className={cn("flex gap-1.5", className)}>
@@ -25,7 +29,7 @@ function BasketTags({ basket, className }: BasketHeroProps & { className?: strin
   );
 }
 
-export function BasketHero({ basket }: BasketHeroProps) {
+export function BasketHero({ basket, friends }: BasketHeroProps) {
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
@@ -54,6 +58,7 @@ export function BasketHero({ basket }: BasketHeroProps) {
         </span>
         <span>{basket.holders.toLocaleString("en-US")} holders · Rebalanced every quarter</span>
       </div>
+      <FriendsHolding friends={friends} className="mt-1" />
     </div>
   );
 }

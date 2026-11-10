@@ -102,3 +102,8 @@ export async function friendsHolding(basketId: string): Promise<Person[]> {
 export async function listBasketIdsHeldBy(handle: string): Promise<string[]> {
   return Object.keys(FRIENDS_HOLDING).filter((id) => FRIENDS_HOLDING[id]?.some((p) => p.handle === handle));
 }
+
+// Recent posts from other people, for the Friends list on Home.
+export async function listFriendMoves(myHandle: string, limit = 3): Promise<Post[]> {
+  return (await listPosts()).filter((p) => p.author.handle !== myHandle).slice(0, limit);
+}
