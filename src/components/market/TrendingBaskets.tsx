@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { HolderCount } from "@/components/market/HolderCount";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
@@ -22,7 +23,7 @@ export function TrendingBaskets({ baskets, size = "sm" }: TrendingBasketsProps) 
             <Spheres items={b.allocation.slice(0, 3)} size={24} />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-control font-semibold">{b.name}</span>
-              <span className="block truncate text-small text-ink-2">{b.holders.toLocaleString("en-US")} holders</span>
+              <HolderCount count={b.holders} className="text-small text-ink-2" />
             </span>
             <Delta value={b.returnPct} size="sm" />
           </Link>

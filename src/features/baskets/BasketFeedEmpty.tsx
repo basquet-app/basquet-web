@@ -1,3 +1,4 @@
+import { HolderCount } from "@/components/market/HolderCount";
 import { Avatar } from "@/components/ui/Avatar";
 import type { Person } from "@/types/person";
 import { FeedEmptyArt } from "./FeedEmptyArt";
@@ -21,7 +22,7 @@ export function BasketFeedEmpty({ basketName, holders, holderCount }: BasketFeed
             <Avatar key={h.handle} name={h.name} size="sm" className="ring-bg not-first:-ml-1.5" />
           ))}
         </span>
-        {holderCount.toLocaleString("en-US")} holders
+        <HolderCount count={holderCount} />
       </div>
     </div>
   );
