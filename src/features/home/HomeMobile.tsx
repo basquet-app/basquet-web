@@ -4,7 +4,9 @@ import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { DepositButton } from "@/components/wallet/DepositButton";
 import type { Basket } from "@/types/basket";
 import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
+import type { Post } from "@/types/social";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
+import { FriendsMoves } from "./FriendsMoves";
 import { HomeBaskets } from "./HomeBaskets";
 
 type HomeMobileProps = {
@@ -12,10 +14,11 @@ type HomeMobileProps = {
   positions: (PortfolioPosition & { basket: Basket })[];
   series: Record<string, number[]>;
   trending: Basket[];
+  moves: Post[];
 };
 
-// Phone Home: balance and its chart like desktop, then your baskets and what's trending.
-export function HomeMobile({ portfolio, positions, series, trending }: HomeMobileProps) {
+// Phone Home: balance and its chart like desktop, then your baskets, friends' moves and what's trending.
+export function HomeMobile({ portfolio, positions, series, trending, moves }: HomeMobileProps) {
   return (
     <>
       {/* Outside the spaced column so it stays pinned and sits closer to the balance than sections sit to each other. */}
@@ -30,6 +33,7 @@ export function HomeMobile({ portfolio, positions, series, trending }: HomeMobil
           rangeAction={<DepositButton size="sm" />}
         />
         <HomeBaskets positions={positions} />
+        <FriendsMoves moves={moves} size="md" />
         <TrendingBaskets baskets={trending} size="md" />
       </div>
     </>
