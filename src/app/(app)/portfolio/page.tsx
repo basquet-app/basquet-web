@@ -13,17 +13,19 @@ import { PortfolioBasketsTable } from "@/features/portfolio/PortfolioBasketsTabl
 import { PortfolioMobile } from "@/features/portfolio/PortfolioMobile";
 import { PortfolioSummary } from "@/features/portfolio/PortfolioSummary";
 import { RecurringBuys } from "@/features/portfolio/RecurringBuys";
+import { TodayMovers } from "@/features/portfolio/TodayMovers";
 import { SellButton } from "@/features/trading/SellButton";
 import { gainFromReturn } from "@/lib/returns";
 import { countStocks } from "@/lib/holdings";
 import { getBasketsByIds } from "@/services/catalog";
-import { getExposure, getPortfolio } from "@/services/portfolio";
+import { getExposure, getPortfolio, todaysMovers } from "@/services/portfolio";
 
 export const metadata: Metadata = { title: "Portfolio" };
 
 export default async function PortfolioPage() {
   const [portfolio, exposure] = await Promise.all([getPortfolio(), getExposure()]);
   const baskets = await getBasketsByIds(portfolio.positions.map((p) => p.basketId));
+  const movers = await todaysMovers(baskets);
   const positions = portfolio.positions.flatMap((p) => {
     const basket = baskets.find((b) => b.id === p.basketId);
     return basket ? [{ ...p, basket }] : [];
@@ -37,7 +39,7 @@ export default async function PortfolioPage() {
         title="Portfolio"
         right={<ToastButton variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" toast={{ kind: "ok", title: "Rebalance queued" }} />}
       />
-      <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} />
+      <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} movers={movers} />
       <TwoColumn
         className="hidden lg:grid"
         airy
@@ -54,6 +56,7 @@ export default async function PortfolioPage() {
                 </>
               }
             />
+            <TodayMovers stocks={movers} />
             <PortfolioBasketsTable positions={positions} />
             <RecurringBuys items={portfolio.recurring} baskets={baskets} />
           </div>

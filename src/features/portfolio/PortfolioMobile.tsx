@@ -8,17 +8,19 @@ import { PrivateMoney } from "@/components/wallet/PrivateMoney";
 import { countStocks } from "@/lib/holdings";
 import type { Basket } from "@/types/basket";
 import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
-import type { AllocationItem } from "@/types/stock";
+import type { AllocationItem, Stock } from "@/types/stock";
 import { ExposurePanel } from "./ExposurePanel";
 import { RecurringBuys } from "./RecurringBuys";
+import { TodayMovers } from "./TodayMovers";
 
 type PortfolioMobileProps = {
   portfolio: Portfolio;
   positions: (PortfolioPosition & { basket: Basket })[];
   exposure: AllocationItem[];
+  movers: Stock[];
 };
 
-export function PortfolioMobile({ portfolio, positions, exposure }: PortfolioMobileProps) {
+export function PortfolioMobile({ portfolio, positions, exposure, movers }: PortfolioMobileProps) {
   return (
     <div className="flex flex-col gap-6 lg:hidden">
       <div className="flex flex-col gap-2">
@@ -28,6 +30,7 @@ export function PortfolioMobile({ portfolio, positions, exposure }: PortfolioMob
         </p>
         <BalanceChange value={portfolio.changePct} amount={portfolio.change} />
       </div>
+      <TodayMovers stocks={movers} />
       <section className="flex flex-col gap-3">
         <SectionHead title="Baskets" />
         <div className="-mx-2 flex flex-col">
