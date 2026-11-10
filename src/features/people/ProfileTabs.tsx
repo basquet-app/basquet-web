@@ -24,7 +24,7 @@ export function ProfileTabs({ posts, created, held, mine, first }: ProfileTabsPr
     <section className="flex flex-col gap-3">
       <SegmentedControl label="Profile" options={TABS} value={tab} onChange={(v) => setTab(v as ProfileTab)} className="self-start" />
       {count === 0 ? (
-        <div className="glass glass-rim rounded-lg px-6 py-12">
+        <div className="py-12">
           <EmptyState
             kind="info"
             icon={empty.icon}
