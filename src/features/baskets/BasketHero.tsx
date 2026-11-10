@@ -2,6 +2,7 @@ import { FriendsHolding } from "@/components/social/FriendsHolding";
 import { PersonLink } from "@/components/social/PersonLink";
 import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
+import { HolderCount } from "@/components/market/HolderCount";
 import { Spheres } from "@/components/market/Spheres";
 import { atHandle } from "@/lib/identity";
 import { cn } from "@/lib/cn";
@@ -56,9 +57,13 @@ export function BasketHero({ basket, friends }: BasketHeroProps) {
         <span aria-hidden className="max-lg:hidden">
           ·
         </span>
-        <span>{basket.holders.toLocaleString("en-US")} holders · Rebalanced every quarter</span>
+        <span className="flex items-center gap-2">
+          <HolderCount count={basket.holders} />
+          <span aria-hidden>·</span>
+          Rebalanced every quarter
+        </span>
       </div>
-      <FriendsHolding friends={friends} className="mt-1" />
+      <FriendsHolding friends={friends} />
     </div>
   );
 }
