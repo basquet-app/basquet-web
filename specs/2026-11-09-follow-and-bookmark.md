@@ -183,4 +183,8 @@ None — approach A, full mobile behaviour on web surfaces, Saved as a tab, hide
 
 ## Result
 
-Filled in after building.
+Built on 2026-11-11 with everything in scope. Beyond the spec, to match mobile today:
+
+- Profile shows rank and return chips, followers / created / holding counts, and Posts / Created / Holding tabs with empty states (own profile nudges to act)
+- Basket page shows friends who hold it; Home has a Friends list; Portfolio shows today's biggest movers
+- Profile page renders inside Suspense with `generateStaticParams`, like the basket page, so `next build` prerenders it
