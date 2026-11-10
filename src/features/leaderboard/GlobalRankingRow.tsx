@@ -5,6 +5,7 @@ import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { formatPct } from "@/lib/format";
 import type { Leader } from "@/types/social";
+import { PersonLink } from "@/components/social/PersonLink";
 import { RankBadge } from "@/components/social/RankBadge";
 import { RankMove } from "./RankMove";
 
@@ -28,10 +29,14 @@ export function GlobalRankingRow({ leader, you }: GlobalRankingRowProps) {
           <RankBadge rank={leader.rank} size="sm" />
           <RankMove change={leader.rankChange} />
         </span>
-        <Avatar name={leader.name} size="md" />
+        <PersonLink handle={leader.handle}>
+          <Avatar name={leader.name} size="md" />
+        </PersonLink>
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-2">
-            <span className="truncate font-semibold">{leader.name}</span>
+            <PersonLink handle={leader.handle} className="truncate font-semibold">
+              {leader.name}
+            </PersonLink>
             {you ? <Tag tone="accent">You</Tag> : null}
           </span>
           <Link

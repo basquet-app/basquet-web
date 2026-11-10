@@ -1,3 +1,4 @@
+import { PersonLink } from "@/components/social/PersonLink";
 import { Avatar } from "@/components/ui/Avatar";
 import { Tag } from "@/components/ui/Tag";
 import { Spheres } from "@/components/market/Spheres";
@@ -40,10 +41,10 @@ export function BasketHero({ basket }: BasketHeroProps) {
       <p className="max-w-140 text-lead text-ink-2">{basket.description}</p>
       {/* One line on desktop; on phones the curator and the stats each get a clean line. */}
       <div className="flex flex-col gap-1 text-small text-ink-2 lg:flex-row lg:items-center lg:gap-2">
-        <span className="flex items-center gap-2">
+        <PersonLink handle={basket.curator.handle} className="flex items-center gap-2">
           <Avatar name={basket.curator.name} size="sm" />
           Made by {atHandle(basket.curator.handle)}
-        </span>
+        </PersonLink>
         <span aria-hidden className="max-lg:hidden">
           ·
         </span>
