@@ -17,6 +17,7 @@ import { BasketFeed } from "./BasketFeed";
 import { BasketTabs } from "./BasketTabs";
 import { BasketHero } from "./BasketHero";
 import { BasketShareMenu } from "./BasketShareMenu";
+import { BookmarkButton } from "./BookmarkButton";
 import { BasketStocksTable } from "./BasketStocksTable";
 
 type BasketViewProps = {
@@ -35,7 +36,12 @@ export async function BasketView({ params }: BasketViewProps) {
       />
       <AppBar
         left={<BackButton href="/baskets" label="Back to baskets" />}
-        right={<BasketShareMenu basketId={basket.id} basketName={basket.name} className="-mr-3.5" />}
+        right={
+          <span className="-mr-3.5 flex items-center">
+            <BookmarkButton basketId={basket.id} basketName={basket.name} />
+            <BasketShareMenu basketId={basket.id} basketName={basket.name} />
+          </span>
+        }
       />
       <TwoColumn
         mobileRail="hidden"

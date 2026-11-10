@@ -6,6 +6,7 @@ import { atHandle } from "@/lib/identity";
 import { cn } from "@/lib/cn";
 import type { Basket } from "@/types/basket";
 import { BasketShareMenu } from "./BasketShareMenu";
+import { BookmarkButton } from "./BookmarkButton";
 
 type BasketHeroProps = {
   basket: Basket;
@@ -32,7 +33,10 @@ export function BasketHero({ basket }: BasketHeroProps) {
         <span className="flex-1" />
         {/* Phones keep the tag up here so the name gets its own line; desktop shows it beside the name. */}
         <BasketTags basket={basket} className="lg:hidden" />
-        <BasketShareMenu basketId={basket.id} basketName={basket.name} className="max-lg:hidden" />
+        <span className="flex items-center max-lg:hidden">
+          <BookmarkButton basketId={basket.id} basketName={basket.name} />
+          <BasketShareMenu basketId={basket.id} basketName={basket.name} />
+        </span>
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
         <h1 className="text-page sm:text-page-lg">{basket.name}</h1>
