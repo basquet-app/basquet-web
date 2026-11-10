@@ -1,10 +1,8 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/ui/Icon";
-import { atHandle } from "@/lib/identity";
 import type { Post } from "@/types/social";
 import { PersonLink } from "./PersonLink";
 import { PostFollow } from "./PostFollow";
-import { PostMenu } from "./PostMenu";
 import { PostSubject } from "./PostSubject";
 import { Reactions } from "./Reactions";
 
@@ -13,7 +11,6 @@ type ThesisPostProps = {
 };
 
 export function ThesisPost({ post }: ThesisPostProps) {
-  const handle = atHandle(post.author.handle);
   return (
     <article className="group relative flex gap-3 py-5 max-sm:not-first:border-t max-sm:not-first:border-line sm:divider-inset-13">
       <PersonLink handle={post.author.handle} className="max-sm:hidden">
@@ -32,9 +29,6 @@ export function ThesisPost({ post }: ThesisPostProps) {
               <span className="text-small text-ink-3">{post.time}</span>
             </div>
             <PostFollow author={post.author} />
-            <div className="-mr-2 sm:-mt-1.5">
-              <PostMenu handle={handle} />
-            </div>
           </header>
           {post.body ? <p className="mt-2 text-lead whitespace-pre-wrap wrap-anywhere sm:mt-1">{post.body}</p> : null}
         </div>
