@@ -10,14 +10,14 @@ import type { Post } from "@/types/social";
 export function FriendsMoves({ moves, size = "sm" }: { moves: Post[]; size?: "sm" | "md" }) {
   if (!moves.length) return null;
   return (
-    <section className="flex flex-col gap-3">
+    <section className="flex flex-col gap-2">
       <SectionHead size={size} title="Friends" action={<TextLink href="/feed">See all</TextLink>} />
-      <ul className="flex flex-col">
+      <ul className="-mx-4 flex flex-col">
         {moves.map((p) => (
           <li key={p.id}>
             <Link
               href={p.subject.type === "basket" ? `/baskets/${p.subject.id}` : "/feed"}
-              className="flex items-center gap-3 rounded-md px-4 py-2 transition-colors hover:bg-glass focus-ring max-lg:-mx-2 max-lg:px-2"
+              className="flex items-center gap-3 rounded-md px-4 py-2 transition-colors hover:bg-glass focus-ring"
             >
               <Avatar name={p.author.name} size="md" />
               <span className="min-w-0 flex-1">
@@ -29,7 +29,7 @@ export function FriendsMoves({ moves, size = "sm" }: { moves: Post[]; size?: "sm
                   {p.preview ? <Delta value={p.preview.returnPct} size="sm" /> : null}· {p.time}
                 </span>
               </span>
-              {p.preview ? <Spheres items={p.preview.items.slice(0, 2)} size={28} /> : null}
+              {p.preview ? <Spheres items={p.preview.items.slice(0, 2)} size={24} /> : null}
             </Link>
           </li>
         ))}
