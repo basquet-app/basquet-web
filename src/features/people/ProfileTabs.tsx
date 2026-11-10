@@ -21,8 +21,8 @@ export function ProfileTabs({ posts, created, held, mine, first }: ProfileTabsPr
   const count = tab === "Posts" ? posts.length : baskets.length;
   const empty = profileEmpty(tab, mine, first);
   return (
-    <div className="flex flex-col gap-4">
-      <SegmentedControl label="Profile" options={TABS} value={tab} onChange={(v) => setTab(v as ProfileTab)} />
+    <section className="flex flex-col gap-3">
+      <SegmentedControl label="Profile" options={TABS} value={tab} onChange={(v) => setTab(v as ProfileTab)} className="self-start" />
       {count === 0 ? (
         <div className="glass glass-rim rounded-lg px-6 py-12">
           <EmptyState
@@ -46,6 +46,6 @@ export function ProfileTabs({ posts, created, held, mine, first }: ProfileTabsPr
           ))}
         </ul>
       )}
-    </div>
+    </section>
   );
 }

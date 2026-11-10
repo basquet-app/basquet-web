@@ -37,16 +37,8 @@ export async function PersonView({ params }: PersonViewProps) {
       <TwoColumn
         mobileRail="hidden"
         main={
-          <div className="flex flex-col gap-8">
-            <ProfileHeader
-              person={person}
-              rank={rank}
-              stats={[
-                { label: "followers", value: followers },
-                { label: "created", value: created.length },
-                { label: "holding", value: held.length },
-              ]}
-            />
+          <div className="flex flex-col gap-10">
+            <ProfileHeader person={person} rank={rank} followers={followers} created={created.length} held={held.length} />
             <ProfileTabs posts={posts} created={created} held={held} mine={handle === me.handle} first={person.name.split(" ")[0] ?? person.name} />
           </div>
         }
