@@ -49,6 +49,7 @@ export default async function PortfolioPage() {
               value={portfolio.value}
               change={portfolio.change}
               changePct={portfolio.changePct}
+              below={<TodayMovers stocks={movers} />}
               actions={
                 <>
                   <ToastButton variant="tertiary" icon="swap" toast={{ kind: "ok", title: "Rebalance queued" }}>Rebalance</ToastButton>
@@ -56,7 +57,6 @@ export default async function PortfolioPage() {
                 </>
               }
             />
-            <TodayMovers stocks={movers} />
             <PortfolioBasketsTable positions={positions} />
             <RecurringBuys items={portfolio.recurring} baskets={baskets} />
           </div>
