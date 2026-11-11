@@ -25,7 +25,7 @@ export function SelectionStates() {
           </div>
         </StateCell>
         <StateCell label="Reactions">
-          <Reactions initial={[{ emoji: "🔥", label: "Fire", count: 24, mine: true }, { emoji: "🧠", label: "Big brain", count: 9 }]} />
+          <Reactions postId="mine-demo" initial={[{ emoji: "🔥", label: "Fire", count: 24, mine: true }, { emoji: "🧠", label: "Big brain", count: 9 }]} />
         </StateCell>
         <StateCell label="Switch">
           <div className="flex gap-3">
