@@ -1,14 +1,38 @@
-import { ME } from "@/data/people";
-import type { Person } from "@/types/person";
+import { redirect } from "next/navigation";
+import { cache } from "react";
+import { isStatus } from "@/api/client";
+import { toMoney } from "@/api/mappers";
+import { serverApi, sessionToken } from "@/api/server";
+import type { MeDto } from "@/api/types";
+import type { Me, Person } from "@/types/person";
 
+const GUEST: Person = { name: "", handle: "" };
+
+function toMe(dto: MeDto): Me {
+  return { name: dto.name, handle: dto.handle, avatar: dto.avatar, walletAddress: dto.walletAddress, cash: toMoney(dto.cash), eligible: dto.eligible, xHandle: dto.xHandle ?? null, alerts: dto.alerts ?? true };
+}
+
+// You, or null when signed out or the session expired; read once per request.
+export const getMe = cache(async (): Promise<Me | null> => {
+  if (!(await sessionToken())) return null;
+  try {
+    return toMe((await serverApi<{ user: MeDto }>("/me")).user);
+  } catch (error) {
+    if (isStatus(error, 401)) return null;
+    throw error;
+  }
+});
+
+// For pages that only make sense signed in; a first sign-in without a handle goes to the welcome step.
+export async function requireMe(): Promise<Me> {
+  const me = await getMe();
+  if (!me) redirect("/sign-in");
+  if (!me.handle) redirect("/welcome");
+  return me;
+}
+
+// You as other people see you, or a nameless guest when signed out.
 export async function getCurrentUser(): Promise<Person> {
-  return ME;
-}
-
-export async function getAccountEmail(): Promise<string> {
-  return "nia@hey.com";
-}
-
-export async function getWalletAddress(): Promise<string> {
-  return "0x7a3f9c21b84e5d06f1a2c3b4d5e6f708192ab4e2";
+  const me = await getMe();
+  return me ? { name: me.name, handle: me.handle, avatar: me.avatar } : GUEST;
 }

@@ -1,0 +1,47 @@
+"use client";
+
+import { useLinkAccount, usePrivy } from "@privy-io/react-auth";
+import { useRouter } from "next/navigation";
+import { useEffect, useMemo, type ReactNode } from "react";
+import { api, setTokenGetter } from "@/api/browser";
+import { AuthContext, type AuthState } from "@/hooks/useAuth";
+
+// Connects Privy to the app: API calls carry a fresh token, the wallet is synced once it exists, and a linked X account is read by the backend.
+export function PrivyBridge({ children }: { children: ReactNode }) {
+  const { ready, authenticated, user, getAccessToken, logout } = usePrivy();
+  const router = useRouter();
+  // Set during render, so effects in children already send the token on their first request.
+  setTokenGetter(getAccessToken);
+  const { linkTwitter } = useLinkAccount({
+    onSuccess: ({ linkMethod }) => {
+      if (linkMethod !== "twitter") return;
+      api("/me/x/sync", { method: "POST" })
+        .catch(() => undefined)
+        .finally(() => router.refresh());
+    },
+  });
+  const wallet = user?.wallet?.address;
+
+  useEffect(() => {
+    // The backend reads the embedded wallet from Privy itself; a failure here only delays trading.
+    if (authenticated && wallet) api("/me/wallet/sync", { method: "POST" }).catch(() => undefined);
+  }, [authenticated, wallet]);
+
+  const value = useMemo<AuthState>(
+    () => ({
+      configured: true,
+      ready,
+      authenticated,
+      email: user?.email?.address ?? "",
+      refreshSession: getAccessToken,
+      logout: async () => {
+        await logout();
+        router.replace("/sign-in");
+        router.refresh();
+      },
+      linkX: linkTwitter,
+    }),
+    [ready, authenticated, user, getAccessToken, logout, linkTwitter, router],
+  );
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
+}

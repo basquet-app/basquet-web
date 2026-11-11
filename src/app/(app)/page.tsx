@@ -8,11 +8,11 @@ import { HomeMobile } from "@/features/home/HomeMobile";
 import { PortfolioOverview } from "@/features/home/PortfolioOverview";
 import { getBasketsByIds, listTrendingBaskets } from "@/services/catalog";
 import { getPortfolio, getPortfolioSeries } from "@/services/portfolio";
-import { getCurrentUser } from "@/services/session";
+import { requireMe } from "@/services/session";
 import { listLeaders, listLiveTrades } from "@/services/social";
 
 export default async function HomePage() {
-  const [me, portfolio, leaders] = await Promise.all([getCurrentUser(), getPortfolio(), listLeaders(4)]);
+  const [me, portfolio, leaders] = await Promise.all([requireMe(), getPortfolio(), listLeaders(4)]);
   const ownedIds = portfolio.positions.map((p) => p.basketId);
   const [baskets, trending, trades] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds), listLiveTrades(me.handle)]);
   const positions = portfolio.positions.flatMap((p) => {

@@ -1,11 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
+import { AuthProvider } from "@/components/session/AuthProvider";
 import { ToastProvider } from "@/components/toasts/ToastProvider";
+import { SITE_URL } from "@/constants/env";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "Basquet", template: "%s · Basquet" },
   description: "Baskets of tokenized stocks on Base. Buy, share, gift and copy them from $5.",
   applicationName: "Basquet",
@@ -24,7 +27,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" data-theme="dark" className={inter.variable}>
       <body>
-        <ToastProvider>{children}</ToastProvider>
+        <AuthProvider>
+          <ToastProvider>{children}</ToastProvider>
+        </AuthProvider>
       </body>
     </html>
   );

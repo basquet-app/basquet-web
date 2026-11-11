@@ -7,7 +7,8 @@ import { SETTINGS_SECTIONS } from "@/constants/settings";
 import { SettingsRow } from "@/features/settings/SettingsRow";
 import { SettingsSection } from "@/features/settings/SettingsSection";
 import { atHandle } from "@/lib/identity";
-import { getCurrentUser } from "@/services/session";
+import { SignOutRow } from "@/features/settings/SignOutRow";
+import { requireMe } from "@/services/session";
 
 export const metadata: Metadata = { title: "Menu" };
 
@@ -16,14 +17,14 @@ const HELP = SETTINGS_SECTIONS.filter((s) => s.key === "help");
 
 // The phone avatar opens this: you, the pages that aren't tabs, every settings section, help and sign out.
 export default async function MenuPage() {
-  const me = await getCurrentUser();
+  const me = await requireMe();
   return (
     <>
       <TopBar title="Menu" />
       <AppBar left={<BackButton href="/" label="Back to home" />} title="Menu" />
       <div className="flex w-full max-w-160 flex-col gap-10 pt-2">
         <div className="flex items-center gap-4">
-          <Avatar name={me.name} size="xl" />
+          <Avatar name={me.name} src={me.avatar} size="xl" />
           <div className="min-w-0">
             <h1 className="truncate text-title">{me.name}</h1>
             <p className="truncate text-small text-ink-2">{atHandle(me.handle)}</p>
@@ -48,7 +49,7 @@ export default async function MenuPage() {
             {HELP.map((s) => (
               <SettingsRow key={s.key} icon={s.icon} title={s.label} detail={s.detail} href={`/settings/${s.key}`} />
             ))}
-            <SettingsRow icon="log-out" title="Sign out" href="/sign-in" danger />
+            <SignOutRow />
           </ul>
         </SettingsSection>
       </div>

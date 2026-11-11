@@ -1,41 +1,33 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/forms/TextField";
 import { useToast } from "@/components/toasts/useToast";
+import { useAuth } from "@/hooks/useAuth";
 import { atHandle } from "@/lib/identity";
-import type { Person } from "@/types/person";
+import type { Me } from "@/types/person";
 import { AccountLinks } from "./AccountLinks";
 import { SettingsSection } from "./SettingsSection";
+import { useProfileForm } from "./useProfileForm";
 
 type AccountSettingsProps = {
-  me: Person;
-  email: string;
-  wallet: string;
+  me: Me;
 };
 
-export function AccountSettings({ me, email, wallet }: AccountSettingsProps) {
-  const [saved, setSaved] = useState({ name: me.name, email });
-  const [name, setName] = useState(me.name);
-  const [address, setAddress] = useState(email);
+export function AccountSettings({ me }: AccountSettingsProps) {
+  const { email } = useAuth();
+  const profile = useProfileForm(me.name);
+  const { name, setName, dirty } = profile;
   const toast = useToast();
-  const dirty = name !== saved.name || address !== saved.email;
-
-  function save(event: FormEvent) {
-    event.preventDefault();
-    setSaved({ name, email: address });
-    toast({ kind: "ok", title: "Profile saved" });
-  }
 
   return (
     <div className="flex flex-col gap-12">
       <SettingsSection title="Account" description="How you show up on Basquet.">
-        <form onSubmit={save} className="flex flex-col gap-6">
+        <form onSubmit={profile.save} className="flex flex-col gap-6">
           <div className="flex items-center gap-4">
             <span className="relative flex-none">
-              <Avatar name={me.name} size="xl" />
+              <Avatar name={me.name} src={me.avatar} size="xl" />
               <Button
                 size="sm"
                 icon="pencil"
@@ -51,21 +43,21 @@ export function AccountSettings({ me, email, wallet }: AccountSettingsProps) {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Display name" value={name} onChange={(e) => setName(e.target.value)} />
-            <TextField label="Email" type="email" value={address} onChange={(e) => setAddress(e.target.value)} hint="We send sign-in codes here." />
+            <TextField label="Email" type="email" value={email} readOnly hint="We send sign-in codes here." />
           </div>
           <div className="flex items-center justify-end gap-2">
             {dirty ? (
-              <Button variant="ghost" size="sm" onClick={() => { setName(saved.name); setAddress(saved.email); }}>
+              <Button variant="ghost" size="sm" onClick={profile.cancel}>
                 Cancel
               </Button>
             ) : null}
-            <Button type="submit" size="sm" disabled={!dirty || !name.trim()}>
+            <Button type="submit" size="sm" disabled={!dirty || !name.trim()} loading={profile.saving}>
               Save changes
             </Button>
           </div>
         </form>
       </SettingsSection>
-      <AccountLinks handle={me.handle} wallet={wallet} />
+      <AccountLinks xHandle={me.xHandle} wallet={me.walletAddress} />
     </div>
   );
 }

@@ -5,10 +5,12 @@ import { BackButton } from "@/components/navigation/BackButton";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { NotificationsList } from "@/features/notifications/NotificationsList";
 import { NotifyMeAbout } from "@/features/notifications/NotifyMeAbout";
+import { requireMe } from "@/services/session";
 
 export const metadata: Metadata = { title: "Notifications" };
 
-export default function NotificationsPage() {
+export default async function NotificationsPage() {
+  await requireMe();
   return (
     <>
       <TopBar title="Notifications" />

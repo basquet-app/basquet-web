@@ -4,8 +4,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar } from "@/components/ui/Avatar";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { NotificationsLink } from "@/components/notifications/NotificationsLink";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
+import { useSignedIn } from "@/hooks/useSignedIn";
 import { AppBar } from "./AppBar";
 import { SearchButton } from "./SearchButton";
 
@@ -21,6 +23,7 @@ type MainAppBarProps = {
 // Phone header on tab pages: one bar with the page name (or the logo on Home), search, notifications and the avatar for the Menu.
 export function MainAppBar({ title, action, flush }: MainAppBarProps) {
   const me = useCurrentUser();
+  const signedIn = useSignedIn();
   return (
     <AppBar
       flush={flush}
@@ -39,9 +42,13 @@ export function MainAppBar({ title, action, flush }: MainAppBarProps) {
           {/* Same 36px as the avatar. */}
           <SearchButton size="sm" />
           <NotificationsLink />
-          <Link href="/menu" aria-label="Menu" className="rounded-full focus-ring">
-            <Avatar name={me.name} />
-          </Link>
+          {signedIn ? (
+            <Link href="/menu" aria-label="Menu" className="rounded-full focus-ring">
+              <Avatar name={me.name} src={me.avatar} />
+            </Link>
+          ) : (
+            <ButtonLink href="/sign-in" size="sm">Sign in</ButtonLink>
+          )}
         </div>
       }
     />

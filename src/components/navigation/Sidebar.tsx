@@ -2,15 +2,17 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/brand/Logo";
 import { ProfileMenu } from "@/components/menus/ProfileMenu";
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { NAV_ITEMS } from "@/constants/nav";
 import type { Person } from "@/types/person";
 import { SidebarLink } from "./SidebarLink";
 
 type SidebarProps = {
   me: Person;
+  signedIn: boolean;
 };
 
-export function Sidebar({ me }: SidebarProps) {
+export function Sidebar({ me, signedIn }: SidebarProps) {
   return (
     <aside className="sticky top-0 hidden h-dvh flex-col gap-7 overflow-y-auto border-r border-line bg-canvas/60 px-4 pt-7 pb-6 lg:flex">
       <Link href="/" className="self-start rounded-sm px-2.5 focus-ring">
@@ -25,7 +27,7 @@ export function Sidebar({ me }: SidebarProps) {
         ))}
       </nav>
       <div className="mt-auto">
-        <ProfileMenu me={me} />
+        {signedIn ? <ProfileMenu me={me} /> : <ButtonLink href="/sign-in" block>Sign in</ButtonLink>}
       </div>
     </aside>
   );

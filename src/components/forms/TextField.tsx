@@ -2,6 +2,7 @@
 
 import { useId, type InputHTMLAttributes, type ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { FIELD_LABEL, fieldBox } from "./field-styles";
 
 type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> & {
   label?: string;
@@ -18,16 +19,11 @@ export function TextField({ label, hint, error, prefix, suffix, className, id, d
   return (
     <div className={cn("flex min-w-0 flex-col gap-1.5", disabled && "opacity-45", className)}>
       {label ? (
-        <label htmlFor={inputId} className="text-small font-medium text-ink-2">
+        <label htmlFor={inputId} className={FIELD_LABEL}>
           {label}
         </label>
       ) : null}
-      <div
-        className={cn(
-          "flex h-12 items-center gap-2 rounded-sm border bg-glass-2 px-4 shadow-hairline transition-colors focus-within-ring",
-          error ? "border-down" : "border-transparent hover:bg-glass-3",
-        )}
-      >
+      <div className={fieldBox(Boolean(error))}>
         {prefix ? <span className="inline-flex text-ink-2">{prefix}</span> : null}
         <input
           id={inputId}
