@@ -1,4 +1,4 @@
-/* Web app screens (1440 wide) and Base mini app frames (424 x 695) */
+/* Web app screens (1440 wide) */
 var WW = 1440, WH = 960;
 var NAV = [['home', 'Home', 'home'], ['baskets', 'Baskets', 'basket'], ['feed', 'Feed', 'users'], ['ask', 'Ask', 'sparkle'], ['portfolio', 'Portfolio', 'pie'], ['leaders', 'Leaderboard', 'trophy'], ['gifts', 'Gifts', 'gift']];
 
@@ -162,36 +162,4 @@ screen('w-create', 'Web app', 'Build a basket', WW, WH, function () {
       h('div', { className: 'stack-8' }, picked.map(function (it) { return h('div', { key: it.label, className: 'row', style: { minHeight: 44 } }, h(B.StockIcon, { ticker: it.label, color: it.color, size: 32 }), h('span', { className: 'grow list-title', style: { fontSize: 15 } }, names[it.label]), h('span', { className: 'pct-pill' }, it.weight + '%')); })),
       h('div', { className: 'row-between' }, h('span', { className: 'list-title', style: { fontSize: 15 } }, 'Public basket'), Switch(true)),
       h(B.Button, { size: 'lg', block: true }, 'Create basket')))) });
-});
-
-/* Base mini app */
-var MINI_W = 424, MINI_H = 695;
-function Mini(o) {
-  return h('div', { className: 'scr scr--mini' },
-    o.backdrop ? h('div', { className: 'bd-fill', style: { height: '100%' } }, h(B.Backdrop, { intensity: o.bold ? 'bold' : 'soft' })) : null,
-    h('div', { className: 'mini-frame' }, h('div', { className: 'mini-bar' }, o.bar), h('div', { className: 'mini-body' }, o.children)),
-    o.dock ? h('div', { className: 'mini-dock' }, o.dock) : null);
-}
-screen('mini-home', 'Web app', 'Mini app · Home', MINI_W, MINI_H, function () {
-  return Mini({ backdrop: 360, bar: [h(B.Logo, { key: 'l', size: 24 }), h(B.Avatar, { key: 'a', name: ME.name, size: 32 })], dock: [h(B.Button, { key: 'd', variant: 'secondary', size: 'lg' }, 'Deposit'), h(B.Button, { key: 'b', size: 'lg' }, 'Buy')], children: [
-    h(B.PortfolioHeader, { key: 'p', value: 24087.83, change: 4511.65, changePct: 18.73, period: 'This year' }),
-    SecHead('Popular baskets', 'See all'),
-    h('div', { key: 'l', className: 'glass r-lg list' }, ['chip', 'big7', 'ai'].map(function (k) { var b = BK[k]; return ListRow(Spheres(b.allocation.slice(0, 2), 26), b.name, b.allocation.length + ' stocks · from $5', h(B.Delta, { value: b.returnPct, size: 'sm', period: b.period }), k); }))
-  ] });
-});
-screen('mini-buy', 'Web app', 'Mini app · Buy', MINI_W, MINI_H, function () {
-  var b = BK.chip;
-  return Mini({ backdrop: 320, bar: [Back(), h('span', { key: 't', className: 'appbar-mid' }, b.name), IconBtn('share', 'Share')], dock: h(B.Button, { size: 'lg', block: true }, 'Buy for $25'), children: [
-    h('div', { key: 'h', className: 'row-between' }, h('div', { className: 'stack-8' }, Spheres(b.allocation, 30), h(B.Delta, { value: 38.2, size: 'lg', period: 'Past 1Y' })), h(B.Tag, { icon: 'zap' }, 'Gas-free')),
-    h('div', { key: 'c' }, LineChart(walk(60, 5, 0.006), 392, 150, { tip: 'Today' })),
-    h('div', { key: 'a', className: 'stack-8' }, h('span', { className: 'small' }, 'Amount'), h('div', { className: 'chips' }, [5, 25, 100, 250].map(function (v) { return h('button', { key: v, type: 'button', className: 'bq-chip', 'aria-pressed': v === 25 }, '$' + v); }))),
-    h('p', { key: 'n', className: 'small' }, 'Spread across 6 stocks by weight. Not financial advice.')
-  ] });
-});
-screen('mini-gift', 'Web app', 'Mini app · Claim', MINI_W, MINI_H, function () {
-  return Mini({ backdrop: 695, bold: true, bar: [h(B.Logo, { key: 'l', size: 24 }), IconBtn('x', 'Close', { size: 'sm' })], children: [
-    h('div', { key: 't', className: 'stack center', style: { padding: '12px 0 4px' } }, h('p', { className: 'small' }, 'You got a gift'), h('h1', { className: 'big-title' }, '$25 of Chip Kings')),
-    h(B.GiftCard, { key: 'g', from: 'niabuilds', amount: 25, basketName: 'Chip Kings', colors: [1, 2, 3], message: 'Happy birthday! Your first basket is on me.', status: 'ready', claimLabel: 'Claim gift' }),
-    h('p', { key: 'n', className: 'small center' }, 'Claiming creates your wallet. It’s free.')
-  ] });
 });

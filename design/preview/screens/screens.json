@@ -1,401 +1,380 @@
 [
- {
-  "id": "m-welcome",
-  "page": "Mobile app",
-  "title": "01 Welcome",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-code",
-  "page": "Mobile app",
-  "title": "02 Check your email",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-start5",
-  "page": "Mobile app",
-  "title": "03 Start with $5",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-home",
-  "page": "Mobile app",
-  "title": "04 Home",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-explore",
-  "page": "Mobile app",
-  "title": "05 Baskets",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-basket",
-  "page": "Mobile app",
-  "title": "06 Basket",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-buy",
-  "page": "Mobile app",
-  "title": "07 Buy",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-bought",
-  "page": "Mobile app",
-  "title": "08 Bought",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-create",
-  "page": "Mobile app",
-  "title": "09 Build a basket",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-gift",
-  "page": "Mobile app",
-  "title": "10 Send a gift",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-claim",
-  "page": "Mobile app",
-  "title": "11 Claim a gift",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-feed",
-  "page": "Mobile app",
-  "title": "12 Feed",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-leaders",
-  "page": "Mobile app",
-  "title": "13 Leaderboard",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-ask",
-  "page": "Mobile app",
-  "title": "14 Ask",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-portfolio",
-  "page": "Mobile app",
-  "title": "15 Portfolio",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-deposit",
-  "page": "Mobile app",
-  "title": "16 Add funds",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-profile",
-  "page": "Mobile app",
-  "title": "17 Profile",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "w-home",
-  "page": "Web app",
-  "title": "Home",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-explore",
-  "page": "Web app",
-  "title": "Baskets",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-basket",
-  "page": "Web app",
-  "title": "Basket",
-  "w": 1440,
-  "h": 1180
- },
- {
-  "id": "w-portfolio",
-  "page": "Web app",
-  "title": "Portfolio",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-feed",
-  "page": "Web app",
-  "title": "Feed",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-ask",
-  "page": "Web app",
-  "title": "Ask",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-gift",
-  "page": "Web app",
-  "title": "Send a gift",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-create",
-  "page": "Web app",
-  "title": "Build a basket",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "mini-home",
-  "page": "Web app",
-  "title": "Mini app · Home",
-  "w": 424,
-  "h": 695
- },
- {
-  "id": "mini-buy",
-  "page": "Web app",
-  "title": "Mini app · Buy",
-  "w": 424,
-  "h": 695
- },
- {
-  "id": "mini-gift",
-  "page": "Web app",
-  "title": "Mini app · Claim",
-  "w": 424,
-  "h": 695
- },
- {
-  "id": "lp-desktop",
-  "page": "Landing page",
-  "title": "Landing · Desktop",
-  "w": 1440,
-  "h": 5531
- },
- {
-  "id": "lp-mobile",
-  "page": "Landing page",
-  "title": "Landing · Mobile",
-  "w": 390,
-  "h": 6003
- },
- {
-  "id": "m-gift-sent",
-  "page": "Mobile app",
-  "title": "18 Gift sent",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-funds-added",
-  "page": "Mobile app",
-  "title": "19 Funds added (sheet)",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-low-balance",
-  "page": "Mobile app",
-  "title": "20 Not enough balance",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-pay-failed",
-  "page": "Mobile app",
-  "title": "21 Payment failed (sheet)",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-offline",
-  "page": "Mobile app",
-  "title": "22 You’re offline",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-gift-claimed",
-  "page": "Mobile app",
-  "title": "23 Gift already claimed",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "w-modal-bought",
-  "page": "Web app",
-  "title": "Modal · Bought",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-modal-failed",
-  "page": "Web app",
-  "title": "Modal · Order failed",
-  "w": 1440,
-  "h": 1180
- },
- {
-  "id": "w-toasts",
-  "page": "Web app",
-  "title": "Toasts",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-error",
-  "page": "Web app",
-  "title": "Error · Couldn’t load",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "states",
-  "page": "States",
-  "title": "States · Components",
-  "w": 1440,
-  "h": 2900
- },
- {
-  "id": "w-404",
-  "page": "Web app",
-  "title": "404 · Page not found",
-  "w": 1440,
-  "h": 1240
- },
- {
-  "id": "w-500",
-  "page": "Web app",
-  "title": "500 · Something broke",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-maintenance",
-  "page": "Web app",
-  "title": "Maintenance",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-region",
-  "page": "Web app",
-  "title": "Not available in your region",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-signin",
-  "page": "Web app",
-  "title": "Sign in",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-empty",
-  "page": "Web app",
-  "title": "Empty · New portfolio",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-modal-sell",
-  "page": "Web app",
-  "title": "Modal · Confirm sell",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-modal-processing",
-  "page": "Web app",
-  "title": "Modal · Processing",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "w-modal-session",
-  "page": "Web app",
-  "title": "Modal · Session expired",
-  "w": 1440,
-  "h": 960
- },
- {
-  "id": "m-404",
-  "page": "Mobile app",
-  "title": "24 Link not found",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-empty",
-  "page": "Mobile app",
-  "title": "25 Empty portfolio",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-processing",
-  "page": "Mobile app",
-  "title": "26 Order processing (sheet)",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-sell",
-  "page": "Mobile app",
-  "title": "27 Confirm sell (sheet)",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-region",
-  "page": "Mobile app",
-  "title": "28 Not available here",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-maintenance",
-  "page": "Mobile app",
-  "title": "29 Maintenance",
-  "w": 390,
-  "h": 844
- },
- {
-  "id": "m-error-generic",
-  "page": "Mobile app",
-  "title": "30 Something broke",
-  "w": 390,
-  "h": 844
- }
+  {
+    "id": "m-welcome",
+    "page": "Mobile app",
+    "title": "01 Welcome",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-code",
+    "page": "Mobile app",
+    "title": "02 Check your email",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-start5",
+    "page": "Mobile app",
+    "title": "03 Start with $5",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-home",
+    "page": "Mobile app",
+    "title": "04 Home",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-explore",
+    "page": "Mobile app",
+    "title": "05 Baskets",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-basket",
+    "page": "Mobile app",
+    "title": "06 Basket",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-buy",
+    "page": "Mobile app",
+    "title": "07 Buy",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-bought",
+    "page": "Mobile app",
+    "title": "08 Bought",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-create",
+    "page": "Mobile app",
+    "title": "09 Build a basket",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-gift",
+    "page": "Mobile app",
+    "title": "10 Send a gift",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-claim",
+    "page": "Mobile app",
+    "title": "11 Claim a gift",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-feed",
+    "page": "Mobile app",
+    "title": "12 Feed",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-leaders",
+    "page": "Mobile app",
+    "title": "13 Leaderboard",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-ask",
+    "page": "Mobile app",
+    "title": "14 Ask",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-portfolio",
+    "page": "Mobile app",
+    "title": "15 Portfolio",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-deposit",
+    "page": "Mobile app",
+    "title": "16 Add funds",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-profile",
+    "page": "Mobile app",
+    "title": "17 Profile",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "w-home",
+    "page": "Web app",
+    "title": "Home",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-explore",
+    "page": "Web app",
+    "title": "Baskets",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-basket",
+    "page": "Web app",
+    "title": "Basket",
+    "w": 1440,
+    "h": 1180
+  },
+  {
+    "id": "w-portfolio",
+    "page": "Web app",
+    "title": "Portfolio",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-feed",
+    "page": "Web app",
+    "title": "Feed",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-ask",
+    "page": "Web app",
+    "title": "Ask",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-gift",
+    "page": "Web app",
+    "title": "Send a gift",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-create",
+    "page": "Web app",
+    "title": "Build a basket",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "lp-desktop",
+    "page": "Landing page",
+    "title": "Landing \u00b7 Desktop",
+    "w": 1440,
+    "h": 5531
+  },
+  {
+    "id": "lp-mobile",
+    "page": "Landing page",
+    "title": "Landing \u00b7 Mobile",
+    "w": 390,
+    "h": 6003
+  },
+  {
+    "id": "m-gift-sent",
+    "page": "Mobile app",
+    "title": "18 Gift sent",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-funds-added",
+    "page": "Mobile app",
+    "title": "19 Funds added (sheet)",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-low-balance",
+    "page": "Mobile app",
+    "title": "20 Not enough balance",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-pay-failed",
+    "page": "Mobile app",
+    "title": "21 Payment failed (sheet)",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-offline",
+    "page": "Mobile app",
+    "title": "22 You\u2019re offline",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-gift-claimed",
+    "page": "Mobile app",
+    "title": "23 Gift already claimed",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "w-modal-bought",
+    "page": "Web app",
+    "title": "Modal \u00b7 Bought",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-modal-failed",
+    "page": "Web app",
+    "title": "Modal \u00b7 Order failed",
+    "w": 1440,
+    "h": 1180
+  },
+  {
+    "id": "w-toasts",
+    "page": "Web app",
+    "title": "Toasts",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-error",
+    "page": "Web app",
+    "title": "Error \u00b7 Couldn\u2019t load",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "states",
+    "page": "States",
+    "title": "States \u00b7 Components",
+    "w": 1440,
+    "h": 2900
+  },
+  {
+    "id": "w-404",
+    "page": "Web app",
+    "title": "404 \u00b7 Page not found",
+    "w": 1440,
+    "h": 1240
+  },
+  {
+    "id": "w-500",
+    "page": "Web app",
+    "title": "500 \u00b7 Something broke",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-maintenance",
+    "page": "Web app",
+    "title": "Maintenance",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-region",
+    "page": "Web app",
+    "title": "Not available in your region",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-signin",
+    "page": "Web app",
+    "title": "Sign in",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-empty",
+    "page": "Web app",
+    "title": "Empty \u00b7 New portfolio",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-modal-sell",
+    "page": "Web app",
+    "title": "Modal \u00b7 Confirm sell",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-modal-processing",
+    "page": "Web app",
+    "title": "Modal \u00b7 Processing",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "w-modal-session",
+    "page": "Web app",
+    "title": "Modal \u00b7 Session expired",
+    "w": 1440,
+    "h": 960
+  },
+  {
+    "id": "m-404",
+    "page": "Mobile app",
+    "title": "24 Link not found",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-empty",
+    "page": "Mobile app",
+    "title": "25 Empty portfolio",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-processing",
+    "page": "Mobile app",
+    "title": "26 Order processing (sheet)",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-sell",
+    "page": "Mobile app",
+    "title": "27 Confirm sell (sheet)",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-region",
+    "page": "Mobile app",
+    "title": "28 Not available here",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-maintenance",
+    "page": "Mobile app",
+    "title": "29 Maintenance",
+    "w": 390,
+    "h": 844
+  },
+  {
+    "id": "m-error-generic",
+    "page": "Mobile app",
+    "title": "30 Something broke",
+    "w": 390,
+    "h": 844
+  }
 ]
