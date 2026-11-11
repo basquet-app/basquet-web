@@ -10,9 +10,11 @@ type PaymentFailedDialogProps = {
   onRetry: () => void;
   amount: number;
   method: string;
+  /** What went wrong, when the backend said. */
+  reason?: string;
 };
 
-export function PaymentFailedDialog({ open, onClose, onRetry, amount, method }: PaymentFailedDialogProps) {
+export function PaymentFailedDialog({ open, onClose, onRetry, amount, method, reason }: PaymentFailedDialogProps) {
   return (
     <StatusDialog
       open={open}
@@ -21,10 +23,9 @@ export function PaymentFailedDialog({ open, onClose, onRetry, amount, method }: 
       icon="x"
       kicker="Payment failed"
       title={`${method} didn’t go through`}
-      description="Your bank declined the payment. Nothing was charged."
+      description={`${reason ?? "Your bank declined the payment."} Nothing was charged.`}
       details={[
         { label: "Amount", value: formatUsd(amount) },
-        { label: "Reason", value: "Declined by bank", emphasis: "down" },
         { label: "Charged", value: "$0.00" },
       ]}
       actions={
