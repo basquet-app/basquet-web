@@ -4,7 +4,6 @@ import { Logo } from "@/components/brand/Logo";
 import { ProfileMenu } from "@/components/menus/ProfileMenu";
 import { NAV_ITEMS } from "@/constants/nav";
 import type { Person } from "@/types/person";
-import { GiftPromo } from "./GiftPromo";
 import { SidebarLink } from "./SidebarLink";
 
 type SidebarProps = {
@@ -25,8 +24,7 @@ export function Sidebar({ me }: SidebarProps) {
           </SidebarLink>
         ))}
       </nav>
-      <div className="mt-auto flex flex-col gap-3">
-        <GiftPromo />
+      <div className="mt-auto">
         <ProfileMenu me={me} />
       </div>
     </aside>
