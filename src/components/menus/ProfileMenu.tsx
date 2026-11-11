@@ -6,6 +6,7 @@ import { MenuItem } from "@/components/menus/MenuItem";
 import { MenuPanel } from "@/components/menus/MenuPanel";
 import { MenuSeparator } from "@/components/menus/MenuSeparator";
 import { SUPPORT_EMAIL } from "@/constants/copy";
+import { SITE_URL } from "@/constants/env";
 import { useAuth } from "@/hooks/useAuth";
 import { useDismissable } from "@/hooks/useDismissable";
 import { useToast } from "@/components/toasts/useToast";
@@ -24,7 +25,7 @@ export function ProfileMenu({ me }: ProfileMenuProps) {
 
   function copyProfile() {
     close();
-    navigator.clipboard?.writeText(`${window.location.origin}/people/${me.handle}`).catch(() => undefined);
+    navigator.clipboard?.writeText(`${SITE_URL}/people/${me.handle}`).catch(() => undefined);
     toast({ kind: "ok", title: "Profile link copied" });
   }
 

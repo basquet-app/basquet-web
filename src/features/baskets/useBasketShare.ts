@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorMessage } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
+import { SITE_URL } from "@/constants/env";
 import { useSignedIn } from "@/hooks/useSignedIn";
 import { basketShareText, xIntentUrl } from "@/lib/share";
 import { copyBasket } from "@/services/client/baskets";
@@ -16,7 +17,7 @@ export function useBasketShare({ basketId, basketName, stockCount }: ShareTarget
   const router = useRouter();
   const signedIn = useSignedIn();
   const [copying, setCopying] = useState(false);
-  const link = () => `${window.location.origin}/baskets/${basketId}`;
+  const link = () => `${SITE_URL}/baskets/${basketId}`;
 
   return {
     copying,

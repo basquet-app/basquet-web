@@ -11,6 +11,10 @@ npm test && npx tsc --noEmit && npm run lint && npm run build
 
 The browser calls the backend through `/api` on this site (a rewrite in `next.config.ts`), so the backend needs no CORS setup. Server Components read Privy's `privy-token` cookie and forward it as a Bearer token; client components use `getAccessToken()`.
 
+## Domains
+
+The landing site lives on `basquet.app` and redirects `/baskets/*`, `/gift/*` and `/people/*` to this app on `app.basquet.app`, so old and shared links keep working. Links this app creates always use `NEXT_PUBLIC_SITE_URL`.
+
 ## Environment variables
 
 Set these in Vercel for **Production** and **Preview** (Preview with its own backend URL, site URL and `NEXT_PUBLIC_APP_ENV=preview`).
@@ -20,7 +24,8 @@ Set these in Vercel for **Production** and **Preview** (Preview with its own bac
 | `NEXT_PUBLIC_PRIVY_APP_ID` | Yes | Privy app ID. Empty shows a setup note on the sign-in card. Add the site's domains to Privy's allowed origins. |
 | `NEXT_PUBLIC_PRIVY_CLIENT_ID` | No | Privy app client for this origin. |
 | `NEXT_PUBLIC_API_URL` | Yes | The backend, e.g. `https://api.basquet.app`. Read at build time for the `/api` rewrite. |
-| `NEXT_PUBLIC_SITE_URL` | Yes | This site's URL, for share links and Open Graph images. |
+| `NEXT_PUBLIC_SITE_URL` | Yes | This web app's URL (`https://app.basquet.app`), used for share links, gift links and Open Graph images. |
+| `NEXT_PUBLIC_LANDING_URL` | Yes | The landing site (`https://basquet.app`, the default): Privacy policy and Terms links, and where people go after deleting their account. |
 | `NEXT_PUBLIC_APP_ENV` | Yes | `production` or `preview`; tags Sentry events. |
 | `NEXT_PUBLIC_SENTRY_DSN` | No | Sentry DSN; Sentry is off without it. |
 | `SENTRY_AUTH_TOKEN` | No | Server-only, build time: uploads source maps to Sentry (org `basquet`, project `basquet-web`). Skipped when unset. |

@@ -2,6 +2,7 @@ import { api } from "@/api/browser";
 import { newIdempotencyKey } from "@/api/client";
 import { toAmount } from "@/api/mappers";
 import type { GiftDto, OrderDto } from "@/api/types";
+import { SITE_URL } from "@/constants/env";
 import { track } from "@/lib/observability/analytics";
 
 type NewGift = { basketId: string; amount: number; toHandle?: string; message?: string };
@@ -19,4 +20,4 @@ export async function claimGift(code: string) {
   return order;
 }
 
-export const giftLink = (code: string) => `${window.location.origin}/gift/${code}`;
+export const giftLink = (code: string) => `${SITE_URL}/gift/${code}`;

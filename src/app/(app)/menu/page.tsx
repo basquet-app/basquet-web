@@ -3,6 +3,7 @@ import { Avatar } from "@/components/ui/Avatar";
 import { TopBar } from "@/components/navigation/TopBar";
 import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
+import { PRIVACY_URL, TERMS_URL } from "@/constants/env";
 import { SETTINGS_SECTIONS } from "@/constants/settings";
 import { SettingsRow } from "@/features/settings/SettingsRow";
 import { SettingsSection } from "@/features/settings/SettingsSection";
@@ -50,6 +51,8 @@ export default async function MenuPage() {
             {HELP.map((s) => (
               <SettingsRow key={s.key} icon={s.icon} title={s.label} detail={s.detail} href={`/settings/${s.key}`} />
             ))}
+            <SettingsRow icon="lock" title="Privacy policy" href={PRIVACY_URL} />
+            <SettingsRow icon="shield" title="Terms" href={TERMS_URL} />
             <SignOutRow />
           </ul>
         </SettingsSection>

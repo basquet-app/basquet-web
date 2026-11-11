@@ -2,7 +2,12 @@
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000").replace(/\/$/, "");
 export const PRIVY_APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? "";
 export const PRIVY_CLIENT_ID = process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID ?? "";
+// The web app's own address (app.basquet.app): share links and preview images point here.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100").replace(/\/$/, "");
+// The marketing site (basquet.app): legal pages, and where you land after deleting your account.
+export const LANDING_URL = (process.env.NEXT_PUBLIC_LANDING_URL || "https://basquet.app").replace(/\/$/, "");
+export const PRIVACY_URL = `${LANDING_URL}/privacy`;
+export const TERMS_URL = `${LANDING_URL}/terms`;
 
 // The browser talks to the backend through this same-origin rewrite (next.config.ts), so no CORS is needed.
 export const BROWSER_API_BASE = "/api";

@@ -5,6 +5,7 @@ import { LogoMark } from "@/components/brand/LogoMark";
 import { TextField } from "@/components/forms/TextField";
 import { Button } from "@/components/ui/Button";
 import { AUTH_CARD } from "./auth-card";
+import { LegalLine } from "./LegalLine";
 
 type EmailStepProps = {
   email: string;
@@ -32,7 +33,7 @@ export function EmailStep({ email, onEmail, onSubmit, error, sending, disabled, 
       <TextField label="Email" type="email" placeholder="you@email.com" autoComplete="email" value={email} error={error} disabled={disabled} onChange={(e) => onEmail(e.target.value)} />
       <Button type="submit" size="lg" block loading={sending} disabled={disabled}>Continue</Button>
       {note ? <p className="rounded-sm bg-glass-2 px-3.5 py-3 text-caption text-ink-2">{note}</p> : null}
-      <p className="text-center text-caption text-ink-3">By continuing you agree to the Terms and Privacy Policy.</p>
+      <LegalLine />
     </form>
   );
 }
