@@ -16,7 +16,7 @@ export async function getSettingsSections(): Promise<SettingsSectionTab[]> {
   const [me, portfolio] = await Promise.all([requireMe(), getPortfolio()]);
   const content: Record<SettingsSectionKey, ReactNode> = {
     account: <AccountSettings me={me} />,
-    notifications: <NotificationSettings />,
+    notifications: <NotificationSettings alerts={me.alerts} />,
     preferences: <PreferencesSettings />,
     privacy: <PrivacySettings />,
     payments: <PaymentsSettings balance={portfolio.balance} />,

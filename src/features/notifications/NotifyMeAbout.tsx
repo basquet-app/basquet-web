@@ -1,17 +1,17 @@
 "use client";
 
-import { useState } from "react";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { Switch } from "@/components/ui/Switch";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Glyph } from "@/components/ui/Glyph";
 import { ICON_TONES, NEUTRAL_TONE } from "@/constants/icon-tones";
 import { NOTIFICATION_PREFS } from "@/constants/notification-prefs";
+import { useNotificationPrefs } from "@/hooks/useNotificationPrefs";
 import { cn } from "@/lib/cn";
 
 // Side column on Notifications: quick switches for what you hear about, next to the alerts themselves.
-export function NotifyMeAbout() {
-  const [values, setValues] = useState(() => Object.fromEntries(NOTIFICATION_PREFS.map((p) => [p.key, p.on])));
+export function NotifyMeAbout({ alerts }: { alerts: boolean }) {
+  const { values, set } = useNotificationPrefs(alerts);
   return (
     <section className="flex flex-col gap-4">
       <SectionHead size="sm" title="Notify me about" action={<ButtonLink href="/settings" variant="ghost" size="sm" icon="sliders" aria-label="All notification settings" className="-my-2 -mr-2" />} />
@@ -26,7 +26,7 @@ export function NotifyMeAbout() {
               <span className="block text-control font-medium">{p.title}</span>
               <span className="block truncate text-small text-ink-2">{p.short}</span>
             </span>
-            <Switch size="sm" quiet label={p.title} checked={values[p.key]} onChange={(on) => setValues({ ...values, [p.key]: on })} />
+            <Switch size="sm" quiet label={p.title} checked={values[p.key]} onChange={(on) => set(p.key, on)} />
           </li>
         ))}
       </ul>

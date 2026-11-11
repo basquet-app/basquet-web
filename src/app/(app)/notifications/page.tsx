@@ -10,12 +10,12 @@ import { requireMe } from "@/services/session";
 export const metadata: Metadata = { title: "Notifications" };
 
 export default async function NotificationsPage() {
-  await requireMe();
+  const me = await requireMe();
   return (
     <>
       <TopBar title="Notifications" />
       <AppBar left={<BackButton href="/" />} title="Notifications" />
-      <TwoColumn airy mobileRail="hidden" main={<NotificationsList />} rail={<NotifyMeAbout />} />
+      <TwoColumn airy mobileRail="hidden" main={<NotificationsList />} rail={<NotifyMeAbout alerts={me.alerts} />} />
     </>
   );
 }

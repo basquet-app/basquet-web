@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { Switch } from "@/components/ui/Switch";
 import type { IconName } from "@/constants/icons";
 import { SettingsRow } from "./SettingsRow";
@@ -15,11 +14,12 @@ export type ToggleItem = {
 
 type ToggleListProps = {
   items: ToggleItem[];
+  values: Record<string, boolean>;
+  onChange: (key: string, on: boolean) => void;
 };
 
-// Rows of on/off settings; state is local until there's a backend.
-export function ToggleList({ items }: ToggleListProps) {
-  const [values, setValues] = useState(() => Object.fromEntries(items.map((i) => [i.key, i.on])));
+// Rows of on/off settings; the parent decides what each switch saves.
+export function ToggleList({ items, values, onChange }: ToggleListProps) {
   return (
     <ul className="flex flex-col">
       {items.map((i) => (
@@ -28,7 +28,7 @@ export function ToggleList({ items }: ToggleListProps) {
           icon={i.icon}
           title={i.title}
           detail={i.detail}
-          end={<Switch label={i.title} checked={values[i.key]} onChange={(on) => setValues({ ...values, [i.key]: on })} />}
+          end={<Switch label={i.title} checked={values[i.key]} onChange={(on) => onChange(i.key, on)} />}
         />
       ))}
     </ul>
