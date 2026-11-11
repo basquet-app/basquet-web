@@ -54,10 +54,11 @@ export async function getBasketSeries(id: string): Promise<Record<string, number
   return Object.fromEntries(SERIES_PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value) * 100)]));
 }
 
-// Every stock for the basket picker, ones already in baskets (so tradable on Base) first.
+// Every stock you can buy on Base, for the basket picker, ones already in baskets first.
 export async function listStockPool(): Promise<Stock[]> {
   const [stocks, baskets] = await Promise.all([listStocks(), listBaskets()]);
   const held = [...new Set(baskets.flatMap((b) => b.allocation.map((a) => a.label)))];
   const order = [...held, ...Object.keys(stocks).filter((t) => !held.includes(t))];
-  return order.flatMap((ticker, i) => (stocks[ticker] ? [{ ...stocks[ticker], color: colorAt(i) }] : []));
+  const buyable = order.filter((ticker) => stocks[ticker]?.tradable !== false);
+  return buyable.flatMap((ticker, i) => (stocks[ticker] ? [{ ...stocks[ticker], color: colorAt(i) }] : []));
 }

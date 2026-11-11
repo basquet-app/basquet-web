@@ -1,4 +1,7 @@
+"use client";
+
 import Image from "next/image";
+import { useState } from "react";
 import { STOCK_FILL } from "@/constants/stock-colors";
 import { cn } from "@/lib/cn";
 import { stockColor } from "@/lib/stock-color";
@@ -15,7 +18,8 @@ type StockIconProps = {
 };
 
 export function StockIcon({ ticker, color, size = 40, letter = true, className }: StockIconProps) {
-  const logo = logoFor(ticker);
+  const [broken, setBroken] = useState(false);
+  const logo = broken ? undefined : logoFor(ticker);
   return (
     <span
       aria-hidden
@@ -27,7 +31,7 @@ export function StockIcon({ ticker, color, size = 40, letter = true, className }
       )}
     >
       {logo ? (
-        <Image src={logo} alt="" width={size} height={size} unoptimized className="size-full" />
+        <Image src={logo} alt="" width={size} height={size} unoptimized className="size-full" onError={() => setBroken(true)} />
       ) : letter ? (
         ticker.charAt(0)
       ) : null}
