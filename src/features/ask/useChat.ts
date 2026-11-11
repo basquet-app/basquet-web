@@ -1,33 +1,46 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { simulateRequest } from "@/lib/simulate";
-import { ASK_HISTORY, dummyReply, type AskMessage } from "./ask-replies";
+import { useState } from "react";
+import { isStatus } from "@/api/client";
+import { askBasquet } from "@/services/client/ask";
+import { toAskContent, type AskMessage, type RecentChat } from "./ask-replies";
 
-const REPLY_DELAY_MS = 900;
+type Chat = { id: string; title: string; messages: AskMessage[] };
 
+const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
+const note = (text: string): AskMessage => ({ id: newId("a"), role: "assistant", paragraphs: [text] });
+
+async function reply(history: AskMessage[]): Promise<AskMessage> {
+  try {
+    const dto = await askBasquet(history.map((m) => ({ role: m.role, content: toAskContent(m) })));
+    return { id: newId("a"), role: "assistant", ...dto };
+  } catch (error) {
+    if (isStatus(error, 503)) return note("Ask isn’t available right now. Try again a bit later.");
+    if (isStatus(error, 429)) return note("That’s a lot of questions at once. Give it a minute and ask again.");
+    return note("Something went wrong on our side. Try asking again.");
+  }
+}
+
+// This session's chats; each question goes to POST /ask with the conversation so far.
 export function useChat() {
-  const [messages, setMessages] = useState<AskMessage[]>(ASK_HISTORY);
-  const [thinking, setThinking] = useState(false);
-  // Bumped on reset so a reply that lands after "New chat" is dropped
-  const session = useRef(0);
+  const [chats, setChats] = useState<Chat[]>([]);
+  const [activeId, setActiveId] = useState<string>();
+  const [pending, setPending] = useState<string | null>(null);
+  const messages = chats.find((c) => c.id === activeId)?.messages ?? [];
 
   async function ask(question: string) {
-    if (thinking) return;
-    const current = session.current;
-    setMessages((list) => [...list, { id: `u-${Date.now()}`, role: "user", paragraphs: [question] }]);
-    setThinking(true);
-    await simulateRequest(REPLY_DELAY_MS);
-    if (session.current !== current) return;
-    setThinking(false);
-    setMessages((list) => [...list, dummyReply(question)]);
+    if (pending) return;
+    const id = activeId ?? newId("c");
+    const history = [...messages, { id: newId("u"), role: "user" as const, paragraphs: [question] }];
+    setChats((list) => [{ id, title: list.find((c) => c.id === id)?.title ?? question, messages: history }, ...list.filter((c) => c.id !== id)]);
+    setActiveId(id);
+    setPending(id);
+    const answer = await reply(history);
+    setChats((list) => list.map((c) => (c.id === id ? { ...c, messages: [...c.messages, answer] } : c)));
+    setPending(null);
   }
 
-  function reset() {
-    session.current += 1;
-    setThinking(false);
-    setMessages([]);
-  }
+  const recent: RecentChat[] = chats.map((c) => ({ id: c.id, title: c.title, when: "Today" }));
 
-  return { messages, thinking, ask, reset };
+  return { messages, thinking: pending !== null && pending === activeId, ask, activeId, recent, open: setActiveId, reset: () => setActiveId(undefined) };
 }

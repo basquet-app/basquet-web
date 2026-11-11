@@ -1,7 +1,7 @@
 import { api } from "@/api/browser";
 import { newIdempotencyKey } from "@/api/client";
 import { toAmount } from "@/api/mappers";
-import type { Cadence, OrderDto, OrderKind } from "@/api/types";
+import type { Cadence, OrderDto, OrderKind, RecurringDto } from "@/api/types";
 
 const POLL_MS = 1200;
 // Stop waiting after about a minute; the order keeps settling in the background and shows up in Portfolio.
@@ -24,8 +24,8 @@ export async function placeOrder({ kind, basketId, amount, ticker }: NewOrder, p
 }
 
 // A weekly or monthly buy of this basket, run by the backend's scheduler.
-export function startRecurring(basketId: string, amount: number, cadence: Cadence) {
-  return api("/recurring", { method: "POST", body: { basketId, amount: toAmount(amount), cadence } });
+export async function startRecurring(basketId: string, amount: number, cadence: Cadence) {
+  return (await api<{ recurring: RecurringDto }>("/recurring", { method: "POST", body: { basketId, amount: toAmount(amount), cadence } })).recurring;
 }
 
 export function setRecurringPaused(id: string, paused: boolean) {

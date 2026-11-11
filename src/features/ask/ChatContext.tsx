@@ -17,6 +17,7 @@ export function ChatContext({ recent, activeId, onNewChat, onOpen }: ChatContext
     <section className="flex flex-col gap-3">
       <SectionHead size="sm" title="Chats" action={<Button variant="tertiary" size="sm" icon="plus" aria-label="New chat" onClick={onNewChat} disabled={!activeId} />} />
       {/* Rows bleed out evenly so titles line up with the heading while the fill keeps its padding. */}
+      {recent.length ? null : <p className="text-small text-ink-2">Your chats from this visit show up here.</p>}
       <div className="-mx-4 flex flex-col">
         {recent.map((chat) => (
           <button

@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import { AskMark } from "@/components/brand/AskMark";
 import { TopBar } from "@/components/navigation/TopBar";
 import { AskWorkspace } from "@/features/ask/AskWorkspace";
-import { getBasketsByIds } from "@/services/catalog";
+import { listBaskets } from "@/services/catalog";
 import { requireMe } from "@/services/session";
 
 export const metadata: Metadata = { title: "Ask" };
 
 export default async function AskPage() {
-  await requireMe();
-  const baskets = await getBasketsByIds(["big-tech-seven", "chip-kings"]);
+  const [, baskets] = await Promise.all([requireMe(), listBaskets()]);
   return (
     <>
       <TopBar

@@ -1,43 +1,35 @@
 "use client";
 
-import { useState } from "react";
 import { DetailRows } from "@/components/dialogs/DetailRows";
 import { Spheres } from "@/components/market/Spheres";
-import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
 import { TextButton } from "@/components/ui/TextButton";
 import { Icon } from "@/components/ui/Icon";
 import { BuyButton } from "@/features/trading/BuyButton";
 import { GasFree } from "@/features/trading/GasFree";
 import { formatUsdShort } from "@/lib/format";
-import { simulateRequest } from "@/lib/simulate";
 import type { Basket } from "@/types/basket";
 import type { AskPlan } from "./ask-replies";
 import { PlanReviewDialog } from "./PlanReviewDialog";
+import { usePlan } from "./usePlan";
 
 type PlanCardProps = {
   plan: AskPlan;
   basket: Basket;
 };
 
+const CADENCE = { weekly: "every week", monthly: "every month" } as const;
+
 // A recurring buy Ask drafted because you asked: the full order up front, a review sheet to start it, then a receipt.
 export function PlanCard({ plan, basket }: PlanCardProps) {
-  const [state, setState] = useState<"draft" | "review" | "saving" | "live" | "paused">("draft");
-  const toast = useToast();
-  const title = `${formatUsdShort(plan.amount)} ${plan.cadence}`;
+  const title = `${formatUsdShort(plan.amount)} ${CADENCE[plan.cadence]}`;
+  const { state, setState, firstBuy, start, togglePause } = usePlan(plan, `${title} into ${basket.name}`);
   const rows = [
     { label: "Basket", value: basket.name },
-    { label: "First buy", value: plan.firstBuy },
+    { label: "First buy", value: firstBuy ?? "On the next scheduled day" },
     { label: "Pays from", value: "Basquet balance" },
     { label: "Network fee", value: <GasFree /> },
   ];
-
-  async function start() {
-    setState("saving");
-    await simulateRequest();
-    setState("live");
-    toast({ kind: "ok", title: "Plan started", description: `${title} into ${basket.name}` });
-  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -52,9 +44,9 @@ export function PlanCard({ plan, basket }: PlanCardProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <span className={state === "live" ? "flex items-center gap-2 text-small font-semibold text-up" : "text-small font-semibold text-ink-2"}>
             {state === "live" ? <Icon name="check" size={16} /> : null}
-            {state === "live" ? `Started. First buy ${plan.firstBuy}.` : "Paused. Nothing will be bought."}
+            {state === "live" ? `Started. First buy ${firstBuy}.` : "Paused. Nothing will be bought."}
           </span>
-          <TextButton onClick={() => setState(state === "live" ? "paused" : "live")}>{state === "live" ? "Pause plan" : "Resume plan"}</TextButton>
+          <TextButton onClick={togglePause}>{state === "live" ? "Pause plan" : "Resume plan"}</TextButton>
         </div>
       ) : (
         <>
@@ -63,7 +55,7 @@ export function PlanCard({ plan, basket }: PlanCardProps) {
             <Button size="sm" onClick={() => setState("review")}>
               Review
             </Button>
-            <BuyButton basketId={basket.id} variant="ghost" size="sm">
+            <BuyButton basketId={basket.id} basket={basket} amount={plan.amount} variant="ghost" size="sm">
               Edit
             </BuyButton>
           </div>
