@@ -46,7 +46,7 @@ export async function BasketView({ params }: BasketViewProps) {
         right={
           <span className="-mr-3.5 flex items-center">
             <BookmarkButton basketId={basket.id} basketName={basket.name} />
-            <BasketShareMenu basketId={basket.id} basketName={basket.name} />
+            <BasketShareMenu basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} />
           </span>
         }
       />
@@ -79,7 +79,7 @@ export async function BasketView({ params }: BasketViewProps) {
         {/* Sell shows only when you own the basket, beside Buy. */}
         <div className="flex gap-2.5 [&>*]:flex-1">
           {held ? <SellSheetButton basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} held={held} minAmount={basket.minAmount} size="lg" /> : null}
-          <BuyButton basketId={basket.id} size="lg">
+          <BuyButton basketId={basket.id} basket={basket} size="lg">
             Buy
           </BuyButton>
         </div>

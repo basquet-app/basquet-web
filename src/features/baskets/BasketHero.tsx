@@ -40,7 +40,7 @@ export function BasketHero({ basket, friends }: BasketHeroProps) {
         <BasketTags basket={basket} className="lg:hidden" />
         <span className="flex items-center max-lg:hidden">
           <BookmarkButton basketId={basket.id} basketName={basket.name} />
-          <BasketShareMenu basketId={basket.id} basketName={basket.name} />
+          <BasketShareMenu basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} />
         </span>
       </div>
       <div className="flex flex-wrap items-baseline gap-3">
