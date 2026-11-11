@@ -1,11 +1,11 @@
 "use client";
 
-import { useId, useMemo, useState, type KeyboardEvent } from "react";
+import { useId, useState, type KeyboardEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { TextField } from "@/components/forms/TextField";
 import { Icon } from "@/components/ui/Icon";
-import { searchCatalog, trendingHits } from "@/services/search";
+import { useSearch } from "@/hooks/useSearch";
 import { SearchResults } from "./SearchResults";
 
 type SearchModalProps = {
@@ -20,7 +20,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   // Empty field: trending baskets, so the window is useful before you type.
-  const hits = useMemo(() => (query.trim() ? searchCatalog(query) : trendingHits()), [query]);
+  const hits = useSearch(query, open);
   const typed = query.trim().length > 0;
 
   function close() {
@@ -35,7 +35,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       event.preventDefault();
       const step = event.key === "ArrowDown" ? 1 : -1;
       setActive((i) => (i + step + hits.length) % hits.length);
-    } else if (event.key === "Enter") {
+    } else if (event.key === "Enter" && hits[active]) {
       router.push(hits[active].href);
       close();
     }
@@ -44,14 +44,14 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   return (
     <Dialog open={open} onClose={close} label="Search" size="md" hideClose focusField>
       <TextField
-        aria-label="Search baskets and stocks"
+        aria-label="Search baskets, stocks and people"
         role="combobox"
         aria-expanded={hits.length > 0}
         aria-controls={listId}
         aria-activedescendant={hits.length ? `${listId}-${active}` : undefined}
         autoComplete="off"
         autoFocus
-        placeholder="Search baskets and stocks"
+        placeholder="Search baskets, stocks and people"
         prefix={<Icon name="search" size={18} />}
         suffix={<kbd className="max-sm:hidden rounded-sm bg-glass-2 px-1.5 py-0.5 font-sans text-caption text-ink-3 shadow-hairline">esc</kbd>}
         value={query}

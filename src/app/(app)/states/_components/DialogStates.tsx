@@ -45,7 +45,7 @@ export function DialogStates() {
       <ConfirmSellDialog open={open === "sell"} onClose={close} onConfirm={close} basketName="Chip Kings" stockCount={6} proceeds={312.4} gain={37.4} />
       <SessionExpiredDialog open={open === "session"} onClose={close} email="nia@hey.com" />
       <PaymentFailedDialog open={open === "payment"} onClose={close} onRetry={close} amount={100} method="Apple Pay" />
-      <GiftSentDialog open={open === "gift"} onClose={close} to="@leowatches" amount={25} basketName="Chip Kings" />
+      <GiftSentDialog open={open === "gift"} onClose={close} to="@leowatches" amount={25} basketName="Chip Kings" code="01JDEMOGIFTCODE0000000000" />
     </StateSection>
   );
 }

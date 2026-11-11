@@ -33,7 +33,7 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
     return tab !== TABS[0] || p.author.handle === me || following.includes(p.author.handle);
   });
   const visible = tab === "Top" ? [...posts].sort((a, b) => totalReactions(b.reactions) - totalReactions(a.reactions)) : posts;
-  const faces = following.flatMap((h) => people.filter((p) => p.handle === h));
+  const faces = following.flatMap((h) => people.find((p) => p.handle === h) ?? []);
 
   return (
     <div className="flex flex-col gap-4">

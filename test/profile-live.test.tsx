@@ -1,10 +1,9 @@
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { BASKETS } from "@/data/baskets";
 import { LiveTrades } from "@/features/home/LiveTrades";
 import { ProfileTabs } from "@/features/people/ProfileTabs";
-import { listLiveTrades, listPostsBy } from "@/services/social";
+import { BASKETS, POSTS } from "./fixtures";
 import { renderAs } from "./render";
 
 const openBuy = vi.fn();
@@ -13,7 +12,7 @@ vi.mock("@/components/toasts/useToast", () => ({ useToast: () => vi.fn() }));
 
 describe("Profile tabs", () => {
   it("shows posts first, then the baskets for Created and Holding", async () => {
-    const posts = await listPostsBy("leowatches");
+    const posts = POSTS.filter((p) => p.author.handle === "leowatches");
     renderAs(<ProfileTabs posts={posts} created={[]} held={BASKETS.slice(0, 2)} mine={false} first="Leo" />);
     expect(screen.getAllByRole("article")).toHaveLength(posts.length);
 
@@ -38,7 +37,7 @@ describe("Profile tabs", () => {
 
 describe("Live trades", () => {
   it("lists recent trades and Copy opens Buy for that basket", async () => {
-    const trades = await listLiveTrades("niabuilds");
+    const trades = POSTS.slice(1, 3);
     renderAs(<LiveTrades trades={trades} />);
     expect(screen.getByRole("heading", { name: "Live" })).toBeInTheDocument();
     const first = trades[0]!;

@@ -3,7 +3,6 @@ import { NotificationsProvider } from "@/components/notifications/NotificationsP
 import { BalanceVisibilityProvider } from "@/components/wallet/BalanceVisibilityProvider";
 import type { AppNotification } from "@/types/notification";
 import type { Person } from "@/types/person";
-import { CurrentUserProvider } from "@/components/session/CurrentUserProvider";
 import { SessionSync } from "@/components/session/SessionSync";
 import { MobileTabBar } from "@/components/navigation/MobileTabBar";
 import { Sidebar } from "@/components/navigation/Sidebar";
@@ -17,7 +16,7 @@ type AppShellProps = {
 
 export function AppShell({ me, signedIn, notifications, children }: AppShellProps) {
   return (
-    <CurrentUserProvider me={me} signedIn={signedIn}>
+    <>
       <SessionSync signedIn={signedIn} />
       <BalanceVisibilityProvider>
         <NotificationsProvider initial={notifications}>
@@ -30,6 +29,6 @@ export function AppShell({ me, signedIn, notifications, children }: AppShellProp
           </div>
         </NotificationsProvider>
       </BalanceVisibilityProvider>
-    </CurrentUserProvider>
+    </>
   );
 }

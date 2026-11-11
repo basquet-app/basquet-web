@@ -13,7 +13,7 @@ export function filterBaskets(baskets: Basket[], tab: BasketTab, sort: BasketSor
     if (tab === "Saved") return savedIds.includes(b.id);
     if (tab === "Curated") return isCurated(b);
     if (tab === "Community") return !isCurated(b);
-    if (tab === "Yours") return b.curator.handle === myHandle;
+    if (tab === "Yours") return myHandle !== "" && b.curator.handle === myHandle;
     return true;
   });
   // Trending ranks by popularity; every other tab follows the sort menu.

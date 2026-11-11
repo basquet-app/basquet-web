@@ -6,11 +6,9 @@ import { Chip } from "@/components/ui/Chip";
 import { TextField } from "@/components/forms/TextField";
 import { GIFT_AMOUNTS } from "@/constants/gifts";
 import { formatUsdShort } from "@/lib/format";
-import { simulateRequest } from "@/lib/simulate";
 import type { Basket } from "@/types/basket";
 import { GiftBasketRow } from "./GiftBasketRow";
-
-export type SentSummary = { to: string; amount: number; basketName: string };
+import { useSendGift, type SentSummary } from "./useSendGift";
 
 type GiftFormProps = {
   baskets: Basket[];
@@ -26,16 +24,10 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
   const [amount, setAmount] = useState(25);
   const [to, setTo] = useState(initialTo);
   const [message, setMessage] = useState(initialMessage);
-  const [sending, setSending] = useState(false);
+  const { sending, send, toError } = useSendGift(onSent);
   const basket = baskets.find((b) => b.id === basketId) ?? baskets[0];
-  const ready = to.trim().length >= 3 && Boolean(basket);
-
-  async function send() {
-    setSending(true);
-    await simulateRequest();
-    setSending(false);
-    onSent({ to: to.trim(), amount, basketName: basket.name });
-  }
+  const error = toError(to);
+  const ready = Boolean(basket) && !error;
 
   return (
     <div className="flex w-full flex-col gap-5">
@@ -55,13 +47,13 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
           </Chip>
         ))}
       </div>
-      <TextField label="To" placeholder="Email or @handle" value={to} onChange={(e) => setTo(e.target.value)} hint="New to Basquet? The gift invites them." />
+      <TextField label="To" placeholder="@handle, or leave empty for a link" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="New to Basquet? Leave it empty and share the link." />
       <TextField label="Message" placeholder="Optional" value={message} onChange={(e) => setMessage(e.target.value)} />
       <footer className="flex items-center justify-between gap-3">
         <span className="text-small text-ink-2">
           Paid from your balance · <span className="font-semibold text-ink">No fees</span>
         </span>
-        <Button icon="gift" disabled={!ready} loading={sending} onClick={send}>
+        <Button icon="gift" disabled={!ready} loading={sending} onClick={() => send({ basketId: basket.id, basketName: basket.name, amount, to, message })}>
           Send {formatUsdShort(amount)}
         </Button>
       </footer>

@@ -9,6 +9,12 @@ import { useAuth } from "@/hooks/useAuth";
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CODE = /^\d{6}$/;
 
+// Where to go after signing in: a same-site path from ?next=, never another origin.
+function nextPath() {
+  const next = new URLSearchParams(window.location.search).get("next") ?? "";
+  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
+}
+
 // Email, then the 6-digit code Privy sends; once signed in, the cookie is fresh and Home loads as you.
 export function useEmailSignIn() {
   const { sendCode, loginWithCode } = useLoginWithEmail();
@@ -22,7 +28,7 @@ export function useEmailSignIn() {
   useEffect(() => {
     if (!ready || !authenticated) return;
     refreshSession().finally(() => {
-      router.replace("/");
+      router.replace(nextPath());
       router.refresh();
     });
   }, [ready, authenticated, refreshSession, router]);

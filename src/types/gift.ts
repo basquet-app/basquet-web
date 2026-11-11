@@ -11,11 +11,12 @@ export type Gift = {
   basketId: string;
   basketName: string;
   message?: string;
-  status: GiftStatus;
+  status: "ready" | "claimed" | "expired";
 };
 
 export type SentGift = {
   id: string;
+  code: string;
   to: Person;
   amount: number;
   basketName: string;
@@ -30,6 +31,7 @@ export type SentGift = {
 
 export type ReceivedGift = {
   id: string;
+  code: string;
   from: Person;
   amount: number;
   basketName: string;

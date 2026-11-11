@@ -1,11 +1,15 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/toasts/useToast";
 import { formatUsdShort } from "@/lib/format";
 import { atHandle } from "@/lib/identity";
-import { simulateRequest } from "@/lib/simulate";
+import { NOT_ELIGIBLE } from "@/constants/copy";
+import { isNotEligible } from "@/hooks/useSignedIn";
+import { claimGift } from "@/services/client/gifts";
 import type { ReceivedGift } from "@/types/gift";
 import { GiftRow } from "./GiftRow";
 
@@ -18,13 +22,20 @@ export function ReceivedGifts({ gifts }: ReceivedGiftsProps) {
   const [claimed, setClaimed] = useState(() => new Set(gifts.filter((g) => g.status === "claimed").map((g) => g.id)));
   const [claiming, setClaiming] = useState<string | null>(null);
   const toast = useToast();
+  const router = useRouter();
 
   async function claim(g: ReceivedGift) {
     setClaiming(g.id);
-    await simulateRequest();
-    setClaiming(null);
-    setClaimed(new Set(claimed).add(g.id));
-    toast({ kind: "ok", title: `${g.basketName} is in your portfolio`, description: `${formatUsdShort(g.amount)} from ${atHandle(g.from.handle)}` });
+    try {
+      await claimGift(g.code);
+      setClaimed(new Set(claimed).add(g.id));
+      toast({ kind: "ok", title: `${g.basketName} is in your portfolio`, description: `${formatUsdShort(g.amount)} from ${atHandle(g.from.handle)}` });
+      router.refresh();
+    } catch (error) {
+      toast(isNotEligible(error) ? { kind: "err", ...NOT_ELIGIBLE } : { kind: "err", title: "Couldn’t claim this gift", description: errorMessage(error) });
+    } finally {
+      setClaiming(null);
+    }
   }
 
   return (

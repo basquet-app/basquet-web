@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { BuildBasketDialog, type BuilderSeed } from "@/features/builder/BuildBasketDialog";
+import { BuildBasketDialog } from "@/features/builder/BuildBasketDialog";
 import type { Basket } from "@/types/basket";
+import type { Stock } from "@/types/stock";
 import { BasketListRow } from "./BasketListRow";
 import { BasketSortMenu } from "./BasketSortMenu";
 import { useBookmarks } from "@/hooks/useBookmarks";
@@ -14,10 +15,10 @@ import { BASKET_TABS, filterBaskets, type BasketSort, type BasketTab } from "./f
 type BasketExplorerProps = {
   baskets: Basket[];
   myHandle: string;
-  builderSeed: BuilderSeed;
+  pool: Stock[];
 };
 
-export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplorerProps) {
+export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps) {
   const [tab, setTab] = useState<BasketTab>("All");
   const [sort, setSort] = useState<BasketSort>("best");
   const [building, setBuilding] = useState(false);
@@ -63,7 +64,7 @@ export function BasketExplorer({ baskets, myHandle, builderSeed }: BasketExplore
           />
         </div>
       )}
-      <BuildBasketDialog open={building} onClose={() => setBuilding(false)} seed={builderSeed} />
+      <BuildBasketDialog open={building} onClose={() => setBuilding(false)} pool={pool} />
     </div>
   );
 }

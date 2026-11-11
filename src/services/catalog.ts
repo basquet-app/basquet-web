@@ -1,64 +1,63 @@
-import { allocation, BASKETS } from "@/data/baskets";
-import { CHIP_RESULTS, SEARCH_TAGS, STOCKS } from "@/data/stocks";
-import { fitToEnd, priceWalk, smoothWalk } from "@/data/walk";
-import { hashString } from "@/lib/identity";
+import { cache } from "react";
+import { isStatus } from "@/api/client";
+import { toBasket, toStock } from "@/api/mappers";
+import { serverApi } from "@/api/server";
+import type { BasketDto, HistoryDto, StockDto } from "@/api/types";
+import { colorAt } from "@/lib/stock-color";
 import type { Basket } from "@/types/basket";
-import type { Stock, StockColor } from "@/types/stock";
+import type { Stock } from "@/types/stock";
 
-export async function listBaskets(): Promise<Basket[]> {
-  return BASKETS;
-}
+const SERIES_PERIODS = ["1M", "6M", "1Y"] as const;
 
-export async function getBasket(id: string): Promise<Basket | undefined> {
-  return BASKETS.find((b) => b.id === id);
-}
+export const listBaskets = cache(async (): Promise<Basket[]> => (await serverApi<{ baskets: BasketDto[] }>("/baskets")).baskets.map(toBasket));
+
+export const getBasket = cache(async (id: string): Promise<Basket | undefined> => {
+  try {
+    return toBasket((await serverApi<{ basket: BasketDto }>(`/baskets/${encodeURIComponent(id)}`)).basket);
+  } catch (error) {
+    if (isStatus(error, 400, 404)) return undefined;
+    throw error;
+  }
+});
+
+export const listStocks = cache(async (): Promise<Record<string, Stock>> => {
+  const { stocks } = await serverApi<{ stocks: StockDto[] }>("/stocks");
+  return Object.fromEntries(stocks.map((s, i) => [s.ticker, toStock(s, i)]));
+});
 
 // Most-held baskets first, skipping any the caller already owns.
 export async function listTrendingBaskets(limit: number, exclude: string[] = []): Promise<Basket[]> {
-  return BASKETS.filter((b) => !exclude.includes(b.id))
+  return (await listBaskets())
+    .filter((b) => !exclude.includes(b.id))
     .sort((a, b) => b.holders - a.holders)
     .slice(0, limit);
 }
 
 export async function listBasketsBy(handle: string): Promise<Basket[]> {
-  return BASKETS.filter((b) => b.curator.handle === handle);
+  return (await listBaskets()).filter((b) => b.curator.handle === handle);
 }
 
 export async function getBasketsByIds(ids: string[]): Promise<Basket[]> {
-  return ids.flatMap((id) => BASKETS.find((b) => b.id === id) ?? []);
+  const baskets = await listBaskets();
+  return ids.flatMap((id) => baskets.find((b) => b.id === id) ?? []);
 }
 
+// The basket's stocks with today's price and move, coloured by their place in the basket.
 export async function getBasketStocks(basket: Basket): Promise<Stock[]> {
-  return basket.allocation.flatMap((item) => {
-    const stock = STOCKS[item.label];
-    return stock ? [{ ...stock, color: item.color ?? 1 }] : [];
-  });
+  const stocks = await listStocks();
+  return basket.allocation.flatMap((item) => (stocks[item.label] ? [{ ...stocks[item.label], color: item.color ?? 1 }] : []));
 }
 
-export async function searchStocks(exclude: string[]): Promise<Stock[]> {
-  return CHIP_RESULTS.filter(([ticker]) => !exclude.includes(ticker)).map(([ticker, color]) => ({ ...STOCKS[ticker], color }));
+// Each range as the growth of $100: the backend sends an index that starts at 1.
+export async function getBasketSeries(id: string): Promise<Record<string, number[]>> {
+  const histories = await Promise.all(SERIES_PERIODS.map((period) => serverApi<HistoryDto>(`/baskets/${encodeURIComponent(id)}/history?period=${period}`)));
+  return Object.fromEntries(SERIES_PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value) * 100)]));
 }
 
-// Every stock for the basket picker, with the given tickers first.
-export async function listStockPool(first: string[]): Promise<Stock[]> {
-  const order = [...first, ...Object.keys(STOCKS).filter((t) => !first.includes(t))];
-  return order.flatMap((ticker, i) => (STOCKS[ticker] ? [{ ...STOCKS[ticker], color: ((i % 6) + 1) as StockColor }] : []));
-}
-
-export function getBasketSeries(basket: Basket) {
-  const seed = hashString(basket.id) % 97;
-  const drift = basket.returnPct / 9000;
-  const fit = (length: number, offset: number, share: number) => {
-    const walk = smoothWalk(priceWalk(length, seed + offset, drift));
-    return fitToEnd(walk, walk[0] * (1 + (basket.returnPct * share) / 100));
-  };
-  return { "1M": fit(30, 1, 1 / 12), "6M": fit(60, 2, 1 / 2), "1Y": fit(90, 3, 1) };
-}
-
-export async function getBuilderSeed() {
-  const items = allocation([["NVDA", 30], ["MSFT", 25], ["VRT", 20], ["ANET", 15], ["CEG", 10]]);
-  const names = Object.fromEntries(items.map((s) => [s.label, STOCKS[s.label]?.name ?? s.label]));
-  const picked = items.map((s) => s.label);
-  const [results, pool] = await Promise.all([searchStocks(picked), listStockPool(picked)]);
-  return { items, names, results, pool, tags: SEARCH_TAGS };
+// Every stock for the basket picker, ones already in baskets (so tradable on Base) first.
+export async function listStockPool(): Promise<Stock[]> {
+  const [stocks, baskets] = await Promise.all([listStocks(), listBaskets()]);
+  const held = [...new Set(baskets.flatMap((b) => b.allocation.map((a) => a.label)))];
+  const order = [...held, ...Object.keys(stocks).filter((t) => !held.includes(t))];
+  return order.flatMap((ticker, i) => (stocks[ticker] ? [{ ...stocks[ticker], color: colorAt(i) }] : []));
 }

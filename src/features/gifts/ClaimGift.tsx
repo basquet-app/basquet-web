@@ -1,12 +1,17 @@
 "use client";
 
+import { usePathname, useRouter } from "next/navigation";
+import { errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { GiftCard } from "@/components/wallet/GiftCard";
+import { NOT_ELIGIBLE } from "@/constants/copy";
+import { useAuth } from "@/hooks/useAuth";
 import { useFlow } from "@/hooks/useFlow";
+import { isNotEligible } from "@/hooks/useSignedIn";
 import { useToast } from "@/components/toasts/useToast";
 import { formatUsdShort } from "@/lib/format";
-import { claimGift } from "@/services/gifts";
+import { claimGift } from "@/services/client/gifts";
 import type { Gift } from "@/types/gift";
 import type { AllocationItem } from "@/types/stock";
 
@@ -18,13 +23,20 @@ type ClaimGiftProps = {
 export function ClaimGift({ gift, items }: ClaimGiftProps) {
   const flow = useFlow<"ready" | "claiming" | "claimed">("ready");
   const toast = useToast();
+  const { authenticated } = useAuth();
+  const router = useRouter();
+  const pathname = usePathname();
 
   async function claim() {
+    if (!authenticated) return router.push(`/sign-in?next=${encodeURIComponent(pathname)}`);
     flow.setStep("claiming");
-    const { ok } = await claimGift(gift.code);
-    if (ok) return flow.setStep("claimed");
-    flow.reset();
-    toast({ kind: "err", title: "Couldn’t claim this gift", description: "Try again in a minute." });
+    try {
+      await claimGift(gift.code);
+      flow.setStep("claimed");
+    } catch (error) {
+      flow.reset();
+      toast(isNotEligible(error) ? { kind: "err", ...NOT_ELIGIBLE } : { kind: "err", title: "Couldn’t claim this gift", description: errorMessage(error) });
+    }
   }
 
   const claimed = flow.is("claimed");

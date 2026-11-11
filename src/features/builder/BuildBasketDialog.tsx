@@ -1,30 +1,23 @@
 "use client";
 
 import { Dialog } from "@/components/dialogs/Dialog";
-import type { AllocationItem, Stock } from "@/types/stock";
+import type { Stock } from "@/types/stock";
 import { BasketWizard } from "./BasketWizard";
-
-export type BuilderSeed = {
-  items: AllocationItem[];
-  names: Record<string, string>;
-  results: Stock[];
-  pool: Stock[];
-  tags: string[];
-};
 
 type BuildBasketDialogProps = {
   open: boolean;
   onClose: () => void;
-  seed: BuilderSeed;
+  /** Every stock you can pick, tradable ones first. */
+  pool: Stock[];
 };
 
-export function BuildBasketDialog({ open, onClose, seed }: BuildBasketDialogProps) {
+export function BuildBasketDialog({ open, onClose, pool }: BuildBasketDialogProps) {
   return (
     <Dialog open={open} onClose={onClose} label="New basket" size="md">
       {open ? (
         <BasketWizard
-          pool={seed.pool}
-          initialDraft={{ name: "AI Picks & Shovels", description: "The chips, clouds and power behind every model.", isPublic: true, items: seed.items }}
+          pool={pool}
+          initialDraft={{ name: "", description: "", items: [] }}
           onCreated={onClose}
         />
       ) : null}

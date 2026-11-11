@@ -27,8 +27,9 @@ type BasketViewProps = {
 export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
-  const [stocks, portfolio, posts, holders, friends] = await Promise.all([
+  const [stocks, series, portfolio, posts, holders, friends] = await Promise.all([
     getBasketStocks(basket),
+    getBasketSeries(basket.id),
     getPortfolio(),
     listPostsFor(basket.id),
     listHolders(basket.id),
@@ -54,7 +55,7 @@ export async function BasketView({ params }: BasketViewProps) {
         main={
           <div className="flex flex-col gap-10">
             <BasketHero basket={basket} friends={friends} />
-            <PerformanceChart label={`${basket.name} value`} series={getBasketSeries(basket)} defaultRange="1Y" height="lg" tipValue priced />
+            <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced />
             <BasketTabs
               tabs={[
                 { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} /> },

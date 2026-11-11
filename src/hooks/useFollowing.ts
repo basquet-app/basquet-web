@@ -1,7 +1,7 @@
 "use client";
 
-import { FOLLOWING } from "@/data/social";
-import { createSavedSet } from "@/lib/saved-set";
+import { useContext } from "react";
+import { FollowingContext } from "./saved-contexts";
 
-// Handles of people you follow.
-export const useFollowing = createSavedSet("basquet:following", FOLLOWING);
+// Handles of people you follow, and a toggle that follows or unfollows.
+export const useFollowing = () => useContext(FollowingContext);

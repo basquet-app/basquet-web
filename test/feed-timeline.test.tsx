@@ -2,15 +2,13 @@ import { screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { FeedTimeline } from "@/features/feed/FeedTimeline";
-import { listAllPeople, listPosts } from "@/services/social";
+import { POSTS } from "./fixtures";
 import { renderAs } from "./render";
 
 vi.mock("@/components/toasts/useToast", () => ({ useToast: () => vi.fn() }));
-vi.mock("next/navigation", () => ({ usePathname: () => "/feed", useRouter: () => ({ push: vi.fn() }) }));
 
 async function renderFeed() {
-  const [posts, people] = await Promise.all([listPosts(), listAllPeople()]);
-  renderAs(<FeedTimeline initialPosts={posts} people={people} />);
+  renderAs(<FeedTimeline initialPosts={POSTS} people={POSTS.map((p) => p.author)} />);
 }
 
 const authors = () => within(screen.getByRole("region", { name: "Posts" })).getAllByRole("article").map((a) => a.querySelector("a.font-semibold")?.textContent);

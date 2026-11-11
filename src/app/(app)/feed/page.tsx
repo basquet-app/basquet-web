@@ -5,12 +5,14 @@ import { LeaderboardPanel } from "@/components/social/LeaderboardPanel";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { FeedTimeline } from "@/features/feed/FeedTimeline";
 import { listTrendingBaskets } from "@/services/catalog";
-import { listAllPeople, listLeaders, listPosts } from "@/services/social";
+import { listFollowing, listLeaders, listPosts } from "@/services/social";
 
 export const metadata: Metadata = { title: "Feed" };
 
 export default async function FeedPage() {
-  const [posts, leaders, trending, people] = await Promise.all([listPosts(), listLeaders(4), listTrendingBaskets(3), listAllPeople()]);
+  const [posts, leaders, trending, following] = await Promise.all([listPosts(), listLeaders(4), listTrendingBaskets(3), listFollowing()]);
+  // Faces for the people you follow, plus post authors so a new follow shows up straight away.
+  const people = [...following, ...posts.map((p) => p.author)];
   return (
     <>
       <TopBar title="Feed" />

@@ -7,29 +7,26 @@ import { TopBar } from "@/components/navigation/TopBar";
 import { LeaderboardPanel } from "@/components/social/LeaderboardPanel";
 import { ProfileHeader } from "./ProfileHeader";
 import { ProfileTabs } from "./ProfileTabs";
-import { hashString } from "@/lib/identity";
-import { getBasketsByIds, listBasketsBy } from "@/services/catalog";
+import { listBasketsBy } from "@/services/catalog";
 import { getCurrentUser } from "@/services/session";
-import { getMyRank, getPerson, listBasketIdsHeldBy, listLeaders, listPostsBy } from "@/services/social";
+import { getMyRank, getProfile, listBasketsHeldBy, listLeaders, listPostsBy } from "@/services/social";
 
 // Someone's profile: who they are and how they're doing, then their posts and baskets.
 type PersonViewProps = { params: PageProps<"/people/[handle]">["params"] };
 
 export async function PersonView({ params }: PersonViewProps) {
   const { handle } = await params;
-  const person = await getPerson(handle);
-  if (!person) notFound();
-  const [me, rank, posts, created, heldIds, leaders] = await Promise.all([
+  const profile = await getProfile(handle);
+  if (!profile) notFound();
+  const { person, followers } = profile;
+  const [me, rank, posts, created, held, leaders] = await Promise.all([
     getCurrentUser(),
     getMyRank(handle),
     listPostsBy(handle),
     listBasketsBy(handle),
-    listBasketIdsHeldBy(handle),
+    listBasketsHeldBy(handle),
     listLeaders(4),
   ]);
-  const held = await getBasketsByIds(heldIds);
-  // Dummy count until profiles come from the API.
-  const followers = 40 + (hashString(handle) % 900);
   return (
     <>
       <TopBar title={<BackLink href="/feed">Feed</BackLink>} />

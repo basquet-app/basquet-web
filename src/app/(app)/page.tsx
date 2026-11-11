@@ -12,7 +12,7 @@ import { requireMe } from "@/services/session";
 import { listLeaders, listLiveTrades } from "@/services/social";
 
 export default async function HomePage() {
-  const [me, portfolio, leaders] = await Promise.all([requireMe(), getPortfolio(), listLeaders(4)]);
+  const [me, portfolio, leaders, series] = await Promise.all([requireMe(), getPortfolio(), listLeaders(4), getPortfolioSeries()]);
   const ownedIds = portfolio.positions.map((p) => p.basketId);
   const [baskets, trending, trades] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds), listLiveTrades(me.handle)]);
   const positions = portfolio.positions.flatMap((p) => {
@@ -22,13 +22,13 @@ export default async function HomePage() {
   return (
     <>
       <TopBar title={<h1 className="text-title font-medium text-ink-2">Good morning, <span className="text-ink">{me.name.split(" ")[0]}</span></h1>} />
-      <HomeMobile portfolio={portfolio} positions={positions} series={getPortfolioSeries()} trending={trending} trades={trades} />
+      <HomeMobile portfolio={portfolio} positions={positions} series={series} trending={trending} trades={trades} />
       <TwoColumn
         airy
         className="hidden lg:grid"
         main={
           <div className="flex flex-col gap-10">
-            <PortfolioOverview portfolio={portfolio} series={getPortfolioSeries()} />
+            <PortfolioOverview portfolio={portfolio} series={series} />
             <HomeBaskets positions={positions} />
           </div>
         }

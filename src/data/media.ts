@@ -1,4 +1,4 @@
-// Dummy portraits keyed by display name; swap for uploaded avatars later.
+// Portraits for the backend's seeded demo people, keyed by name; real people use their own photo.
 export const AVATAR_PHOTOS: Record<string, string> = {
   "Nia Okafor": "https://randomuser.me/api/portraits/women/12.jpg",
   "Sofia Reyes": "https://randomuser.me/api/portraits/women/75.jpg",

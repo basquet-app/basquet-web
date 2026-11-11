@@ -1,14 +1,17 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { errorMessage } from "@/api/client";
 import { Spheres } from "@/components/market/Spheres";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
-import { simulateRequest } from "@/lib/simulate";
+import { useSignedIn } from "@/hooks/useSignedIn";
+import { createBasket } from "@/services/client/baskets";
 import type { Stock } from "@/types/stock";
 import type { Draft } from "./draft";
 import { DetailsStep } from "./DetailsStep";
-import { addToDraft, MAX_STOCKS, nudgeWeight, removeFromDraft } from "./draft";
+import { addToDraft, MAX_STOCKS, nudgeWeight, removeFromDraft, wholeWeights } from "./draft";
 import { PickStep } from "./PickStep";
 import { WeightStep } from "./WeightStep";
 
@@ -26,6 +29,8 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
   const [draft, setDraft] = useState(initialDraft);
   const [creating, setCreating] = useState(false);
   const toast = useToast();
+  const router = useRouter();
+  const signedIn = useSignedIn();
   const names = Object.fromEntries(pool.map((s) => [s.ticker, s.name]));
   const picked = draft.items.map((i) => i.label);
   const last = step === STEPS.length - 1;
@@ -38,11 +43,18 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
 
   async function next() {
     if (!last) return setStep(step + 1);
+    if (!signedIn) return router.push("/sign-in");
     setCreating(true);
-    await simulateRequest();
-    setCreating(false);
-    toast({ kind: "ok", title: `${draft.name} is live`, description: draft.isPublic ? "Anyone can find and copy it." : "Only you can see it." });
-    onCreated();
+    try {
+      const basket = await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: wholeWeights(draft.items) });
+      toast({ kind: "ok", title: `${basket.name} is live`, description: "Anyone can find and copy it." });
+      onCreated();
+      router.push(`/baskets/${basket.id}`);
+    } catch (error) {
+      toast({ kind: "err", title: "Couldn’t create your basket", description: errorMessage(error) });
+    } finally {
+      setCreating(false);
+    }
   }
 
   return (

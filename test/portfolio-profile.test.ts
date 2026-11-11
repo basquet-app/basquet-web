@@ -1,19 +1,28 @@
 import { describe, expect, it } from "vitest";
-import { BASKETS } from "@/data/baskets";
 import { profileEmpty } from "@/features/people/profile-empty";
-import { todaysMovers } from "@/services/portfolio";
+import { toExposure } from "@/lib/exposure";
+import { pickMovers } from "@/lib/movers";
+import type { Stock } from "@/types/stock";
+
+const stock = (ticker: string, change: number): Stock => ({ ticker, name: ticker, price: 100, change, color: 1 });
 
 describe("today's movers", () => {
-  it("lists each stock once, biggest swing first, up to the limit", async () => {
-    const movers = await todaysMovers(BASKETS.slice(0, 3), 4);
-    expect(movers).toHaveLength(4);
-    expect(new Set(movers.map((s) => s.ticker)).size).toBe(4);
-    const swings = movers.map((s) => Math.abs(s.change));
-    expect(swings).toEqual([...swings].sort((a, b) => b - a));
+  it("lists each stock once, biggest swing first, up to the limit", () => {
+    const movers = pickMovers([stock("NVDA", 2.3), stock("MU", -4.1), stock("NVDA", 2.3), stock("AAPL", 0.2), stock("TSLA", -1.6), stock("MSFT", 0.6)], 4);
+    expect(movers.map((s) => s.ticker)).toEqual(["MU", "NVDA", "TSLA", "MSFT"]);
   });
 
-  it("is empty with no baskets", async () => {
-    expect(await todaysMovers([])).toEqual([]);
+  it("is empty with no baskets", () => {
+    expect(pickMovers([])).toEqual([]);
+  });
+});
+
+describe("exposure by stock", () => {
+  it("keeps the five biggest and folds the rest into Other", () => {
+    const rows = ["A", "B", "C", "D", "E", "F", "G"].map((ticker, i) => ({ ticker, weight: 20 - i * 2 }));
+    const items = toExposure(rows);
+    expect(items.map((i) => i.label)).toEqual(["A", "B", "C", "D", "E", "Other"]);
+    expect(items[5]).toMatchObject({ weight: 18, color: "other" });
   });
 });
 

@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { Spheres } from "@/components/market/Spheres";
+import { Avatar } from "@/components/ui/Avatar";
 import { Delta } from "@/components/ui/Delta";
 import { cn } from "@/lib/cn";
-import type { SearchHit } from "@/services/search";
+import type { SearchHit } from "@/types/search";
 import { MatchText } from "./MatchText";
 
 type SearchResultsProps = {
@@ -16,8 +17,8 @@ type SearchResultsProps = {
   inline?: boolean;
 };
 
-const LABELS = { basket: "Baskets", stock: "Stocks" } as const;
-const EMPTY_LABELS = { basket: "Trending baskets", stock: "Popular stocks" } as const;
+const LABELS = { basket: "Baskets", stock: "Stocks", person: "People" } as const;
+const EMPTY_LABELS = { basket: "Trending baskets", stock: "Popular stocks", person: "People" } as const;
 
 // Search results (a dropdown, or a plain list inside the search window): grouped into Baskets and Stocks, matches in bold.
 export function SearchResults({
@@ -47,7 +48,7 @@ export function SearchResults({
       >
         {hits.length === 0 ? (
           <p className="px-3 py-6 text-center text-small text-ink-2">
-            No baskets or stocks match “{query}”
+            Nothing matches “{query}”
           </p>
         ) : (
           <ul id={id} role="listbox" aria-label="Search results">
@@ -78,7 +79,7 @@ export function SearchResults({
                             i === active && "bg-glass-3",
                           )}
                         >
-                          <Spheres items={hit.items} size={24} />
+                          {hit.kind === "person" ? <Avatar name={hit.title} size="sm" /> : <Spheres items={hit.items} size={24} />}
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-control font-medium">
                               <MatchText text={hit.title} query={query} />
@@ -87,7 +88,7 @@ export function SearchResults({
                               {hit.caption}
                             </span>
                           </span>
-                          <Delta value={hit.change} size="sm" />
+                          {hit.change === undefined ? null : <Delta value={hit.change} size="sm" />}
                         </Link>
                       </li>
                     ))}

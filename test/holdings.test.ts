@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BASKETS } from "@/data/baskets";
+import { BASKETS } from "./fixtures";
 import { countStocks } from "@/lib/holdings";
 import { gainFromReturn } from "@/lib/returns";
 import { colorAt, stockColor } from "@/lib/stock-color";

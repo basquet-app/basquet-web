@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { BASKETS } from "@/data/baskets";
+import { BASKETS } from "./fixtures";
 import { filterBaskets } from "@/features/baskets/filter-baskets";
 
 const names = (list: { name: string }[]) => list.map((b) => b.name);
@@ -14,8 +14,8 @@ describe("Baskets explorer tabs", () => {
   });
 
   it("Saved shows only bookmarked baskets", () => {
-    const saved = filterBaskets(BASKETS, "Saved", "best", "niabuilds", ["fintech-rails"]);
-    expect(saved.map((b) => b.id)).toEqual(["fintech-rails"]);
+    const saved = filterBaskets(BASKETS, "Saved", "best", "niabuilds", ["streaming-wars"]);
+    expect(saved.map((b) => b.id)).toEqual(["streaming-wars"]);
     expect(filterBaskets(BASKETS, "Saved", "best", "niabuilds", [])).toEqual([]);
   });
 
@@ -31,6 +31,10 @@ describe("Baskets explorer tabs", () => {
     const yours = filterBaskets(BASKETS, "Yours", "best", "niabuilds", []);
     expect(yours.length).toBeGreaterThan(0);
     expect(yours.every((b) => b.curator.handle === "niabuilds")).toBe(true);
+  });
+
+  it("Yours is empty for a signed-out visitor", () => {
+    expect(filterBaskets(BASKETS, "Yours", "best", "", [])).toEqual([]);
   });
 
   it("Trending ranks by holders whatever the sort menu says", () => {

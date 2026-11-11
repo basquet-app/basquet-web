@@ -14,7 +14,7 @@ type GiftViewProps = {
 export async function GiftView({ params }: GiftViewProps) {
   const gift = await getGift((await params).code);
   if (!gift) notFound();
-  if (gift.status !== "claimed") {
+  if (gift.status === "ready") {
     const basket = await getBasket(gift.basketId);
     return <ClaimGift gift={gift} items={basket?.allocation.slice(0, 3)} />;
   }
@@ -23,8 +23,8 @@ export async function GiftView({ params }: GiftViewProps) {
       size="page"
       kind="warn"
       icon="gift"
-      title="This gift was already claimed"
-      description={`Each gift link works once. Ask ${atHandle(gift.from)} to send a new one, or start your own basket from $5.`}
+      title={gift.status === "claimed" ? "This gift was already claimed" : "This gift has expired"}
+      description={`${gift.status === "claimed" ? "Each gift link works once." : "Unclaimed gifts go back after 30 days."} Ask ${atHandle(gift.from) || "them"} to send a new one, or start your own basket from $5.`}
       actions={
         <>
           <ButtonLink href="/baskets" size="lg">

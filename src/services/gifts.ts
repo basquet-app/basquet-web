@@ -1,31 +1,28 @@
-import { BASKETS } from "@/data/baskets";
-import { GIFTS, RECEIVED_GIFTS, SENT_GIFTS } from "@/data/gifts";
-import { simulateRequest } from "@/lib/simulate";
+import { isStatus, orFallback } from "@/api/client";
+import { toGift, toReceivedGifts, toSentGifts } from "@/api/gift-mappers";
+import { serverApi, sessionToken } from "@/api/server";
+import type { GiftDto } from "@/api/types";
 import type { Gift, ReceivedGift, SentGift } from "@/types/gift";
+import { listBaskets } from "./catalog";
 
-export async function listGiftCodes(): Promise<string[]> {
-  return GIFTS.map((g) => g.code);
-}
-
+// Public, so the claim page shows what's inside before the person signs in.
 export async function getGift(code: string): Promise<Gift | undefined> {
-  return GIFTS.find((g) => g.code === code);
+  try {
+    return toGift((await serverApi<{ gift: GiftDto }>(`/gifts/${encodeURIComponent(code)}`)).gift);
+  } catch (error) {
+    if (isStatus(error, 400, 404)) return undefined;
+    throw error;
+  }
 }
 
-export async function claimGift(code: string): Promise<{ ok: boolean }> {
-  await simulateRequest();
-  return { ok: GIFTS.some((g) => g.code === code && g.status === "ready") };
-}
-
-// Attach the basket's top logos so gift rows can show what was sent.
-function withItems<T extends { basketName: string }>(gift: T): T {
-  const basket = BASKETS.find((b) => b.name === gift.basketName);
-  return basket ? { ...gift, items: basket.allocation.slice(0, 3) } : gift;
-}
+const listGifts = async (path: string) => ((await sessionToken()) ? (await orFallback(serverApi<{ gifts: GiftDto[] }>(path), { gifts: [] })).gifts : []);
 
 export async function listSentGifts(): Promise<SentGift[]> {
-  return SENT_GIFTS.map(withItems);
+  const [gifts, baskets] = await Promise.all([listGifts("/gifts/sent"), listBaskets()]);
+  return toSentGifts(gifts, baskets);
 }
 
 export async function listReceivedGifts(): Promise<ReceivedGift[]> {
-  return RECEIVED_GIFTS.map(withItems);
+  const [gifts, baskets] = await Promise.all([listGifts("/gifts/received"), listBaskets()]);
+  return toReceivedGifts(gifts, baskets);
 }
