@@ -9,7 +9,7 @@ describe("safe next path after sign-in", () => {
   });
 
   it("falls back home for anything that could leave the site", () => {
-    for (const raw of [null, "", "gift", "//evil.com", "/\\evil.com", "/\\/evil.com", "https://evil.com", "javascript:alert(1)"]) {
+    for (const raw of [null, "", "gift", "//evil.com", "/\\evil.com", "/\\/evil.com", "/.//evil.com", "/..//evil.com", "https://evil.com", "javascript:alert(1)"]) {
       expect(safeNextPath(raw, ORIGIN)).toBe("/");
     }
   });

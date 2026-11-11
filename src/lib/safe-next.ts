@@ -1,9 +1,13 @@
-// A same-site path to return to after sign-in, or "/". Rejects anything a browser could read as another origin (//x, /\x).
+// Something a browser could read as another origin: //host, /\host, or not a path at all.
+const unsafe = (path: string) => !path.startsWith("/") || path.startsWith("//") || path.includes("\\");
+
+// A same-site path to return to after sign-in, or "/". Checked before and after URL normalising (/.//x becomes //x).
 export function safeNextPath(raw: string | null, origin: string) {
-  if (!raw || !raw.startsWith("/") || raw.startsWith("//") || raw.includes("\\")) return "/";
+  if (!raw || unsafe(raw)) return "/";
   try {
     const url = new URL(raw, origin);
-    return url.origin === origin ? `${url.pathname}${url.search}${url.hash}` : "/";
+    const path = `${url.pathname}${url.search}${url.hash}`;
+    return url.origin === origin && !unsafe(path) ? path : "/";
   } catch {
     return "/";
   }
