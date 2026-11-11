@@ -5,7 +5,10 @@ import { useCallback, useSyncExternalStore } from "react";
 // A small set of ids kept in this browser (bookmarks, follows), shared across tabs; stands in for the API until it exists.
 export function createSavedSet(key: string, initial: string[]) {
   const event = `${key}-change`;
+  // Holds the set only while storage refuses writes, so changes still show for this session.
+  let unsaved: string | null = null;
   const read = () => {
+    if (unsaved !== null) return unsaved;
     try {
       const raw = window.localStorage.getItem(key);
       return raw ?? JSON.stringify(initial);
@@ -32,8 +35,9 @@ export function createSavedSet(key: string, initial: string[]) {
       const next = current.includes(id) ? current.filter((x) => x !== id) : [...current, id];
       try {
         window.localStorage.setItem(key, JSON.stringify(next));
+        unsaved = null;
       } catch {
-        // Storage blocked (private mode): the change can't persist.
+        unsaved = JSON.stringify(next);
       }
       window.dispatchEvent(new Event(event));
       return next.includes(id);
