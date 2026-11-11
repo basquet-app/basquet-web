@@ -40,7 +40,7 @@ export function LiveTrades({ trades, size = "sm" }: { trades: Post[]; size?: "sm
                 {t.preview ? <Delta value={t.preview.returnPct} size="sm" /> : null}· {t.time}
               </span>
             </span>
-            <BuyButton basketId={t.subject.id} variant="tertiary" size="sm" icon="copy" aria-label={`Copy ${t.subject.name}`}>
+            <BuyButton basketId={t.subject.id} variant="tertiary" size="sm" icon="copy-trade" aria-label={`Copy ${t.subject.name}`}>
               Copy
             </BuyButton>
           </li>
