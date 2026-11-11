@@ -9,7 +9,7 @@ import { isNotEligible } from "@/hooks/useSignedIn";
 import { placeOrder, type NewOrder } from "@/services/client/orders";
 
 // Confirm → selling → sold (or failed) for selling everything of a basket, or of one stock in it.
-export function useSellAll(order: Omit<NewOrder, "amount">) {
+export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void) {
   const flow = useFlow<"idle" | "confirm" | "selling" | "sold" | "failed">("idle");
   const [error, setError] = useState<string>();
   const [orderId, setOrderId] = useState<string>();
@@ -21,7 +21,10 @@ export function useSellAll(order: Omit<NewOrder, "amount">) {
       const placed = await placeOrder({ ...order, amount: "all" });
       setOrderId(placed.id);
       if (placed.status === "failed") throw new Error(placed.failureReason ?? "The sale didn’t go through. Nothing was sold.");
-      flow.setStep("sold");
+      if (onSold) {
+        flow.reset();
+        onSold();
+      } else flow.setStep("sold");
     } catch (e) {
       setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "The sale didn’t go through. Nothing was sold."));
       flow.setStep("failed");

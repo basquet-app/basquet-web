@@ -2,14 +2,17 @@ import { WeightRing } from "@/components/charts/WeightRing";
 import { StockIcon } from "@/components/market/StockIcon";
 import { Delta } from "@/components/ui/Delta";
 import { formatUsd } from "@/lib/format";
+import type { ReactNode } from "react";
 import type { Stock } from "@/types/stock";
 
 type BasketStockRowProps = {
   stock: Stock;
   weight: number;
+  /** Sell for this one stock, on baskets you own. */
+  action?: ReactNode;
 };
 
-export function BasketStockRow({ stock, weight }: BasketStockRowProps) {
+export function BasketStockRow({ stock, weight, action }: BasketStockRowProps) {
   return (
     <li className="divider-inset-13 grid grid-cols-fill-auto items-center gap-4 py-3.5 lg:grid-cols-holdings lg:gap-6">
       <span className="flex min-w-0 items-center gap-3">
@@ -26,9 +29,12 @@ export function BasketStockRow({ stock, weight }: BasketStockRowProps) {
         <WeightRing value={weight} />
         <span className="font-semibold tabular-nums">{weight}%</span>
       </span>
-      <span className="flex flex-col items-end">
-        <span className="font-semibold tabular-nums">{formatUsd(stock.price)}</span>
-        <Delta value={stock.change} size="sm" />
+      <span className="flex items-center gap-3">
+        <span className="flex flex-col items-end">
+          <span className="font-semibold tabular-nums">{formatUsd(stock.price)}</span>
+          <Delta value={stock.change} size="sm" />
+        </span>
+        {action}
       </span>
     </li>
   );

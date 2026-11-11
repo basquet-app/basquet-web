@@ -58,7 +58,7 @@ export async function BasketView({ params }: BasketViewProps) {
             <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced />
             <BasketTabs
               tabs={[
-                { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} /> },
+                { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} owned={Boolean(held)} /> },
                 { label: "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} holders={holders} holderCount={basket.holders} /> },
               ]}
             />
