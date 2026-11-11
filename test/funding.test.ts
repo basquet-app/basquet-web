@@ -24,7 +24,7 @@ describe("Add funds", () => {
   });
 
   it("doesn't hide other failures", async () => {
-    api.mockRejectedValue(new ApiError(500, "error", "boom"));
+    api.mockRejectedValueOnce(new ApiError(500, "error", "boom"));
     await expect(addFunds(25)).rejects.toThrow("boom");
   });
 });
