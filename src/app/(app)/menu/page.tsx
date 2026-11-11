@@ -35,6 +35,7 @@ export default async function MenuPage() {
             <SettingsRow icon="pie" title="Portfolio" detail="Your baskets and holdings" href="/portfolio" />
             <SettingsRow icon="swap" title="Activity" detail="Buys, sells, gifts and deposits" href="/activity" />
             <SettingsRow icon="gift" title="Gifts" detail="Send baskets and claim yours" href="/gifts" />
+            <SettingsRow icon="help" title="Learn" detail="How baskets, fees and risks work" href="/learn" />
           </ul>
         </SettingsSection>
         <SettingsSection title="Settings">

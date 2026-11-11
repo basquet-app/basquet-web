@@ -15,6 +15,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/ask", label: "Ask", icon: "sparkle", mobile: true },
   { href: "/portfolio", label: "Portfolio", icon: "pie" },
   { href: "/leaderboard", label: "Leaderboard", icon: "trophy", mobile: true },
+  { href: "/learn", label: "Learn", icon: "help" },
 ];
 
 // The phone tab bar.
