@@ -103,7 +103,18 @@ export async function listBasketIdsHeldBy(handle: string): Promise<string[]> {
   return Object.keys(FRIENDS_HOLDING).filter((id) => FRIENDS_HOLDING[id]?.some((p) => p.handle === handle));
 }
 
-// Recent posts from other people, for the Friends list on Home.
-export async function listFriendMoves(myHandle: string, limit = 3): Promise<Post[]> {
-  return (await listPosts()).filter((p) => p.author.handle !== myHandle).slice(0, limit);
+const MINUTES = { m: 1, h: 60, d: 1440, w: 10080 } as const;
+
+// "5h" or "2d" as minutes ago, so trades can be ordered newest first.
+function ageMinutes(time: string) {
+  const n = Number.parseInt(time, 10);
+  return n * (MINUTES[time.slice(-1) as keyof typeof MINUTES] ?? 1);
+}
+
+// The latest basket buys and copies by other people, newest first, for Live on Home (each can be copied).
+export async function listLiveTrades(myHandle: string, limit = 4): Promise<Post[]> {
+  return (await listPosts())
+    .filter((p) => p.author.handle !== myHandle && p.subject.type === "basket" && p.action !== "Sold")
+    .sort((a, b) => ageMinutes(a.time) - ageMinutes(b.time))
+    .slice(0, limit);
 }

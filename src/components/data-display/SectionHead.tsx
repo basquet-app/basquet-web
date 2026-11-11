@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type SectionHeadProps = {
-  title: string;
+  title: ReactNode;
   action?: ReactNode;
   as?: "h2" | "h3";
   /** "sm" for compact side-rail lists. */
