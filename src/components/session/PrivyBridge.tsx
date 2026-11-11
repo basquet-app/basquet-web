@@ -41,8 +41,9 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
       authenticated,
       email: user?.email?.address ?? "",
       refreshSession: getAccessToken,
-      logout: async () => {
+      logout: async (leaveTo?: string) => {
         await logout();
+        if (leaveTo) return window.location.replace(leaveTo);
         router.replace("/sign-in");
         router.refresh();
       },

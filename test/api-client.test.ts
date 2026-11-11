@@ -49,3 +49,16 @@ describe("API client", () => {
     await expect(orFallback(Promise.reject(new ApiError(500, "error", "boom")), [])).rejects.toThrow("boom");
   });
 });
+
+describe("account deletion", () => {
+  it("maps 204, 409 with reasons, and 404", async () => {
+    const { deleteAccount } = await import("@/services/client/delete-account");
+    fetchMock.mockResolvedValueOnce(reply(204));
+    await expect(deleteAccount()).resolves.toEqual({ kind: "deleted" });
+    expect(fetchMock.mock.calls[0]![1]).toMatchObject({ method: "DELETE", body: '{"confirm":true}' });
+    fetchMock.mockResolvedValueOnce(reply(409, { error: { code: "account_not_empty", message: "", reasons: ["cash"] } }));
+    await expect(deleteAccount()).resolves.toEqual({ kind: "not_empty", reasons: ["cash"] });
+    fetchMock.mockResolvedValueOnce(reply(404, { error: { code: "not_found", message: "" } }));
+    await expect(deleteAccount()).resolves.toEqual({ kind: "unavailable" });
+  });
+});

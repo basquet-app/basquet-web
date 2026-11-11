@@ -10,7 +10,8 @@ export type AuthState = {
   email: string;
   /** A fresh access token; also refreshes the cookie Server Components read. */
   refreshSession: () => Promise<string | null>;
-  logout: () => Promise<void>;
+  /** Signs out of Privy, then goes to sign-in, or to `leaveTo` (another site) with every cache dropped. */
+  logout: (leaveTo?: string) => Promise<void>;
   linkX: () => void;
 };
 

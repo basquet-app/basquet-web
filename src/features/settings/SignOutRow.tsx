@@ -5,5 +5,5 @@ import { SettingsRow } from "./SettingsRow";
 
 export function SignOutRow() {
   const { logout } = useAuth();
-  return <SettingsRow icon="log-out" title="Sign out" onClick={logout} danger />;
+  return <SettingsRow icon="log-out" title="Sign out" onClick={() => logout()} danger />;
 }
