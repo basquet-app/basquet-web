@@ -6,6 +6,7 @@ import { errorMessage } from "@/api/client";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useFlow } from "@/hooks/useFlow";
 import { isNotEligible } from "@/hooks/useSignedIn";
+import { track } from "@/lib/observability/analytics";
 import { placeOrder, type NewOrder } from "@/services/client/orders";
 
 // Confirm → selling → sold (or failed) for selling everything of a basket, or of one stock in it.
@@ -20,6 +21,7 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
     try {
       const placed = await placeOrder({ ...order, amount: "all" });
       setOrderId(placed.id);
+      track(placed.status === "failed" ? "order_failed" : "order_filled", { kind: placed.kind, basketId: order.basketId });
       if (placed.status === "failed") throw new Error(placed.failureReason ?? "The sale didn’t go through. Nothing was sold.");
       if (onSold) {
         flow.reset();

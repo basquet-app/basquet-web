@@ -1,6 +1,8 @@
 "use client";
 
+import * as Sentry from "@sentry/nextjs";
 import { Inter } from "next/font/google";
+import { useEffect } from "react";
 import { Button } from "@/components/ui/Button";
 import { SystemPage } from "@/components/layout/SystemPage";
 import { EmptyState } from "@/components/data-display/EmptyState";
@@ -14,6 +16,9 @@ type GlobalErrorProps = {
 };
 
 export default function GlobalError({ error, retry }: GlobalErrorProps) {
+  useEffect(() => {
+    Sentry.captureException(error);
+  }, [error]);
   const digest = error instanceof Error && "digest" in error ? String(error.digest) : "7f3a-91c2";
   return (
     <html lang="en" data-theme="dark" className={inter.variable}>

@@ -9,3 +9,10 @@ export const BROWSER_API_BASE = "/api";
 
 // Privy mirrors the access token into this cookie (or sets it HttpOnly when that setting is on).
 export const PRIVY_TOKEN_COOKIE = "privy-token";
+
+// Observability: each is off when its key is unset.
+export const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN ?? "";
+export const APP_ENV = process.env.NEXT_PUBLIC_APP_ENV || "development";
+export const POSTHOG_KEY = process.env.NEXT_PUBLIC_POSTHOG_KEY ?? "";
+// Same-origin by default (the /ingest rewrite), so ad blockers don't drop events.
+export const POSTHOG_HOST = process.env.NEXT_PUBLIC_POSTHOG_HOST || "/ingest";

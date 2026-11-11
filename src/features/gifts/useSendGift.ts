@@ -6,6 +6,7 @@ import { errorMessage, isStatus } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { isNotEligible } from "@/hooks/useSignedIn";
+import { track } from "@/lib/observability/analytics";
 import { sendGift } from "@/services/client/gifts";
 
 const HANDLE = /^@?[a-zA-Z0-9_]{3,20}$/;
@@ -25,6 +26,7 @@ export function useSendGift(onSent: (summary: SentSummary) => void) {
     setSending(true);
     try {
       const gift = await sendGift({ basketId, amount, toHandle: handle, message: message.trim() });
+      track("gift_sent", { basketId, amount, byLink: !handle });
       onSent({ to: handle ? `@${handle}` : "a link", amount, basketName, code: gift.code });
       router.refresh();
     } catch (error) {

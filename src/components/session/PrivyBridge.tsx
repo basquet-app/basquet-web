@@ -4,6 +4,7 @@ import { useLinkAccount, usePrivy } from "@privy-io/react-auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, type ReactNode } from "react";
 import { api, setTokenGetter } from "@/api/browser";
+import { setSessionIdentity } from "@/lib/observability/session-identity";
 import { syncX } from "@/services/client/account";
 import { AuthContext, type AuthState } from "@/hooks/useAuth";
 
@@ -22,6 +23,11 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
     },
   });
   const wallet = user?.wallet?.address;
+  const userId = authenticated ? (user?.id ?? null) : null;
+
+  useEffect(() => {
+    if (ready) setSessionIdentity(userId);
+  }, [ready, userId]);
 
   useEffect(() => {
     // The backend reads the embedded wallet from Privy itself; a failure here only delays trading.

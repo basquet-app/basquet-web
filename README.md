@@ -1,11 +1,36 @@
 # Basquet web
 
-Next.js 16 (App Router) + Tailwind CSS v4 web app for Basquet, built from the Basquet glass design system. Everything runs on dummy data for now.
+Next.js 16 (App Router) + Tailwind CSS v4 web app for Basquet, built from the Basquet glass design system. Data comes from the Basquet backend (`basquet-backend`); sign-in is Privy (email code, embedded wallet on Base).
 
 ```bash
+cp .env.example .env.local   # add your Privy app ID; the backend URL defaults to http://localhost:3000
 npm install
-npm run dev
+npm run dev -- --port 3100   # the backend uses 3000
+npm test && npx tsc --noEmit && npm run lint && npm run build
 ```
+
+The browser calls the backend through `/api` on this site (a rewrite in `next.config.ts`), so the backend needs no CORS setup. Server Components read Privy's `privy-token` cookie and forward it as a Bearer token; client components use `getAccessToken()`.
+
+## Environment variables
+
+Set these in Vercel for **Production** and **Preview** (Preview with its own backend URL, site URL and `NEXT_PUBLIC_APP_ENV=preview`).
+
+| Variable | Needed | What it is |
+| --- | --- | --- |
+| `NEXT_PUBLIC_PRIVY_APP_ID` | Yes | Privy app ID. Empty shows a setup note on the sign-in card. Add the site's domains to Privy's allowed origins. |
+| `NEXT_PUBLIC_PRIVY_CLIENT_ID` | No | Privy app client for this origin. |
+| `NEXT_PUBLIC_API_URL` | Yes | The backend, e.g. `https://api.basquet.app`. Read at build time for the `/api` rewrite. |
+| `NEXT_PUBLIC_SITE_URL` | Yes | This site's URL, for share links and Open Graph images. |
+| `NEXT_PUBLIC_APP_ENV` | Yes | `production` or `preview`; tags Sentry events. |
+| `NEXT_PUBLIC_SENTRY_DSN` | No | Sentry DSN; Sentry is off without it. |
+| `SENTRY_AUTH_TOKEN` | No | Server-only, build time: uploads source maps to Sentry (org `basquet`, project `basquet-web`). Skipped when unset. |
+| `NEXT_PUBLIC_POSTHOG_KEY` | No | PostHog project key; analytics is a no-op without it. |
+| `NEXT_PUBLIC_POSTHOG_HOST` | No | Defaults to `/ingest`, proxied to PostHog US. |
+
+## Observability
+
+- **Sentry** (`@sentry/nextjs`): `src/instrumentation.ts` (server and edge), `src/instrumentation-client.ts` (browser), `src/app/global-error.tsx`. Events go through `/monitoring` on this site. No PII; the user is only `{ id: privyUserId }`; 4xx API errors aren't reported.
+- **PostHog** (`posthog-js`): started in `src/instrumentation-client.ts`, through the `/ingest` proxy. Pageviews on route change, identify with the Privy user ID, reset on sign-out. Events match mobile and backend: `order_filled`, `order_failed`, `gift_sent`, `gift_claimed`, `basket_created`, `basket_copied`. Session replay is off and inputs are masked.
 
 ## Structure
 
@@ -24,13 +49,14 @@ npm run dev
   - `wallet` deposit flow, payment failed, portfolio header, gift card
   - `notifications` bell menu, items and shared state
 - `src/features/*` – components used by a single feature (trading, portfolio, gifts, builder…)
-- `src/services` – the data layer; swap the mock fixtures in `src/data` for real API calls here
+- `src/api` – the backend client (browser and server), DTO types and mappers
+- `src/services` – backend reads for Server Components; `src/services/client` – calls the browser makes (orders, follows, gifts, Ask…)
 - `src/lib`, `src/hooks`, `src/constants`, `src/types` – pure helpers, hooks, constants and shared types
 - `design/` – the HTML sources the Figma screens were captured from (`design/screens`) and the design-system previews (`design/preview`). These are reference only; lint and type-check skip this folder.
 
 ## Routes
 
-`/` home · `/baskets` · `/baskets/[id]` · `/baskets/new` · `/portfolio` · `/portfolio/empty` · `/feed` · `/ask` · `/gifts` · `/leaderboard` · `/states` (every interaction state, modal and toast) · `/sign-in` · `/maintenance` · `/unavailable` · 404 and global error pages
+`/` home · `/baskets` · `/baskets/[id]` (+ `opengraph-image`) · `/portfolio` · `/portfolio/empty` · `/activity` · `/feed` · `/people/[handle]` · `/ask` · `/gifts` · `/gift/[code]` · `/leaderboard` · `/learn` · `/notifications` · `/settings` · `/menu` · `/states` (every interaction state, modal and toast) · `/sign-in` · `/welcome` · `/maintenance` · `/unavailable` · 404 and global error pages
 
 ## Conventions
 

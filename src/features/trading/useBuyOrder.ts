@@ -7,6 +7,7 @@ import type { Cadence } from "@/api/types";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useFlow } from "@/hooks/useFlow";
 import { isNotEligible, useSignedIn } from "@/hooks/useSignedIn";
+import { track } from "@/lib/observability/analytics";
 import { placeOrder, startRecurring } from "@/services/client/orders";
 
 type BuyOrderOptions = {
@@ -38,6 +39,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 25, 
       const all = side === "Sell" && Math.abs(value - balance) < 0.01;
       const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value });
       setOrderId(order.id);
+      track(order.status === "failed" ? "order_failed" : "order_filled", { kind: order.kind, basketId, amount: value });
       if (order.status === "failed") throw new Error(order.failureReason ?? "The order didn’t go through. Nothing was charged.");
       if (side === "Buy" && CADENCE[frequency]) await startRecurring(basketId, value, CADENCE[frequency]);
       flow.setStep("bought");

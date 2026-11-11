@@ -1,3 +1,4 @@
+import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 import { API_URL } from "./src/constants/env";
 
@@ -12,9 +13,15 @@ const nextConfig: NextConfig = {
     ],
   },
   // The browser calls the backend through /api on this origin, so the backend needs no CORS setup.
+  // PostHog goes through /ingest too, so ad blockers don't drop events.
   async rewrites() {
-    return [{ source: "/api/:path*", destination: `${API_URL}/:path*` }];
+    return [
+      { source: "/api/:path*", destination: `${API_URL}/:path*` },
+      { source: "/ingest/static/:path*", destination: "https://us-assets.i.posthog.com/static/:path*" },
+      { source: "/ingest/:path*", destination: "https://us.i.posthog.com/:path*" },
+    ];
   },
+  skipTrailingSlashRedirect: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -25,4 +32,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Errors reach Sentry through /monitoring on this origin; source maps upload only when SENTRY_AUTH_TOKEN is set.
+export default withSentryConfig(nextConfig, {
+  org: "basquet",
+  project: "basquet-web",
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  tunnelRoute: "/monitoring",
+  silent: !process.env.CI,
+  sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+});

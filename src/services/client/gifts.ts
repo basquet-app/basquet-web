@@ -2,6 +2,7 @@ import { api } from "@/api/browser";
 import { newIdempotencyKey } from "@/api/client";
 import { toAmount } from "@/api/mappers";
 import type { GiftDto, OrderDto } from "@/api/types";
+import { track } from "@/lib/observability/analytics";
 
 type NewGift = { basketId: string; amount: number; toHandle?: string; message?: string };
 
@@ -13,7 +14,9 @@ export async function sendGift({ basketId, amount, toHandle, message }: NewGift)
 
 // Claiming buys the basket with the gift's money; the order settles in the background.
 export async function claimGift(code: string) {
-  return (await api<{ order: OrderDto }>(`/gifts/${encodeURIComponent(code)}/claim`, { method: "POST" })).order;
+  const { order } = await api<{ order: OrderDto }>(`/gifts/${encodeURIComponent(code)}/claim`, { method: "POST" });
+  track("gift_claimed", { basketId: order.basketId });
+  return order;
 }
 
 export const giftLink = (code: string) => `${window.location.origin}/gift/${code}`;
