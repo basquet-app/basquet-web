@@ -5,15 +5,13 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFlow } from "@/hooks/useFlow";
 import { useAuth } from "@/hooks/useAuth";
+import { safeNextPath } from "@/lib/safe-next";
 
 export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CODE = /^\d{6}$/;
 
 // Where to go after signing in: a same-site path from ?next=, never another origin.
-function nextPath() {
-  const next = new URLSearchParams(window.location.search).get("next") ?? "";
-  return next.startsWith("/") && !next.startsWith("//") ? next : "/";
-}
+const nextPath = () => safeNextPath(new URLSearchParams(window.location.search).get("next"), window.location.origin);
 
 // Email, then the 6-digit code Privy sends; once signed in, the cookie is fresh and Home loads as you.
 export function useEmailSignIn() {
