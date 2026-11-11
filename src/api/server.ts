@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { connection } from "next/server";
 import { API_URL, PRIVY_TOKEN_COOKIE } from "@/constants/env";
 import { request } from "./client";
 
@@ -8,6 +9,8 @@ export async function sessionToken() {
 }
 
 // A backend read for a Server Component, forwarding the session as a Bearer token so the backend verifies it.
+// Always request-time (connection), so times like "5m ago" are worked out per request, never baked into a prerender.
 export async function serverApi<T>(path: string): Promise<T> {
+  await connection();
   return request<T>(path, { base: API_URL, token: await sessionToken() });
 }
