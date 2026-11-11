@@ -6,7 +6,7 @@ import { PHONE_QUERY } from "@/constants/breakpoints";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const TOAST_MS = 5000;
-// Stacked toasts stay expanded: collapsed, Sonner clips the older ones to the newest one's height and their text vanishes.
+// Stacked toasts pile behind the newest (their text shows on hover); one width keeps the pile's edges lined up.
 const DESKTOP_OFFSET = 32;
 // Phones drop toasts from the top, clear of the tab bar, bottom bars and sheets
 const MOBILE_OFFSET = { top: 16, left: 16, right: 16 };
@@ -23,7 +23,6 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         mobileOffset={MOBILE_OFFSET}
         gap={10}
         visibleToasts={3}
-        expand
         toastOptions={{ unstyled: true, duration: TOAST_MS }}
       />
     </>
