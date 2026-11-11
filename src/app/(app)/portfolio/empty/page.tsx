@@ -7,7 +7,7 @@ import { getBasketsByIds } from "@/services/catalog";
 export const metadata: Metadata = { title: "Portfolio" };
 
 export default async function EmptyPortfolioPage() {
-  const suggestions = await getBasketsByIds(["chip-kings", "green-grid", "streaming-wars"]);
+  const suggestions = await getBasketsByIds(["moonshots", "ai-cloud", "big-tech"]);
   return (
     <>
       <TopBar title="Portfolio" />
