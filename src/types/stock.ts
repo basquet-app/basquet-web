@@ -13,7 +13,3 @@ export type Stock = {
   price: number;
   change: number;
 };
-
-export type Holding = Stock & {
-  shares: number;
-};

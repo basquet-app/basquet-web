@@ -19,10 +19,10 @@ const signedInRead = async <T,>(path: string, fallback: T) => ((await sessionTok
 
 const fetchPortfolio = cache(() => signedInRead<PortfolioDto | null>("/portfolio", null));
 
-export const listRecurring = cache(async (): Promise<RecurringBuy[]> => (await signedInRead<{ recurring: RecurringDto[] }>("/recurring", { recurring: [] })).recurring.map(toRecurring));
+const listRecurring = cache(async (): Promise<RecurringBuy[]> => (await signedInRead<{ recurring: RecurringDto[] }>("/recurring", { recurring: [] })).recurring.map(toRecurring));
 
 // Newest first; the endpoint is new, so a missing one shows an empty list.
-export const listActivity = cache(async (): Promise<ActivityItem[]> => (await signedInRead<{ items: ActivityDto[] }>("/activity", { items: [] })).items.map(toActivity));
+const listActivity = cache(async (): Promise<ActivityItem[]> => (await signedInRead<{ items: ActivityDto[] }>("/activity", { items: [] })).items.map(toActivity));
 
 export async function getPortfolio(): Promise<Portfolio> {
   const [dto, recurring, activity] = await Promise.all([fetchPortfolio(), listRecurring(), listActivity()]);

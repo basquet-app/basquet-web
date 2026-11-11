@@ -5,7 +5,7 @@ import type { Post } from "@/types/social";
 
 export const ME: Person = { name: "Nia Okafor", handle: "niabuilds" };
 export const LEO: Person = { name: "Leo Park", handle: "leowatches" };
-export const PRIYA: Person = { name: "Priya Nair", handle: "priyanair" };
+const PRIYA: Person = { name: "Priya Nair", handle: "priyanair" };
 const BASQUET: Person = { name: "Basquet", handle: "basquet" };
 
 const curated = [{ label: "Curated", tone: "accent" as const }];

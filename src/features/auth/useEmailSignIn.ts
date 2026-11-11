@@ -7,7 +7,7 @@ import { useFlow } from "@/hooks/useFlow";
 import { useAuth } from "@/hooks/useAuth";
 import { safeNextPath } from "@/lib/safe-next";
 
-export const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CODE = /^\d{6}$/;
 
 // Where to go after signing in: a same-site path from ?next=, never another origin.

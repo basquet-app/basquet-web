@@ -4,6 +4,7 @@ import { useLinkAccount, usePrivy } from "@privy-io/react-auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, type ReactNode } from "react";
 import { api, setTokenGetter } from "@/api/browser";
+import { syncX } from "@/services/client/account";
 import { AuthContext, type AuthState } from "@/hooks/useAuth";
 
 // Connects Privy to the app: API calls carry a fresh token, the wallet is synced once it exists, and a linked X account is read by the backend.
@@ -15,7 +16,7 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
   const { linkTwitter } = useLinkAccount({
     onSuccess: ({ linkMethod }) => {
       if (linkMethod !== "twitter") return;
-      api("/me/x/sync", { method: "POST" })
+      syncX()
         .catch(() => undefined)
         .finally(() => router.refresh());
     },

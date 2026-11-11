@@ -20,7 +20,7 @@ export const getBasket = cache(async (id: string): Promise<Basket | undefined> =
   }
 });
 
-export const listStocks = cache(async (): Promise<Record<string, Stock>> => {
+const listStocks = cache(async (): Promise<Record<string, Stock>> => {
   const { stocks } = await serverApi<{ stocks: StockDto[] }>("/stocks");
   return Object.fromEntries(stocks.map((s, i) => [s.ticker, toStock(s, i)]));
 });

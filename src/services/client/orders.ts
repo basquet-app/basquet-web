@@ -8,7 +8,7 @@ const POLL_MS = 1200;
 const MAX_POLLS = 50;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-export const isPending = (order: OrderDto) => order.status === "created" || order.status === "submitted";
+const isPending = (order: OrderDto) => order.status === "created" || order.status === "submitted";
 
 export type NewOrder = { kind: OrderKind; basketId: string; amount?: number | "all"; ticker?: string };
 
