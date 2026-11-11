@@ -18,7 +18,7 @@ export function ThesisPost({ post }: ThesisPostProps) {
       </PersonLink>
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         <div>
-          <header className="flex items-center gap-2.5 sm:items-start">
+          <header className="flex min-h-9 items-center gap-2.5 sm:items-start">
             <PersonLink handle={post.author.handle} className="sm:hidden">
               <Avatar name={post.author.name} size="md" />
             </PersonLink>
