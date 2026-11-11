@@ -5,6 +5,7 @@ import { SectionHead } from "@/components/data-display/SectionHead";
 import { useToast } from "@/components/toasts/useToast";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { formatUsdShort } from "@/lib/format";
+import { setRecurringPaused } from "@/services/client/orders";
 import type { Basket } from "@/types/basket";
 import type { RecurringBuy } from "@/types/portfolio";
 import { RecurringBuyCard } from "./RecurringBuyCard";
@@ -15,13 +16,18 @@ type RecurringBuysProps = {
 };
 
 export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
-  const [paused, setPaused] = useState<string[]>([]);
+  const [paused, setPaused] = useState(() => items.filter((p) => p.paused).map((p) => p.id));
   const toast = useToast();
 
   function toggle(plan: RecurringBuy, name: string) {
     const isPaused = paused.includes(plan.id);
     setPaused(isPaused ? paused.filter((id) => id !== plan.id) : [...paused, plan.id]);
-    toast({ kind: "ok", title: isPaused ? "Recurring buy resumed" : "Recurring buy paused", description: `${formatUsdShort(plan.amount)} ${plan.cadence} · ${name}` });
+    setRecurringPaused(plan.id, !isPaused)
+      .then(() => toast({ kind: "ok", title: isPaused ? "Recurring buy resumed" : "Recurring buy paused", description: `${formatUsdShort(plan.amount)} ${plan.cadence} · ${name}` }))
+      .catch(() => {
+        setPaused(paused);
+        toast({ kind: "err", title: "Couldn’t change this recurring buy", description: "Try again in a moment." });
+      });
   }
 
   return (

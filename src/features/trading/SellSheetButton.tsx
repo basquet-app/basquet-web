@@ -19,12 +19,12 @@ type SellSheetButtonProps = Omit<ButtonProps, "onClick" | "children"> & {
 
 // Phone basket page Sell: a sheet like the buy sheet, then the same processing and Sold screens as desktop.
 export function SellSheetButton({ basketId, basketName, stockCount, held, minAmount, ...button }: SellSheetButtonProps) {
-  const order = useBuyOrder({ balance: held, minAmount });
+  const order = useBuyOrder({ basketId, balance: held, minAmount: Math.min(minAmount, held) });
   const [open, setOpen] = useState(false);
 
   function submit() {
     setOpen(false);
-    order.submit();
+    order.submit("Sell");
   }
 
   return (

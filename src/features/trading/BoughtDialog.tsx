@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { BrandIcon } from "@/components/ui/BrandIcon";
+import { ShareToXButton } from "@/components/social/ShareToXButton";
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useMyPosts } from "@/features/feed/my-posts-context";
 import { formatUsd } from "@/lib/format";
+import { basketShareText } from "@/lib/share";
 import { GasFree } from "./GasFree";
 import { TradeNoteField } from "./TradeNoteField";
 
@@ -17,18 +18,19 @@ type BoughtDialogProps = {
   stockCount: number;
   repeats?: string;
   side?: "Buy" | "Sell";
-  /** When set, closing shares the trade (and any note) to Feed. */
+  /** When set with the order, closing shares the trade (and any note) to Feed. */
   basketId?: string;
+  orderId?: string;
 };
 
 // Success screen for a buy or sell, with an optional note that goes out with the trade.
-export function BoughtDialog({ open, onClose, basketName, amount, stockCount, repeats, side = "Buy", basketId }: BoughtDialogProps) {
+export function BoughtDialog({ open, onClose, basketName, amount, stockCount, repeats, side = "Buy", basketId, orderId }: BoughtDialogProps) {
   const [note, setNote] = useState("");
   const { share } = useMyPosts();
   const sold = side === "Sell";
 
   function close() {
-    if (basketId) share({ basketId, action: sold ? "Sold" : "Bought", body: note.trim() });
+    if (basketId && orderId) share({ basketId, orderId, action: sold ? "Sold" : "Bought", body: note.trim() });
     setNote("");
     onClose();
   }
@@ -50,16 +52,14 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
       ]}
       actions={
         <>
-          <Button size="lg" variant="secondary" leading={<BrandIcon name="x" size={16} />}>
-            Share to X
-          </Button>
+          {basketId ? <ShareToXButton size="lg" text={basketShareText(basketName, stockCount, sold ? "sold" : "own")} path={`/baskets/${basketId}`} /> : null}
           <Button size="lg" onClick={close}>
             Done
           </Button>
         </>
       }
     >
-      {basketId ? <TradeNoteField value={note} onChange={setNote} side={side} /> : null}
+      {basketId && orderId ? <TradeNoteField value={note} onChange={setNote} side={side} /> : null}
     </StatusDialog>
   );
 }

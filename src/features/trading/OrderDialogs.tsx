@@ -1,6 +1,7 @@
 "use client";
 
 import { BoughtDialog } from "./BoughtDialog";
+import { OrderFailedDialog } from "./OrderFailedDialog";
 import { ProcessingDialog } from "./ProcessingDialog";
 import type { BuyOrder } from "./useBuyOrder";
 
@@ -28,7 +29,9 @@ export function OrderDialogs({ order, basketId, basketName, stockCount, side, on
         repeats={side === "Sell" ? undefined : order.repeats}
         side={side}
         basketId={basketId}
+        orderId={order.orderId}
       />
+      <OrderFailedDialog open={order.flow.is("failed")} onClose={order.flow.reset} onRetry={() => order.submit(side)} basketName={basketName} amount={order.value} reason={order.error} />
     </>
   );
 }

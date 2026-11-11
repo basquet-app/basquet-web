@@ -17,12 +17,13 @@ import { useBuyOrder } from "./useBuyOrder";
 type BuyFlowProps = {
   basket: Basket;
   balance: number;
+  initialAmount?: number;
   onClose: () => void;
 };
 
 // Buy modal styled like Add funds (narrow, centred), then the processing and success screens.
-export function BuyFlow({ basket, balance, onClose }: BuyFlowProps) {
-  const order = useBuyOrder({ balance, minAmount: basket.minAmount });
+export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProps) {
+  const order = useBuyOrder({ basketId: basket.id, balance, minAmount: basket.minAmount, initialAmount });
   const [source, setSource] = useState<PaymentMethodId>("balance");
   const [submitted, setSubmitted] = useState(false);
   const stockCount = basket.allocation.length;

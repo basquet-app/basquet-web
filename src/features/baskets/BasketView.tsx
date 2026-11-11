@@ -70,6 +70,7 @@ export async function BasketView({ params }: BasketViewProps) {
             basketName={basket.name}
             stockCount={basket.allocation.length}
             balance={portfolio.balance}
+            held={held ?? 0}
             minAmount={basket.minAmount}
           />
         }

@@ -24,11 +24,10 @@ export function ConfirmSellDialog({ open, onClose, onConfirm, loading, basketNam
       kind="warn"
       icon="alert"
       title={`Sell all of ${basketName}?`}
-      description={`We’ll sell all ${stockCount} stocks at market price and move the cash to your balance. Your weekly buy stops too.`}
+      description={`We’ll sell all ${stockCount} stocks at market price and move the cash to your balance.`}
       details={[
         { label: "You’ll get about", value: formatUsd(proceeds) },
         { label: "Gain since you bought", value: formatSignedUsd(gain), emphasis: gain >= 0 ? "up" : "down" },
-        { label: "Weekly buy", value: "Stops" },
       ]}
       actions={
         <>

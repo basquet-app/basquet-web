@@ -10,9 +10,11 @@ type OrderFailedDialogProps = {
   onRetry: () => void;
   basketName: string;
   amount: number;
+  /** What the backend said; a general line when it gave none. */
+  reason?: string;
 };
 
-export function OrderFailedDialog({ open, onClose, onRetry, basketName, amount }: OrderFailedDialogProps) {
+export function OrderFailedDialog({ open, onClose, onRetry, basketName, amount, reason }: OrderFailedDialogProps) {
   return (
     <StatusDialog
       open={open}
@@ -21,11 +23,9 @@ export function OrderFailedDialog({ open, onClose, onRetry, basketName, amount }
       icon="alert"
       kicker="Order stopped"
       title="Your order didn’t go through"
-      description="Prices moved more than your 2% limit while you were buying, so we stopped it. Nothing was charged."
+      description={reason ?? "We stopped it before anything was charged. Try again in a moment."}
       details={[
         { label: "You tried", value: `${formatUsd(amount)} of ${basketName}` },
-        { label: "Price moved", value: "+2.4%", emphasis: "down" },
-        { label: "Your limit", value: "2.0%" },
         { label: "Charged", value: "$0.00" },
       ]}
       actions={
@@ -34,7 +34,7 @@ export function OrderFailedDialog({ open, onClose, onRetry, basketName, amount }
             Cancel
           </Button>
           <Button size="lg" variant="secondary" onClick={onRetry}>
-            Try at today’s price
+            Try again
           </Button>
         </>
       }

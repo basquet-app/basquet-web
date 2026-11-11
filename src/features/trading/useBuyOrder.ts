@@ -1,25 +1,52 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { errorMessage } from "@/api/client";
+import type { Cadence } from "@/api/types";
+import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useFlow } from "@/hooks/useFlow";
-import { simulateRequest } from "@/lib/simulate";
+import { isNotEligible, useSignedIn } from "@/hooks/useSignedIn";
+import { placeOrder, startRecurring } from "@/services/client/orders";
 
 type BuyOrderOptions = {
+  basketId: string;
   balance: number;
   minAmount: number;
+  initialAmount?: number;
   initialFrequency?: string;
 };
 
-export function useBuyOrder({ balance, minAmount, initialFrequency = "once" }: BuyOrderOptions) {
-  const flow = useFlow<"idle" | "processing" | "bought">("idle");
-  const [amount, setAmount] = useState("25");
+const CADENCE: Record<string, Cadence> = { Monday: "weekly", "1st of the month": "monthly" };
+
+// One buy or sell against the backend: amount, how often, then processing → done (or failed).
+export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 25, initialFrequency = "once" }: BuyOrderOptions) {
+  const flow = useFlow<"idle" | "processing" | "bought" | "failed">("idle");
+  const [amount, setAmount] = useState(String(initialAmount));
   const [frequency, setFrequency] = useState(initialFrequency);
+  const [orderId, setOrderId] = useState<string>();
+  const [error, setError] = useState<string>();
+  const signedIn = useSignedIn();
+  const router = useRouter();
   const value = parseFloat(amount) || 0;
 
-  async function submit() {
+  async function submit(side: "Buy" | "Sell" = "Buy") {
+    if (!signedIn) return router.push("/sign-in");
     flow.setStep("processing");
-    await simulateRequest(2200);
-    flow.setStep("bought");
+    try {
+      // Selling everything you hold sends "all", so rounding never leaves dust behind.
+      const all = side === "Sell" && Math.abs(value - balance) < 0.01;
+      const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value });
+      setOrderId(order.id);
+      if (order.status === "failed") throw new Error(order.failureReason ?? "The order didn’t go through. Nothing was charged.");
+      if (side === "Buy" && CADENCE[frequency]) await startRecurring(basketId, value, CADENCE[frequency]);
+      flow.setStep("bought");
+    } catch (e) {
+      setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "The order didn’t go through. Nothing was charged."));
+      flow.setStep("failed");
+    } finally {
+      router.refresh();
+    }
   }
 
   return {
@@ -29,6 +56,8 @@ export function useBuyOrder({ balance, minAmount, initialFrequency = "once" }: B
     frequency,
     setFrequency,
     value,
+    orderId,
+    error,
     invalid: value < minAmount || value > balance,
     repeats: frequency === "once" ? undefined : frequency,
     submit,

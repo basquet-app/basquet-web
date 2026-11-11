@@ -6,12 +6,12 @@ import { TopBar } from "@/components/navigation/TopBar";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
-import { ToastButton } from "@/components/toasts/ToastButton";
 import { ActivityPanel } from "@/features/portfolio/ActivityPanel";
 import { ExposurePanel } from "@/features/portfolio/ExposurePanel";
 import { PortfolioBasketsTable } from "@/features/portfolio/PortfolioBasketsTable";
 import { PortfolioMobile } from "@/features/portfolio/PortfolioMobile";
 import { PortfolioSummary } from "@/features/portfolio/PortfolioSummary";
+import { RebalanceButton } from "@/features/portfolio/RebalanceButton";
 import { RecurringBuys } from "@/features/portfolio/RecurringBuys";
 import { TodayMovers } from "@/features/portfolio/TodayMovers";
 import { countStocks } from "@/lib/holdings";
@@ -24,7 +24,8 @@ export const metadata: Metadata = { title: "Portfolio" };
 export default async function PortfolioPage() {
   await requireMe();
   const [portfolio, exposure] = await Promise.all([getPortfolio(), getExposure()]);
-  const baskets = await getBasketsByIds(portfolio.positions.map((p) => p.basketId));
+  const heldIds = portfolio.positions.map((p) => p.basketId);
+  const baskets = await getBasketsByIds(heldIds);
   const movers = await todaysMovers(baskets);
   const positions = portfolio.positions.flatMap((p) => {
     const basket = baskets.find((b) => b.id === p.basketId);
@@ -36,7 +37,7 @@ export default async function PortfolioPage() {
       <AppBar
         left={<BackButton href="/menu" label="Back to menu" />}
         title="Portfolio"
-        right={<ToastButton variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" toast={{ kind: "ok", title: "Rebalance queued" }} />}
+        right={<RebalanceButton basketIds={heldIds} variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" />}
       />
       <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} movers={movers} />
       <TwoColumn
@@ -49,7 +50,7 @@ export default async function PortfolioPage() {
               change={portfolio.change}
               changePct={portfolio.changePct}
               below={<TodayMovers stocks={movers} />}
-              actions={<ToastButton variant="tertiary" icon="swap" toast={{ kind: "ok", title: "Rebalance queued" }}>Rebalance</ToastButton>}
+              actions={<RebalanceButton basketIds={heldIds} variant="tertiary" icon="swap">Rebalance</RebalanceButton>}
             />
             <PortfolioBasketsTable positions={positions} />
             <RecurringBuys items={portfolio.recurring} baskets={baskets} />

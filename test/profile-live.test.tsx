@@ -42,7 +42,7 @@ describe("Live trades", () => {
     expect(screen.getByRole("heading", { name: "Live" })).toBeInTheDocument();
     const first = trades[0]!;
     await userEvent.click(screen.getByRole("button", { name: `Copy ${first.subject.name}` }));
-    expect(openBuy).toHaveBeenCalledWith(first.subject.id);
+    expect(openBuy).toHaveBeenCalledWith(first.subject.id, expect.anything());
   });
 
   it("renders nothing when there are no trades", () => {

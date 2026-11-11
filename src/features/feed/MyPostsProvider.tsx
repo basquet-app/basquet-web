@@ -2,6 +2,7 @@
 
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { basketPreview } from "@/lib/post-preview";
+import { sharePost } from "@/services/client/posts";
 import type { Basket } from "@/types/basket";
 import type { Person } from "@/types/person";
 import type { Post } from "@/types/social";
@@ -13,24 +14,26 @@ type MyPostsProviderProps = {
   children: ReactNode;
 };
 
-// Your trades this session, shared to Feed and the basket page as posts (newest first).
+// Trades you share this session show at once on Feed and the basket page, while the post saves to the backend.
 export function MyPostsProvider({ me, baskets, children }: MyPostsProviderProps) {
   const [posts, setPosts] = useState<Post[]>([]);
   const share = useCallback(
-    ({ basketId, action, body }: TradePost) => {
-      const basket = baskets.find((b) => b.id === basketId);
-      if (!basket) return;
+    (trade: TradePost) => {
+      const basket = baskets.find((b) => b.id === trade.basketId);
+      const id = `mine-${trade.orderId}`;
       const post: Post = {
-        id: `mine-${Date.now()}`,
+        id,
         author: me,
         time: "now",
-        action,
-        subject: { type: "basket", id: basket.id, name: basket.name },
-        preview: basketPreview(basket),
-        body,
+        action: trade.action,
+        subject: { type: "basket", id: trade.basketId, name: basket?.name ?? "" },
+        preview: basket ? basketPreview(basket) : undefined,
+        body: trade.body,
         reactions: [],
       };
       setPosts((list) => [post, ...list]);
+      // A post that fails to save disappears rather than pretending it was shared.
+      sharePost(trade).catch(() => setPosts((list) => list.filter((p) => p.id !== id)));
     },
     [me, baskets],
   );
