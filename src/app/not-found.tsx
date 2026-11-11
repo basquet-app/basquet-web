@@ -1,12 +1,11 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Kicker } from "@/components/ui/Kicker";
 import { SystemPage } from "@/components/layout/SystemPage";
-import { BasketCard } from "@/components/market/BasketCard";
+import { Suspense } from "react";
 import { NotFoundCode } from "@/features/system/NotFoundCode";
-import { getBasketsByIds } from "@/services/catalog";
+import { PopularBaskets } from "@/features/system/PopularBaskets";
 
-export default async function NotFound() {
-  const popular = await getBasketsByIds(["chip-kings", "ai-picks-and-shovels", "coffee-and-code"]);
+export default function NotFound() {
   return (
     <SystemPage>
       <NotFoundCode />
@@ -19,9 +18,9 @@ export default async function NotFound() {
       <div className="mt-14 mb-4">
         <Kicker>Popular this week</Kicker>
       </div>
-      <div className="grid w-full max-w-250 gap-4 text-left sm:grid-cols-2 lg:grid-cols-3">
-        {popular.map((b) => <BasketCard key={b.id} basket={b} showDescription={false} />)}
-      </div>
+      <Suspense>
+        <PopularBaskets />
+      </Suspense>
     </SystemPage>
   );
 }
