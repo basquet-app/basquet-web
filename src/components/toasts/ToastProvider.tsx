@@ -6,6 +6,7 @@ import { PHONE_QUERY } from "@/constants/breakpoints";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const TOAST_MS = 5000;
+// One at a time: unstyled toasts size to their text, so a stack shows mismatched edges behind the newest.
 const DESKTOP_OFFSET = 32;
 // Phones drop toasts from the top, clear of the tab bar, bottom bars and sheets
 const MOBILE_OFFSET = { top: 16, left: 16, right: 16 };
@@ -21,7 +22,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
         offset={DESKTOP_OFFSET}
         mobileOffset={MOBILE_OFFSET}
         gap={10}
-        visibleToasts={3}
+        visibleToasts={1}
         toastOptions={{ unstyled: true, duration: TOAST_MS }}
       />
     </>
