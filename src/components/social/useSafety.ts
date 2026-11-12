@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { errorMessage } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
 import { atHandle } from "@/lib/identity";
-import { blockPerson, reportPost } from "@/services/client/posts";
+import { blockPerson, reportPerson, reportPost } from "@/services/client/posts";
 
 // Report a post or block a person (Apple requires both for user posts); blocking refreshes so their posts disappear.
 export function useSafety() {
@@ -17,6 +17,10 @@ export function useSafety() {
       reportPost(postId)
         .then(() => toast({ kind: "ok", title: "Thanks for reporting", description: "We’ll review this post." }))
         .catch(fail("Couldn’t report this post")),
+    reportProfile: (handle: string) =>
+      reportPerson(handle)
+        .then(() => toast({ kind: "ok", title: "Thanks for reporting", description: "We’ll review this profile." }))
+        .catch(fail("Couldn’t report this profile")),
     block: (handle: string) =>
       blockPerson(handle)
         .then(() => {

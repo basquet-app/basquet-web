@@ -23,7 +23,7 @@ export type AdminOverview = {
   generatedAt: string;
   people: Record<"total" | "day" | "week" | "onboarded" | "eligible" | "wallets" | "tradingOn" | "xLinked" | "deleted", number>;
   countries: { country: string; count: number }[];
-  social: Record<"posts" | "postsDay" | "follows" | "reports" | "blocks" | "iosDevices" | "androidDevices", number>;
+  social: Record<"posts" | "postsDay" | "follows" | "reports" | "profileReports" | "blocks" | "iosDevices" | "androidDevices", number>;
   recent: { signups: { handle: string | null; name: string | null; country: string | null; tradingOn: boolean; at: string }[]; orders: AdminOrder[] };
   orders: {
     byStatus: { status: string; total: number; day: number; week: number; volume: string; volumeDay: string }[];

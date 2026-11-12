@@ -40,7 +40,11 @@ export function SafetyMenu({ handle, postId, className }: SafetyMenuProps) {
             <MenuItem icon="alert" onSelect={choose(() => safety.report(postId))}>
               Report post
             </MenuItem>
-          ) : null}
+          ) : (
+            <MenuItem icon="alert" onSelect={choose(() => safety.reportProfile(handle))}>
+              Report profile
+            </MenuItem>
+          )}
           <MenuItem icon="lock" tone="danger" onSelect={choose(() => safety.block(handle))}>
             Block {atHandle(handle)}
           </MenuItem>

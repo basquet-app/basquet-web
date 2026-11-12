@@ -43,6 +43,7 @@ export function PeoplePanels({ data }: { data: AdminOverview }) {
             { label: "Posts", value: social.posts.toLocaleString(), detail: `${social.postsDay} today` },
             { label: "Follows", value: social.follows.toLocaleString() },
             { label: "Reported posts", value: social.reports.toLocaleString(), tone: social.reports ? "down" : undefined },
+            { label: "Reported profiles", value: social.profileReports.toLocaleString(), tone: social.profileReports ? "down" : undefined },
             { label: "Blocks", value: social.blocks.toLocaleString() },
             { label: "Phones with push", value: (social.iosDevices + social.androidDevices).toLocaleString(), detail: `${social.iosDevices} iOS · ${social.androidDevices} Android` },
           ]}
