@@ -1,6 +1,7 @@
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
 import { API_URL } from "./src/constants/env";
+import { SECURITY_HEADERS } from "./src/constants/security-headers";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -12,6 +13,9 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "metadata.coinbase.com", pathname: "/equity_icons/**" },
       { protocol: "https", hostname: "pbs.twimg.com", pathname: "/profile_images/**" },
     ],
+  },
+  async headers() {
+    return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
   // The browser calls the backend through /api on this origin, so the backend needs no CORS setup.
   // PostHog goes through /ingest too, so ad blockers don't drop events.
