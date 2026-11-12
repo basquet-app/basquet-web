@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { SETTINGS_SECTIONS, type SettingsSectionKey } from "@/constants/settings";
 import { getPortfolio } from "@/services/portfolio";
-import { requireMe } from "@/services/session";
+import { viewer } from "@/services/session";
 import { AccountSettings } from "./AccountSettings";
 import { HelpSettings } from "./HelpSettings";
 import { NotificationSettings } from "./NotificationSettings";
@@ -13,7 +13,7 @@ import type { SettingsSectionTab } from "./SettingsTabs";
 
 // Every settings section with its content, for the desktop tabs and the phone single-section screens.
 export async function getSettingsSections(): Promise<SettingsSectionTab[]> {
-  const [me, portfolio] = await Promise.all([requireMe(), getPortfolio()]);
+  const [me, portfolio] = await Promise.all([viewer(), getPortfolio()]);
   const content: Record<SettingsSectionKey, ReactNode> = {
     account: <AccountSettings me={me} />,
     notifications: <NotificationSettings alerts={me.alerts} />,

@@ -23,12 +23,14 @@ export const getMe = cache(async (): Promise<Me | null> => {
   }
 });
 
-// For pages that only make sense signed in; a first sign-in without a handle goes to the welcome step.
-export async function requireMe(): Promise<Me> {
+// Signed out, every page still works: the same screens with nothing of yours in them, and every action asks you to sign in.
+const GUEST_ME: Me = { name: "Guest", handle: "", walletAddress: null, cash: 0, xHandle: null, alerts: true };
+
+// Who's looking: you, or a guest. A first sign-in without a handle still goes to the welcome step.
+export async function viewer(): Promise<Me> {
   const me = await getMe();
-  if (!me) redirect("/sign-in");
-  if (!me.handle) redirect("/welcome");
-  return me;
+  if (me && !me.handle) redirect("/welcome");
+  return me ?? GUEST_ME;
 }
 
 // You as other people see you, or a nameless guest when signed out.

@@ -9,7 +9,7 @@ import { SettingsRow } from "@/features/settings/SettingsRow";
 import { SettingsSection } from "@/features/settings/SettingsSection";
 import { atHandle } from "@/lib/identity";
 import { SignOutRow } from "@/features/settings/SignOutRow";
-import { requireMe } from "@/services/session";
+import { viewer } from "@/services/session";
 
 export const metadata: Metadata = { title: "Menu" };
 
@@ -18,7 +18,7 @@ const HELP = SETTINGS_SECTIONS.filter((s) => s.key === "help");
 
 // The phone avatar opens this: you, the pages that aren't tabs, every settings section, help and sign out.
 export default async function MenuPage() {
-  const me = await requireMe();
+  const me = await viewer();
   return (
     <>
       <TopBar title="Menu" />

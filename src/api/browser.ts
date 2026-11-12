@@ -1,5 +1,5 @@
 import { BROWSER_API_BASE } from "@/constants/env";
-import { request, type RequestOptions } from "./client";
+import { ApiError, request, type RequestOptions } from "./client";
 
 type TokenGetter = () => Promise<string | null>;
 let getToken: TokenGetter = async () => null;
@@ -9,6 +9,12 @@ export function setTokenGetter(getter: TokenGetter) {
   getToken = getter;
 }
 
+// Guests can browse but not act: a write without a session goes to sign-in instead of the backend, wherever it came from.
 export async function api<T>(path: string, options: RequestOptions = {}): Promise<T> {
-  return request<T>(path, { ...options, base: BROWSER_API_BASE, token: await getToken() });
+  const token = await getToken();
+  if (!token && options.method && options.method !== "GET") {
+    window.location.assign(`/sign-in?next=${encodeURIComponent(window.location.pathname + window.location.search)}`);
+    throw new ApiError(401, "sign_in_required", "Sign in to do that");
+  }
+  return request<T>(path, { ...options, base: BROWSER_API_BASE, token });
 }

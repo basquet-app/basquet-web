@@ -3,12 +3,12 @@ import { AskMark } from "@/components/brand/AskMark";
 import { TopBar } from "@/components/navigation/TopBar";
 import { AskWorkspace } from "@/features/ask/AskWorkspace";
 import { listBaskets } from "@/services/catalog";
-import { requireMe } from "@/services/session";
+import { viewer } from "@/services/session";
 
 export const metadata: Metadata = { title: "Ask" };
 
 export default async function AskPage() {
-  const [, baskets] = await Promise.all([requireMe(), listBaskets()]);
+  const [, baskets] = await Promise.all([viewer(), listBaskets()]);
   return (
     <>
       <TopBar

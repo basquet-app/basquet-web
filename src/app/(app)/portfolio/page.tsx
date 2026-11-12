@@ -17,12 +17,12 @@ import { TodayMovers } from "@/features/portfolio/TodayMovers";
 import { countStocks } from "@/lib/holdings";
 import { getBasketsByIds } from "@/services/catalog";
 import { getExposure, getPortfolio, todaysMovers } from "@/services/portfolio";
-import { requireMe } from "@/services/session";
+import { viewer } from "@/services/session";
 
 export const metadata: Metadata = { title: "Portfolio" };
 
 export default async function PortfolioPage() {
-  await requireMe();
+  await viewer();
   const [portfolio, exposure] = await Promise.all([getPortfolio(), getExposure()]);
   const heldIds = portfolio.positions.map((p) => p.basketId);
   const baskets = await getBasketsByIds(heldIds);

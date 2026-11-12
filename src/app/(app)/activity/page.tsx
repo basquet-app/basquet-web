@@ -4,13 +4,13 @@ import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { ActivityPanel } from "@/features/portfolio/ActivityPanel";
 import { getPortfolio } from "@/services/portfolio";
-import { requireMe } from "@/services/session";
+import { viewer } from "@/services/session";
 
 export const metadata: Metadata = { title: "Activity" };
 
 // Everything that moved your money, opened from the phone Menu (desktop shows it beside Portfolio).
 export default async function ActivityPage() {
-  await requireMe();
+  await viewer();
   const portfolio = await getPortfolio();
   return (
     <>
