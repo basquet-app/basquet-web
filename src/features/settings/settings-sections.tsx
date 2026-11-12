@@ -7,7 +7,6 @@ import { HelpSettings } from "./HelpSettings";
 import { NotificationSettings } from "./NotificationSettings";
 import { PaymentsSettings } from "./PaymentsSettings";
 import { PreferencesSettings } from "./PreferencesSettings";
-import { PrivacySettings } from "./PrivacySettings";
 import { SecuritySettings } from "./SecuritySettings";
 import type { SettingsSectionTab } from "./SettingsTabs";
 
@@ -18,7 +17,6 @@ export async function getSettingsSections(): Promise<SettingsSectionTab[]> {
     account: <AccountSettings me={me} />,
     notifications: <NotificationSettings alerts={me.alerts} />,
     preferences: <PreferencesSettings />,
-    privacy: <PrivacySettings />,
     payments: <PaymentsSettings balance={portfolio.balance} />,
     security: <SecuritySettings />,
     help: <HelpSettings />,

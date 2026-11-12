@@ -13,11 +13,13 @@ import { GiftModalContext, type GiftPrefill } from "./gift-modal-context";
 
 type GiftModalProviderProps = {
   baskets: Basket[];
+  /** Your cash, when signed in: a gift can't be more than this. */
+  balance?: number;
   children: ReactNode;
 };
 
 // One send-a-gift modal for the whole app; any GiftButton opens it.
-export function GiftModalProvider({ baskets, children }: GiftModalProviderProps) {
+export function GiftModalProvider({ baskets, balance, children }: GiftModalProviderProps) {
   const [prefill, setPrefill] = useState<GiftPrefill>({});
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState<SentSummary | null>(null);
@@ -37,6 +39,7 @@ export function GiftModalProvider({ baskets, children }: GiftModalProviderProps)
         {open ? (
           <GiftForm
             baskets={options}
+            balance={balance}
             initialBasketId={picked ?? options[0]?.id}
             initialTo={prefill.to}
             initialMessage={prefill.message}

@@ -16,14 +16,12 @@ type SegmentedControlProps = {
   defaultValue?: string;
   onChange?: (value: string) => void;
   block?: boolean;
-  /** Show only each option's icon; the label stays for screen readers. */
-  iconOnly?: boolean;
   /** White instead of lime for the selected option. */
   neutral?: boolean;
   className?: string;
 };
 
-export function SegmentedControl({ label, options, value, defaultValue, onChange, block, iconOnly, neutral, className }: SegmentedControlProps) {
+export function SegmentedControl({ label, options, value, defaultValue, onChange, block, neutral, className }: SegmentedControlProps) {
   const opts = options.map((o) => (typeof o === "string" ? { value: o, label: o, tone: undefined, icon: undefined } : o));
   const [current, setCurrent] = useControllableState(value, defaultValue ?? opts[0]?.value ?? "", onChange);
 
@@ -57,14 +55,13 @@ export function SegmentedControl({ label, options, value, defaultValue, onChange
               PRESSABLE,
               on ? cn("font-semibold", onText) : "font-medium text-ink-2 hover:text-ink",
               o.icon && "inline-flex items-center justify-center gap-1.5",
-              iconOnly && "w-10 px-0",
               block
                 ? "flex-1 transition-colors"
                 : on && (o.tone === "down" ? "bg-down" : neutral ? "bg-paper" : "bg-lime"),
             )}
           >
             {o.icon ? <Icon name={o.icon} size={16} /> : null}
-            <span className={iconOnly ? "sr-only" : undefined}>{o.label}</span>
+            {o.label}
           </button>
         );
       })}

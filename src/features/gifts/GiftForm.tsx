@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { Chip } from "@/components/ui/Chip";
 import { TextField } from "@/components/forms/TextField";
 import { GIFT_AMOUNTS } from "@/constants/gifts";
+import { amountHint } from "@/lib/amount";
 import { formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { GiftBasketRow } from "./GiftBasketRow";
@@ -12,6 +13,7 @@ import { useSendGift, type SentSummary } from "./useSendGift";
 
 type GiftFormProps = {
   baskets: Basket[];
+  balance?: number;
   initialBasketId?: string;
   initialTo?: string;
   initialMessage?: string;
@@ -19,7 +21,7 @@ type GiftFormProps = {
 };
 
 // Modal body: pick a basket and amount, say who it's for, send.
-export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMessage = "", onSent }: GiftFormProps) {
+export function GiftForm({ baskets, balance, initialBasketId, initialTo = "", initialMessage = "", onSent }: GiftFormProps) {
   const [basketId, setBasketId] = useState(initialBasketId);
   const [amount, setAmount] = useState(25);
   const [to, setTo] = useState(initialTo);
@@ -27,7 +29,8 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
   const { sending, send, toError } = useSendGift(onSent);
   const basket = baskets.find((b) => b.id === basketId) ?? baskets[0];
   const error = toError(to);
-  const ready = Boolean(basket) && !error;
+  const over = amountHint({ value: String(amount), balance });
+  const ready = Boolean(basket) && !error && !over?.error;
 
   return (
     <div className="flex w-full flex-col gap-5">
@@ -46,6 +49,7 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
             ${v}
           </Chip>
         ))}
+        {over?.error ? <p className="w-full text-small text-down">{over.text}</p> : null}
       </div>
       <TextField label="To" placeholder="@handle, or leave empty for a link" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="New to Basquet? Leave it empty and share the link." />
       <TextField label="Message" placeholder="Optional" value={message} onChange={(e) => setMessage(e.target.value)} />

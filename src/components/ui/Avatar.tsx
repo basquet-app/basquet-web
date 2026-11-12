@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { cn } from "@/lib/cn";
 import { hashString, initials } from "@/lib/identity";
-import { avatarFor } from "@/services/media";
 
 const SIZES = {
   xs: { box: "size-5.5 text-micro", px: 22 },
@@ -14,14 +13,13 @@ const SIZES = {
 
 type AvatarProps = {
   name: string;
-  /** Their uploaded or X photo; seeded demo people fall back to a portrait by name. */
+  /** Their uploaded or X photo; without one they get initials. */
   src?: string;
   size?: keyof typeof SIZES;
   className?: string;
 };
 
 export function Avatar({ name, src, size = "lg", className }: AvatarProps) {
-  const photo = src ?? avatarFor(name);
   const lime = hashString(name) % 4 === 0;
   return (
     <span
@@ -35,7 +33,7 @@ export function Avatar({ name, src, size = "lg", className }: AvatarProps) {
       )}
     >
       {initials(name)}
-      {photo ? <Image src={photo} alt="" width={SIZES[size].px * 2} height={SIZES[size].px * 2} className="absolute inset-0 size-full object-cover" /> : null}
+      {src ? <Image src={src} alt="" width={SIZES[size].px * 2} height={SIZES[size].px * 2} className="absolute inset-0 size-full object-cover" /> : null}
     </span>
   );
 }

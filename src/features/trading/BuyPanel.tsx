@@ -32,7 +32,7 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={(v) => setSide(v as "Buy" | "Sell")} />
-      <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={limit} min={minAmount} className="-mx-2" />
+      <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={limit} min={minAmount} side={side} className="-mx-2" />
       <SegmentedControl label="Frequency" block neutral={selling} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
       <div className="mt-5 flex flex-col gap-3">
         <TradeGate>

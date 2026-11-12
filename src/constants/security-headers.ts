@@ -1,5 +1,5 @@
 // Privy's embedded wallet runs in an iframe from auth.privy.io; this policy follows Privy's CSP guidance and adds only what
-// Basquet loads: stock logos from Coinbase, demo portraits and X avatars. The API, PostHog and Sentry go through this origin.
+// Basquet loads: stock logos from Coinbase, X avatars. The API, PostHog and Sentry go through this origin.
 const PRIVY_FRAMES = "https://auth.privy.io https://verify.walletconnect.com https://verify.walletconnect.org";
 const dev = process.env.NODE_ENV !== "production";
 
@@ -8,7 +8,7 @@ const CSP = [
   // Next's inline bootstrap scripts need 'unsafe-inline'; dev also needs eval for fast refresh.
   `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://api.coinbase.com https://metadata.coinbase.com https://randomuser.me https://pbs.twimg.com",
+  "img-src 'self' data: blob: https://api.coinbase.com https://metadata.coinbase.com https://pbs.twimg.com",
   "font-src 'self'",
   "object-src 'none'",
   "base-uri 'self'",

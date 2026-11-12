@@ -3,11 +3,8 @@
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { AmountInput } from "@/components/forms/AmountInput";
-import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Button } from "@/components/ui/Button";
-import type { PaymentMethod, PaymentMethodId } from "@/constants/payment-methods";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { FREQUENCIES, frequencyCta } from "./frequencies";
@@ -24,13 +21,8 @@ type BuyFlowProps = {
 // Buy modal styled like Add funds (narrow, centred), then the processing and success screens.
 export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProps) {
   const order = useBuyOrder({ basketId: basket.id, balance, minAmount: basket.minAmount, initialAmount });
-  const [source, setSource] = useState<PaymentMethodId>("balance");
   const [submitted, setSubmitted] = useState(false);
   const stockCount = basket.allocation.length;
-  const sources: PaymentMethod[] = [
-    { id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "" },
-    { id: "apple-pay", title: "Apple Pay", detail: "Top up as you buy", cta: "" },
-  ];
 
   // Once the processing and success screens close, the whole flow is done.
   useEffect(() => {
@@ -48,8 +40,8 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
         <h2 className="text-status">Buy {basket.name}</h2>
         <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={balance} min={basket.minAmount} note={`Gas-free. Spread across ${stockCount} stocks by weight.`} className="w-full px-0 pt-2 pb-1" />
         <SegmentedControl label="Frequency" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="w-full" />
-        <PaymentMethodList methods={sources} value={source} onChange={setSource} />
-        <Button size="lg" block disabled={order.invalid} onClick={submit} leading={source === "apple-pay" ? <BrandIcon name="apple" /> : undefined} className="mt-2">
+        <p className="text-center text-small text-ink-2">Paid from your Basquet balance. {formatUsd(balance)} available.</p>
+        <Button size="lg" block disabled={order.invalid} onClick={submit} className="mt-2">
           {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
         </Button>
       </Dialog>
