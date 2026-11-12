@@ -5,6 +5,8 @@ export const PRIVY_CLIENT_ID = process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID ?? "";
 // The key quorum people add to their wallet so Basquet can place their trades (Privy dashboard, Authorization keys).
 // Empty while trades are simulated: then nobody is asked to turn trading on.
 export const PRIVY_SIGNER_ID = process.env.NEXT_PUBLIC_PRIVY_SIGNER_ID ?? "";
+// The Privy policy that limits that key to swaps on the Aerodrome routers and capped USDC sends (backend: npm run privy:policy).
+export const PRIVY_POLICY_IDS = process.env.NEXT_PUBLIC_PRIVY_POLICY_ID ? [process.env.NEXT_PUBLIC_PRIVY_POLICY_ID] : [];
 // The web app's own address: share links and preview images point here.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100").replace(/\/$/, "");
 // The marketing site: legal pages, and where you land after deleting your account.

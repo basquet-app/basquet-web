@@ -6,7 +6,7 @@ import { useRef, useState } from "react";
 import { api } from "@/api/browser";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
-import { PRIVY_SIGNER_ID } from "@/constants/env";
+import { PRIVY_POLICY_IDS, PRIVY_SIGNER_ID } from "@/constants/env";
 import { TRADING_OFF } from "@/constants/copy";
 import { track } from "@/lib/observability/analytics";
 import { report } from "@/lib/observability/report";
@@ -26,7 +26,7 @@ export function TurnOnTrading({ wallet }: { wallet: string | null }) {
     setBusy(true);
     try {
       track("trading_on_started");
-      if (!added.current) await addSigners({ address: wallet, signers: [{ signerId: PRIVY_SIGNER_ID, policyIds: [] }] });
+      if (!added.current) await addSigners({ address: wallet, signers: [{ signerId: PRIVY_SIGNER_ID, policyIds: PRIVY_POLICY_IDS }] });
       added.current = true;
       await api("/me/wallet/sync", { method: "POST" });
       track("trading_on_succeeded");
