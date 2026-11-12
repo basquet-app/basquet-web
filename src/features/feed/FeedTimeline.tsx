@@ -18,7 +18,8 @@ type FeedTimelineProps = {
   people: Person[];
 };
 
-const TABS = ["Following", "Everyone", "Top"];
+// Everyone first: a new account follows nobody, so Following would open empty.
+const TABS = ["Everyone", "Following", "Top"];
 
 // Posts come from buys and sells (with an optional note), so the feed itself has no composer.
 export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
@@ -30,7 +31,7 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
   // Following is you plus the people you follow; a face in the strip narrows any tab to that one person.
   const posts = [...mine, ...initialPosts].filter((p) => {
     if (person) return p.author.handle === person;
-    return tab !== TABS[0] || p.author.handle === me || following.includes(p.author.handle);
+    return tab !== "Following" || p.author.handle === me || following.includes(p.author.handle);
   });
   const visible = tab === "Top" ? [...posts].sort((a, b) => totalReactions(b.reactions) - totalReactions(a.reactions)) : posts;
   const faces = following.flatMap((h) => people.find((p) => p.handle === h) ?? []);

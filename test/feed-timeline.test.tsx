@@ -14,8 +14,10 @@ async function renderFeed() {
 const authors = () => within(screen.getByRole("region", { name: "Posts" })).getAllByRole("article").map((a) => a.querySelector("a.font-semibold")?.textContent);
 
 describe("Feed", () => {
-  it("Following shows you and the people you follow, not strangers", async () => {
+  it("opens on Everyone; Following shows you and the people you follow, not strangers", async () => {
     await renderFeed();
+    expect(authors()).toContain("Priya Nair");
+    await userEvent.click(screen.getByRole("radio", { name: "Following" }));
     expect(authors()).toContain("Nia Okafor");
     expect(authors()).toContain("Leo Park");
     expect(authors()).not.toContain("Priya Nair");
@@ -23,7 +25,6 @@ describe("Feed", () => {
 
   it("Everyone adds strangers, with Follow only on their posts", async () => {
     await renderFeed();
-    await userEvent.click(screen.getByRole("radio", { name: "Everyone" }));
     expect(authors()).toContain("Priya Nair");
     const follows = screen.getAllByRole("button", { name: "Follow" });
     expect(follows).toHaveLength(1);

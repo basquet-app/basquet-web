@@ -17,7 +17,7 @@ export type AskMessage = {
 
 export type RecentChat = { id: string; title: string; when: string };
 
-export const ASK_SUGGESTIONS = ["What’s inside Big Tech Seven?", "How do gifts work?", "Explain tokenized stocks"];
+export const ASK_SUGGESTIONS = ["What’s inside Big Tech?", "How do gifts work?", "Explain tokenized stocks"];
 
 // What the model sees of each message: the text, as one block.
 export function toAskContent(m: AskMessage) {
