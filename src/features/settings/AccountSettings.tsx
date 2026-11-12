@@ -3,11 +3,11 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/forms/TextField";
-import { useToast } from "@/components/toasts/useToast";
 import { useAuth } from "@/hooks/useAuth";
 import { atHandle } from "@/lib/identity";
 import type { Me } from "@/types/person";
 import { AccountLinks } from "./AccountLinks";
+import { PhotoButton } from "./PhotoButton";
 import { SettingsSection } from "./SettingsSection";
 import { HANDLE_HINT, useProfileForm } from "./useProfileForm";
 
@@ -19,7 +19,6 @@ export function AccountSettings({ me }: AccountSettingsProps) {
   const { email } = useAuth();
   const profile = useProfileForm({ name: me.name, handle: me.handle });
   const { name, setName, dirty } = profile;
-  const toast = useToast();
 
   return (
     <div className="flex flex-col gap-12">
@@ -28,13 +27,7 @@ export function AccountSettings({ me }: AccountSettingsProps) {
           <div className="flex items-center gap-4">
             <span className="relative flex-none">
               <Avatar name={me.name} src={me.avatar} size="xl" />
-              <Button
-                size="sm"
-                icon="pencil"
-                aria-label="Change photo"
-                onClick={() => toast({ kind: "ok", title: "Photo picker is coming soon" })}
-                className="absolute -right-1 -bottom-1 size-7 ring-2 ring-canvas"
-              />
+              <PhotoButton className="absolute -right-1 -bottom-1 size-7 ring-2 ring-canvas" />
             </span>
             <div className="min-w-0 flex-1">
               <div className="truncate text-lead font-semibold">{name || me.name}</div>

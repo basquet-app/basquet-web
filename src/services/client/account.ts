@@ -7,6 +7,11 @@ export function saveProfile(changes: { name?: string; handle?: string; alerts?: 
   return api("/me", { method: "PATCH", body: changes });
 }
 
+// A small square JPEG as a data URL (see squarePhoto); the backend stores it and puts its address on the profile.
+export function uploadPhoto(image: string) {
+  return api<{ avatar: string }>("/me/avatar", { method: "PUT", body: { image } });
+}
+
 // Hackathon rule: no trading for US persons. The backend decides; a 404 means it can't check yet.
 export async function confirmEligibility(country: string, notUsPerson: boolean): Promise<Eligibility> {
   try {

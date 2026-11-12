@@ -3,15 +3,21 @@ import type { NextConfig } from "next";
 import { API_URL } from "./src/constants/env";
 import { SECURITY_HEADERS } from "./src/constants/security-headers";
 
+const api = new URL(API_URL);
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    // Next refuses to fetch images from this machine; only local development, where the API is on localhost, needs it.
+    dangerouslyAllowLocalIP: ["localhost", "127.0.0.1"].includes(api.hostname),
     remotePatterns: [
       { protocol: "https", hostname: "randomuser.me", pathname: "/api/portraits/**" },
       { protocol: "https", hostname: "api.coinbase.com", pathname: "/v1/tokenized-stocks/images/**" },
       { protocol: "https", hostname: "metadata.coinbase.com", pathname: "/equity_icons/**" },
       { protocol: "https", hostname: "pbs.twimg.com", pathname: "/profile_images/**" },
+      // Uploaded profile photos, served by our own API.
+      { protocol: api.protocol === "http:" ? "http" : "https", hostname: api.hostname, port: api.port, pathname: "/avatars/**" },
     ],
   },
   async headers() {
