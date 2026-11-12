@@ -17,15 +17,16 @@ export type RequestOptions = {
   idempotencyKey?: string;
 };
 
-type Transport = RequestOptions & { base: string; token?: string | null };
+type Transport = RequestOptions & { base: string; token?: string | null; extraHeaders?: Record<string, string> };
 
-export async function request<T>(path: string, { base, token, method = "GET", body, idempotencyKey }: Transport): Promise<T> {
+export async function request<T>(path: string, { base, token, method = "GET", body, idempotencyKey, extraHeaders }: Transport): Promise<T> {
   const res = await fetch(`${base}${path}`, {
     method,
     headers: {
       ...(body !== undefined ? { "Content-Type": "application/json" } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(idempotencyKey ? { "Idempotency-Key": idempotencyKey } : {}),
+      ...extraHeaders,
     },
     body: body !== undefined ? JSON.stringify(body) : undefined,
     cache: "no-store",

@@ -1,21 +1,18 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { EmptyState } from "@/components/data-display/EmptyState";
-import { NotifyForm } from "@/features/system/NotifyForm";
+import { UnavailableReason } from "@/features/system/UnavailableReason";
 
-export const metadata: Metadata = { title: "Not available yet" };
+export const metadata: Metadata = { title: "Not available here" };
 
-export default function UnavailablePage() {
+type Props = { searchParams: Promise<{ reason?: string; country?: string }> };
+
+// Shown by the proxy (with status 451) to anyone in a blocked country or whose location can't be checked.
+// The proxy rewrites, so the address bar keeps the page they asked for; the reason arrives in the rewritten search params.
+export default function UnavailablePage({ searchParams }: Props) {
   return (
-    <EmptyState
-      size="page"
-      kind="warn"
-      icon="globe"
-      kicker="Not available yet"
-      title="Basquet isn’t in your country yet"
-      description="Tokenized stocks aren’t offered where you are right now. Leave your email and we’ll tell you the day we launch there."
-    >
-      <NotifyForm />
-      <p className="text-small text-ink-3">Detected: United Kingdom · Not right? Contact support</p>
-    </EmptyState>
+    <Suspense fallback={<EmptyState size="page" kind="warn" icon="globe" kicker="Not available here" title="Basquet isn’t available here" description="Tokenized stocks are only offered in some countries." />}>
+      <UnavailableReason params={searchParams} />
+    </Suspense>
   );
 }
