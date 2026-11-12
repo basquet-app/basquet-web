@@ -31,7 +31,7 @@ export function WelcomeForm({ name, needsProfile }: WelcomeFormProps) {
           <TextField label="Handle" prefix="@" autoCapitalize="none" value={welcome.handle} error={welcome.errors.handle} hint="3 to 20 letters, numbers or underscores" onChange={(e) => welcome.setHandle(e.target.value)} />
         </>
       ) : null}
-      <SelectField label="Country you live in" placeholder="Choose a country" options={COUNTRIES} value={welcome.country} required onChange={(e) => welcome.setCountry(e.target.value)} />
+      <SelectField label="Country you live in" placeholder="Choose a country" options={COUNTRIES} value={welcome.country} onChange={welcome.setCountry} />
       <div className="flex items-center justify-between gap-3 pt-1">
         <span>
           <span className="block text-control font-semibold">I’m not a US person</span>
