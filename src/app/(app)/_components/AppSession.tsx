@@ -6,6 +6,7 @@ import { SavedProvider } from "@/components/session/SavedProvider";
 import { MyPostsProvider } from "@/features/feed/MyPostsProvider";
 import { GiftModalProvider } from "@/features/gifts/GiftModalProvider";
 import { BuyModalProvider } from "@/features/trading/BuyModalProvider";
+import { TradingGateProvider } from "@/features/trading/TradingGateProvider";
 import { listBookmarkIds } from "@/services/bookmarks";
 import { listBaskets } from "@/services/catalog";
 import { listNotifications } from "@/services/notifications";
@@ -21,6 +22,7 @@ export async function AppSession({ children }: { children: ReactNode }) {
   return (
     <CurrentUserProvider me={person} session={session}>
       <SavedProvider following={following.map((p) => p.handle)} bookmarks={bookmarks} signedIn={session.signedIn}>
+        <TradingGateProvider>
         <MyPostsProvider me={person} baskets={baskets}>
           <GiftModalProvider baskets={baskets}>
             <BuyModalProvider baskets={baskets} balance={me?.cash ?? 0}>
@@ -30,6 +32,7 @@ export async function AppSession({ children }: { children: ReactNode }) {
             </BuyModalProvider>
           </GiftModalProvider>
         </MyPostsProvider>
+        </TradingGateProvider>
       </SavedProvider>
     </CurrentUserProvider>
   );

@@ -9,6 +9,7 @@ import { isNotEligible } from "@/hooks/useSignedIn";
 import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 import { isPending, placeOrder, type NewOrder } from "@/services/client/orders";
+import { useTradingGate } from "./trading-gate-context";
 
 // Confirm → selling → sold, still processing, or failed for selling everything of a basket, or of one stock in it.
 export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void) {
@@ -17,8 +18,10 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
   const [error, setError] = useState<string>();
   const [orderId, setOrderId] = useState<string>();
   const router = useRouter();
+  const allowed = useTradingGate();
 
   async function confirm() {
+    if (!allowed()) return flow.reset();
     flow.setStep("selling");
     try {
       track("order_started", { kind: order.kind, basketId: order.basketId });

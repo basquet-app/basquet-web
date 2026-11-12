@@ -6,6 +6,7 @@ import { useToast } from "@/components/toasts/useToast";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { isNotEligible } from "@/hooks/useSignedIn";
 import { shortDay } from "@/lib/time-ago";
+import { useTradingGate } from "@/features/trading/trading-gate-context";
 import { setRecurringPaused, startRecurring } from "@/services/client/orders";
 import type { AskPlan } from "./ask-replies";
 
@@ -16,8 +17,10 @@ export function usePlan(plan: AskPlan, title: string) {
   const [state, setState] = useState<PlanState>("draft");
   const [saved, setSaved] = useState<{ id: string; firstBuy: string }>();
   const toast = useToast();
+  const allowed = useTradingGate();
 
   async function start() {
+    if (!allowed()) return;
     setState("saving");
     try {
       const recurring = await startRecurring(plan.basketId, plan.amount, plan.cadence);

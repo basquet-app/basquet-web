@@ -8,6 +8,7 @@ import { NOT_ELIGIBLE } from "@/constants/copy";
 import { isNotEligible } from "@/hooks/useSignedIn";
 import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
+import { useTradingGate } from "@/features/trading/trading-gate-context";
 import { sendGift } from "@/services/client/gifts";
 
 const HANDLE = /^@?[a-zA-Z0-9_]{3,20}$/;
@@ -20,11 +21,13 @@ export function useSendGift(onSent: (summary: SentSummary) => void) {
   const [keys] = useState(intentKeys);
   const toast = useToast();
   const router = useRouter();
+  const allowed = useTradingGate();
 
   const toError = (to: string) => (to.trim() && !HANDLE.test(to.trim()) ? "Use an @handle, or leave it empty to send a link." : undefined);
 
   async function send({ basketId, basketName, amount, to, message }: { basketId: string; basketName: string; amount: number; to: string; message: string }) {
     const handle = to.trim().replace(/^@/, "");
+    if (!allowed()) return;
     setSending(true);
     try {
       const gift = await sendGift({ basketId, amount, toHandle: handle, message: message.trim() }, keys);

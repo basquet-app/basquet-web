@@ -9,6 +9,7 @@ import { formatUsdShort } from "@/lib/format";
 import { atHandle } from "@/lib/identity";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { isNotEligible } from "@/hooks/useSignedIn";
+import { useTradingGate } from "@/features/trading/trading-gate-context";
 import { claimGift } from "@/services/client/gifts";
 import type { ReceivedGift } from "@/types/gift";
 import { GiftRow } from "./GiftRow";
@@ -23,8 +24,10 @@ export function ReceivedGifts({ gifts }: ReceivedGiftsProps) {
   const [claiming, setClaiming] = useState<string | null>(null);
   const toast = useToast();
   const router = useRouter();
+  const allowed = useTradingGate();
 
   async function claim(g: ReceivedGift) {
+    if (!allowed()) return;
     setClaiming(g.id);
     try {
       await claimGift(g.code);

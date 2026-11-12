@@ -11,6 +11,7 @@ import { isNotEligible, useSignedIn } from "@/hooks/useSignedIn";
 import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 import { isPending, placeOrder, startRecurring } from "@/services/client/orders";
+import { useTradingGate } from "./trading-gate-context";
 
 type BuyOrderOptions = {
   basketId: string;
@@ -27,6 +28,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 25, 
   const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
   const [keys] = useState(intentKeys);
   const toast = useToast();
+  const allowed = useTradingGate();
   const [amount, setAmount] = useState(String(initialAmount));
   const [frequency, setFrequency] = useState(initialFrequency);
   const [orderId, setOrderId] = useState<string>();
@@ -37,6 +39,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 25, 
 
   async function submit(side: "Buy" | "Sell" = "Buy") {
     if (!signedIn) return router.push("/sign-in");
+    if (!allowed()) return;
     flow.setStep("processing");
     try {
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
