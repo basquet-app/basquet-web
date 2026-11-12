@@ -33,8 +33,13 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     // The backend reads the embedded wallet from Privy itself; a failure here only delays trading.
-    if (authenticated && wallet) api("/me/wallet/sync", { method: "POST" }).catch(() => undefined);
-  }, [authenticated, wallet]);
+    if (!authenticated || !wallet) return;
+    // Then look for USDC sent straight to the wallet; if some was credited, reload so the balance shows it.
+    api("/me/wallet/sync", { method: "POST" })
+      .then(() => api<{ credited: string }>("/me/wallet/refresh", { method: "POST" }))
+      .then(({ credited }) => (Number(credited) > 0 ? router.refresh() : undefined))
+      .catch(() => undefined);
+  }, [authenticated, wallet, router]);
 
   const value = useMemo<AuthState>(
     () => ({
