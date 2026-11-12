@@ -1,6 +1,6 @@
 export const ASK_NOTE = "Ask can be wrong. Not financial advice.";
-export const SUPPORT_EMAIL = "help@basquet.app";
-export const STATUS_HOST = "status.basquet.app";
+// One setting, changed together with the domain. The default is a placeholder on a domain we don't own yet: set this before launch.
+export const SUPPORT_EMAIL = process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "help@basquet.app";
 export const RANGES = ["1M", "6M", "1Y", "ALL"] as const;
 export const HIDDEN_AMOUNT = "******";
 

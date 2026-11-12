@@ -1,3 +1,4 @@
+import { LANDING_URL } from "@/constants/env";
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -66,6 +67,6 @@ describe("Delete account", () => {
     deleteAccount.mockResolvedValue({ kind: "deleted" });
     renderDialog();
     await typeAndConfirm();
-    await vi.waitFor(() => expect(logout).toHaveBeenCalledWith("https://basquet.app"));
+    await vi.waitFor(() => expect(logout).toHaveBeenCalledWith(LANDING_URL));
   });
 });
