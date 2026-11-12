@@ -2,12 +2,14 @@
 
 import { useSigners } from "@privy-io/react-auth";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { api } from "@/api/browser";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
 import { PRIVY_SIGNER_ID } from "@/constants/env";
 import { TRADING_OFF } from "@/constants/copy";
+import { track } from "@/lib/observability/analytics";
+import { report } from "@/lib/observability/report";
 
 // One-time approval: adds Basquet's key to the person's wallet as a signer, so the backend can place the trades they ask for
 // (and their recurring buys) while the app is closed. Then the backend re-reads the wallet from Privy.
@@ -16,15 +18,22 @@ export function TurnOnTrading({ wallet }: { wallet: string | null }) {
   const router = useRouter();
   const toast = useToast();
   const [busy, setBusy] = useState(false);
+  // Once the key is on the wallet, a retry only repeats the backend sync.
+  const added = useRef(false);
 
   async function turnOn() {
     if (!wallet) return toast({ kind: "err", title: TRADING_OFF.noWallet });
     setBusy(true);
     try {
-      await addSigners({ address: wallet, signers: [{ signerId: PRIVY_SIGNER_ID, policyIds: [] }] });
+      track("trading_on_started");
+      if (!added.current) await addSigners({ address: wallet, signers: [{ signerId: PRIVY_SIGNER_ID, policyIds: [] }] });
+      added.current = true;
       await api("/me/wallet/sync", { method: "POST" });
+      track("trading_on_succeeded");
       router.refresh();
-    } catch {
+    } catch (error) {
+      report(error, { step: added.current ? "wallet_sync" : "add_signer" });
+      track("trading_on_failed", { step: added.current ? "wallet_sync" : "add_signer" });
       toast({ kind: "err", title: TRADING_OFF.failed });
     } finally {
       setBusy(false);

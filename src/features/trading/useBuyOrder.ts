@@ -5,10 +5,12 @@ import { useState } from "react";
 import { errorMessage } from "@/api/client";
 import type { Cadence } from "@/api/types";
 import { NOT_ELIGIBLE } from "@/constants/copy";
+import { useToast } from "@/components/toasts/useToast";
 import { useFlow } from "@/hooks/useFlow";
 import { isNotEligible, useSignedIn } from "@/hooks/useSignedIn";
+import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
-import { placeOrder, startRecurring } from "@/services/client/orders";
+import { isPending, placeOrder, startRecurring } from "@/services/client/orders";
 
 type BuyOrderOptions = {
   basketId: string;
@@ -20,9 +22,11 @@ type BuyOrderOptions = {
 
 const CADENCE: Record<string, Cadence> = { Monday: "weekly", "1st of the month": "monthly" };
 
-// One buy or sell against the backend: amount, how often, then processing → done (or failed).
+// One buy or sell against the backend: amount, how often, then processing → done, still processing, or failed.
 export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 25, initialFrequency = "once" }: BuyOrderOptions) {
-  const flow = useFlow<"idle" | "processing" | "bought" | "failed">("idle");
+  const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
+  const [keys] = useState(intentKeys);
+  const toast = useToast();
   const [amount, setAmount] = useState(String(initialAmount));
   const [frequency, setFrequency] = useState(initialFrequency);
   const [orderId, setOrderId] = useState<string>();
@@ -37,12 +41,18 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 25, 
     try {
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
       const all = side === "Sell" && Math.abs(value - balance) < 0.01;
-      const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value });
+      track("order_started", { kind: side === "Sell" ? "sell" : "buy", basketId, amount: value });
+      const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value }, keys);
       setOrderId(order.id);
-      track(order.status === "failed" ? "order_failed" : "order_filled", { kind: order.kind, basketId, amount: value });
+      track(`order_${order.status === "created" ? "submitted" : order.status}`, { kind: order.kind, basketId, amount: value });
       if (order.status === "failed") throw new Error(order.failureReason ?? "The order didn’t go through. Nothing was charged.");
-      if (side === "Buy" && CADENCE[frequency]) await startRecurring(basketId, value, CADENCE[frequency]);
-      flow.setStep("bought");
+      // The buy is done either way: a repeat that couldn't be set up is its own message, never "your order failed".
+      if (side === "Buy" && CADENCE[frequency]) {
+        await startRecurring(basketId, value, CADENCE[frequency])
+          .then(() => track("recurring_started", { basketId, amount: value, cadence: CADENCE[frequency] }))
+          .catch(() => toast({ kind: "err", title: "Couldn’t set up the repeat", description: "Your buy went through. Set the repeat again from the basket." }));
+      }
+      flow.setStep(isPending(order) ? "pending" : "bought");
     } catch (e) {
       setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "The order didn’t go through. Nothing was charged."));
       flow.setStep("failed");

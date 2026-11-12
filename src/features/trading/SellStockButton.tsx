@@ -4,6 +4,7 @@ import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
 import { OrderFailedDialog } from "./OrderFailedDialog";
+import { OrderPendingDialog } from "./OrderPendingDialog";
 import { useSellAll } from "./useSellAll";
 
 type SellStockButtonProps = { basketId: string; basketName: string; ticker: string; stockName: string };
@@ -39,6 +40,7 @@ export function SellStockButton({ basketId, basketName, ticker, stockName }: Sel
           </>
         }
       />
+      <OrderPendingDialog open={flow.is("pending")} onClose={flow.reset} basketName={`${ticker} in ${basketName}`} side="Sell" />
       <OrderFailedDialog open={flow.is("failed")} onClose={flow.reset} onRetry={confirm} basketName={`${ticker} in ${basketName}`} amount={0} reason={error} />
     </>
   );

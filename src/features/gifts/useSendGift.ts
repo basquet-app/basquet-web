@@ -6,6 +6,7 @@ import { errorMessage, isStatus } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { isNotEligible } from "@/hooks/useSignedIn";
+import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 import { sendGift } from "@/services/client/gifts";
 
@@ -16,6 +17,7 @@ export type SentSummary = { to: string; amount: number; basketName: string; code
 // Send to an @handle, or leave "To" empty for a link anyone can claim.
 export function useSendGift(onSent: (summary: SentSummary) => void) {
   const [sending, setSending] = useState(false);
+  const [keys] = useState(intentKeys);
   const toast = useToast();
   const router = useRouter();
 
@@ -25,7 +27,7 @@ export function useSendGift(onSent: (summary: SentSummary) => void) {
     const handle = to.trim().replace(/^@/, "");
     setSending(true);
     try {
-      const gift = await sendGift({ basketId, amount, toHandle: handle, message: message.trim() });
+      const gift = await sendGift({ basketId, amount, toHandle: handle, message: message.trim() }, keys);
       track("gift_sent", { basketId, amount, byLink: !handle });
       onSent({ to: handle ? `@${handle}` : "a link", amount, basketName, code: gift.code });
       router.refresh();

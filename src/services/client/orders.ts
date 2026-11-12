@@ -1,24 +1,27 @@
 import { api } from "@/api/browser";
-import { newIdempotencyKey } from "@/api/client";
 import { toAmount } from "@/api/mappers";
 import type { Cadence, OrderDto, OrderKind, RecurringDto } from "@/api/types";
+import type { IntentKeys } from "@/lib/intent-keys";
 
 const POLL_MS = 1200;
 // Stop waiting after about a minute; the order keeps settling in the background and shows up in Portfolio.
 const MAX_POLLS = 50;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
-const isPending = (order: OrderDto) => order.status === "created" || order.status === "submitted";
+export const isPending = (order: OrderDto) => order.status === "created" || order.status === "submitted";
 
 export type NewOrder = { kind: OrderKind; basketId: string; amount?: number | "all"; ticker?: string };
 
-// Places the order (one idempotency key per tap, so a retry can't buy twice), then polls until it fills or fails.
-export async function placeOrder({ kind, basketId, amount, ticker }: NewOrder, pollMs = POLL_MS): Promise<OrderDto> {
+// Places the order, then polls until it fills or fails. The key belongs to the request, not the call: if placing throws
+// (a dropped connection), trying the same order again reuses it and can't buy twice. A failed status check is not a failed
+// order, so it just waits for the next one; an order still pending at the end is returned as pending.
+export async function placeOrder({ kind, basketId, amount, ticker }: NewOrder, keys: IntentKeys, pollMs = POLL_MS): Promise<OrderDto> {
   const body = { kind, basketId, ...(ticker ? { ticker } : {}), ...(amount !== undefined ? { amount: amount === "all" ? "all" : toAmount(amount) } : {}) };
-  let { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey: newIdempotencyKey() });
+  let { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
+  keys.settled();
   for (let i = 0; i < MAX_POLLS && isPending(order); i++) {
     await wait(pollMs);
-    ({ order } = await api<{ order: OrderDto }>(`/orders/${order.id}`));
+    order = (await api<{ order: OrderDto }>(`/orders/${order.id}`).catch(() => ({ order }))).order;
   }
   return order;
 }
@@ -33,6 +36,12 @@ export function setRecurringPaused(id: string, paused: boolean) {
 }
 
 // Rebalance every basket you hold back to its target weights; each runs as its own order in the background.
-export function rebalanceAll(basketIds: string[]) {
-  return Promise.all(basketIds.map((basketId) => api("/orders", { method: "POST", body: { kind: "rebalance", basketId }, idempotencyKey: newIdempotencyKey() })));
+// Every basket is tried; if some fail, trying again reuses the keys, so the ones already queued aren't queued twice.
+export async function rebalanceAll(basketIds: string[], keys: IntentKeys) {
+  const results = await Promise.allSettled(
+    basketIds.map((basketId) => api("/orders", { method: "POST", body: { kind: "rebalance", basketId }, idempotencyKey: keys.for(`rebalance:${basketId}`) })),
+  );
+  const failed = results.find((r) => r.status === "rejected");
+  if (failed) throw failed.reason;
+  keys.settled();
 }

@@ -42,7 +42,7 @@ export async function request<T>(path: string, { base, token, method = "GET", bo
 
 // One key per user action, so a retried tap never places a second order or gift.
 export function newIdempotencyKey() {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
+  return crypto.randomUUID();
 }
 
 export const isStatus = (error: unknown, ...statuses: number[]) => error instanceof ApiError && statuses.includes(error.status);

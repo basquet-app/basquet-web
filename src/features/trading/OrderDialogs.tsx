@@ -2,6 +2,7 @@
 
 import { BoughtDialog } from "./BoughtDialog";
 import { OrderFailedDialog } from "./OrderFailedDialog";
+import { OrderPendingDialog } from "./OrderPendingDialog";
 import { ProcessingDialog } from "./ProcessingDialog";
 import type { BuyOrder } from "./useBuyOrder";
 
@@ -30,6 +31,15 @@ export function OrderDialogs({ order, basketId, basketName, stockCount, side, on
         side={side}
         basketId={basketId}
         orderId={order.orderId}
+      />
+      <OrderPendingDialog
+        open={order.flow.is("pending")}
+        onClose={() => {
+          order.flow.reset();
+          onDone?.();
+        }}
+        basketName={basketName}
+        side={side}
       />
       <OrderFailedDialog open={order.flow.is("failed")} onClose={order.flow.reset} onRetry={() => order.submit(side)} basketName={basketName} amount={order.value} reason={order.error} />
     </>

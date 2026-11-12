@@ -1,16 +1,19 @@
 import { api } from "@/api/browser";
-import { newIdempotencyKey } from "@/api/client";
 import { toAmount } from "@/api/mappers";
 import type { GiftDto, OrderDto } from "@/api/types";
 import { SITE_URL } from "@/constants/env";
+import type { IntentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 
 type NewGift = { basketId: string; amount: number; toHandle?: string; message?: string };
 
 // Paid from your cash and held until it's claimed or expires; with no handle it's a link anyone can claim.
-export async function sendGift({ basketId, amount, toHandle, message }: NewGift) {
+// Sending the same gift again after a dropped connection reuses its key, so it can't be sent twice.
+export async function sendGift({ basketId, amount, toHandle, message }: NewGift, keys: IntentKeys) {
   const body = { basketId, amount: toAmount(amount), toHandle: toHandle || undefined, message: message || undefined };
-  return (await api<{ gift: GiftDto }>("/gifts", { method: "POST", body, idempotencyKey: newIdempotencyKey() })).gift;
+  const { gift } = await api<{ gift: GiftDto }>("/gifts", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
+  keys.settled();
+  return gift;
 }
 
 // Claiming buys the basket with the gift's money; the order settles in the background.

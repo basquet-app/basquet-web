@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { intentKeys } from "@/lib/intent-keys";
 import { placeOrder } from "@/services/client/orders";
 
 const api = vi.fn();
@@ -11,7 +12,7 @@ beforeEach(() => api.mockReset());
 describe("placing an order", () => {
   it("posts with an idempotency key and two-decimal money, then polls until filled", async () => {
     api.mockResolvedValueOnce(order("created")).mockResolvedValueOnce(order("submitted")).mockResolvedValueOnce(order("filled"));
-    const result = await placeOrder({ kind: "buy", basketId: "chip-kings", amount: 5 }, 0);
+    const result = await placeOrder({ kind: "buy", basketId: "chip-kings", amount: 5 }, intentKeys(), 0);
     expect(result.status).toBe("filled");
     const [path, init] = api.mock.calls[0]!;
     expect(path).toBe("/orders");
@@ -22,8 +23,30 @@ describe("placing an order", () => {
 
   it("sells one stock with its ticker and everything held", async () => {
     api.mockResolvedValueOnce(order("failed"));
-    await placeOrder({ kind: "sell_stock", basketId: "chip-kings", ticker: "NVDA", amount: "all" }, 0);
+    await placeOrder({ kind: "sell_stock", basketId: "chip-kings", ticker: "NVDA", amount: "all" }, intentKeys(), 0);
     expect(api.mock.calls[0]![1].body).toEqual({ kind: "sell_stock", basketId: "chip-kings", ticker: "NVDA", amount: "all" });
     expect(api).toHaveBeenCalledTimes(1);
+  });
+
+  it("reuses the key when the same order is tried again after a dropped connection, and starts fresh once placed", async () => {
+    const keys = intentKeys();
+    const buy = { kind: "buy" as const, basketId: "chip-kings", amount: 5 };
+    api.mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce(order("filled")).mockResolvedValueOnce(order("filled"));
+    await expect(placeOrder(buy, keys, 0)).rejects.toThrow();
+    await placeOrder(buy, keys, 0);
+    await placeOrder(buy, keys, 0);
+    const [first, retry, again] = api.mock.calls.map((c) => c[1].idempotencyKey);
+    expect(retry).toBe(first);
+    expect(again).not.toBe(first);
+  });
+
+  it("keeps waiting when a status check fails", async () => {
+    api.mockResolvedValueOnce(order("submitted")).mockRejectedValueOnce(new TypeError("Failed to fetch")).mockResolvedValueOnce(order("filled"));
+    expect((await placeOrder({ kind: "buy", basketId: "chip-kings", amount: 5 }, intentKeys(), 0)).status).toBe("filled");
+  });
+
+  it("hands back an order that is still pending after the wait", async () => {
+    api.mockResolvedValue(order("submitted"));
+    expect((await placeOrder({ kind: "buy", basketId: "chip-kings", amount: 5 }, intentKeys(), 0)).status).toBe("submitted");
   });
 });
