@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useFlow } from "@/hooks/useFlow";
 import { useAuth } from "@/hooks/useAuth";
+import { track } from "@/lib/observability/analytics";
 import { safeNextPath } from "@/lib/safe-next";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -50,6 +51,7 @@ export function useEmailSignIn() {
     flow.setStep("checking");
     try {
       await loginWithCode({ code: code.trim() });
+      track("signed_in");
     } catch {
       flow.setStep("code");
       setError("That code didn’t work. Check it, or send a new one.");

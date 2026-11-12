@@ -12,6 +12,7 @@ import { PAYMENT_METHODS, type PaymentMethodId } from "@/constants/payment-metho
 import { useFlow } from "@/hooks/useFlow";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import { useSignedIn } from "@/hooks/useSignedIn";
+import { track } from "@/lib/observability/analytics";
 import { addFunds } from "@/services/client/funding";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { PaymentFailedDialog } from "./PaymentFailedDialog";
@@ -40,15 +41,18 @@ export function DepositFlow({ children }: DepositFlowProps) {
   async function pay() {
     flow.setStep("paying");
     try {
+      track("deposit_started", { amount: value });
       const funding = await addFunds(value);
       if (funding.kind === "onramp") {
         window.open(funding.url, "_blank", "noopener,noreferrer");
         flow.reset();
         return toast({ kind: "ok", title: "Finish in Coinbase", description: "Your USDC shows in your balance within a few minutes, and we’ll notify you when it does." });
       }
+      track("deposit_completed", { amount: value, test: true });
       flow.setStep("done");
       router.refresh();
     } catch (e) {
+      track("deposit_failed", { amount: value });
       setError(errorMessage(e, "The payment didn’t go through."));
       flow.setStep("failed");
     }

@@ -19,7 +19,7 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
   useEffect(() => {
     Sentry.captureException(error);
   }, [error]);
-  const digest = error instanceof Error && "digest" in error ? String(error.digest) : "7f3a-91c2";
+  const digest = error instanceof Error && "digest" in error ? String(error.digest) : undefined;
   return (
     <html lang="en" data-theme="dark" className={inter.variable}>
       <body>
@@ -34,7 +34,7 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
             description="Your money and baskets are safe on Base. We’ve been alerted and are fixing it now."
             actions={<Button size="lg" icon="repeat" onClick={retry}>Try again</Button>}
           >
-            <p className="mt-6 text-small text-ink-3">Ref: {digest} · share this if you contact support</p>
+            {digest ? <p className="mt-6 text-small text-ink-3">Ref: {digest} · share this if you contact support</p> : null}
           </EmptyState>
         </SystemPage>
       </body>

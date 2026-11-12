@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ApiError, errorMessage } from "@/api/client";
+import { track } from "@/lib/observability/analytics";
 import { confirmEligibility, saveProfile } from "@/services/client/account";
 
 const HANDLE = /^[a-zA-Z0-9_]{3,20}$/;
@@ -31,7 +32,10 @@ export function useWelcome({ name: initialName, needsProfile }: WelcomeOptions) 
     setErrors({});
     setSaving(true);
     try {
-      if (needsProfile) await saveProfile({ name: name.trim(), handle: cleanHandle });
+      if (needsProfile) {
+        await saveProfile({ name: name.trim(), handle: cleanHandle });
+        track("handle_chosen");
+      }
       const result = await confirmEligibility(country, notUs);
       if (result === "not_eligible") return setBlocked(true);
       enter();
