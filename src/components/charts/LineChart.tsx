@@ -57,15 +57,15 @@ export function LineChart({ values, height = "md", tip, label, labels, formatVal
           <svg width={width} height={h} viewBox={`0 0 ${width} ${h}`} role="img" aria-label={label} className="block touch-pan-y overflow-visible" onPointerMove={track} onPointerLeave={() => setHover(null)}>
             <defs>
               <linearGradient id={`area${uid}`} x1={0} y1={0} x2={0} y2={1}>
-                <stop offset="0%" stopColor="var(--ink)" stopOpacity={0.07} />
-                <stop offset="100%" stopColor="var(--ink)" stopOpacity={0} />
+                <stop offset="0%" stopColor={down ? "var(--down)" : "var(--up)"} stopOpacity={0.18} />
+                <stop offset="100%" stopColor={down ? "var(--down)" : "var(--up)"} stopOpacity={0} />
               </linearGradient>
             </defs>
             {GRID.map((f) => (
               <line key={f} x1={0} x2={width} y1={Math.round(h * f) + 0.5} y2={Math.round(h * f) + 0.5} className="stroke-line" strokeDasharray="3 5" />
             ))}
             <path d={areaPath(line, width, h)} fill={`url(#area${uid})`} />
-            <path d={line} fill="none" className="stroke-ink" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
+            <path d={line} fill="none" className={down ? "stroke-down" : "stroke-up"} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
             {point ? <line x1={point[0]} x2={point[0]} y1={point[1]} y2={h} className={down ? "stroke-down" : "stroke-lime"} strokeWidth={1.5} strokeDasharray="3 4" /> : null}
             {point ? <circle cx={point[0]} cy={point[1]} r={5} className={cn(down ? "fill-down" : "fill-lime", "stroke-canvas")} strokeWidth={2} /> : null}
             {point && text ? (
