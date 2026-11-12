@@ -1,3 +1,4 @@
+import type { Series } from "@/types/chart";
 import { cache } from "react";
 import { isStatus } from "@/api/client";
 import { toBasket, toStock } from "@/api/mappers";
@@ -49,9 +50,12 @@ export async function getBasketStocks(basket: Basket): Promise<Stock[]> {
 }
 
 // Each range as the growth of $100: the backend sends an index that starts at 1.
-export async function getBasketSeries(id: string): Promise<Record<string, number[]>> {
+export async function getBasketSeries(id: string): Promise<Series> {
   const histories = await Promise.all(SERIES_PERIODS.map((period) => serverApi<HistoryDto>(`/baskets/${encodeURIComponent(id)}/history?period=${period}`)));
-  return Object.fromEntries(SERIES_PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value) * 100)]));
+  return {
+    values: Object.fromEntries(SERIES_PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value) * 100)])),
+    days: Object.fromEntries(SERIES_PERIODS.map((period, i) => [period, histories[i].points.map((p) => p.day)])),
+  };
 }
 
 // Every stock you can buy on Base, for the basket picker, ones already in baskets first.

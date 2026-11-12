@@ -1,10 +1,11 @@
+import type { Series } from "@/types/chart";
 import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
 import type { Portfolio } from "@/types/portfolio";
 
 type PortfolioOverviewProps = {
   portfolio: Portfolio;
-  series: Record<string, number[]>;
+  series: Series;
 };
 
 export function PortfolioOverview({ portfolio, series }: PortfolioOverviewProps) {

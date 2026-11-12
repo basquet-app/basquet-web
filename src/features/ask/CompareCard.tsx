@@ -1,3 +1,4 @@
+import { returnPeriod } from "@/lib/return-period";
 import Link from "next/link";
 import { Spheres } from "@/components/market/Spheres";
 import { Sparkline } from "@/components/charts/Sparkline";
@@ -27,7 +28,7 @@ export function CompareCard({ baskets }: CompareCardProps) {
               <Sparkline values={b.spark} className="h-8 w-14 flex-none max-sm:hidden" />
               <span className="flex flex-none flex-col items-end">
                 <Delta value={b.returnPct} size="sm" />
-                <span className="text-caption text-ink-3">{b.period}</span>
+                <span className="text-caption text-ink-3">{returnPeriod(b)}</span>
               </span>
             </Link>
           </li>

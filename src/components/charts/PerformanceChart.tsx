@@ -7,11 +7,12 @@ import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { HIDDEN_AMOUNT } from "@/constants/copy";
 import { useBalanceVisibility } from "@/hooks/useBalanceVisibility";
 import { changePct, formatUsd } from "@/lib/format";
-import { rangeLabels } from "@/lib/range-dates";
+import { dayLabels, periodLabel } from "@/lib/range-dates";
+import type { Series } from "@/types/chart";
 import { LineChart, type ChartHeight } from "./LineChart";
 
 type PerformanceChartProps = {
-  series: Record<string, number[]>;
+  series: Series;
   defaultRange: string;
   header?: ReactNode;
   tipValue?: boolean;
@@ -26,8 +27,9 @@ type PerformanceChartProps = {
 export function PerformanceChart({ series, defaultRange, header, tipValue, height, label, priced, rangeAction }: PerformanceChartProps) {
   const [range, setRange] = useState(defaultRange);
   const { hidden } = useBalanceVisibility();
-  const values = series[range] ?? [];
-  const period = range === "ALL" ? "All time" : `Past ${range}`;
+  const values = series.values[range] ?? [];
+  const days = series.days[range] ?? [];
+  const period = periodLabel(range, days);
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -39,14 +41,14 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
         )}
         {rangeAction ? (
           <div className="flex w-full items-center justify-between gap-3">
-            <SegmentedControl label="Time range" options={Object.keys(series)} value={range} onChange={setRange} />
+            <SegmentedControl label="Time range" options={Object.keys(series.values)} value={range} onChange={setRange} />
             {rangeAction}
           </div>
         ) : (
-          <SegmentedControl label="Time range" options={Object.keys(series)} value={range} onChange={setRange} />
+          <SegmentedControl label="Time range" options={Object.keys(series.values)} value={range} onChange={setRange} />
         )}
       </div>
-      <LineChart values={values} height={height} labels={rangeLabels(range, values.length)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
+      <LineChart values={values} height={height} labels={dayLabels(days)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
     </div>
   );
 }

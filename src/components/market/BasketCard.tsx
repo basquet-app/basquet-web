@@ -1,3 +1,4 @@
+import { returnLabel } from "@/lib/return-period";
 import Link from "next/link";
 import { Avatar } from "@/components/ui/Avatar";
 import { Backdrop } from "@/components/brand/Backdrop";
@@ -45,7 +46,7 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
         <Sparkline values={basket.spark} className="h-10" />
         <div className="mt-auto flex items-end justify-between gap-3 pt-1">
           <div className="flex flex-col gap-0.5">
-            <span className="text-caption text-ink-2">{basket.period} return</span>
+            <span className="text-caption text-ink-2">{returnLabel(basket)}</span>
             <Delta value={basket.returnPct} size="lg" />
           </div>
           <span className="flex flex-col items-end gap-0.5 text-small text-ink-2">

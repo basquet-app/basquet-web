@@ -1,3 +1,4 @@
+import type { Series } from "@/types/chart";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
 import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
@@ -13,7 +14,7 @@ import { HomeBaskets } from "./HomeBaskets";
 type HomeMobileProps = {
   portfolio: Portfolio;
   positions: (PortfolioPosition & { basket: Basket })[];
-  series: Record<string, number[]>;
+  series: Series;
   trending: Basket[];
   trades: Post[];
   /** Your first basket, while the portfolio is empty. */

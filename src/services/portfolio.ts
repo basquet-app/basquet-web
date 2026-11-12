@@ -1,3 +1,4 @@
+import type { Series } from "@/types/chart";
 import { cache } from "react";
 import { orFallback } from "@/api/client";
 import { toMoney, toRecurring } from "@/api/mappers";
@@ -43,10 +44,13 @@ export async function getExposure(): Promise<AllocationItem[]> {
 }
 
 // What you hold, day by day, for each chart range.
-export async function getPortfolioSeries(): Promise<Record<string, number[]>> {
+export async function getPortfolioSeries(): Promise<Series> {
   const empty: HistoryDto = { period: "", points: [] };
   const histories = await Promise.all(PERIODS.map((period) => signedInRead(`/portfolio/history?period=${period}`, empty)));
-  return Object.fromEntries(PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value))]));
+  return {
+    values: Object.fromEntries(PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value))])),
+    days: Object.fromEntries(PERIODS.map((period, i) => [period, histories[i].points.map((p) => p.day)])),
+  };
 }
 
 // The stocks inside your baskets that moved most today, biggest swing first.

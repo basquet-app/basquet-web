@@ -1,3 +1,4 @@
+import { returnPeriod } from "@/lib/return-period";
 import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
 import { BuyButton } from "@/features/trading/BuyButton";
@@ -11,7 +12,7 @@ export function StartWithFive({ basket }: { basket: Basket }) {
     <section className="tone-accent flex flex-col gap-4 rounded-lg p-5 sm:p-6">
       <div className="flex items-center justify-between gap-3">
         <Spheres items={basket.allocation.slice(0, 4)} size={32} />
-        <Delta value={basket.returnPct} size="sm" period={basket.period} />
+        <Delta value={basket.returnPct} size="sm" period={returnPeriod(basket)} />
       </div>
       <div className="flex flex-col gap-1">
         <h2 className="text-title">Start with $5</h2>

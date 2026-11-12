@@ -1,3 +1,4 @@
+import { returnPeriod } from "@/lib/return-period";
 import { OG } from "@/constants/og-theme";
 import { atHandle } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
@@ -19,7 +20,7 @@ export function BasketShareImage({ basket }: { basket: Basket }) {
         <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{basket.name}</div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 18, fontSize: 56, fontWeight: 700, color: up ? OG.lime : OG.down }}>
           {`${up ? "+" : "-"}${Math.abs(basket.returnPct).toFixed(1)}%`}
-          <span style={{ fontSize: 32, fontWeight: 400, color: OG.ink2 }}>{basket.period}</span>
+          <span style={{ fontSize: 32, fontWeight: 400, color: OG.ink2 }}>{returnPeriod(basket)}</span>
         </div>
       </div>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
