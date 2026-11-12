@@ -44,7 +44,7 @@ export function DepositFlow({ children }: DepositFlowProps) {
       if (funding.kind === "onramp") {
         window.open(funding.url, "_blank", "noopener,noreferrer");
         flow.reset();
-        return toast({ kind: "ok", title: "Finish in Coinbase", description: "Your balance updates as soon as the USDC arrives." });
+        return toast({ kind: "ok", title: "Finish in Coinbase", description: "Your USDC shows in your balance within a few minutes, and we’ll notify you when it does." });
       }
       flow.setStep("done");
       router.refresh();

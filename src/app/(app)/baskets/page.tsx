@@ -7,6 +7,8 @@ import { listBaskets, listStockPool } from "@/services/catalog";
 import { getCurrentUser } from "@/services/session";
 
 export const metadata: Metadata = { title: "Baskets" };
+// The builder's stock picker needs live stocks before the page can render, so this page blocks on the server.
+export const instant = false;
 
 export default async function BasketsPage() {
   const [me, baskets, pool] = await Promise.all([getCurrentUser(), listBaskets(), listStockPool()]);
