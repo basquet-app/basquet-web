@@ -9,7 +9,7 @@ import { atHandle } from "@/lib/identity";
 import type { Me } from "@/types/person";
 import { AccountLinks } from "./AccountLinks";
 import { SettingsSection } from "./SettingsSection";
-import { useProfileForm } from "./useProfileForm";
+import { HANDLE_HINT, useProfileForm } from "./useProfileForm";
 
 type AccountSettingsProps = {
   me: Me;
@@ -17,7 +17,7 @@ type AccountSettingsProps = {
 
 export function AccountSettings({ me }: AccountSettingsProps) {
   const { email } = useAuth();
-  const profile = useProfileForm(me.name);
+  const profile = useProfileForm({ name: me.name, handle: me.handle });
   const { name, setName, dirty } = profile;
   const toast = useToast();
 
@@ -43,6 +43,7 @@ export function AccountSettings({ me }: AccountSettingsProps) {
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Display name" value={name} onChange={(e) => setName(e.target.value)} />
+            <TextField label="Username" prefix="@" autoCapitalize="none" autoComplete="off" spellCheck={false} value={profile.handle} error={profile.handleError} hint={HANDLE_HINT} onChange={(e) => profile.setHandle(e.target.value)} />
             <TextField label="Email" type="email" value={email} readOnly hint="We send sign-in codes here." />
           </div>
           <div className="flex items-center justify-end gap-2">
@@ -51,7 +52,7 @@ export function AccountSettings({ me }: AccountSettingsProps) {
                 Cancel
               </Button>
             ) : null}
-            <Button type="submit" size="sm" disabled={!dirty || !name.trim()} loading={profile.saving}>
+            <Button type="submit" size="sm" disabled={!dirty || !profile.valid} loading={profile.saving}>
               Save changes
             </Button>
           </div>
