@@ -4,12 +4,14 @@ import { SectionHead } from "@/components/data-display/SectionHead";
 import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { TopBar } from "@/components/navigation/TopBar";
+import { AdminToolbar } from "@/features/admin/AdminToolbar";
 import { PosthogPanels, SentryPanel } from "@/features/admin/ExternalPanels";
 import { Headline } from "@/features/admin/Headline";
 import { MoneyPanels } from "@/features/admin/MoneyPanels";
 import { PeoplePanels } from "@/features/admin/PeoplePanels";
+import { toPeriod } from "@/features/admin/period";
+import { ReportPanels } from "@/features/admin/ReportPanels";
 import { SystemPanels } from "@/features/admin/SystemPanels";
-import { timeAgo } from "@/lib/time-ago";
 import { getAdminOverview } from "@/services/admin";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
@@ -26,17 +28,20 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
 }
 
 // The operator's dashboard: everything about the app on one page, read fresh on every load. Only admins get past getAdminOverview.
-export default async function AdminPage() {
-  const data = await getAdminOverview();
+export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
+  const data = await getAdminOverview(toPeriod((await searchParams).period));
   return (
     <>
       <TopBar title="Admin" />
       <AppBar left={<BackButton href="/menu" label="Back to menu" />} title="Admin" />
       <div className="flex w-full flex-col gap-8">
-        <p className="text-small text-ink-3">Updated {timeAgo(data.generatedAt)}. Reload for the latest.</p>
+        <AdminToolbar period={data.period} generatedAt={data.generatedAt} />
         <Headline data={data} />
         <Group title="Money and orders">
           <MoneyPanels data={data} />
+        </Group>
+        <Group title="Reports">
+          <ReportPanels reports={data.reports} />
         </Group>
         <Group title="People">
           <PeoplePanels data={data} />

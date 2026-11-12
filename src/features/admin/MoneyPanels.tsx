@@ -3,6 +3,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { timeAgo } from "@/lib/time-ago";
 import type { AdminOrder, AdminOverview, StatusCount } from "@/types/admin";
 import { usd } from "./Headline";
+import { inPeriod } from "./period";
 import { Rows } from "./Rows";
 
 const counts = (items: StatusCount[]) => items.map((s) => ({ label: s.status, value: s.count.toLocaleString() }));
@@ -37,12 +38,12 @@ export function MoneyPanels({ data }: { data: AdminOverview }) {
         <Rows empty="No orders yet." rows={data.recent.orders.map(orderRow)} />
       </Panel>
       <Panel title="Orders by status">
-        <Rows rows={orders.byStatus.map((s) => ({ label: s.status, value: s.total.toLocaleString(), detail: `${usd(s.volume)} · ${s.day} today · ${s.week} this week`, tone: tone(s.status) }))} />
+        <Rows rows={orders.byStatus.map((s) => ({ label: s.status, value: s.total.toLocaleString(), detail: `${usd(s.volume)} · ${s.period} ${inPeriod(data.period)}`, tone: tone(s.status) }))} />
       </Panel>
-      <Panel title="Why orders failed (7 days)">
-        <Rows empty="No failed orders this week." rows={orders.failureReasons.map((r) => ({ label: r.reason, value: r.count.toLocaleString(), tone: "down" as const }))} />
+      <Panel title={`Why orders failed (${inPeriod(data.period)})`}>
+        <Rows empty="No failed orders in this period." rows={orders.failureReasons.map((r) => ({ label: r.reason, value: r.count.toLocaleString(), tone: "down" as const }))} />
       </Panel>
-      <Panel title="Most bought baskets">
+      <Panel title={`Most bought baskets (${inPeriod(data.period)})`}>
         <Rows empty="No buys yet." rows={orders.topBaskets.map((b) => ({ label: b.basketId, value: usd(b.volume), detail: `${b.buys} buys` }))} />
       </Panel>
       <Panel title="Recurring buys and gifts">

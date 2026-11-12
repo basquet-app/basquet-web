@@ -5,7 +5,19 @@ const UNAVAILABLE = "/unavailable";
 
 // Every page and API call passes through here. From a blocked or unverifiable location, pages show /unavailable instead.
 // Allowed requests carry the geo secret onward, so the /api rewrite reaches the backend with a country it can trust.
+// PostHog (/ingest) and Sentry (/monitoring) are reached through this origin, so the browser attaches our cookies, the sign-in
+// token among them. Neither service needs them, so they are dropped before the request leaves us.
+const THIRD_PARTY = /^\/(ingest|monitoring)(\/|$)/;
+
+function withoutCredentials(request: NextRequest) {
+  const headers = new Headers(request.headers);
+  headers.delete("cookie");
+  headers.delete("authorization");
+  return NextResponse.next({ request: { headers } });
+}
+
 export function proxy(request: NextRequest) {
+  if (THIRD_PARTY.test(request.nextUrl.pathname)) return withoutCredentials(request);
   const where = locate(request.headers);
   const { pathname } = request.nextUrl;
   const isApi = pathname.startsWith("/api/");
@@ -25,6 +37,6 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next's own files, analytics and error tunnels, and static assets.
-  matcher: ["/((?!_next/static|_next/image|ingest|monitoring|favicon.ico|icon.svg|apple-icon.png|manifest.webmanifest|.*\\.(?:png|jpg|svg|webp|ico)$).*)"],
+  // Skip Next's own files and static assets. Analytics and error tunnels do pass through, to have their cookies removed.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|manifest.webmanifest|.*\\.(?:png|jpg|svg|webp|ico)$).*)"],
 };

@@ -19,19 +19,28 @@ export type SentryIssue = { id: string; project: string; title: string; where: s
 export type SentrySummary = { url: string; issues: SentryIssue[]; eventsDay: number; errors: string[] };
 
 /** Everything the backend's /admin/overview returns: the operator's view of the whole app. */
+export const ADMIN_PERIODS = ["1d", "7d", "30d", "all"] as const;
+export type AdminPeriod = (typeof ADMIN_PERIODS)[number];
+
+export type ReportedPost = { postId: string; body: string; author: string | null; authorName: string | null; reporter: string | null; reason: string | null; at: string };
+export type ReportedProfile = { handle: string | null; name: string | null; hasPhoto: boolean; reporter: string | null; reason: string | null; times: number; at: string };
+
 export type AdminOverview = {
   generatedAt: string;
-  people: Record<"total" | "day" | "week" | "onboarded" | "eligible" | "wallets" | "tradingOn" | "xLinked" | "deleted", number>;
+  /** The window the "in this period" numbers cover. */
+  period: AdminPeriod;
+  reports: { posts: ReportedPost[]; profiles: ReportedProfile[] };
+  people: Record<"total" | "period" | "week" | "onboarded" | "eligible" | "wallets" | "tradingOn" | "xLinked" | "deleted", number>;
   countries: { country: string; count: number }[];
-  social: Record<"posts" | "postsDay" | "follows" | "reports" | "profileReports" | "blocks" | "iosDevices" | "androidDevices", number>;
+  social: Record<"posts" | "postsPeriod" | "follows" | "reports" | "profileReports" | "blocks" | "iosDevices" | "androidDevices", number>;
   recent: { signups: { handle: string | null; name: string | null; country: string | null; tradingOn: boolean; at: string }[]; orders: AdminOrder[] };
   orders: {
-    byStatus: { status: string; total: number; day: number; week: number; volume: string; volumeDay: string }[];
+    byStatus: { status: string; total: number; period: number; week: number; volume: string; volumePeriod: string }[];
     open: { count: number; oldest: string | null };
     failureReasons: { reason: string; count: number }[];
     topBaskets: { basketId: string; buys: number; volume: string }[];
   };
-  deposits: { total: number; amount: string; day: number; amountDay: string; byCard: number };
+  deposits: { total: number; amount: string; period: number; amountPeriod: string; byCard: number };
   recurring: { byStatus: StatusCount[]; overdue: number; failing: number };
   gifts: StatusCount[];
   chain: StatusCount[];

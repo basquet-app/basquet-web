@@ -1,6 +1,7 @@
 import { Panel } from "@/components/data-display/Panel";
 import { timeAgo } from "@/lib/time-ago";
 import type { AdminOverview } from "@/types/admin";
+import { inPeriod } from "./period";
 import { Rows } from "./Rows";
 
 const share = (part: number, whole: number) => (whole ? `${Math.round((part / whole) * 100)}%` : "0%");
@@ -40,7 +41,7 @@ export function PeoplePanels({ data }: { data: AdminOverview }) {
       <Panel title="Community and devices">
         <Rows
           rows={[
-            { label: "Posts", value: social.posts.toLocaleString(), detail: `${social.postsDay} today` },
+            { label: "Posts", value: social.posts.toLocaleString(), detail: `${social.postsPeriod} ${inPeriod(data.period)}` },
             { label: "Follows", value: social.follows.toLocaleString() },
             { label: "Reported posts", value: social.reports.toLocaleString(), tone: social.reports ? "down" : undefined },
             { label: "Reported profiles", value: social.profileReports.toLocaleString(), tone: social.profileReports ? "down" : undefined },
