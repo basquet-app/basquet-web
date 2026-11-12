@@ -53,6 +53,7 @@ describe("API client", () => {
 describe("account deletion", () => {
   it("maps 204, 409 with reasons, and 404", async () => {
     const { deleteAccount } = await import("@/services/client/delete-account");
+    setTokenGetter(async () => "session");
     fetchMock.mockResolvedValueOnce(reply(204));
     await expect(deleteAccount()).resolves.toEqual({ kind: "deleted" });
     expect(fetchMock.mock.calls[0]![1]).toMatchObject({ method: "DELETE", body: '{"confirm":true}' });
@@ -60,5 +61,17 @@ describe("account deletion", () => {
     await expect(deleteAccount()).resolves.toEqual({ kind: "not_empty", reasons: ["cash"] });
     fetchMock.mockResolvedValueOnce(reply(404, { error: { code: "not_found", message: "" } }));
     await expect(deleteAccount()).resolves.toEqual({ kind: "unavailable" });
+  });
+});
+
+describe("guests", () => {
+  it("never send a write: it goes to sign-in instead of the backend", async () => {
+    const assign = vi.fn();
+    vi.stubGlobal("window", { location: { assign, pathname: "/baskets/moonshots", search: "" } });
+    setTokenGetter(async () => null);
+    await expect(api("/orders", { method: "POST", body: {} })).rejects.toMatchObject({ code: "sign_in_required" });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(assign).toHaveBeenCalledWith("/sign-in?next=%2Fbaskets%2Fmoonshots");
+    vi.unstubAllGlobals();
   });
 });
