@@ -3,6 +3,7 @@ import { orFallback } from "@/api/client";
 import { toBasket } from "@/api/mappers";
 import { serverApi, sessionToken } from "@/api/server";
 import { toLeader, toPost } from "@/api/social-mappers";
+import { report } from "@/lib/observability/report";
 import type { BasketDto, HoldersDto, LeaderboardDto, PageDto, PostDto, ProfileDto } from "@/api/types";
 import type { Basket } from "@/types/basket";
 import type { Person } from "@/types/person";
@@ -26,8 +27,13 @@ export async function listAllLeaders(): Promise<Leader[]> {
   return (await fetchLeaderboard()).leaders.map(toLeader);
 }
 
+// The few leaders shown beside other pages (Home): if the leaderboard is down that strip is empty, not the whole page.
 export async function listLeaders(limit = TOP): Promise<Leader[]> {
-  return (await listAllLeaders()).filter((l) => l.rank <= TOP).slice(0, limit);
+  const all = await listAllLeaders().catch((error) => {
+    report(error, { api: "GET /leaderboard" });
+    return [];
+  });
+  return all.filter((l) => l.rank <= TOP).slice(0, limit);
 }
 
 export async function getLeaderboardStats(): Promise<LeaderboardStats> {
