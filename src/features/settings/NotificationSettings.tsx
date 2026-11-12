@@ -1,18 +1,15 @@
 "use client";
 
-import { Switch } from "@/components/ui/Switch";
-import { PRICE_ALERTS } from "@/constants/notification-prefs";
-import { usePriceAlerts } from "@/hooks/usePriceAlerts";
-import { SettingsRow } from "./SettingsRow";
+import { NOTIFICATION_PREFS } from "@/constants/notification-prefs";
+import { useNotificationPrefs } from "@/hooks/useNotificationPrefs";
 import { SettingsSection } from "./SettingsSection";
+import { ToggleList } from "./ToggleList";
 
 export function NotificationSettings({ alerts }: { alerts: boolean }) {
-  const { on, set } = usePriceAlerts(alerts);
+  const { values, set } = useNotificationPrefs(alerts);
   return (
     <SettingsSection title="Notifications" description="Choose what we tell you about.">
-      <ul className="flex flex-col">
-        <SettingsRow icon={PRICE_ALERTS.icon} title={PRICE_ALERTS.title} detail={PRICE_ALERTS.detail} end={<Switch label={PRICE_ALERTS.title} checked={on} onChange={set} />} />
-      </ul>
+      <ToggleList items={NOTIFICATION_PREFS} values={values} onChange={set} />
     </SettingsSection>
   );
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TopBar } from "@/components/navigation/TopBar";
 import { AppBar } from "@/components/navigation/AppBar";
@@ -8,7 +7,6 @@ import { EmptyState } from "@/components/data-display/EmptyState";
 import { Panel } from "@/components/data-display/Panel";
 import { StockRow } from "@/components/market/StockRow";
 import { BasketCard } from "@/components/market/BasketCard";
-import { APP_ENV } from "@/constants/env";
 import { getBasketsByIds, getBasketStocks } from "@/services/catalog";
 import { ButtonStates } from "./_components/ButtonStates";
 import { DialogStates } from "./_components/DialogStates";
@@ -29,8 +27,6 @@ const PAGES = [
 ];
 
 export default async function StatesPage() {
-  // A showcase of demo screens, for development only.
-  if (APP_ENV === "production") notFound();
   const baskets = await getBasketsByIds(["ai-picks-and-shovels", "chip-kings", "coffee-and-code"]);
   const stocks = await getBasketStocks(baskets[1]);
   return (

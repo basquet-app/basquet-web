@@ -4,8 +4,11 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { errorMessage } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
+import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Button } from "@/components/ui/Button";
 import { AmountInput } from "@/components/forms/AmountInput";
+import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
+import { PAYMENT_METHODS, type PaymentMethodId } from "@/constants/payment-methods";
 import { useFlow } from "@/hooks/useFlow";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import { useSignedIn } from "@/hooks/useSignedIn";
@@ -26,6 +29,8 @@ type DepositFlowProps = {
 export function DepositFlow({ children }: DepositFlowProps) {
   const flow = useFlow<Step>("idle");
   const [amount, setAmount] = useState("100");
+  const [methodId, setMethodId] = useState<PaymentMethodId>("apple-pay");
+  const method = PAYMENT_METHODS.find((m) => m.id === methodId) ?? PAYMENT_METHODS[0];
   const [error, setError] = useState<string>();
   const value = parseFloat(amount) || 0;
   const signedIn = useSignedIn();
@@ -56,7 +61,7 @@ export function DepositFlow({ children }: DepositFlowProps) {
     } catch (e) {
       tab?.close();
       track("deposit_failed", { amount: value });
-      setError(errorMessage(e, "We couldn’t start the payment."));
+      setError(errorMessage(e, "The payment didn’t go through."));
       flow.setStep("failed");
     }
   }
@@ -76,26 +81,27 @@ export function DepositFlow({ children }: DepositFlowProps) {
           note="Arrives as USDC on Base, usually within a few minutes."
           className="w-full px-0 pt-2 pb-1"
         />
-        <p className="text-center text-small text-ink-2">Pay by card or Apple Pay on Coinbase’s secure page.</p>
+        <PaymentMethodList value={methodId} onChange={setMethodId} />
         <Button
           size="lg"
           block
+          leading={methodId === "apple-pay" ? <BrandIcon name="apple" /> : undefined}
           loading={flow.is("paying")}
           disabled={value < MIN_DEPOSIT}
           onClick={pay}
           className="mt-2"
         >
-          Add {formatUsdShort(value)}
+          Add {formatUsdShort(value)} {method.cta}
         </Button>
       </Dialog>
-      <PaymentFailedDialog open={flow.is("failed")} onClose={flow.reset} onRetry={() => flow.setStep("amount")} amount={value} reason={error} />
+      <PaymentFailedDialog open={flow.is("failed")} onClose={flow.reset} onRetry={() => flow.setStep("amount")} amount={value} method={method.title} reason={error} />
       <StatusDialog
         open={flow.is("done")}
         onClose={flow.reset}
         kind="ok"
         icon="check"
-        title={`${formatUsd(value)} in test funds added`}
-        description="This is test money for trying Basquet. It isn’t real."
+        title={`${formatUsd(value)} added`}
+        description="It’s ready to buy any basket."
         details={[{ label: "Paid with", value: "Test funds" }, { label: "Fee", value: "$0.00" }]}
         actions={<Button size="lg" onClick={flow.reset}>Done</Button>}
       />

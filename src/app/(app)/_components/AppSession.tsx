@@ -24,7 +24,7 @@ export async function AppSession({ children }: { children: ReactNode }) {
       <SavedProvider following={following.map((p) => p.handle)} bookmarks={bookmarks} signedIn={session.signedIn}>
         <TradingGateProvider>
         <MyPostsProvider me={person} baskets={baskets}>
-          <GiftModalProvider baskets={baskets} balance={me?.cash}>
+          <GiftModalProvider baskets={baskets}>
             <BuyModalProvider baskets={baskets} balance={me?.cash ?? 0}>
               <AppShell me={person} signedIn={session.signedIn} notifications={notifications}>
                 {children}

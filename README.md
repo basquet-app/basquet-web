@@ -61,7 +61,7 @@ Set these in Vercel for **Production** and **Preview** (Preview with its own bac
 
 ## Routes
 
-`/` home · `/baskets` · `/baskets/[id]` (+ `opengraph-image`) · `/portfolio` · `/activity` · `/feed` · `/people/[handle]` · `/ask` · `/gifts` · `/gift/[code]` · `/leaderboard` · `/learn` · `/notifications` · `/settings` · `/menu` · `/sign-in` · `/welcome` · `/maintenance` · `/unavailable` · 404 and global error pages
+`/` home · `/baskets` · `/baskets/[id]` (+ `opengraph-image`) · `/portfolio` · `/portfolio/empty` · `/activity` · `/feed` · `/people/[handle]` · `/ask` · `/gifts` · `/gift/[code]` · `/leaderboard` · `/learn` · `/notifications` · `/settings` · `/menu` · `/states` (every interaction state, modal and toast) · `/sign-in` · `/welcome` · `/maintenance` · `/unavailable` · 404 and global error pages
 
 ## Conventions
 

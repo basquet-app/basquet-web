@@ -1,19 +1,11 @@
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { SUPPORT_EMAIL } from "@/constants/copy";
 
-// Intl throws on a code that isn't shaped like a region, and the code comes from the URL.
-function countryName(code: string) {
-  try {
-    return new Intl.DisplayNames(["en"], { type: "region", fallback: "none" }).of(code.toUpperCase());
-  } catch {
-    return undefined;
-  }
-}
+const countryName = (code: string) => new Intl.DisplayNames(["en"], { type: "region" }).of(code) ?? code;
 
 export async function UnavailableReason({ params }: { params: Promise<{ reason?: string; country?: string }> }) {
   const { reason, country } = await params;
   const unknown = reason !== "blocked";
-  const detected = country ? countryName(country) : undefined;
   return (
     <EmptyState
       size="page"
@@ -28,7 +20,7 @@ export async function UnavailableReason({ params }: { params: Promise<{ reason?:
       }
     >
       <p className="text-small text-ink-3">
-        {detected ? `Detected: ${detected} · ` : ""}Not right? Email <a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
+        {country ? `Detected: ${countryName(country)} · ` : ""}Not right? Email <a className="underline" href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>
       </p>
     </EmptyState>
   );
