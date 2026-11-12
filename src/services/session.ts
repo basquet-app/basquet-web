@@ -9,7 +9,7 @@ import type { Me, Person } from "@/types/person";
 const GUEST: Person = { name: "", handle: "" };
 
 function toMe(dto: MeDto): Me {
-  return { name: dto.name, handle: dto.handle, avatar: dto.avatar, walletAddress: dto.walletAddress, cash: toMoney(dto.cash), eligible: dto.eligible, xHandle: dto.xHandle ?? null, alerts: dto.alerts ?? true };
+  return { name: dto.name, handle: dto.handle, avatar: dto.avatar, walletAddress: dto.walletAddress, tradingOn: dto.walletDelegated, cash: toMoney(dto.cash), eligible: dto.eligible, xHandle: dto.xHandle ?? null, alerts: dto.alerts ?? true };
 }
 
 // You, or null when signed out or the session expired; read once per request.
@@ -24,7 +24,7 @@ export const getMe = cache(async (): Promise<Me | null> => {
 });
 
 // Signed out, every page still works: the same screens with nothing of yours in them, and every action asks you to sign in.
-const GUEST_ME: Me = { name: "Guest", handle: "", walletAddress: null, cash: 0, xHandle: null, alerts: true };
+const GUEST_ME: Me = { name: "Guest", handle: "", walletAddress: null, tradingOn: false, cash: 0, xHandle: null, alerts: true };
 
 // Who's looking: you, or a guest. A first sign-in without a handle still goes to the welcome step.
 export async function viewer(): Promise<Me> {

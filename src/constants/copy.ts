@@ -9,3 +9,11 @@ export const NOT_ELIGIBLE = {
   title: "Trading isn’t available for your account",
   description: "Basquet’s tokenized stocks are only for people outside the US. You can still browse, follow and post.",
 };
+
+// Shown in place of the trade button until the person approves Basquet's key on their wallet.
+export const TRADING_OFF = {
+  action: "Turn on trading",
+  detail: "One-time approval so Basquet can place the trades you ask for. You stay the owner of your wallet.",
+  failed: "Couldn’t turn on trading. Try again.",
+  noWallet: "Your wallet is still being set up. Try again in a moment.",
+};

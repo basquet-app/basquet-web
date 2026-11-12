@@ -17,7 +17,7 @@ export async function AppSession({ children }: { children: ReactNode }) {
   const me = await getMe();
   if (me && !me.handle) redirect("/welcome");
   const [person, notifications, baskets, following, bookmarks] = await Promise.all([getCurrentUser(), listNotifications(), listBaskets(), listFollowing(), listBookmarkIds()]);
-  const session = { signedIn: me !== null, eligible: me?.eligible };
+  const session = { signedIn: me !== null, eligible: me?.eligible, tradingOn: me?.tradingOn, wallet: me?.walletAddress };
   return (
     <CurrentUserProvider me={person} session={session}>
       <SavedProvider following={following.map((p) => p.handle)} bookmarks={bookmarks} signedIn={session.signedIn}>
