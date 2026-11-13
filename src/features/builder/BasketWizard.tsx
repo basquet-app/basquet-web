@@ -1,5 +1,6 @@
 "use client";
 
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorMessage } from "@/api/client";
@@ -30,6 +31,7 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
   const [creating, setCreating] = useState(false);
   const toast = useToast();
   const router = useRouter();
+  const signIn = useSignInPrompt();
   const signedIn = useSignedIn();
   const names = Object.fromEntries(pool.map((s) => [s.ticker, s.name]));
   const picked = draft.items.map((i) => i.label);
@@ -43,7 +45,7 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
 
   async function next() {
     if (!last) return setStep(step + 1);
-    if (!signedIn) return router.push("/sign-in");
+    if (!signedIn) return signIn();
     setCreating(true);
     try {
       const basket = await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: wholeWeights(draft.items) });

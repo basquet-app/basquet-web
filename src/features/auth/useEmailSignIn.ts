@@ -14,8 +14,14 @@ const CODE = /^\d{6}$/;
 // Where to go after signing in: a same-site path from ?next=, never another origin.
 const nextPath = () => safeNextPath(new URLSearchParams(window.location.search).get("next"), window.location.origin);
 
-// Email, then the 6-digit code Privy sends; once signed in, the cookie is fresh and Home loads as you.
-export function useEmailSignIn() {
+export type SignInOptions = {
+  /** Where to go once signed in; the page's ?next= (or Home) when omitted. */
+  next?: string;
+  onDone?: () => void;
+};
+
+// Email, then the 6-digit code Privy sends; once signed in, the cookie is fresh and the page loads as you.
+export function useEmailSignIn({ next, onDone }: SignInOptions = {}) {
   const { sendCode, loginWithCode } = useLoginWithEmail();
   const { ready, authenticated, refreshSession } = useAuth();
   const router = useRouter();
@@ -27,10 +33,11 @@ export function useEmailSignIn() {
   useEffect(() => {
     if (!ready || !authenticated) return;
     refreshSession().finally(() => {
-      router.replace(nextPath());
+      router.replace(next ? safeNextPath(next, window.location.origin) : nextPath());
       router.refresh();
+      onDone?.();
     });
-  }, [ready, authenticated, refreshSession, router]);
+  }, [ready, authenticated, refreshSession, router, next, onDone]);
 
   async function send() {
     setError(undefined);

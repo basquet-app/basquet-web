@@ -1,5 +1,6 @@
 "use client";
 
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorMessage } from "@/api/client";
@@ -35,10 +36,11 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 25, 
   const [error, setError] = useState<string>();
   const signedIn = useSignedIn();
   const router = useRouter();
+  const signIn = useSignInPrompt();
   const value = parseFloat(amount) || 0;
 
   async function submit(side: "Buy" | "Sell" = "Buy") {
-    if (!signedIn) return router.push("/sign-in");
+    if (!signedIn) return signIn();
     if (!allowed()) return;
     flow.setStep("processing");
     try {

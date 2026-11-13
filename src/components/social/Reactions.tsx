@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useState } from "react";
 import { PRESSABLE } from "@/components/ui/motion";
 import { cn } from "@/lib/cn";
@@ -21,10 +21,10 @@ const isLocal = (postId: string) => postId.startsWith("mine-");
 export function Reactions({ postId, initial }: ReactionsProps) {
   const [reactions, setReactions] = useState(initial);
   const signedIn = useSignedIn();
-  const router = useRouter();
+  const signIn = useSignInPrompt();
 
   function react(emoji: string, label: string) {
-    if (!signedIn) return router.push("/sign-in");
+    if (!signedIn) return signIn();
     const before = reactions;
     const on = !before.find((r) => r.emoji === emoji)?.mine;
     setReactions(toggleReaction(before, emoji, label));

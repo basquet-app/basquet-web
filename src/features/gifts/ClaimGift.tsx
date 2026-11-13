@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -27,11 +27,10 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
   const flow = useFlow<"ready" | "claiming" | "claimed" | "asking" | "returning" | "returned">("ready");
   const toast = useToast();
   const { authenticated } = useAuth();
-  const router = useRouter();
-  const pathname = usePathname();
+  const signIn = useSignInPrompt();
 
   async function claim() {
-    if (!authenticated) return router.push(`/sign-in?next=${encodeURIComponent(pathname)}`);
+    if (!authenticated) return signIn();
     flow.setStep("claiming");
     try {
       await claimGift(gift.code);

@@ -1,5 +1,6 @@
 "use client";
 
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorMessage } from "@/api/client";
@@ -15,6 +16,7 @@ type ShareTarget = { basketId: string; basketName: string; stockCount: number };
 export function useBasketShare({ basketId, basketName, stockCount }: ShareTarget) {
   const toast = useToast();
   const router = useRouter();
+  const signIn = useSignInPrompt();
   const signedIn = useSignedIn();
   const [copying, setCopying] = useState(false);
   const link = () => `${SITE_URL}/baskets/${basketId}`;
@@ -29,7 +31,7 @@ export function useBasketShare({ basketId, basketName, stockCount }: ShareTarget
       window.open(xIntentUrl(basketShareText(basketName, stockCount), link()), "_blank", "noopener,noreferrer");
     },
     async copy() {
-      if (!signedIn) return router.push("/sign-in");
+      if (!signedIn) return signIn();
       setCopying(true);
       try {
         const copy = await copyBasket(basketId);

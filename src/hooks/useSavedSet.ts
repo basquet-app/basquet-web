@@ -1,6 +1,6 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useCallback, useState } from "react";
 import { api } from "@/api/browser";
 import { useToast } from "@/components/toasts/useToast";
@@ -11,12 +11,12 @@ export type SavedSet = { items: string[]; toggle: (id: string) => boolean };
 export function useSavedSet(initial: string[], pathFor: (id: string) => string, signedIn: boolean, failure: string): SavedSet {
   const [items, setItems] = useState(initial);
   const toast = useToast();
-  const router = useRouter();
+  const signIn = useSignInPrompt();
 
   const toggle = useCallback(
     (id: string) => {
       if (!signedIn) {
-        router.push("/sign-in");
+        signIn();
         return false;
       }
       const before = items;
@@ -28,7 +28,7 @@ export function useSavedSet(initial: string[], pathFor: (id: string) => string, 
       });
       return adding;
     },
-    [items, signedIn, pathFor, failure, toast, router],
+    [items, signedIn, pathFor, failure, toast, signIn],
   );
   return { items, toggle };
 }

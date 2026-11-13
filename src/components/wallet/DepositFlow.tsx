@@ -1,6 +1,7 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
+import { useRouter } from "next/navigation";
 import { useState, type ReactNode } from "react";
 import { errorMessage } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
@@ -35,7 +36,7 @@ export function DepositFlow({ children }: DepositFlowProps) {
   const value = parseFloat(amount) || 0;
   const signedIn = useSignedIn();
   const router = useRouter();
-  const pathname = usePathname();
+  const signIn = useSignInPrompt();
   const toast = useToast();
 
   async function pay() {
@@ -66,7 +67,7 @@ export function DepositFlow({ children }: DepositFlowProps) {
     }
   }
 
-  const start = () => (signedIn ? flow.setStep("amount") : router.push(`/sign-in?next=${encodeURIComponent(pathname)}`));
+  const start = () => (signedIn ? flow.setStep("amount") : signIn());
 
   return (
     <>

@@ -1,10 +1,10 @@
 "use client";
 
+import { SignInButton } from "@/features/auth/SignInButton";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Logo } from "@/components/brand/Logo";
 import { Avatar } from "@/components/ui/Avatar";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { NotificationsLink } from "@/components/notifications/NotificationsLink";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useSignedIn } from "@/hooks/useSignedIn";
@@ -47,7 +47,7 @@ export function MainAppBar({ title, action, flush }: MainAppBarProps) {
               <Avatar name={me.name} src={me.avatar} />
             </Link>
           ) : (
-            <ButtonLink href="/sign-in" size="sm">Sign in</ButtonLink>
+            <SignInButton size="sm" />
           )}
         </div>
       }

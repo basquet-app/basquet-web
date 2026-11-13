@@ -4,19 +4,19 @@ import type { FormEvent } from "react";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/forms/TextField";
-import { AUTH_CARD } from "./auth-card";
+import { AUTH_BARE, AUTH_CARD } from "./auth-card";
 import type { useEmailSignIn } from "./useEmailSignIn";
 
-type CodeStepProps = { signIn: ReturnType<typeof useEmailSignIn> };
+type CodeStepProps = { signIn: ReturnType<typeof useEmailSignIn>; bare?: boolean };
 
 // The second step: the code from the email, or back to change the address.
-export function CodeStep({ signIn }: CodeStepProps) {
+export function CodeStep({ signIn, bare }: CodeStepProps) {
   function submit(event: FormEvent) {
     event.preventDefault();
     signIn.verify();
   }
   return (
-    <form onSubmit={submit} noValidate className={AUTH_CARD}>
+    <form onSubmit={submit} noValidate className={bare ? AUTH_BARE : AUTH_CARD}>
       <LogoMark className="size-11" />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-display">Check your email</h1>

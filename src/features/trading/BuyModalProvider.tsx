@@ -1,6 +1,6 @@
 "use client";
 
-import { usePathname, useRouter } from "next/navigation";
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useCallback, useMemo, useState, type ReactNode } from "react";
 import { NotEligibleDialog } from "@/components/dialogs/NotEligibleDialog";
 import { useBlocked, useSignedIn } from "@/hooks/useSignedIn";
@@ -22,15 +22,14 @@ export function BuyModalProvider({ baskets, balance, children }: BuyModalProvide
   const [blockedOpen, setBlockedOpen] = useState(false);
   const signedIn = useSignedIn();
   const blocked = useBlocked();
-  const router = useRouter();
-  const pathname = usePathname();
+  const signIn = useSignInPrompt();
   const open = useCallback(
     (basketId: string, options: BuyOptions = {}) => {
-      if (!signedIn) return router.push(`/sign-in?next=${encodeURIComponent(pathname)}`);
+      if (!signedIn) return signIn();
       if (blocked) return setBlockedOpen(true);
       setOpened({ basketId, ...options });
     },
-    [signedIn, blocked, router, pathname],
+    [signedIn, blocked, signIn],
   );
   const value = useMemo(() => ({ open }), [open]);
   const close = useCallback(() => setOpened(null), []);

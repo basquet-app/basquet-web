@@ -4,7 +4,7 @@ import type { FormEvent, ReactNode } from "react";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { TextField } from "@/components/forms/TextField";
 import { Button } from "@/components/ui/Button";
-import { AUTH_CARD } from "./auth-card";
+import { AUTH_BARE, AUTH_CARD } from "./auth-card";
 import { LegalLine } from "./LegalLine";
 
 type EmailStepProps = {
@@ -16,15 +16,17 @@ type EmailStepProps = {
   disabled?: boolean;
   /** A quiet line inside the card, e.g. when sign-in isn't set up on this machine. */
   note?: ReactNode;
+  /** No card of its own: for the sign-in modal. */
+  bare?: boolean;
 };
 
-export function EmailStep({ email, onEmail, onSubmit, error, sending, disabled, note }: EmailStepProps) {
+export function EmailStep({ email, onEmail, onSubmit, error, sending, disabled, note, bare }: EmailStepProps) {
   function submit(event: FormEvent) {
     event.preventDefault();
     onSubmit();
   }
   return (
-    <form onSubmit={submit} noValidate className={AUTH_CARD}>
+    <form onSubmit={submit} noValidate className={bare ? AUTH_BARE : AUTH_CARD}>
       <LogoMark className="size-11" />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-display">Sign in to Basquet</h1>

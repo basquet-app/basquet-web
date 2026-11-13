@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/brand/Logo";
 import { ProfileMenu } from "@/components/menus/ProfileMenu";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { SignInButton } from "@/features/auth/SignInButton";
 import { NAV_ITEMS } from "@/constants/nav";
 import type { Person } from "@/types/person";
 import { SidebarLink } from "./SidebarLink";
@@ -27,7 +27,7 @@ export function Sidebar({ me, signedIn }: SidebarProps) {
         ))}
       </nav>
       <div className="mt-auto">
-        {signedIn ? <ProfileMenu me={me} /> : <ButtonLink href="/sign-in" block>Sign in</ButtonLink>}
+        {signedIn ? <ProfileMenu me={me} /> : <SignInButton block />}
       </div>
     </aside>
   );
