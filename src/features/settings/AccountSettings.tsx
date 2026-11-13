@@ -51,7 +51,7 @@ export function AccountSettings({ me }: AccountSettingsProps) {
           </div>
         </form>
       </SettingsSection>
-      <AccountLinks xHandle={me.xHandle} wallet={me.walletAddress} />
+      <AccountLinks xHandle={me.xHandle} wallet={me.walletAddress} cash={me.cash} />
     </div>
   );
 }
