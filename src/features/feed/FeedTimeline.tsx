@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/Button";
+import { EmptyState } from "@/components/data-display/EmptyState";
 import { useState } from "react";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
@@ -45,7 +47,17 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
         {visible.map((post) => (
           <ThesisPost key={post.id} post={post} />
         ))}
-        {visible.length ? null : <p className="py-10 text-center text-ink-2">No posts here yet. Follow people from Everyone.</p>}
+        {visible.length ? null : (
+          <div className="py-10">
+            {person ? (
+              <EmptyState kind="info" icon="send" title="No posts yet" description={`Nothing from @${person} here. Pick their face again to see everyone.`} actions={<Button variant="tertiary" size="sm" onClick={() => setPerson(null)}>Show everyone</Button>} />
+            ) : tab === "Following" ? (
+              <EmptyState kind="info" icon="users" title="Nobody to show yet" description="Follow people and their trades and notes show up here." actions={<Button variant="tertiary" size="sm" onClick={() => setTab(TABS[0])}>See everyone</Button>} />
+            ) : (
+              <EmptyState kind="info" icon="send" title="No posts yet" description="Trades and notes people share will show up here." />
+            )}
+          </div>
+        )}
       </section>
     </div>
   );

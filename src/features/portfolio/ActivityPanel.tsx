@@ -1,3 +1,4 @@
+import { EmptyNote } from "@/components/data-display/EmptyNote";
 import { ListRow } from "@/components/data-display/ListRow";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { Glyph } from "@/components/ui/Glyph";
@@ -15,6 +16,7 @@ export function ActivityPanel({ items, showTitle = true }: ActivityPanelProps) {
   return (
     <section className="flex flex-col gap-2">
       {showTitle ? <SectionHead size="sm" title="Activity" /> : null}
+      {items.length ? null : <EmptyNote icon="swap" title="No activity yet" description="Your buys, sells, gifts, deposits and withdrawals will show up here." />}
       <div className="-mx-4 flex flex-col">
         {items.map((item) => (
           <ListRow

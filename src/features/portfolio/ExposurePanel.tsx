@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyNote } from "@/components/data-display/EmptyNote";
 import { useState } from "react";
 import { AllocationDonut } from "@/components/charts/AllocationDonut";
 import { Panel } from "@/components/data-display/Panel";
@@ -23,6 +24,12 @@ export function ExposurePanel({ items, stockCount }: ExposurePanelProps) {
   const rest = stockCount - items.filter((it) => it.label !== OTHER).length;
   const focusIndex = items.findIndex((it) => it.label === selected);
   const focus = items[focusIndex];
+  if (!items.length)
+    return (
+      <Panel title="By stock">
+        <EmptyNote bare icon="pie" title="No stocks yet" description="Once you own a basket, the stocks inside it show up here by weight." />
+      </Panel>
+    );
   return (
     <Panel title="By stock">
       <div className="flex items-center gap-4">

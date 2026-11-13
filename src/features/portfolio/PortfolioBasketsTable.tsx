@@ -1,3 +1,5 @@
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { EmptyNote } from "@/components/data-display/EmptyNote";
 import Link from "next/link";
 import { WeightRing } from "@/components/charts/WeightRing";
 import { Spheres } from "@/components/market/Spheres";
@@ -24,6 +26,7 @@ export function PortfolioBasketsTable({ positions }: PortfolioBasketsTableProps)
         <span className="text-right text-small text-ink-3">Weight</span>
       </div>
       {/* Hover fills sit inset between the dividers rather than touching them. */}
+      {positions.length ? null : <EmptyNote icon="basket" title="No baskets yet" description="Buy a basket from $5 and it shows up here with its value and return." action={<ButtonLink href="/baskets" variant="tertiary" size="sm">Explore baskets</ButtonLink>} />}
       <ul className="-mx-3 flex flex-col">
         {positions.map((p) => (
           <li key={p.basketId} className="group relative divider-inset-26">

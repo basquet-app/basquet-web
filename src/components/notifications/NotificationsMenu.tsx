@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyNote } from "@/components/data-display/EmptyNote";
 import { TextButton } from "@/components/ui/TextButton";
 import { Button } from "@/components/ui/Button";
 import { TextLink } from "@/components/ui/TextLink";
@@ -33,6 +34,7 @@ export function NotificationsMenu({ size = "md", className }: NotificationsMenuP
             </TextButton>
           </div>
           <div className="flex max-h-popover flex-col overflow-y-auto">
+            {items.length ? null : <EmptyNote bare className="px-3 py-4" icon="bell" title="No notifications yet" description="Gifts, buys and big price moves will show up here." />}
             {items.slice(0, PREVIEW_COUNT).map((n) => (
               <NotificationItem key={n.id} notification={n} onOpen={() => { markRead(n.id); setOpen(false); }} />
             ))}

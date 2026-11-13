@@ -1,5 +1,7 @@
 "use client";
 
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { EmptyNote } from "@/components/data-display/EmptyNote";
 import { useState } from "react";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { TextTabs } from "@/components/forms/TextTabs";
@@ -38,6 +40,11 @@ export function RankingList({ top, around, everyone, myHandle }: RankingListProp
         <h2 className="text-title">Ranking</h2>
         <TextTabs label="Ranking" tabs={TABS} value={tab} onChange={setTab} />
       </div>
+      {tab === "following" && !following.length ? (
+        <EmptyNote icon="users" title="Nobody to rank yet" description="Follow people from the Feed and they are ranked here beside you." action={<ButtonLink href="/feed" variant="tertiary" size="sm">Open Feed</ButtonLink>} />
+      ) : tab === "everyone" && !top.length && !nearby.length ? (
+        <EmptyNote icon="trophy" title="No rankings yet" description="The best returns show up here once people start investing." />
+      ) : null}
       <ol className="-mx-3 flex flex-col">
         {tab === "everyone" ? (
           <>

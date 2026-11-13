@@ -1,3 +1,5 @@
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { EmptyNote } from "@/components/data-display/EmptyNote";
 import Link from "next/link";
 import { ListRow } from "@/components/data-display/ListRow";
 import { SectionHead } from "@/components/data-display/SectionHead";
@@ -33,6 +35,7 @@ export function PortfolioMobile({ portfolio, positions, exposure, movers }: Port
       <TodayMovers stocks={movers} />
       <section className="flex flex-col gap-3">
         <SectionHead title="Baskets" />
+        {positions.length ? null : <EmptyNote icon="basket" title="No baskets yet" description="Buy a basket from $5 and it shows up here with its value and return." action={<ButtonLink href="/baskets" variant="tertiary" size="sm">Explore baskets</ButtonLink>} />}
         <div className="-mx-2 flex flex-col">
           {positions.map((p) => (
             <Link key={p.basketId} href={`/baskets/${p.basketId}`} className="rounded-md transition-colors hover:bg-glass focus-ring">

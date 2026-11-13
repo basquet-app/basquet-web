@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyNote } from "@/components/data-display/EmptyNote";
 import { useState } from "react";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { useToast } from "@/components/toasts/useToast";
@@ -40,6 +41,14 @@ export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
           </ButtonLink>
         }
       />
+      {items.length ? null : (
+        <EmptyNote
+          icon="repeat"
+          title="No recurring buys"
+          description="Buy a basket every week or month, from $5. Pause or stop any time."
+          action={<ButtonLink href="/baskets" variant="tertiary" size="sm">Pick a basket</ButtonLink>}
+        />
+      )}
       <div className="flex flex-col">
         {items.map((plan) => {
           const basket = baskets.find((b) => b.id === plan.basketId);
