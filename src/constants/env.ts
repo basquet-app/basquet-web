@@ -1,5 +1,8 @@
 // Public config, read once; empty Privy ID means sign-in isn't set up on this machine.
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:3000").replace(/\/$/, "");
+// Where this server reaches the backend: the host's private network when one is set (no trip out to the public address and
+// back), the public address otherwise. Server-side only; browsers go through /api below.
+export const SERVER_API_URL = (process.env.API_INTERNAL_URL || API_URL).replace(/\/$/, "");
 export const PRIVY_APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? "";
 export const PRIVY_CLIENT_ID = process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID ?? "";
 // The key quorum people add to their wallet so Basquet can place their trades (Privy dashboard, Authorization keys).

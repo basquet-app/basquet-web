@@ -1,6 +1,6 @@
 import { cookies, headers } from "next/headers";
 import { connection } from "next/server";
-import { API_URL, PRIVY_TOKEN_COOKIE } from "@/constants/env";
+import { PRIVY_TOKEN_COOKIE, SERVER_API_URL } from "@/constants/env";
 import { geoForwardHeaders } from "@/lib/geo";
 import { request } from "./client";
 
@@ -13,5 +13,5 @@ export async function sessionToken() {
 // Always request-time (connection), so times like "5m ago" are worked out per request, never baked into a prerender.
 export async function serverApi<T>(path: string): Promise<T> {
   await connection();
-  return request<T>(path, { base: API_URL, token: await sessionToken(), extraHeaders: geoForwardHeaders(await headers()) });
+  return request<T>(path, { base: SERVER_API_URL, token: await sessionToken(), extraHeaders: geoForwardHeaders(await headers()) });
 }

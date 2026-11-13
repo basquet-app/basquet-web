@@ -20,6 +20,8 @@ const CSP = [
   `connect-src 'self' https://auth.privy.io wss://relay.walletconnect.com wss://relay.walletconnect.org wss://www.walletlink.org https://*.rpc.privy.systems https://explorer-api.walletconnect.com${dev ? " ws://localhost:* http://localhost:*" : ""}`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
+  // Anything still asked for over http is fetched over https instead (production only: local dev is http).
+  ...(dev ? [] : ["upgrade-insecure-requests"]),
 ].join("; ");
 
 export const SECURITY_HEADERS = [
@@ -27,4 +29,10 @@ export const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  // Browsers that have seen this once refuse plain http for two years, subdomains included.
+  ...(dev ? [] : [{ key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" }]),
+  // Basquet uses none of these; the profile photo picker is a file input, not the camera API.
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()" },
+  // Other sites can't keep a handle on a Basquet window; our own popups (linking X through Privy) still can talk back.
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
 ];

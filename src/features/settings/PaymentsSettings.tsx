@@ -1,6 +1,7 @@
 import { Tag } from "@/components/ui/Tag";
 import { formatUsd } from "@/lib/format";
 import { AddFundsRow } from "./AddFundsRow";
+import { RecentWithdrawals } from "./RecentWithdrawals";
 import { SettingsRow } from "./SettingsRow";
 import { SettingsSection } from "./SettingsSection";
 import { WithdrawRow } from "./WithdrawRow";
@@ -17,6 +18,7 @@ export function PaymentsSettings({ balance }: PaymentsSettingsProps) {
         <AddFundsRow />
         <WithdrawRow balance={balance} />
       </ul>
+      <RecentWithdrawals />
     </SettingsSection>
   );
 }

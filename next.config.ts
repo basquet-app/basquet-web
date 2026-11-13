@@ -1,6 +1,6 @@
 import { withSentryConfig } from "@sentry/nextjs";
 import type { NextConfig } from "next";
-import { API_URL } from "./src/constants/env";
+import { API_URL, SERVER_API_URL } from "./src/constants/env";
 import { SECURITY_HEADERS } from "./src/constants/security-headers";
 
 const api = new URL(API_URL);
@@ -27,7 +27,7 @@ const nextConfig: NextConfig = {
   // PostHog goes through /ingest too, so ad blockers don't drop events.
   async rewrites() {
     return [
-      { source: "/api/:path*", destination: `${API_URL}/:path*` },
+      { source: "/api/:path*", destination: `${SERVER_API_URL}/:path*` },
       { source: "/ingest/static/:path*", destination: "https://us-assets.i.posthog.com/static/:path*" },
       { source: "/ingest/:path*", destination: "https://us.i.posthog.com/:path*" },
     ];

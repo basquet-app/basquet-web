@@ -47,6 +47,11 @@ export type AdminOverview = {
   setup: { environment: string; executor: string; geoRequired: boolean; onrampMaxUsd: number; configured: Record<string, boolean> };
   jobs: { queue: string; state: string; count: number }[] | null;
   catalog: { stocks: number; baskets: number; priced: number; updatedAt: string | null };
+  withdrawals: {
+    byStatus: { status: string; total: number; period: number; volume: string; volumePeriod: string }[];
+    open: { count: number; oldest: string | null };
+    recent: { id: string; handle: string | null; amount: string; to: string; status: string; failureReason: string | null; txHash: string | null; at: string }[];
+  };
   posthog: PosthogSummary | null;
   sentry: SentrySummary | null;
 };

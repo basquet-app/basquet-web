@@ -12,6 +12,7 @@ import { PeoplePanels } from "@/features/admin/PeoplePanels";
 import { toPeriod } from "@/features/admin/period";
 import { ReportPanels } from "@/features/admin/ReportPanels";
 import { SystemPanels } from "@/features/admin/SystemPanels";
+import { WithdrawalPanels } from "@/features/admin/WithdrawalPanels";
 import { getAdminOverview } from "@/services/admin";
 
 export const metadata: Metadata = { title: "Admin", robots: { index: false, follow: false } };
@@ -39,6 +40,7 @@ export default async function AdminPage({ searchParams }: PageProps<"/admin">) {
         <Headline data={data} />
         <Group title="Money and orders">
           <MoneyPanels data={data} />
+          <WithdrawalPanels data={data} />
         </Group>
         <Group title="Reports">
           <ReportPanels reports={data.reports} />
