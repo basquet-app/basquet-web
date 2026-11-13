@@ -12,6 +12,8 @@ export type ActivityItem = {
   icon: IconName;
   title: string;
   detail: string;
+  /** The Base transaction that moved the money, on a block explorer; absent while nothing has been sent. */
+  txUrl?: string;
 };
 
 export type RecurringBuy = {

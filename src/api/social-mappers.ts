@@ -1,3 +1,4 @@
+import { txUrl } from "@/lib/explorer";
 import { ICON_PATHS, type IconName } from "@/constants/icons";
 import { formatUsd } from "@/lib/format";
 import { dayLabel, isToday, timeAgo } from "@/lib/time-ago";
@@ -27,11 +28,12 @@ const ACTIVITY_ICONS: Record<ActivityKind, IconName> = {
   gift_sent: "gift",
   gift_received: "gift",
   gift_claimed: "gift",
+  withdrawal: "arrow-up",
 };
 
 export function toActivity(dto: ActivityDto): ActivityItem {
   const parts = [dayLabel(dto.createdAt), dto.amount ? formatUsd(toMoney(dto.amount)) : null, dto.detail || null];
-  return { id: dto.id, icon: ACTIVITY_ICONS[dto.kind] ?? "swap", title: dto.title, detail: parts.filter(Boolean).join(" · ") };
+  return { id: dto.id, icon: ACTIVITY_ICONS[dto.kind] ?? "swap", title: dto.title, detail: parts.filter(Boolean).join(" · "), txUrl: dto.txHash ? txUrl(dto.txHash) : undefined };
 }
 
 export function toLeader(dto: LeaderDto): Leader {

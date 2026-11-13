@@ -17,6 +17,7 @@ export function PortfolioOverview({ portfolio, series }: PortfolioOverviewProps)
         series={series}
         defaultRange="1Y"
         tipValue
+        current={portfolio.value}
         header={<PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
       />
     </section>

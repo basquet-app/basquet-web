@@ -83,8 +83,8 @@ export type SearchDto = { baskets: SearchHitDto[]; stocks: SearchHitDto[]; peopl
 export type LeaderDto = Person & { rank: number; rankChange?: number; basketId?: string; basketName: string; returnPct: number; items?: AllocationItem[]; holders?: number };
 export type LeaderboardDto = { leaders: LeaderDto[]; stats: { investors: number; baskets: number } };
 
-export type ActivityKind = "buy" | "sell" | "rebalance" | "deposit" | "gift_sent" | "gift_received" | "gift_claimed";
-export type ActivityDto = { id: string; kind: ActivityKind; title: string; detail: string; amount: string | null; href: string | null; createdAt: string };
+export type ActivityKind = "buy" | "sell" | "rebalance" | "deposit" | "withdrawal" | "gift_sent" | "gift_received" | "gift_claimed";
+export type ActivityDto = { id: string; kind: ActivityKind; title: string; detail: string; amount: string | null; href: string | null; txHash?: string | null; createdAt: string };
 
 export type HoldersDto = { count: number; people: Person[] };
 

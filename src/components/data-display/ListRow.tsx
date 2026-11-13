@@ -15,11 +15,15 @@ type ListRowProps = {
   /** Body-size title for side-rail lists, matching table rows. */
   compact?: boolean;
   className?: string;
+  /** An outside page this row opens in a new tab; the row becomes a link and shows a chevron. */
+  externalHref?: string;
+  linkLabel?: string;
 };
 
-export function ListRow({ icon, leading, title, subtitle, end, chevron = false, wrap = false, compact = false, className }: ListRowProps) {
-  return (
-    <div className={cn("flex min-h-15 items-center gap-3 px-4 py-2.5", icon || leading ? "divider-inset-17" : "not-first:border-t not-first:border-line", className)}>
+export function ListRow({ icon, leading, title, subtitle, end, chevron = false, wrap = false, compact = false, className, externalHref, linkLabel }: ListRowProps) {
+  const classes = cn("flex min-h-15 items-center gap-3 px-4 py-2.5", icon || leading ? "divider-inset-17" : "not-first:border-t not-first:border-line", externalHref && "transition-colors hover:bg-glass-2 focus-ring", className);
+  const body = (
+    <>
       {icon ? (
         <span className="grid size-10 flex-none place-items-center rounded-full bg-glass-2 text-ink shadow-hairline">
           <Icon name={icon} />
@@ -32,7 +36,14 @@ export function ListRow({ icon, leading, title, subtitle, end, chevron = false, 
         {subtitle ? <div className={cn("text-small text-ink-2", !wrap && "truncate")}>{subtitle}</div> : null}
       </div>
       {end}
-      {chevron ? <Icon name="chevron-right" size={18} className="text-ink-3" /> : null}
-    </div>
+      {chevron || externalHref ? <Icon name="chevron-right" size={18} className="text-ink-3" /> : null}
+    </>
+  );
+  return externalHref ? (
+    <a href={externalHref} target="_blank" rel="noreferrer" aria-label={linkLabel} className={classes}>
+      {body}
+    </a>
+  ) : (
+    <div className={classes}>{body}</div>
   );
 }

@@ -26,6 +26,9 @@ export function ActivityPanel({ items, showTitle = true }: ActivityPanelProps) {
             }
             title={item.title}
             subtitle={item.detail}
+            // Anything that moved on Base opens its transaction on the block explorer.
+            externalHref={item.txUrl}
+            linkLabel={`${item.title}: view the transaction on Basescan`}
             compact
           />
         ))}

@@ -22,13 +22,18 @@ type PerformanceChartProps = {
   priced?: boolean;
   /** An action at the right end of the range row (e.g. Deposit on phone Home); the row then takes the full width. */
   rangeAction?: ReactNode;
+  /** What it is worth right now: drawn as a level line while there is too little history to plot. */
+  current?: number;
 };
 
-export function PerformanceChart({ series, defaultRange, header, tipValue, height, label, priced, rangeAction }: PerformanceChartProps) {
+export function PerformanceChart({ series, defaultRange, header, tipValue, height, label, priced, rangeAction, current }: PerformanceChartProps) {
   const [range, setRange] = useState(defaultRange);
   const { hidden } = useBalanceVisibility();
-  const values = series.values[range] ?? [];
-  const days = series.days[range] ?? [];
+  const history = series.values[range] ?? [];
+  // One point (or none) is not a chart: a new account shows a level line at today's value instead of a lone dot.
+  const young = history.length < 2 && current != null;
+  const values = young ? [current, current] : history;
+  const days = young ? [] : (series.days[range] ?? []);
   const period = periodLabel(range, days);
   return (
     <div className="flex flex-col gap-4">
@@ -48,7 +53,7 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
           <SegmentedControl label="Time range" options={Object.keys(series.values)} value={range} onChange={setRange} />
         )}
       </div>
-      <LineChart values={values} height={height} labels={dayLabels(days)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
+      <LineChart values={values} height={height} labels={young ? undefined : dayLabels(days)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
     </div>
   );
 }
