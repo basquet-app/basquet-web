@@ -10,7 +10,7 @@ export const PRIVY_POLICY_IDS = process.env.NEXT_PUBLIC_PRIVY_POLICY_ID ? [proce
 // The web app's own address: share links and preview images point here.
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100").replace(/\/$/, "");
 // The marketing site: legal pages, and where you land after deleting your account.
-export const LANDING_URL = (process.env.NEXT_PUBLIC_LANDING_URL || "https://landing-production-61387103.up.railway.app").replace(/\/$/, "");
+export const LANDING_URL = (process.env.NEXT_PUBLIC_LANDING_URL || "https://basquet.trade").replace(/\/$/, "");
 export const PRIVACY_URL = `${LANDING_URL}/privacy`;
 export const TERMS_URL = `${LANDING_URL}/terms`;
 

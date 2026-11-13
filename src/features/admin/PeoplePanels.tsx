@@ -19,6 +19,7 @@ export function PeoplePanels({ data }: { data: AdminOverview }) {
             step("Chose a username", people.onboarded),
             step("Has a wallet", people.wallets),
             step("Confirmed eligible", people.eligible),
+            { label: "Declared one country, connected from another", value: people.countryMismatch.toLocaleString(), tone: people.countryMismatch ? "down" : undefined },
             step("Turned on trading", people.tradingOn),
             { label: "Linked X", value: people.xLinked.toLocaleString() },
             { label: "Deleted accounts", value: people.deleted.toLocaleString() },

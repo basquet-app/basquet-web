@@ -30,7 +30,7 @@ export type AdminOverview = {
   /** The window the "in this period" numbers cover. */
   period: AdminPeriod;
   reports: { posts: ReportedPost[]; profiles: ReportedProfile[] };
-  people: Record<"total" | "period" | "week" | "onboarded" | "eligible" | "wallets" | "tradingOn" | "xLinked" | "deleted", number>;
+  people: Record<"total" | "period" | "week" | "onboarded" | "eligible" | "countryMismatch" | "wallets" | "tradingOn" | "xLinked" | "deleted", number>;
   countries: { country: string; count: number }[];
   social: Record<"posts" | "postsPeriod" | "follows" | "reports" | "profileReports" | "blocks" | "iosDevices" | "androidDevices", number>;
   recent: { signups: { handle: string | null; name: string | null; country: string | null; tradingOn: boolean; at: string }[]; orders: AdminOrder[] };

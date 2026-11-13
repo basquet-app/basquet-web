@@ -23,4 +23,10 @@ export async function claimGift(code: string) {
   return order;
 }
 
+// For someone who can't or won't take it: the money goes back to the sender now rather than when the gift expires.
+export async function declineGift(code: string) {
+  await api<{ gift: GiftDto }>(`/gifts/${encodeURIComponent(code)}/decline`, { method: "POST" });
+  track("gift_declined");
+}
+
 export const giftLink = (code: string) => `${SITE_URL}/gift/${code}`;
