@@ -62,7 +62,8 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
         if (dismissible && e.target === e.currentTarget) dismiss();
       }}
       className={cn(
-        "m-auto max-h-dialog overflow-hidden bg-transparent p-0 text-ink backdrop:bg-scrim",
+        // Not clipped: the card's soft shadow would otherwise be cut into hard square edges at the dialog box. The card scrolls itself.
+        "m-auto max-h-dialog overflow-visible bg-transparent p-0 text-ink backdrop:bg-scrim",
         SIZES[size],
         // On phones the dialog box must not clip: the sheet slides up from below it, and a clipping box also became scrollable.
         "max-sm:mx-0 max-sm:mt-auto max-sm:mb-0 max-sm:max-h-sheet max-sm:w-full max-sm:max-w-full max-sm:overflow-visible",
