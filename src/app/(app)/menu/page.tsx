@@ -9,6 +9,7 @@ import { SettingsRow } from "@/features/settings/SettingsRow";
 import { SettingsSection } from "@/features/settings/SettingsSection";
 import { atHandle } from "@/lib/identity";
 import { SignOutRow } from "@/features/settings/SignOutRow";
+import { WithdrawRow } from "@/features/settings/WithdrawRow";
 import { viewer } from "@/services/session";
 
 export const metadata: Metadata = { title: "Menu" };
@@ -35,6 +36,7 @@ export default async function MenuPage() {
           <ul className="flex flex-col">
             <SettingsRow icon="pie" title="Portfolio" detail="Your baskets and holdings" href="/portfolio" />
             <SettingsRow icon="swap" title="Activity" detail="Buys, sells, gifts and deposits" href="/activity" />
+            <WithdrawRow balance={me.cash} menu />
             <SettingsRow icon="gift" title="Gifts" detail="Send baskets and claim yours" href="/gifts" />
             <SettingsRow icon="help" title="Learn" detail="How baskets, fees and risks work" href="/learn" />
           </ul>
