@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { BasketViewSkeleton } from "@/features/baskets/BasketViewSkeleton";
 import { BasketView } from "@/features/baskets/BasketView";
 import { getBasket } from "@/services/catalog";
 import { shareMetadata } from "@/lib/share-metadata";
@@ -14,7 +14,7 @@ export async function generateMetadata({ params }: PageProps<"/baskets/[id]">): 
 
 export default function BasketPage({ params }: PageProps<"/baskets/[id]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<BasketViewSkeleton />}>
       <BasketView params={params} />
     </Suspense>
   );
