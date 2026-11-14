@@ -46,7 +46,7 @@ const nextConfig: NextConfig = {
 // Errors reach Sentry through /monitoring on this origin; source maps upload only when SENTRY_AUTH_TOKEN is set.
 export default withSentryConfig(nextConfig, {
   org: "basquet",
-  project: "basquet-web",
+  project: "basquet",
   authToken: process.env.SENTRY_AUTH_TOKEN,
   tunnelRoute: "/monitoring",
   silent: !process.env.CI,
