@@ -4,15 +4,15 @@ import { Button } from "@/components/ui/Button";
 import { DepositFlow } from "@/components/wallet/DepositFlow";
 import { SettingsRow } from "./SettingsRow";
 
-// Card and Apple Pay go through Coinbase's on-ramp; nothing is saved here, so this just opens Add funds.
+// Opens Add funds (USDC on Base); nothing is saved here.
 export function AddFundsRow() {
   return (
     <DepositFlow>
       {(open) => (
         <SettingsRow
-          icon="card"
+          icon="wallet"
           title="Add funds"
-          detail="Card or Apple Pay, through Coinbase"
+          detail="Send USDC on Base from any wallet or exchange"
           end={
             <Button variant="tertiary" size="sm" onClick={open}>
               Add funds

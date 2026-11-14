@@ -5,7 +5,8 @@ import { SignInButton } from "@/features/auth/SignInButton";
 export function GuestBlur({ guest, children }: { guest: boolean; children: ReactNode }) {
   if (!guest) return children;
   return (
-    <div className="relative">
+    // Padding gives the blur room to fade out instead of being cut off under the top bar.
+    <div className="relative pt-3">
       <div aria-hidden inert className="pointer-events-none blur-sm select-none">
         {children}
       </div>

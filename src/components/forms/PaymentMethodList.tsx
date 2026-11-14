@@ -1,16 +1,16 @@
 import { BrandIcon } from "@/components/ui/BrandIcon";
 import { Icon } from "@/components/ui/Icon";
 import { Radio } from "@/components/ui/Radio";
-import { PAYMENT_METHODS, type PaymentMethod, type PaymentMethodId } from "@/constants/payment-methods";
+import type { PaymentMethod, PaymentMethodId } from "@/constants/payment-methods";
 import { cn } from "@/lib/cn";
 
 type PaymentMethodListProps = {
-  methods?: PaymentMethod[];
+  methods: PaymentMethod[];
   value: PaymentMethodId;
   onChange: (id: PaymentMethodId) => void;
 };
 
-export function PaymentMethodList({ methods = PAYMENT_METHODS, value, onChange }: PaymentMethodListProps) {
+export function PaymentMethodList({ methods, value, onChange }: PaymentMethodListProps) {
   return (
     <div role="radiogroup" aria-label="Pay with" className="flex w-full flex-col rounded-md bg-glass-2 text-left shadow-hairline">
       {methods.map((m) => (

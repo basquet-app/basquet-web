@@ -9,6 +9,7 @@ import { cn } from "@/lib/cn";
 import type { Basket } from "@/types/basket";
 import type { Person } from "@/types/person";
 import { BasketShareMenu } from "./BasketShareMenu";
+import { isCurated } from "./filter-baskets";
 import { BookmarkButton } from "./BookmarkButton";
 
 type BasketHeroProps = {
@@ -50,13 +51,18 @@ export function BasketHero({ basket, friends }: BasketHeroProps) {
       <p className="max-w-140 text-lead text-ink-2">{basket.description}</p>
       {/* One line on desktop; on phones the curator and the stats each get a clean line. */}
       <div className="flex flex-col gap-1 text-small text-ink-2 lg:flex-row lg:items-center lg:gap-2">
-        <PersonLink handle={basket.curator.handle} className="flex items-center gap-2">
-          <Avatar name={basket.curator.name} size="sm" />
-          Made by {atHandle(basket.curator.handle)}
-        </PersonLink>
-        <span aria-hidden className="max-lg:hidden">
-          ·
-        </span>
+        {/* Curated baskets are Basquet's own, so naming the maker only matters for people's baskets. */}
+        {isCurated(basket) ? null : (
+          <>
+            <PersonLink handle={basket.curator.handle} className="flex items-center gap-2">
+              <Avatar name={basket.curator.name} size="sm" />
+              Made by {atHandle(basket.curator.handle)}
+            </PersonLink>
+            <span aria-hidden className="max-lg:hidden">
+              ·
+            </span>
+          </>
+        )}
         <span className="flex items-center gap-2">
           <HolderCount count={basket.holders} />
           <span aria-hidden>·</span>

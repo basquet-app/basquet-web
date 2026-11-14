@@ -4,6 +4,7 @@ import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { LiveTrades } from "@/features/home/LiveTrades";
 import { AllBaskets } from "@/features/home/AllBaskets";
 import { GuestBlur } from "@/features/home/GuestBlur";
+import { HomeGreeting } from "@/features/home/HomeGreeting";
 import { HomeBaskets } from "@/features/home/HomeBaskets";
 import { HomeMobile } from "@/features/home/HomeMobile";
 import { PortfolioOverview } from "@/features/home/PortfolioOverview";
@@ -26,7 +27,7 @@ export default async function HomePage() {
   });
   return (
     <>
-      <TopBar title={<h1 className="text-title font-medium text-ink-2">Good morning, <span className="text-ink">{me.name.split(" ")[0]}</span></h1>} />
+      <TopBar title={<HomeGreeting firstName={guest ? null : (me.name.split(" ")[0] ?? me.name)} />} />
       <HomeMobile portfolio={portfolio} positions={positions} series={series} trending={trending} trades={trades} all={all} guest={guest} />
       <TwoColumn
         airy
