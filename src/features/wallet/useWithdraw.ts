@@ -53,5 +53,5 @@ export function useWithdraw(cash: number) {
     setError(undefined);
   }
 
-  return { step, setStep, to, setTo, amount, setAmount, setMax: () => setAmount(cash.toFixed(2)), value, addressError, amountError, ready, send, reset, result, error };
+  return { step, setStep, to, setTo, amount, setAmount, value, addressError, amountError, ready, send, reset, result, error };
 }

@@ -18,8 +18,8 @@ export default function LearnPage() {
         airy
         mobileRail="hidden"
         main={
-          <div className="flex flex-col gap-4">
-            <p className="max-w-140 text-lead text-ink-2">The basics of investing with Basquet, a minute each.</p>
+          <div className="flex flex-col">
+            <p className="max-w-140 pb-2 text-lead text-ink-2">The basics of investing with Basquet, a minute each.</p>
             {LESSONS.map((l) => (
               <LessonCard key={l.id} lesson={l} />
             ))}

@@ -4,10 +4,12 @@ import { Dialog } from "@/components/dialogs/Dialog";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { TextField } from "@/components/forms/TextField";
 import { Button } from "@/components/ui/Button";
-import { TextButton } from "@/components/ui/TextButton";
-import { formatUsd } from "@/lib/format";
+import { AmountInput } from "@/components/forms/AmountInput";
+import { formatUsd, formatUsdShort } from "@/lib/format";
 import { shortAddress } from "@/lib/identity";
-import { useWithdraw } from "./useWithdraw";
+import { MIN_WITHDRAWAL, useWithdraw } from "./useWithdraw";
+
+const QUICK = [10, 25, 100];
 
 type WithdrawDialogProps = { open: boolean; onClose: () => void; cash: number };
 
@@ -74,24 +76,36 @@ export function WithdrawDialog({ open, onClose, cash }: WithdrawDialogProps) {
       </StatusDialog>
     );
   return (
+    // Laid out like Add funds: the amount big in the middle with quick picks, then where it goes, then one button.
     <Dialog open={open} onClose={close} label="Withdraw">
       <h2 className="text-status">Withdraw</h2>
-      <p className="max-w-85 text-body text-ink-2">Send USDC from your Basquet balance to any wallet or exchange on Base.</p>
-      <div className="flex w-full flex-col gap-4 text-left">
-        <TextField label="To address" placeholder="0x…" autoComplete="off" autoCapitalize="none" spellCheck={false} value={w.to} error={w.addressError} onChange={(e) => w.setTo(e.target.value)} />
-        <TextField
-          label="Amount"
-          prefix="$"
-          inputMode="decimal"
-          placeholder="0.00"
-          value={w.amount}
-          error={w.amountError}
-          hint={`${formatUsd(cash)} available`}
-          suffix={<TextButton onClick={w.setMax}>Max</TextButton>}
-          onChange={(e) => w.setAmount(e.target.value.replace(/[^0-9.]/g, ""))}
-        />
-      </div>
-      <Button size="lg" block disabled={!w.ready} onClick={() => w.setStep("confirm")}>Continue</Button>
+      <AmountInput
+        value={w.amount}
+        onChange={w.setAmount}
+        quick={QUICK.filter((q) => q < cash)}
+        max={cash >= MIN_WITHDRAWAL ? cash : undefined}
+        balance={cash}
+        min={MIN_WITHDRAWAL}
+        side="Sell"
+        neutral
+        note={`${formatUsd(cash)} available · Gas-free`}
+        className="w-full px-0 pt-2 pb-1"
+      />
+      <TextField
+        label="Send to"
+        placeholder="Base wallet address, 0x…"
+        autoComplete="off"
+        autoCapitalize="none"
+        spellCheck={false}
+        value={w.to}
+        error={w.addressError}
+        hint="On Base only. USDC sent on another network can’t be recovered."
+        onChange={(e) => w.setTo(e.target.value)}
+        className="w-full text-left"
+      />
+      <Button size="lg" block disabled={!w.ready} onClick={() => w.setStep("confirm")} className="mt-2">
+        {w.ready ? `Review ${formatUsdShort(w.value)}` : "Review"}
+      </Button>
     </Dialog>
   );
 }

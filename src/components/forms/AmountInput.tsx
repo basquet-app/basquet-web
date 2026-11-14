@@ -21,10 +21,12 @@ type AmountInputProps = {
   side?: "Buy" | "Sell";
   /** Keep the label for screen readers only, when the big number speaks for itself. */
   hideLabel?: boolean;
+  /** Adds a Max chip that fills in this amount, e.g. everything you can withdraw. */
+  max?: number;
   className?: string;
 };
 
-export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, side, hideLabel, className }: AmountInputProps) {
+export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, side, hideLabel, max, className }: AmountInputProps) {
   const id = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue, onChange);
   const hint = amountHint({ value: current, balance, min, note, side });
@@ -58,6 +60,11 @@ export function AmountInput({ label = "Amount", value, defaultValue = "", onChan
             ${q}
           </Chip>
         ))}
+        {max ? (
+          <Chip pressed={n > 0 && n === max} neutral={neutral} onClick={() => setCurrent(max.toFixed(2))}>
+            Max
+          </Chip>
+        ) : null}
       </div>
       {hint ? (
         <p id={`${id}-hint`} className={cn("text-center text-small", hint.error ? "text-down" : "text-ink-2")}>
