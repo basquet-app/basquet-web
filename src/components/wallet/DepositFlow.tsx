@@ -24,7 +24,7 @@ export function DepositFlow({ children }: DepositFlowProps) {
       {children(start)}
       <Dialog open={flow.is("open")} onClose={flow.reset} label="Add funds">
         <h2 className="text-status">Add funds</h2>
-        <p className="text-center text-ink-2">It shows in your balance within a few minutes of arriving, and we’ll let you know.</p>
+        <p className="text-center text-ink-2">It shows in your balance a few minutes after it arrives. We’ll let you know.</p>
         <UsdcAddress wallet={wallet ?? null} />
       </Dialog>
     </>

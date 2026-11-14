@@ -18,7 +18,7 @@ export function UsdcAddress({ wallet }: { wallet: string | null }) {
       <div className="flex justify-center py-1">
         <QrCode value={wallet} label="Your Basquet wallet address as a QR code" />
       </div>
-      <p className="text-small text-ink-2">Send USDC on the Base network to your wallet. Other tokens or networks can be lost.</p>
+      <p className="text-small text-ink-2">Send only USDC on Base to this address. Other tokens, or USDC on other networks, can be lost.</p>
       <p className="font-mono text-small break-all text-ink">{wallet}</p>
       <Button variant="secondary" size="lg" block icon="copy" onClick={copy}>
         Copy address

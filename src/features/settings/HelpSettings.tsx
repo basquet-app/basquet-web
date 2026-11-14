@@ -5,7 +5,7 @@ import { SettingsSection } from "./SettingsSection";
 
 export function HelpSettings() {
   return (
-    <SettingsSection title="Help" description="Questions, feedback or something broken.">
+    <SettingsSection title="Help" description="Questions, feedback or something not working.">
       <ul className="flex flex-col">
         <SettingsRow icon="mail" title="Contact support" detail={SUPPORT_EMAIL} href={`mailto:${SUPPORT_EMAIL}`} />
         <SettingsRow icon="lock" title="Privacy policy" detail="What we collect and why" href={PRIVACY_URL} />

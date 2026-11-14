@@ -12,7 +12,7 @@ type PaymentsSettingsProps = {
 
 export function PaymentsSettings({ balance }: PaymentsSettingsProps) {
   return (
-    <SettingsSection title="Payments" description="Where your money comes from when you buy or gift.">
+    <SettingsSection title="Payments" description="Your balance pays for buys and gifts.">
       <ul className="flex flex-col">
         <SettingsRow icon="wallet" title="Basquet balance" detail={`${formatUsd(balance)} available`} end={<Tag tone="accent">Default</Tag>} />
         <AddFundsRow />

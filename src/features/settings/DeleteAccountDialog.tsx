@@ -29,7 +29,7 @@ export function DeleteAccountDialog({ open, onClose, deletion }: DeleteAccountDi
           <p className="text-small font-semibold">Before you can delete it</p>
           <ul className={LIST}>
             {deletion.blockers.map((reason) => (
-              <li key={reason}>{DELETE_BLOCKERS[reason] ?? "Something is still settling. Try again in a few minutes."}</li>
+              <li key={reason}>{DELETE_BLOCKERS[reason] ?? "Something is still in progress. Try again in a few minutes."}</li>
             ))}
           </ul>
         </div>

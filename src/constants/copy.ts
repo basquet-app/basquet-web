@@ -7,13 +7,13 @@ export const HIDDEN_AMOUNT = "******";
 // Stocks Maxxing rule: tokenized stocks are only for eligible people outside the US.
 export const NOT_ELIGIBLE = {
   title: "Trading isn’t available for your account",
-  description: "Basquet’s tokenized stocks are only for people outside the US. You can still browse, follow and post.",
+  description: "We can’t offer buying, selling or gifts to US persons. You can still browse baskets, follow people and post.",
 };
 
 // Shown in place of the trade button until the person approves Basquet's key on their wallet.
 export const TRADING_OFF = {
   action: "Turn on trading",
-  detail: "One-time approval so Basquet can place the trades you ask for. You stay the owner of your wallet.",
+  detail: "A one-time approval so we can place the trades you ask for. The wallet stays yours.",
   failed: "Couldn’t turn on trading. Try again.",
   noWallet: "Your wallet is still being set up. Try again in a moment.",
 };

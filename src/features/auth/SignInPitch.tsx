@@ -9,7 +9,7 @@ import { FeaturedBasket } from "./FeaturedBasket";
 const BENEFITS: { icon: IconName; title: string; detail: string }[] = [
   { icon: "gift", title: "Gift a basket", detail: "Send $5 or more of any basket to a friend." },
   { icon: "repeat", title: "Buy on repeat", detail: "Weekly or monthly. Set it once." },
-  { icon: "zap", title: "Gas-free", detail: "No network fees on buys, sells or gifts." },
+  { icon: "zap", title: "No network fees", detail: "We pay them on buys, sells and gifts." },
 ];
 
 // The left column on desktop (below the card on phones): what Basquet is, three reasons, and a live basket.
@@ -17,8 +17,8 @@ export function SignInPitch() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-col gap-3">
-        <h2 className="text-page text-balance lg:text-page-lg">Baskets of real stocks on Base</h2>
-        <p className="max-w-120 text-lead text-ink-2">Own a slice of the companies you believe in, from $5. Copy friends, gift baskets and share your picks.</p>
+        <h2 className="text-page text-balance lg:text-page-lg">Baskets of tokenized stocks on Base</h2>
+        <p className="max-w-120 text-lead text-ink-2">Buy a small piece of the companies you believe in, from $5. Copy friends, send gifts and share your picks.</p>
       </div>
       <ul className="flex flex-col gap-4">
         {BENEFITS.map((b) => (

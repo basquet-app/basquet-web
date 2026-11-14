@@ -15,8 +15,8 @@ async function reply(history: AskMessage[]): Promise<AskMessage> {
     const dto = await askBasquet(history.map((m) => ({ role: m.role, content: toAskContent(m) })));
     return { id: newId("a"), role: "assistant", ...dto };
   } catch (error) {
-    if (isStatus(error, 503)) return note("Ask isn’t available right now. Try again a bit later.");
-    if (isStatus(error, 429)) return note("That’s a lot of questions at once. Give it a minute and ask again.");
+    if (isStatus(error, 503)) return note("Ask isn’t available right now. Try again later.");
+    if (isStatus(error, 429)) return note("That’s a lot of questions at once. Wait a minute and ask again.");
     return note("Something went wrong on our side. Try asking again.");
   }
 }

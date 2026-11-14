@@ -8,9 +8,9 @@ export function NotEligible({ onContinue }: { onContinue: () => void }) {
       size="page"
       kind="warn"
       icon="globe"
-      kicker="Trading not available"
-      title="You can’t buy stocks on Basquet"
-      description="Basquet’s tokenized stocks are only for people outside the US. You can still browse baskets, follow people and read the feed."
+      kicker="US persons"
+      title="Trading isn’t available for you"
+      description="We can’t offer buying, selling or gifts to US persons. You can still browse baskets, follow people and post."
       actions={<Button size="lg" onClick={onContinue}>Continue to Basquet</Button>}
     />
   );

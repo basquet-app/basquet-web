@@ -19,7 +19,7 @@ export function EmptyPortfolio({ suggestions }: EmptyPortfolioProps) {
           kind="info"
           icon="basket"
           title="Your first basket starts at $5"
-          description="Pick a theme you believe in. We split your money across every stock in it, gas-free."
+          description="Pick an idea you believe in. We split your money across every stock in it, with no network fees."
           actions={
             <>
               <DepositButton variant="tertiary" />

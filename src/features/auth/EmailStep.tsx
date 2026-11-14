@@ -30,7 +30,7 @@ export function EmailStep({ email, onEmail, onSubmit, error, sending, disabled, 
       <LogoMark className="size-11" />
       <div className="flex flex-col gap-1.5">
         <h1 className="text-display">Sign in to Basquet</h1>
-        <p className="text-lead text-ink-2">We’ll email you a code, no password.</p>
+        <p className="text-lead text-ink-2">We’ll email you a code. No password needed.</p>
       </div>
       <TextField label="Email" type="email" placeholder="you@email.com" autoComplete="email" value={email} error={error} disabled={disabled} onChange={(e) => onEmail(e.target.value)} />
       <Button type="submit" size="lg" block loading={sending} disabled={disabled}>Continue</Button>
