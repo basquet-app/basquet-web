@@ -10,13 +10,13 @@ const MAX_POLLS = 50;
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 export const isPending = (order: OrderDto) => order.status === "created" || order.status === "submitted";
 
-export type NewOrder = { kind: OrderKind; basketId: string; amount?: number | "all"; ticker?: string };
+export type NewOrder = { kind: OrderKind; basketId: string; amount?: number | "all"; ticker?: string; targetVersion?: number };
 
 // Places the order, then polls until it fills or fails. The key belongs to the request, not the call: if placing throws
 // (a dropped connection), trying the same order again reuses it and can't buy twice. A failed status check is not a failed
 // order, so it just waits for the next one; an order still pending at the end is returned as pending.
-export async function placeOrder({ kind, basketId, amount, ticker }: NewOrder, keys: IntentKeys, pollMs = POLL_MS): Promise<OrderDto> {
-  const body = { kind, basketId, ...(ticker ? { ticker } : {}), ...(amount !== undefined ? { amount: amount === "all" ? "all" : toAmount(amount) } : {}) };
+export async function placeOrder({ kind, basketId, amount, ticker, targetVersion }: NewOrder, keys: IntentKeys, pollMs = POLL_MS): Promise<OrderDto> {
+  const body = { kind, basketId, ...(ticker ? { ticker } : {}), ...(targetVersion ? { targetVersion } : {}), ...(amount !== undefined ? { amount: amount === "all" ? "all" : toAmount(amount) } : {}) };
   let { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
   keys.settled();
   for (let i = 0; i < MAX_POLLS && isPending(order); i++) {
