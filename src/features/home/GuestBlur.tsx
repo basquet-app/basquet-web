@@ -6,8 +6,8 @@ export function GuestBlur({ guest, children }: { guest: boolean; children: React
   if (!guest) return children;
   return (
     // Padding gives the blur room to fade out instead of being cut off under the top bar.
-    <div className="relative pt-3">
-      <div aria-hidden inert className="pointer-events-none blur-sm select-none">
+    <div className="relative pt-6">
+      <div aria-hidden inert className="pointer-events-none blur-lg select-none">
         {children}
       </div>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">

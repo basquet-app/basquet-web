@@ -5,8 +5,8 @@ import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
 import { TextLink } from "@/components/ui/TextLink";
 import { PrivateMoney } from "@/components/wallet/PrivateMoney";
-import { atHandle } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
+import { makerHandle } from "@/lib/curated";
 import type { PortfolioPosition } from "@/types/portfolio";
 
 type HomeBasketsProps = {
@@ -27,7 +27,7 @@ export function HomeBaskets({ positions }: HomeBasketsProps) {
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{basket.name}</span>
                   <span className="block truncate text-small text-ink-2">
-                    {basket.allocation.length} stocks<span className="max-sm:hidden"> · by {atHandle(basket.curator.handle)}</span>
+                    {basket.allocation.length} stocks{makerHandle(basket) ? <span className="max-sm:hidden"> · by {makerHandle(basket)}</span> : null}
                   </span>
                 </span>
               </span>

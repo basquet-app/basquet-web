@@ -3,7 +3,7 @@ import { Sparkline } from "@/components/charts/Sparkline";
 import { Spheres } from "@/components/market/Spheres";
 import { BuyButton } from "@/features/trading/BuyButton";
 import { Delta } from "@/components/ui/Delta";
-import { atHandle } from "@/lib/identity";
+import { makerHandle } from "@/lib/curated";
 import type { Basket } from "@/types/basket";
 
 type BasketListRowProps = {
@@ -28,11 +28,11 @@ export function BasketListRow({ basket }: BasketListRowProps) {
                   <span className="font-semibold text-lime">{t.label}</span> ·{" "}
                 </span>
               ))}
-              {atHandle(basket.curator.handle)} · {basket.allocation.length} stocks
+              {makerHandle(basket) ? `${makerHandle(basket)} · ` : ""}{basket.allocation.length} stocks
             </span>
           </span>
         </span>
-        <span className="text-right text-small text-ink-2 tabular-nums max-sm:hidden">{basket.holders.toLocaleString("en-US")}</span>
+        <span className="text-right text-small text-ink-2 tabular-nums max-sm:hidden">{basket.holders ? basket.holders.toLocaleString("en-US") : ""}</span>
         <Sparkline values={basket.spark} className="h-9 max-sm:hidden" />
         <span className="text-right">
           <Delta value={basket.returnPct} size="sm" />

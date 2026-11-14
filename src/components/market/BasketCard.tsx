@@ -7,7 +7,7 @@ import { Spheres } from "@/components/market/Spheres";
 import { Tag } from "@/components/ui/Tag";
 import { Sparkline } from "@/components/charts/Sparkline";
 import { cn } from "@/lib/cn";
-import { atHandle } from "@/lib/identity";
+import { makerHandle } from "@/lib/curated";
 import type { Basket } from "@/types/basket";
 
 type BasketCardProps = {
@@ -50,10 +50,12 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
             <Delta value={basket.returnPct} size="lg" />
           </div>
           <span className="flex flex-col items-end gap-0.5 text-small text-ink-2">
-            <span className="flex items-center gap-2">
-              <Avatar name={basket.curator.name} size="xs" />
-              {atHandle(basket.curator.handle)}
-            </span>
+            {makerHandle(basket) ? (
+              <span className="flex items-center gap-2">
+                <Avatar name={basket.curator.name} size="xs" />
+                {makerHandle(basket)}
+              </span>
+            ) : null}
             <span className="text-caption">{basket.allocation.length} stocks</span>
           </span>
         </div>

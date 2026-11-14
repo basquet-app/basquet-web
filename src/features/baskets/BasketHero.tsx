@@ -9,7 +9,7 @@ import { cn } from "@/lib/cn";
 import type { Basket } from "@/types/basket";
 import type { Person } from "@/types/person";
 import { BasketShareMenu } from "./BasketShareMenu";
-import { isCurated } from "./filter-baskets";
+import { isCurated } from "@/lib/curated";
 import { BookmarkButton } from "./BookmarkButton";
 
 type BasketHeroProps = {
@@ -65,7 +65,7 @@ export function BasketHero({ basket, friends }: BasketHeroProps) {
         )}
         <span className="flex items-center gap-2">
           <HolderCount count={basket.holders} />
-          <span aria-hidden>·</span>
+          {basket.holders ? <span aria-hidden>·</span> : null}
           Rebalanced every quarter
         </span>
       </div>
