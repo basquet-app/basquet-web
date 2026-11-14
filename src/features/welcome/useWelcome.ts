@@ -23,8 +23,10 @@ export function useWelcome({ name: initialName, needsProfile }: WelcomeOptions) 
   const cleanHandle = handle.trim().replace(/^@/, "");
   const ready = (!needsProfile || (name.trim().length > 0 && HANDLE.test(cleanHandle))) && country !== "";
 
+  // Back to where they came from (a gift link, say), but only to a page on this site.
   function enter() {
-    router.replace("/");
+    const next = new URLSearchParams(window.location.search).get("next");
+    router.replace(next?.startsWith("/") && !next.startsWith("//") ? next : "/");
     router.refresh();
   }
 

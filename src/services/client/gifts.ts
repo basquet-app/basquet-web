@@ -30,3 +30,9 @@ export async function declineGift(code: string) {
 }
 
 export const giftLink = (code: string) => `${SITE_URL}/gift/${code}`;
+
+// The sender takes back a gift nobody has claimed yet; the money returns to their balance at once.
+export async function cancelGift(id: string) {
+  await api<{ gift: GiftDto }>(`/gifts/${encodeURIComponent(id)}`, { method: "DELETE" });
+  track("gift_cancelled");
+}

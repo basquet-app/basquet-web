@@ -13,8 +13,10 @@ const daysLeft = (iso: string, now: number) => Math.max(0, Math.ceil((new Date(i
 const itemsOf = (baskets: Basket[], id: string) => baskets.find((b) => b.id === id)?.allocation.slice(0, 3);
 const live = (g: GiftDto) => g.status === "pending" || g.status === "claimed";
 
+const PAGE_STATUS: Record<string, Gift["status"]> = { pending: "ready", claimed: "claimed", declined: "returned", cancelled: "cancelled" };
+
 export function toGift(dto: GiftDto): Gift {
-  const status = dto.status === "pending" ? "ready" : dto.status === "claimed" ? "claimed" : "expired";
+  const status = PAGE_STATUS[dto.status] ?? "expired";
   return { code: dto.code, from: dto.from?.handle ?? "", to: dto.to?.handle, amount: toMoney(dto.amount), basketId: dto.basketId, basketName: dto.basketName, message: dto.message ?? undefined, status };
 }
 

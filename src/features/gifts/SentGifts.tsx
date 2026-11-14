@@ -1,5 +1,5 @@
 import type { SentGift } from "@/types/gift";
-import { CopyGiftLink } from "./CopyGiftLink";
+import { PendingGiftActions } from "./PendingGiftActions";
 import { GiftRow } from "./GiftRow";
 
 type SentGiftsProps = {
@@ -20,7 +20,7 @@ export function SentGifts({ gifts }: SentGiftsProps) {
           amount={g.amount}
           value={g.status === "claimed" ? g.value : undefined}
           pendingNote={g.expiresIn ? `Waiting · ${g.expiresIn} left` : "Waiting"}
-          action={g.status === "pending" ? <CopyGiftLink code={g.code} /> : null}
+          action={g.status === "pending" ? <PendingGiftActions id={g.id} code={g.code} amount={g.amount} /> : null}
         />
       ))}
     </ul>

@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/Button";
@@ -7,7 +8,6 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TextButton } from "@/components/ui/TextButton";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { GiftCard } from "@/components/wallet/GiftCard";
-import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useAuth } from "@/hooks/useAuth";
 import { useFlow } from "@/hooks/useFlow";
 import { isNotEligible } from "@/hooks/useSignedIn";
@@ -28,6 +28,7 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
   const toast = useToast();
   const { authenticated } = useAuth();
   const signIn = useSignInPrompt();
+  const router = useRouter();
 
   async function claim() {
     if (!authenticated) return signIn();
@@ -37,7 +38,9 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
       flow.setStep("claimed");
     } catch (error) {
       flow.reset();
-      toast(isNotEligible(error) ? { kind: "err", ...NOT_ELIGIBLE } : { kind: "err", title: "Couldn’t claim this gift", description: errorMessage(error) });
+      // Usually a first sign-in from this link: pick a handle and say where you live, then come back here to claim.
+      if (isNotEligible(error)) return router.push(`/welcome?next=${encodeURIComponent(`/gift/${gift.code}`)}`);
+      toast({ kind: "err", title: "Couldn’t claim this gift", description: errorMessage(error) });
     }
   }
 

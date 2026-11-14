@@ -9,3 +9,9 @@ export function basketShareText(name: string, stockCount: number, action: "own" 
   if (action === "sold") return `Just sold some ${name} on Basquet.`;
   return `${name} on Basquet: ${stockCount} stocks in one basket, from $5.`;
 }
+
+// A gift post: to a named person it's a shout-out (only they can claim); an open link is first come, first served.
+export function giftShareText(to: string, amount: string, basketName: string) {
+  if (to.startsWith("@")) return `I just gifted ${to} ${amount} of ${basketName} on Basquet. Claim it here:`;
+  return `Giving away ${amount} of ${basketName} on Basquet. First to claim it gets it:`;
+}

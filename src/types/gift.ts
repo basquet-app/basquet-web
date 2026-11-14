@@ -11,7 +11,7 @@ export type Gift = {
   basketId: string;
   basketName: string;
   message?: string;
-  status: "ready" | "claimed" | "expired";
+  status: "ready" | "claimed" | "expired" | "returned" | "cancelled";
 };
 
 export type SentGift = {
