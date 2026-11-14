@@ -1,5 +1,6 @@
 import { api } from "@/api/browser";
 import { isStatus } from "@/api/client";
+import { toMoney } from "@/api/mappers";
 
 export type Eligibility = "eligible" | "not_eligible" | "unavailable";
 
@@ -27,4 +28,10 @@ export async function confirmEligibility(country: string, notUsPerson: boolean):
 // The backend reads the linked X account from Privy, never from the request.
 export function syncX() {
   return api("/me/x/sync", { method: "POST" });
+}
+
+// Your spendable cash, read by sheets that pay from it (a gift) when they open.
+export async function cashBalance() {
+  const { user } = await api<{ user: { cash: string } }>("/me");
+  return toMoney(user.cash);
 }

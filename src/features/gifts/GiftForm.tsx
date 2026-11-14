@@ -8,6 +8,7 @@ import { GIFT_AMOUNTS } from "@/constants/gifts";
 import { formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { GiftBasketRow } from "./GiftBasketRow";
+import { useGiftBalance } from "./useGiftBalance";
 import { useSendGift, type SentSummary } from "./useSendGift";
 
 type GiftFormProps = {
@@ -27,7 +28,10 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
   const { sending, send, toError } = useSendGift(onSent);
   const basket = baskets.find((b) => b.id === basketId) ?? baskets[0];
   const error = toError(to);
-  const ready = Boolean(basket) && !error;
+  const balance = useGiftBalance(setAmount);
+  // Unknown balance (the read failed) doesn't block sending; the backend still refuses a gift your cash can't cover.
+  const short = balance !== null && amount > balance;
+  const ready = Boolean(basket) && !error && !short;
 
   return (
     <div className="flex w-full flex-col gap-5">
@@ -51,7 +55,11 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
       <TextField label="Message" placeholder="Optional" value={message} onChange={(e) => setMessage(e.target.value)} />
       <footer className="flex items-center justify-between gap-3">
         <span className="text-small text-ink-2">
-          Paid from your balance · <span className="font-semibold text-ink">No fees</span>
+          {short ? (
+            <span className="text-down">More than your {formatUsdShort(balance ?? 0)} balance</span>
+          ) : (
+            <>Paid from your balance · <span className="font-semibold text-ink">No fees</span></>
+          )}
         </span>
         <Button icon="gift" disabled={!ready} loading={sending} onClick={() => send({ basketId: basket.id, basketName: basket.name, amount, to, message })}>
           Send {formatUsdShort(amount)}
