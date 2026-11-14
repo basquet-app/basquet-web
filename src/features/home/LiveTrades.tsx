@@ -6,7 +6,7 @@ import { Delta } from "@/components/ui/Delta";
 import { BuyButton } from "@/features/trading/BuyButton";
 import type { Post } from "@/types/social";
 
-function LiveTitle() {
+export function LiveTitle() {
   return (
     <span className="flex items-center gap-2">
       Live
