@@ -25,7 +25,7 @@ export function CompareCard({ baskets }: CompareCardProps) {
                   {b.allocation.length} stocks
                 </span>
               </span>
-              <Sparkline values={b.spark} className="h-8 w-14 flex-none max-sm:hidden" />
+              <Sparkline values={b.spark} tone={b.returnPct >= 0 ? "up" : "down"} className="h-8 w-14 flex-none max-sm:hidden" />
               <span className="flex flex-none flex-col items-end">
                 <Delta value={b.returnPct} size="sm" />
                 <span className="text-caption text-ink-3">{returnPeriod(b)}</span>

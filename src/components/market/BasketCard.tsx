@@ -43,7 +43,7 @@ export function BasketCard({ basket, showDescription = true, className }: Basket
           <h3 className="text-title text-balance">{basket.name}</h3>
           {showDescription ? <p className="line-clamp-2 min-h-two-lines text-control text-ink-2">{basket.description}</p> : null}
         </div>
-        <Sparkline values={basket.spark} className="h-10" />
+        <Sparkline values={basket.spark} tone={basket.returnPct >= 0 ? "up" : "down"} className="h-10" />
         <div className="mt-auto flex items-end justify-between gap-3 pt-1">
           <div className="flex flex-col gap-0.5">
             <span className="text-caption text-ink-2">{returnLabel(basket)}</span>
