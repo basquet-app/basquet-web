@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { OG, OG_SIZE } from "@/constants/og-theme";
-import { FlowCard } from "@/features/share/og/FlowCard";
+import { ShareCard } from "@/features/share/og/ShareCard";
 import { imageData, interFonts, stockLogos } from "@/lib/og-assets";
 import { listBasketsBy } from "@/services/catalog";
 import { avatarFor } from "@/services/media";
@@ -10,7 +10,7 @@ export const alt = "A Basquet profile: the baskets someone makes and holds";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-// What a profile link unfurls as: the stocks in the baskets this person made or holds, flowing into "Follow @them".
+// What a profile link unfurls as: the stocks in the baskets this person made or holds, on the glass card, and "Follow @them".
 export default async function Image({ params }: { params: Promise<{ handle: string }> }) {
   const handle = (await params).handle;
   const [profile, made, held] = await Promise.all([getProfile(handle), listBasketsBy(handle).catch(() => []), listBasketsHeldBy(handle).catch(() => [])]);
@@ -19,12 +19,14 @@ export default async function Image({ params }: { params: Promise<{ handle: stri
   const [logos, avatar, fonts] = await Promise.all([stockLogos(tickers), imageData(profile.person.avatar ?? avatarFor(profile.person.name)), interFonts([600, 700])]);
   const counts = [made.length ? `${made.length} ${made.length === 1 ? "basket" : "baskets"} made` : "", `${profile.followers} ${profile.followers === 1 ? "follower" : "followers"}`].filter(Boolean).join(" · ");
   return new ImageResponse(
-    <FlowCard
+    <ShareCard
       lead={`@${profile.person.handle}`}
       accent="on Basquet."
       sub={`${profile.person.name} · ${counts}`}
+      title={profile.person.name}
+      titleImage={avatar}
       items={tickers.map((label, i) => ({ label, logo: logos[i] }))}
-      cta={{ label: `Follow @${profile.person.handle}`, logos: [avatar ?? logos[0]] }}
+      cta={`Follow @${profile.person.handle}`}
     />,
     { ...size, fonts },
   );
