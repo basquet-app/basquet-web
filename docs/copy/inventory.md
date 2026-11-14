@@ -1,0 +1,2173 @@
+# Copy inventory
+
+Every visible string, grouped by screen, as of the start of the copy pass (Nov 14, 2026). Generated from the source of all three repos; admin tools, the internal states page, country names and demo data are left out.
+
+## Home
+
+### Web
+
+- `components/market/TrendingBaskets.tsx:20` Trending baskets
+- `components/market/TrendingBaskets.tsx:20` See all
+- `components/market/TrendingBaskets.tsx:21` Nothing new to show
+- `components/market/TrendingBaskets.tsx:21` Baskets you don’t own yet show up here as they gain holders.
+- `features/home/AllBaskets.tsx:10` All baskets
+- `features/home/AllBaskets.tsx:10` See all
+- `features/home/GuestBlur.tsx:14` Sign in to see more
+- `features/home/GuestBlur.tsx:15` Your balance, baskets and returns show up here.
+- `features/home/HomeBaskets.tsx:19` Your baskets
+- `features/home/HomeBaskets.tsx:19` See all
+- `features/home/HomeBaskets.tsx:30` · by
+- `features/home/HomeGreeting.tsx:10` Hi
+- `features/home/HomeGreeting.tsx:19` Welcome to
+- `features/home/HomeGreeting.tsx:19` Basquet
+- `features/home/HomeMobile.tsx:35` Portfolio value
+- `features/home/LiveTrades.tsx:12` Live
+- `features/home/LiveTrades.tsx:43` Copy ${t.subject.name}
+- `features/home/LiveTrades.tsx:44` Copy
+- `features/home/PortfolioOverview.tsx:16` Portfolio value
+- `lib/greeting.ts:3` Good morning
+- `lib/greeting.ts:4` Good afternoon
+- `lib/greeting.ts:5` Good evening
+
+### iPhone
+
+- `app/(tabs)/index.tsx:32` Buy
+- `app/(tabs)/index.tsx:33` Deposit
+- `app/(tabs)/index.tsx:34` Gift
+- `app/(tabs)/index.tsx:37` Rebalance
+- `app/(tabs)/index.tsx:43` Your baskets
+- `app/(tabs)/index.tsx:43` See all
+- `app/(tabs)/index.tsx:46` all time
+- `components/market/TrendingBaskets.tsx:14` Trending baskets
+- `components/market/TrendingBaskets.tsx:14` See all
+- `features/baskets/BasketOfWeek.tsx:28` Basket of the week
+- `features/baskets/BasketOfWeek.tsx:48` Buy ${basket.name}
+- `features/home/LiveTrades.tsx:20` Live
+- `features/home/LiveTrades.tsx:45` Copy ${t.subject.name}
+- `features/home/LiveTrades.tsx:46` Copy
+- `features/home/StartCard.tsx:21` Start with ${start}
+- `features/home/StartCard.tsx:23` Own a slice of
+- `features/home/StartCard.tsx:23` stocks in
+- `features/home/StartCard.tsx:26` Buy ${start} of ${basket.name}
+
+## Baskets and basket page
+
+### Web
+
+- `app/(app)/baskets/[id]/opengraph-image.tsx:6` A Basquet basket: its stocks and return
+- `app/(app)/baskets/[id]/page.tsx:10` Basket
+- `app/(app)/baskets/[id]/page.tsx:11` ${basket.description} ${basket.allocation.length} stocks, from $5 on Basquet.
+- `app/(app)/baskets/page.tsx:9` Baskets
+- `app/(app)/baskets/page.tsx:17` Baskets
+- `app/(app)/baskets/page.tsx:18` Baskets
+- `components/market/HolderCount.tsx:8` ${count.toLocaleString("en-US")} holders
+- `features/baskets/BasketExplorer.tsx:23` All
+- `features/baskets/BasketExplorer.tsx:33` Basket type
+- `features/baskets/BasketExplorer.tsx:37` Build your own
+- `features/baskets/BasketExplorer.tsx:50` No baskets here yet
+- `features/baskets/BasketExplorer.tsx:51` Saved
+- `features/baskets/BasketExplorer.tsx:51` Tap the bookmark on any basket to keep it here.
+- `features/baskets/BasketExplorer.tsx:51` Build your own from any stocks you like. It takes a minute.
+- `features/baskets/BasketExplorer.tsx:52` Saved
+- `features/baskets/BasketExplorer.tsx:52` Build a basket
+- `features/baskets/BasketFeedEmpty.tsx:17` No posts yet
+- `features/baskets/BasketFeedEmpty.tsx:18` Trades and notes about
+- `features/baskets/BasketFeedEmpty.tsx:18` show up here.
+- `features/baskets/BasketHero.tsx:59` Made by
+- `features/baskets/BasketHero.tsx:69` Rebalanced every quarter
+- `features/baskets/BasketList.tsx:9` Basket
+- `features/baskets/BasketList.tsx:10` Holders
+- `features/baskets/BasketListRow.tsx:42` Buy
+- `features/baskets/BasketShareImage.tsx:11` radial-gradient(circle at 85% 10%, ${OG.glow}, ${OG.canvas} 60%)
+- `features/baskets/BasketShareImage.tsx:17` Made by ${atHandle(basket.curator.handle) || basket.curator.name}
+- `features/baskets/BasketShareImage.tsx:34` ${basket.allocation.length} stocks · Tokenized stocks on Base
+- `features/baskets/BasketShareMenu.tsx:33` Share, copy or gift basket
+- `features/baskets/BasketShareMenu.tsx:35` Share, copy or gift basket
+- `features/baskets/BasketShareMenu.tsx:37` Share link
+- `features/baskets/BasketShareMenu.tsx:40` Share to X
+- `features/baskets/BasketShareMenu.tsx:43` Copying…
+- `features/baskets/BasketShareMenu.tsx:43` Copy basket
+- `features/baskets/BasketShareMenu.tsx:49` Gift this basket
+- `features/baskets/BasketSortMenu.tsx:20` Sort:
+- `features/baskets/BasketSortMenu.tsx:23` Sort baskets
+- `features/baskets/BasketStocksTable.tsx:18` Stock
+- `features/baskets/BasketStocksTable.tsx:19` Weight
+- `features/baskets/BasketStocksTable.tsx:20` Price
+- `features/baskets/BasketTabs.tsx:17` Basket details
+- `features/baskets/BasketView.tsx:42` Baskets
+- `features/baskets/BasketView.tsx:45` Back to baskets
+- `features/baskets/BasketView.tsx:58` ${basket.name} value
+- `features/baskets/BasketView.tsx:61` What’s inside
+- `features/baskets/BasketView.tsx:62` Feed
+- `features/baskets/BasketView.tsx:83` Buy
+- `features/baskets/BookmarkButton.tsx:26` Remove from saved
+- `features/baskets/BookmarkButton.tsx:26` Save basket
+- `features/baskets/BookmarkButton.tsx:30` Saved
+- `features/baskets/BookmarkButton.tsx:30` Removed from saved
+- `features/baskets/BookmarkButton.tsx:30` ${basketName} is in your Saved baskets.
+- `features/baskets/filter-baskets.ts:4` All
+- `features/baskets/filter-baskets.ts:4` Saved
+- `features/baskets/filter-baskets.ts:4` Curated
+- `features/baskets/filter-baskets.ts:4` Trending
+- `features/baskets/filter-baskets.ts:4` Community
+- `features/baskets/filter-baskets.ts:4` Yours
+- `features/baskets/filter-baskets.ts:7` Best 1Y
+- `features/baskets/filter-baskets.ts:7` Most holders
+- `features/baskets/filter-baskets.ts:7` A to Z
+- `features/baskets/filter-baskets.ts:13` Saved
+- `features/baskets/filter-baskets.ts:14` Curated
+- `features/baskets/filter-baskets.ts:15` Community
+- `features/baskets/filter-baskets.ts:16` Yours
+- `features/baskets/filter-baskets.ts:20` Trending
+- `features/baskets/filter-baskets.ts:21` Trending
+- `features/baskets/useBasketShare.ts:24` ${SITE_URL}/baskets/${basketId}
+- `features/baskets/useBasketShare.ts:29` Link copied
+- `features/baskets/useBasketShare.ts:39` Copied ${basketName}
+- `features/baskets/useBasketShare.ts:39` It’s your basket now. Buy it or share it.
+- `features/baskets/useBasketShare.ts:42` Couldn’t copy ${basketName}
+- `features/builder/BasketWizard.tsx:19` Pick stocks
+- `features/builder/BasketWizard.tsx:19` Set weights
+- `features/builder/BasketWizard.tsx:19` Name it
+- `features/builder/BasketWizard.tsx:52` ${basket.name} is live
+- `features/builder/BasketWizard.tsx:52` Anyone can find and copy it.
+- `features/builder/BasketWizard.tsx:56` Couldn’t create your basket
+- `features/builder/BasketWizard.tsx:66` Step
+- `features/builder/BasketWizard.tsx:79` Pick at least 2
+- `features/builder/BasketWizard.tsx:79` ${picked.length} selected
+- `features/builder/BasketWizard.tsx:83` Back
+- `features/builder/BasketWizard.tsx:87` Create basket
+- `features/builder/BasketWizard.tsx:87` Next
+- `features/builder/BuildBasketButton.tsx:13` Build your own basket
+- `features/builder/BuildBasketDialog.tsx:16` New basket
+- `features/builder/DetailsStep.tsx:12` Name
+- `features/builder/DetailsStep.tsx:12` e.g. Chip Kings
+- `features/builder/DetailsStep.tsx:13` Description
+- `features/builder/DetailsStep.tsx:13` What ties these stocks together?
+- `features/builder/DetailsStep.tsx:14` Anyone can find, buy and copy your basket.
+- `features/builder/PickStep.tsx:23` Search stocks
+- `features/builder/PickStep.tsx:29` No stocks match “
+- `features/builder/WeightStepper.tsx:17` Less ${label}
+- `features/builder/WeightStepper.tsx:21` More ${label}
+- `features/portfolio/PortfolioBasketsTable.tsx:23` Baskets
+- `features/portfolio/PortfolioBasketsTable.tsx:24` Value
+- `features/portfolio/PortfolioBasketsTable.tsx:26` Weight
+- `features/portfolio/PortfolioBasketsTable.tsx:29` No baskets yet
+- `features/portfolio/PortfolioBasketsTable.tsx:29` Buy a basket from $5 and it shows up here with its value and return.
+- `features/portfolio/PortfolioBasketsTable.tsx:29` Explore baskets
+- `lib/curated.ts:5` Curated
+- `lib/post-preview.ts:9` ${basket.allocation.length} stocks${makerHandle(basket) ? ` · by ${makerHandle(basket)}` : ""}
+- `lib/post-preview.ts:9`  · by ${makerHandle(basket)}
+- `lib/return-period.ts:4` since ${SHORT.format(Date.parse(`${day}T00:00:00Z`))}
+- `lib/return-period.ts:11` past ${b.period}
+- `lib/return-period.ts:13` Return ${sinceText(b.since)}
+- `lib/return-period.ts:13` ${b.period} return
+
+### iPhone
+
+- `app/(tabs)/baskets.tsx:13` Curated
+- `app/(tabs)/baskets.tsx:13` Trending
+- `app/(tabs)/baskets.tsx:13` Community
+- `app/(tabs)/baskets.tsx:13` Yours
+- `app/(tabs)/baskets.tsx:24` Baskets
+- `app/(tabs)/baskets.tsx:31` Saved
+- `app/build.tsx:45` ${basket.name} is live
+- `app/build.tsx:45` Anyone can find and copy it.
+- `app/build.tsx:48` Building baskets isn’t available yet.
+- `app/build.tsx:49` Couldn’t create the basket
+- `app/build.tsx:56` New basket
+- `app/build.tsx:60` Create basket
+- `app/build.tsx:66` Name
+- `app/build.tsx:66` Name your basket
+- `app/build.tsx:67` Idea
+- `app/build.tsx:67` One line on what it holds (optional)
+- `app/build.tsx:77` Done adding
+- `app/build.tsx:77` Add a stock
+- `app/collection/[type].tsx:19` All
+- `app/collection/[type].tsx:22` Saved
+- `app/collection/[type].tsx:24` Saved
+- `app/collection/[type].tsx:24` All
+- `app/collection/[type].tsx:24` Baskets
+- `app/collection/[type].tsx:26` Yours
+- `app/collection/[type].tsx:30` Saved
+- `app/collection/[type].tsx:31` Nothing saved yet
+- `app/collection/[type].tsx:31` Tap the bookmark on a basket to keep it here.
+- `app/collection/[type].tsx:31` Explore baskets
+- `app/collection/[type].tsx:32` Yours
+- `app/collection/[type].tsx:33` You haven’t built a basket yet
+- `app/collection/[type].tsx:33` Pick a few stocks, set the weights and it shows up here.
+- `app/collection/[type].tsx:35` No baskets here yet
+- `app/collection/[type].tsx:35` New baskets show up here as they are added.
+- `components/market/BasketCard.tsx:60` You own
+- `components/market/BasketCard.tsx:76` ${basket.swing} swing
+- `components/market/BasketRow.tsx:47` ${basket.allocation.length} stocks${makerHandle(basket) ? ` · ${makerHandle(basket)}` : ""}
+- `components/market/HolderCount.tsx:17` ${lead ? `${lead}, ` : ""}${count} holders
+- `components/market/HoldersHeadline.tsx:8` ${count} holders
+- `features/baskets/BasketChart.tsx:15` Past ${range}
+- `features/baskets/BasketFeed.tsx:19` No posts yet
+- `features/baskets/BasketFeed.tsx:20` Trades and notes about
+- `features/baskets/BasketFeed.tsx:20` show up here.
+- `features/baskets/BasketHero.tsx:34` Made by ${atHandle(basket.curator.handle)}
+- `features/baskets/BasketShareMenu.tsx:18` Copied ${basket.name}
+- `features/baskets/BasketShareMenu.tsx:18` It’s yours now, with the same weights.
+- `features/baskets/BasketShareMenu.tsx:21` Couldn’t copy the basket
+- `features/baskets/BasketShareMenu.tsx:21` Copying isn’t available yet.
+- `features/baskets/BasketShareMenu.tsx:24` Share, copy or gift basket
+- `features/baskets/BasketShareMenu.tsx:27` Share link
+- `features/baskets/BasketShareMenu.tsx:27` ${basket.name} on Basquet
+- `features/baskets/BasketShareMenu.tsx:28` Share to X
+- `features/baskets/BasketShareMenu.tsx:28` ${basket.name} on Basquet: ${basket.allocation.length} stocks in one basket, from $5.
+- `features/baskets/BasketShareMenu.tsx:29` Copy basket
+- `features/baskets/BasketShareMenu.tsx:30` Gift this basket
+- `features/baskets/BasketShelf.tsx:32` ${basket.swing} swing
+- `features/baskets/BasketShelf.tsx:50` See all
+- `features/baskets/BasketStockRow.tsx:29` Sell ${stock.ticker}
+- `features/baskets/BasketStockRow.tsx:30` Sell
+- `features/baskets/BasketTabs.tsx:11` What’s inside
+- `features/baskets/BasketTabs.tsx:11` Feed
+- `features/baskets/BookmarkButton.tsx:17` Remove from saved
+- `features/baskets/BookmarkButton.tsx:17` Save basket
+- `features/baskets/BookmarkButton.tsx:22` Saved
+- `features/baskets/BookmarkButton.tsx:22` Removed from saved
+- `features/baskets/BookmarkButton.tsx:22` ${basket.name} is in your Saved baskets.
+- `features/baskets/BookmarkButton.tsx:23` Couldn’t update
+- `features/baskets/BuildCard.tsx:4` Build your own basket
+- `features/baskets/BuildCard.tsx:4` Pick stocks and set the weights
+- `features/baskets/WeekArt.tsx:28` url(#weekGlow)
+- `features/baskets/WeekArt.tsx:29` url(#weekCore)
+- `features/baskets/filter-baskets.ts:4` All
+- `features/baskets/filter-baskets.ts:4` Curated
+- `features/baskets/filter-baskets.ts:4` Trending
+- `features/baskets/filter-baskets.ts:4` Community
+- `features/baskets/filter-baskets.ts:4` Yours
+- `features/baskets/filter-baskets.ts:7` Best 1Y
+- `features/baskets/filter-baskets.ts:7` Most holders
+- `features/baskets/filter-baskets.ts:7` A to Z
+- `features/baskets/filter-baskets.ts:13` Curated
+- `features/baskets/filter-baskets.ts:14` Community
+- `features/baskets/filter-baskets.ts:15` Yours
+- `features/baskets/filter-baskets.ts:19` Trending
+- `features/baskets/filter-baskets.ts:20` Trending
+- `features/builder/PickStep.tsx:20` Search stocks
+- `features/builder/PickStep.tsx:49` No stocks match “
+- `features/builder/WeightStep.tsx:33` Less ${it.label}
+- `features/builder/WeightStep.tsx:37` More ${it.label}
+- `lib/curated.ts:5` Curated
+- `lib/post-preview.ts:10` ${basket.allocation.length} stocks${makerHandle(basket) ? ` · by ${makerHandle(basket)}` : ""}
+- `lib/post-preview.ts:10`  · by ${makerHandle(basket)}
+- `lib/return-period.ts:4` since ${SHORT.format(Date.parse(`${day}T00:00:00Z`))}
+- `lib/return-period.ts:11` past ${b.period}
+- `lib/return-period.ts:13` Return ${sinceText(b.since)}
+- `lib/return-period.ts:13` ${b.period} return
+
+## Buy and sell
+
+### Web
+
+- `components/forms/AmountInput.tsx:22` Buy
+- `components/forms/AmountInput.tsx:22` Sell
+- `components/forms/AmountInput.tsx:30` Amount
+- `components/forms/AmountInput.tsx:53` ${id}-hint
+- `components/forms/AmountInput.tsx:66` Max
+- `features/trading/BoughtDialog.tsx:20` Buy
+- `features/trading/BoughtDialog.tsx:20` Sell
+- `features/trading/BoughtDialog.tsx:27` Buy
+- `features/trading/BoughtDialog.tsx:30` Sell
+- `features/trading/BoughtDialog.tsx:33` Sold
+- `features/trading/BoughtDialog.tsx:33` Bought
+- `features/trading/BoughtDialog.tsx:44` Sold ${formatUsd(amount)} of ${basketName}
+- `features/trading/BoughtDialog.tsx:44` You own ${basketName}
+- `features/trading/BoughtDialog.tsx:46` The cash is back in your balance.
+- `features/trading/BoughtDialog.tsx:46` ${formatUsd(amount)} bought across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in ${repeats}.` : ""}
+- `features/trading/BoughtDialog.tsx:46`  Your next ${formatUsd(amount)} goes in ${repeats}.
+- `features/trading/BoughtDialog.tsx:49` Amount
+- `features/trading/BoughtDialog.tsx:50` Repeats
+- `features/trading/BoughtDialog.tsx:50` Every ${repeats}
+- `features/trading/BoughtDialog.tsx:50` One time
+- `features/trading/BoughtDialog.tsx:51` Network fee
+- `features/trading/BoughtDialog.tsx:57` Done
+- `features/trading/BuyFlow.tsx:28` Basquet balance
+- `features/trading/BuyFlow.tsx:28` ${formatUsd(balance)} available
+- `features/trading/BuyFlow.tsx:42` Buy ${basket.name}
+- `features/trading/BuyFlow.tsx:43` Buy
+- `features/trading/BuyFlow.tsx:45` Frequency
+- `features/trading/BuyFlow.tsx:48` Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}
+- `features/trading/BuyPanel.tsx:14` Buy
+- `features/trading/BuyPanel.tsx:14` Sell
+- `features/trading/BuyPanel.tsx:27` Buy
+- `features/trading/BuyPanel.tsx:27` Sell
+- `features/trading/BuyPanel.tsx:28` Sell
+- `features/trading/BuyPanel.tsx:34` Order type
+- `features/trading/BuyPanel.tsx:34` Buy
+- `features/trading/BuyPanel.tsx:34` Sell
+- `features/trading/BuyPanel.tsx:36` Frequency
+- `features/trading/ConfirmSellDialog.tsx:26` Sell all of ${basketName}?
+- `features/trading/ConfirmSellDialog.tsx:27` We’ll sell all ${stockCount} stocks at market price and move the cash to your balance.
+- `features/trading/ConfirmSellDialog.tsx:29` You’ll get about
+- `features/trading/ConfirmSellDialog.tsx:30` Gain since you bought
+- `features/trading/ConfirmSellDialog.tsx:35` Keep it
+- `features/trading/ConfirmSellDialog.tsx:38` Sell all
+- `features/trading/GasFree.tsx:8` Gas-free
+- `features/trading/OrderDialogs.tsx:14` Buy
+- `features/trading/OrderDialogs.tsx:14` Sell
+- `features/trading/OrderDialogs.tsx:30` Sell
+- `features/trading/OrderFailedDialog.tsx:24` Order stopped
+- `features/trading/OrderFailedDialog.tsx:25` Your order didn’t go through
+- `features/trading/OrderFailedDialog.tsx:26` We stopped it before anything was charged. Try again in a moment.
+- `features/trading/OrderFailedDialog.tsx:28` You tried
+- `features/trading/OrderFailedDialog.tsx:28` ${formatUsd(amount)} of ${basketName}
+- `features/trading/OrderFailedDialog.tsx:29` Charged
+- `features/trading/OrderFailedDialog.tsx:34` Cancel
+- `features/trading/OrderFailedDialog.tsx:37` Try again
+- `features/trading/OrderPendingDialog.tsx:10` Buy
+- `features/trading/OrderPendingDialog.tsx:10` Sell
+- `features/trading/OrderPendingDialog.tsx:14` Buy
+- `features/trading/OrderPendingDialog.tsx:21` Order placed
+- `features/trading/OrderPendingDialog.tsx:22` Sell
+- `features/trading/OrderPendingDialog.tsx:22` Still selling ${basketName}
+- `features/trading/OrderPendingDialog.tsx:22` Still buying ${basketName}
+- `features/trading/OrderPendingDialog.tsx:23` It’s taking longer than usual. It will show in your portfolio when it’s done, and we’ll notify you. No need to try again.
+- `features/trading/OrderPendingDialog.tsx:26` Done
+- `features/trading/ProcessingDialog.tsx:15` Buy
+- `features/trading/ProcessingDialog.tsx:15` Sell
+- `features/trading/ProcessingDialog.tsx:20` Buy
+- `features/trading/ProcessingDialog.tsx:28` Sell
+- `features/trading/ProcessingDialog.tsx:28` Selling
+- `features/trading/ProcessingDialog.tsx:28` Buying
+- `features/trading/ProcessingDialog.tsx:29` This takes a few seconds. You can close this, and we’ll let you know when it’s done.
+- `features/trading/ProcessingDialog.tsx:30` Close
+- `features/trading/ProcessingDialog.tsx:34` Sell
+- `features/trading/ProcessingDialog.tsx:36` Selling ${stockCount} stocks
+- `features/trading/ProcessingDialog.tsx:37` Settling on Base
+- `features/trading/ProcessingDialog.tsx:38` Back in your balance · ${formatUsd(amount)}
+- `features/trading/ProcessingDialog.tsx:41` Payment confirmed · ${formatUsd(amount)}
+- `features/trading/ProcessingDialog.tsx:42` Splitting across ${stockCount} stocks
+- `features/trading/ProcessingDialog.tsx:43` Settling on Base
+- `features/trading/SellButton.tsx:26` Sell
+- `features/trading/SellButton.tsx:29` Sell
+- `features/trading/SellButton.tsx:30` Sell
+- `features/trading/SellButton.tsx:31` Sell
+- `features/trading/SellSheetButton.tsx:27` Sell
+- `features/trading/SellSheetButton.tsx:33` Sell
+- `features/trading/SellSheetButton.tsx:35` Sell ${basketName}
+- `features/trading/SellSheetButton.tsx:36` Sell
+- `features/trading/SellSheetButton.tsx:38` Sell
+- `features/trading/SellSheetButton.tsx:45` You hold ${formatUsd(held)}. Gas-free, sold across ${stockCount} stocks by weight.
+- `features/trading/SellSheetButton.tsx:49` Sell
+- `features/trading/SellSheetButton.tsx:52` Sell
+- `features/trading/SellStockButton.tsx:16` Sold your ${ticker}
+- `features/trading/SellStockButton.tsx:16` The cash from ${basketName} is back in your balance.
+- `features/trading/SellStockButton.tsx:21` Sell ${ticker}
+- `features/trading/SellStockButton.tsx:22` Sell
+- `features/trading/SellStockButton.tsx:30` Sell all your ${stockName}?
+- `features/trading/SellStockButton.tsx:31` We’ll sell the ${ticker} in your ${basketName} at market price and move the cash to your balance. The other stocks stay put.
+- `features/trading/SellStockButton.tsx:35` Keep it
+- `features/trading/SellStockButton.tsx:38` Sell
+- `features/trading/SellStockButton.tsx:43` ${ticker} in ${basketName}
+- `features/trading/SellStockButton.tsx:43` Sell
+- `features/trading/SellStockButton.tsx:44` ${ticker} in ${basketName}
+- `features/trading/TradeGate.tsx:15` Sign in to buy
+- `features/trading/TradeNoteField.tsx:6` Buy
+- `features/trading/TradeNoteField.tsx:6` Sell
+- `features/trading/TradeNoteField.tsx:13` Add a note (optional)
+- `features/trading/TradeNoteField.tsx:14` Sell
+- `features/trading/TradeNoteField.tsx:14` Why did you sell?
+- `features/trading/TradeNoteField.tsx:14` Why did you buy?
+- `features/trading/TradeNoteField.tsx:15` Your trade shows on Feed and the basket page.
+- `features/trading/buy-modal-context.ts:22` useBuyModal must be used inside BuyModalProvider
+- `features/trading/useBuyOrder.ts:42` Buy
+- `features/trading/useBuyOrder.ts:42` Sell
+- `features/trading/useBuyOrder.ts:48` Sell
+- `features/trading/useBuyOrder.ts:49` Sell
+- `features/trading/useBuyOrder.ts:50` Sell
+- `features/trading/useBuyOrder.ts:52` order_${order.status === "created" ? "submitted" : order.status}
+- `features/trading/useBuyOrder.ts:53` The order didn’t go through. Nothing was charged.
+- `features/trading/useBuyOrder.ts:55` Buy
+- `features/trading/useBuyOrder.ts:58` Couldn’t set up the repeat
+- `features/trading/useBuyOrder.ts:58` Your buy went through. Set the repeat again from the basket.
+- `features/trading/useBuyOrder.ts:62` The order didn’t go through. Nothing was charged.
+- `features/trading/useSellAll.ts:30` order_${placed.status === "created" ? "submitted" : placed.status}
+- `features/trading/useSellAll.ts:31` The sale didn’t go through. Nothing was sold.
+- `features/trading/useSellAll.ts:38` The sale didn’t go through. Nothing was sold.
+- `lib/amount.ts:16` Buy
+- `lib/amount.ts:16` Sell
+- `lib/amount.ts:21` Buy
+- `lib/amount.ts:24` Sell
+- `lib/amount.ts:24` You hold ${formatUsd(balance)} of this basket. Lower the amount.
+- `lib/amount.ts:24` That’s more than your ${formatUsd(balance)} balance. Lower the amount or add funds.
+- `lib/amount.ts:27` The minimum is ${formatUsd(min)}.
+- `lib/amount.ts:29` ${formatUsd(balance)} available
+
+### iPhone
+
+- `app/buy/[id].tsx:22` Sell
+- `app/buy/[id].tsx:22` Buy
+- `app/buy/[id].tsx:27` Sell
+- `app/buy/[id].tsx:37` ${ticker} from ${basket.name}
+- `app/buy/[id].tsx:43` ${side === "Sell" ? "Sell" : "Buy"} didn’t go through
+- `app/buy/[id].tsx:43` Sell
+- `app/buy/[id].tsx:43` Buy
+- `app/buy/[id].tsx:44` Nothing was charged. Try again in a moment.
+- `app/buy/[id].tsx:48` Try again
+- `app/buy/[id].tsx:51` Close
+- `app/buy/[id].tsx:62` Still ${side === "Sell" ? "selling" : "buying"} ${ticker ?? basket.name}
+- `app/buy/[id].tsx:62` Sell
+- `app/buy/[id].tsx:63` It’s taking longer than usual. It will show in your portfolio when it’s done, and we’ll notify you. No need to try again.
+- `app/buy/[id].tsx:66` Done
+- `components/forms/AmountInput.tsx:18` Buy
+- `components/forms/AmountInput.tsx:18` Sell
+- `components/forms/AmountInput.tsx:29` Amount
+- `components/forms/AmountInput.tsx:50` Max
+- `features/trading/OrderDone.tsx:20` Buy
+- `features/trading/OrderDone.tsx:20` Sell
+- `features/trading/OrderDone.tsx:27` Sell
+- `features/trading/OrderDone.tsx:33` ${sold ? "Sold" : "Just bought"} ${basket.name} on Basquet
+- `features/trading/OrderDone.tsx:33` Sold
+- `features/trading/OrderDone.tsx:33` Just bought
+- `features/trading/OrderDone.tsx:36` Sold
+- `features/trading/OrderDone.tsx:36` Bought
+- `features/trading/OrderDone.tsx:42` Close
+- `features/trading/OrderDone.tsx:46` Share to X
+- `features/trading/OrderDone.tsx:49` Done
+- `features/trading/OrderDone.tsx:58` Sold ${formatUsd(amount)} of ${ticker ?? basket.name}
+- `features/trading/OrderDone.tsx:58` You own ${basket.name}
+- `features/trading/OrderDone.tsx:60` The cash is back in your balance.
+- `features/trading/OrderDone.tsx:60` ${formatUsd(amount)} bought across ${basket.allocation.length} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in ${repeats}.` : ""}
+- `features/trading/OrderDone.tsx:60`  Your next ${formatUsd(amount)} goes in ${repeats}.
+- `features/trading/OrderDone.tsx:66` Say why you sold
+- `features/trading/OrderDone.tsx:66` Say why you bought
+- `features/trading/OrderDone.tsx:67` Optional · shows on Feed
+- `features/trading/OrderForm.tsx:19` Buy
+- `features/trading/OrderForm.tsx:19` Sell
+- `features/trading/OrderForm.tsx:24` Sell
+- `features/trading/OrderForm.tsx:25` Basquet balance
+- `features/trading/OrderForm.tsx:25` ${formatUsd(balance)} available
+- `features/trading/OrderForm.tsx:26` Sell ${formatUsdShort(order.value)}
+- `features/trading/OrderForm.tsx:26` Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}
+- `features/trading/OrderForm.tsx:34` Swipe to ${cta.charAt(0).toLowerCase()}${cta.slice(1)}
+- `features/trading/OrderForm.tsx:48` About ${formatUsd(balance)} of ${ticker} in ${basket.name}. Gas-free; the rest of the basket stays.
+- `features/trading/OrderForm.tsx:48` You hold ${formatUsd(balance)}. Gas-free, sold across ${stocks} stocks by weight.
+- `features/trading/OrderForm.tsx:53` Next buy
+- `features/trading/OrderProcessing.tsx:8` Buy
+- `features/trading/OrderProcessing.tsx:8` Sell
+- `features/trading/OrderProcessing.tsx:13` Sell
+- `features/trading/OrderProcessing.tsx:15` Selling ${stocks} stocks
+- `features/trading/OrderProcessing.tsx:16` Settling on Base
+- `features/trading/OrderProcessing.tsx:17` Back in your balance · ${formatUsd(amount)}
+- `features/trading/OrderProcessing.tsx:20` Payment confirmed · ${formatUsd(amount)}
+- `features/trading/OrderProcessing.tsx:21` Splitting across ${stocks} stocks
+- `features/trading/OrderProcessing.tsx:22` Settling on Base
+- `features/trading/OrderProcessing.tsx:29` Sell
+- `features/trading/OrderProcessing.tsx:29` Selling
+- `features/trading/OrderProcessing.tsx:29` Buying
+- `features/trading/OrderProcessing.tsx:30` This takes a few seconds. You can close this, and we’ll let you know when it’s done.
+- `features/trading/OrderProcessing.tsx:33` Close
+- `features/trading/ShareCardImage.tsx:17` Share ${basket.name}
+- `features/trading/ShareCardImage.tsx:19` Couldn’t share the picture
+- `features/trading/ShareCardImage.tsx:19` Try again in a moment.
+- `features/trading/ShareCardImage.tsx:29` Share as picture
+- `features/trading/TurnOnTrading.tsx:36` Not now
+- `features/trading/useOrder.ts:10` Buy
+- `features/trading/useOrder.ts:10` Sell
+- `features/trading/useOrder.ts:30` Sell
+- `features/trading/useOrder.ts:32` Buy
+- `features/trading/useOrder.ts:37` The order didn’t go through.
+- `features/trading/useOrder.ts:39` Buy
+- `features/trading/useOrder.ts:41` Couldn’t set up the repeat
+- `features/trading/useOrder.ts:41` Your buy went through. Set the repeat again from the basket.
+- `features/trading/useOrder.ts:48` The order didn’t go through.
+- `lib/amount.ts:16` Buy
+- `lib/amount.ts:16` Sell
+- `lib/amount.ts:21` Buy
+- `lib/amount.ts:24` Sell
+- `lib/amount.ts:24` You hold ${formatUsd(balance)} of this basket. Lower the amount.
+- `lib/amount.ts:24` That’s more than your ${formatUsd(balance)} balance. Lower the amount or add funds.
+- `lib/amount.ts:27` The minimum is ${formatUsd(min)}.
+- `lib/amount.ts:29` ${formatUsd(balance)} available
+
+## Gifts
+
+### Web
+
+- `api/gift-mappers.ts:9` Anyone with the link
+- `api/gift-mappers.ts:32` ${daysLeft(g.expiresAt, now)} days
+- `app/(app)/gifts/page.tsx:10` Gifts
+- `app/(app)/gifts/page.tsx:17` Gifts
+- `app/(app)/gifts/page.tsx:18` Back to menu
+- `app/(app)/gifts/page.tsx:18` Gifts
+- `app/(site)/gift/[code]/opengraph-image.tsx:7` A gift of a Basquet basket
+- `app/(site)/gift/[code]/opengraph-image.tsx:14` ${formatUsdShort(gift.amount)} of ${gift.basketName}
+- `app/(site)/gift/[code]/opengraph-image.tsx:14` A basket, on someone else
+- `app/(site)/gift/[code]/opengraph-image.tsx:15` A gift from @${gift.from}
+- `app/(site)/gift/[code]/opengraph-image.tsx:15` You've got a gift
+- `app/(site)/gift/[code]/opengraph-image.tsx:16` Claim it free on app.basquet.trade
+- `app/(site)/gift/[code]/page.tsx:7` Someone sent you a basket of tokenized stocks. Claim it free on Basquet.
+- `app/(site)/gift/[code]/page.tsx:9` Your gift
+- `app/(site)/gift/[code]/page.tsx:12` You've got a gift on Basquet
+- `components/wallet/GiftCard.tsx:21` Waiting to be claimed
+- `components/wallet/GiftCard.tsx:21` Claimed ✓
+- `components/wallet/GiftCard.tsx:23` A gift for you
+- `components/wallet/GiftCard.tsx:31` For ${atHandle(to)}
+- `components/wallet/GiftCard.tsx:31` From ${atHandle(from)}
+- `features/ask/AskDisclaimer.tsx:3` Ask can be wrong. Not financial advice.
+- `features/gifts/ClaimGift.tsx:43` Couldn’t claim this gift
+- `features/gifts/ClaimGift.tsx:54` Couldn’t return this gift
+- `features/gifts/ClaimGift.tsx:62` Gift returned
+- `features/gifts/ClaimGift.tsx:62` ${formatUsdShort(gift.amount)} is back with ${gift.from ? atHandle(gift.from) : "the sender"}. They have been told.
+- `features/gifts/ClaimGift.tsx:62` the sender
+- `features/gifts/ClaimGift.tsx:62` Go to Home
+- `features/gifts/ClaimGift.tsx:68` It’s yours
+- `features/gifts/ClaimGift.tsx:68` You got a gift
+- `features/gifts/ClaimGift.tsx:83` Claim gift
+- `features/gifts/ClaimGift.tsx:90` Go to portfolio
+- `features/gifts/ClaimGift.tsx:91` See what’s inside
+- `features/gifts/ClaimGift.tsx:95` Claiming creates your wallet. It’s free.
+- `features/gifts/ClaimGift.tsx:99` Return
+- `features/gifts/ClaimGift.tsx:99` to the sender?
+- `features/gifts/ClaimGift.tsx:100` Yes, return it
+- `features/gifts/ClaimGift.tsx:101` Keep it
+- `features/gifts/ClaimGift.tsx:104` Can’t accept it? Return it to the sender
+- `features/gifts/CopyGiftLink.tsx:12` Gift link copied
+- `features/gifts/CopyGiftLink.tsx:12` Send it to them anywhere.
+- `features/gifts/CopyGiftLink.tsx:16` Copy link
+- `features/gifts/GiftForm.tsx:39` Gift
+- `features/gifts/GiftForm.tsx:40` Send a basket
+- `features/gifts/GiftForm.tsx:42` Basket
+- `features/gifts/GiftForm.tsx:47` Amount
+- `features/gifts/GiftForm.tsx:54` To
+- `features/gifts/GiftForm.tsx:54` New to Basquet? Leave it empty and share the link.
+- `features/gifts/GiftForm.tsx:55` Message
+- `features/gifts/GiftForm.tsx:55` Optional
+- `features/gifts/GiftForm.tsx:59` More than your
+- `features/gifts/GiftForm.tsx:61` Paid from your balance ·
+- `features/gifts/GiftForm.tsx:61` No fees
+- `features/gifts/GiftForm.tsx:65` Send
+- `features/gifts/GiftHero.tsx:20` Your gifts
+- `features/gifts/GiftHero.tsx:22` ${formatUsdShort(total)} gifted to ${friends} ${friends === 1 ? "friend" : "friends"}
+- `features/gifts/GiftHero.tsx:22` Gift a basket of stocks
+- `features/gifts/GiftHero.tsx:25` Send a friend a basket from $5. They claim it with a link.
+- `features/gifts/GiftHero.tsx:25` ${waiting} still waiting to be claimed.
+- `features/gifts/GiftHero.tsx:25` Every gift has been claimed.
+- `features/gifts/GiftHero.tsx:28` New gift
+- `features/gifts/GiftHistory.tsx:24` Gift history
+- `features/gifts/GiftHistory.tsx:25` Gift history
+- `features/gifts/GiftHistory.tsx:30` No gifts received yet
+- `features/gifts/GiftHistory.tsx:30` No gifts sent yet
+- `features/gifts/GiftHistory.tsx:31` When someone sends you a basket, you claim it here.
+- `features/gifts/GiftHistory.tsx:31` Gifts you send show up here until they are claimed.
+- `features/gifts/GiftIllustration.tsx:47` M126 93l-12 32 4.5-2 2 5.5 10-35.5zM131 93l12 32-4.5-2-2 5.5-10-35.5z
+- `features/gifts/GiftModalProvider.tsx:36` Send a gift
+- `features/gifts/GiftRow.tsx:49` Claimed
+- `features/gifts/GiftSentDialog.tsx:28` Gift sent to ${to}
+- `features/gifts/GiftSentDialog.tsx:28` Your gift link is ready
+- `features/gifts/GiftSentDialog.tsx:29` We’ll let you know when they claim it. If it isn’t claimed in 30 days, the ${formatUsd(amount)} comes back to you.
+- `features/gifts/GiftSentDialog.tsx:30` Gift
+- `features/gifts/GiftSentDialog.tsx:30` ${formatUsd(amount)} of ${basketName}
+- `features/gifts/GiftSentDialog.tsx:30` Expires
+- `features/gifts/GiftSentDialog.tsx:30` In 30 days
+- `features/gifts/GiftSentDialog.tsx:33` Done
+- `features/gifts/GiftSentDialog.tsx:38` A gift on Basquet
+- `features/gifts/GiftSentDialog.tsx:38` Gift link copied
+- `features/gifts/GiftSentDialog.tsx:40` Share gift link
+- `features/gifts/GiftSparkles.tsx:14` translate(${leftOffset} 0)
+- `features/gifts/GiftView.tsx:17` This gift was already claimed
+- `features/gifts/GiftView.tsx:17` Each gift link works once.
+- `features/gifts/GiftView.tsx:18` This gift has expired
+- `features/gifts/GiftView.tsx:18` Unclaimed gifts go back after 30 days.
+- `features/gifts/GiftView.tsx:19` This gift was returned
+- `features/gifts/GiftView.tsx:19` It went back to the sender.
+- `features/gifts/GiftView.tsx:20` This gift was cancelled
+- `features/gifts/GiftView.tsx:20` The sender took it back.
+- `features/gifts/GiftView.tsx:36` ${GONE[gift.status].why} Ask ${atHandle(gift.from) || "them"} to send a new one, or start your own basket from $5.
+- `features/gifts/GiftView.tsx:40` Explore baskets
+- `features/gifts/GiftView.tsx:43` Get help
+- `features/gifts/HowGiftsWork.tsx:7` You send it
+- `features/gifts/HowGiftsWork.tsx:7` To an @handle, or as a link
+- `features/gifts/HowGiftsWork.tsx:8` They claim it
+- `features/gifts/HowGiftsWork.tsx:8` One tap. New friends get a wallet.
+- `features/gifts/HowGiftsWork.tsx:9` It’s theirs
+- `features/gifts/HowGiftsWork.tsx:9` They can hold, sell or add to it
+- `features/gifts/HowGiftsWork.tsx:15` How gifts work
+- `features/gifts/PendingGiftActions.tsx:26` Gift cancelled
+- `features/gifts/PendingGiftActions.tsx:26` ${formatUsdShort(amount)} is back in your balance.
+- `features/gifts/PendingGiftActions.tsx:29` Couldn’t cancel this gift
+- `features/gifts/PendingGiftActions.tsx:39` Yes, cancel
+- `features/gifts/PendingGiftActions.tsx:40` Keep
+- `features/gifts/PendingGiftActions.tsx:46` Cancel
+- `features/gifts/PopularGifts.tsx:16` Popular to gift
+- `features/gifts/PopularGifts.tsx:27` Gift
+- `features/gifts/ReceivedGifts.tsx:35` ${g.basketName} is in your portfolio
+- `features/gifts/ReceivedGifts.tsx:35` ${formatUsdShort(g.amount)} from ${atHandle(g.from.handle)}
+- `features/gifts/ReceivedGifts.tsx:38` Couldn’t claim this gift
+- `features/gifts/ReceivedGifts.tsx:52` ${g.from.name.split(" ")[0]} sent you
+- `features/gifts/ReceivedGifts.tsx:61` Claim
+- `features/gifts/SendAgain.tsx:20` Send again
+- `features/gifts/SendAgain.tsx:27` New
+- `features/gifts/SentGifts.tsx:16` You sent ${g.to.name.split(" ")[0]}
+- `features/gifts/SentGifts.tsx:16` You sent a gift link
+- `features/gifts/SentGifts.tsx:22` Waiting · ${g.expiresIn} left
+- `features/gifts/SentGifts.tsx:22` Waiting
+- `features/gifts/gift-modal-context.ts:16` useGiftModal must be used inside GiftModalProvider
+- `features/gifts/useSendGift.ts:26` Use an @handle, or leave it empty to send a link.
+- `features/gifts/useSendGift.ts:35` a link
+- `features/gifts/useSendGift.ts:39` No one goes by @${handle}
+- `features/gifts/useSendGift.ts:39` Check the handle, or leave it empty to send a link.
+- `features/gifts/useSendGift.ts:40` Couldn’t send the gift
+
+### iPhone
+
+- `app/claim/[code].tsx:46` ${formatUsd(toMoney(gift.amount))} of ${gift.basketName}
+- `app/claim/[code].tsx:47` Someone
+- `app/claim/[code].tsx:48` Close
+- `app/claim/[code].tsx:55` Couldn’t claim the gift
+- `app/claim/[code].tsx:55` Couldn’t return the gift
+- `app/claim/[code].tsx:60` Gift claimed
+- `app/claim/[code].tsx:60` ${gift?.basketName} is being added to your portfolio.
+- `app/claim/[code].tsx:60` Go to portfolio
+- `app/claim/[code].tsx:61` Gift returned
+- `app/claim/[code].tsx:61` ${from} has their money back and has been told.
+- `app/claim/[code].tsx:62` This gift link doesn’t work
+- `app/claim/[code].tsx:62` Check the link with whoever sent it.
+- `app/claim/[code].tsx:63` This gift has been claimed
+- `app/claim/[code].tsx:63` ${what} from ${from}.
+- `app/claim/[code].tsx:64` This gift is no longer available
+- `app/claim/[code].tsx:67` This is your gift. It’s waiting for someone to claim it.
+- `app/claim/[code].tsx:67` This gift is for ${atHandle(gift!.to!.handle)}.
+- `app/claim/[code].tsx:67` A basket of stocks, bought for you when you claim it.
+- `app/claim/[code].tsx:73` ${from} sent you ${what}
+- `app/claim/[code].tsx:78` Sign in to claim
+- `app/claim/[code].tsx:83` Claim gift
+- `app/claim/[code].tsx:84` Return it to ${from}
+- `app/claim/[code].tsx:85` Not now
+- `app/gift.tsx:38` a link
+- `app/gift.tsx:38` Your gift link is ready
+- `app/gift.tsx:38` Gift sent to ${sent.to}
+- `app/gift.tsx:39` We’ll let you know when they claim it. If it isn’t claimed in 30 days, the ${formatUsd(sent.amount)} comes back to you.
+- `app/gift.tsx:41` Gift
+- `app/gift.tsx:41` ${formatUsd(sent.amount)} of ${sent.basketName}
+- `app/gift.tsx:42` Expires
+- `app/gift.tsx:42` In 30 days
+- `app/gift.tsx:46` A gift of ${formatUsd(sent.amount)} of ${sent.basketName} on Basquet
+- `app/gift.tsx:47` Share gift link
+- `app/gift.tsx:50` Done
+- `app/gifts.tsx:30` Gifts
+- `app/gifts.tsx:32` Your gifts
+- `app/gifts.tsx:34` ${formatUsdShort(total)} gifted to ${people.length} ${people.length === 1 ? "friend" : "friends"}
+- `app/gifts.tsx:34` Gift a basket of stocks
+- `app/gifts.tsx:37` Send a friend a basket from $5. They claim it with a link.
+- `app/gifts.tsx:37` ${waiting} still waiting to be claimed.
+- `app/gifts.tsx:37` Every gift has been claimed.
+- `app/gifts.tsx:40` New gift
+- `app/gifts.tsx:45` Popular to gift
+- `app/gifts.tsx:56` Gift
+- `features/gifts/GiftForm.tsx:48` a link
+- `features/gifts/GiftForm.tsx:52` Couldn’t send the gift.
+- `features/gifts/GiftForm.tsx:61` Send a gift
+- `features/gifts/GiftForm.tsx:64` Swipe to send ${formatUsdShort(amount)}
+- `features/gifts/GiftForm.tsx:78` Basket
+- `features/gifts/GiftForm.tsx:85` Who it’s for
+- `features/gifts/GiftForm.tsx:87` Leave empty to get a link anyone can claim.
+- `features/gifts/GiftForm.tsx:88` Add a note (optional)
+- `features/gifts/GiftHero.tsx:21`  for ${to}
+- `features/gifts/GiftHistory.tsx:23` Return this gift?
+- `features/gifts/GiftHistory.tsx:23` $${g.amount} goes back to ${g.from.name.split(" ")[0]} now.
+- `features/gifts/GiftHistory.tsx:24` Keep it
+- `features/gifts/GiftHistory.tsx:26` Return it
+- `features/gifts/GiftHistory.tsx:31` Gift returned
+- `features/gifts/GiftHistory.tsx:31` ${g.from.name.split(" ")[0]} has been told.
+- `features/gifts/GiftHistory.tsx:32` Couldn’t return the gift
+- `features/gifts/GiftHistory.tsx:44` Gift history
+- `features/gifts/GiftHistory.tsx:58` ${g.from.name.split(" ")[0]} sent you
+- `features/gifts/GiftHistory.tsx:68` Decline
+- `features/gifts/GiftHistory.tsx:76` Gift claimed
+- `features/gifts/GiftHistory.tsx:76` ${g.basketName} is being added to your portfolio.
+- `features/gifts/GiftHistory.tsx:79` Couldn’t claim the gift
+- `features/gifts/GiftHistory.tsx:83` Claim
+- `features/gifts/GiftHistory.tsx:94` You sent ${g.to.name.split(" ")[0]}
+- `features/gifts/GiftHistory.tsx:94` Gift link
+- `features/gifts/GiftHistory.tsx:100` Waiting · ${g.expiresIn} left
+- `features/gifts/GiftHistory.tsx:100` Waiting
+- `features/gifts/GiftHistory.tsx:111` No gifts received yet
+- `features/gifts/GiftHistory.tsx:111` No gifts sent yet
+- `features/gifts/GiftHistory.tsx:112` When someone sends you a basket, you claim it here.
+- `features/gifts/GiftHistory.tsx:112` Gifts you send show up here until they are claimed.
+- `features/gifts/GiftRow.tsx:50` Claimed
+- `features/gifts/PendingGiftMenu.tsx:15` ${formatUsd(gift.amount)} of ${gift.basketName}
+- `features/gifts/PendingGiftMenu.tsx:18` Cancel this gift?
+- `features/gifts/PendingGiftMenu.tsx:18` ${formatUsd(gift.amount)} comes back to your balance and the link stops working.
+- `features/gifts/PendingGiftMenu.tsx:19` Keep it
+- `features/gifts/PendingGiftMenu.tsx:21` Cancel gift
+- `features/gifts/PendingGiftMenu.tsx:25` Gift cancelled
+- `features/gifts/PendingGiftMenu.tsx:25` ${formatUsd(gift.amount)} is back in your balance.
+- `features/gifts/PendingGiftMenu.tsx:26` Couldn’t cancel this gift
+- `features/gifts/PendingGiftMenu.tsx:31` Still waiting to be claimed.
+- `features/gifts/PendingGiftMenu.tsx:32` Send the link again
+- `features/gifts/PendingGiftMenu.tsx:32` A gift of ${gift$} on Basquet
+- `features/gifts/PendingGiftMenu.tsx:33` Copy link
+- `features/gifts/PendingGiftMenu.tsx:33` Gift link copied
+- `features/gifts/PendingGiftMenu.tsx:34` Cancel gift
+- `features/gifts/PendingGiftMenu.tsx:35` Close
+- `features/gifts/PendingGiftMenu.tsx:40` Remind
+- `features/gifts/SendAgain.tsx:15` Send again
+- `features/gifts/SendAgain.tsx:21` New
+- `features/gifts/claim-state.ts:18` It wasn’t claimed in 30 days, so the money went back to the sender.
+- `features/gifts/claim-state.ts:19` The sender cancelled it and has their money back.
+- `features/gifts/claim-state.ts:20` It was returned to the sender.
+- `services/gifts.ts:13` Anyone with the link
+- `services/gifts.ts:40` ${daysLeft(g.expiresAt)} days
+
+## Portfolio and activity
+
+### Web
+
+- `app/(app)/activity/page.tsx:9` Activity
+- `app/(app)/activity/page.tsx:17` Activity
+- `app/(app)/activity/page.tsx:18` Back to menu
+- `app/(app)/activity/page.tsx:18` Activity
+- `app/(app)/portfolio/empty/page.tsx:7` Portfolio
+- `app/(app)/portfolio/empty/page.tsx:13` Portfolio
+- `app/(app)/portfolio/empty/page.tsx:14` Portfolio
+- `app/(app)/portfolio/page.tsx:22` Portfolio
+- `app/(app)/portfolio/page.tsx:36` Portfolio
+- `app/(app)/portfolio/page.tsx:36` Buy
+- `app/(app)/portfolio/page.tsx:38` Back to menu
+- `app/(app)/portfolio/page.tsx:39` Portfolio
+- `app/(app)/portfolio/page.tsx:40` Rebalance
+- `app/(app)/portfolio/page.tsx:53` Rebalance
+- `components/wallet/BalanceChange.tsx:15` Up
+- `components/wallet/BalanceChange.tsx:15` Down
+- `components/wallet/BalanceChange.tsx:15` Unchanged
+- `components/wallet/PortfolioHeader.tsx:15` Total balance
+- `components/wallet/PortfolioHeader.tsx:23` Show balance
+- `components/wallet/PortfolioHeader.tsx:23` Hide balance
+- `components/wallet/PrivateMoney.tsx:11` Hidden amount
+- `features/portfolio/ActivityPanel.tsx:18` Activity
+- `features/portfolio/ActivityPanel.tsx:19` No activity yet
+- `features/portfolio/ActivityPanel.tsx:19` Your buys, sells, gifts, deposits and withdrawals will show up here.
+- `features/portfolio/ActivityPanel.tsx:33` ${item.title}: view the transaction on Basescan
+- `features/portfolio/EmptyPortfolio.tsx:21` Your first basket starts at $5
+- `features/portfolio/EmptyPortfolio.tsx:22` Pick a theme you believe in. We split your money across every stock in it, gas-free.
+- `features/portfolio/EmptyPortfolio.tsx:27` Explore baskets
+- `features/portfolio/EmptyPortfolio.tsx:35` Popular to start with
+- `features/portfolio/EmptyPortfolio.tsx:36` See all
+- `features/portfolio/ExposureLegendRow.tsx:19` ${rest} more
+- `features/portfolio/ExposurePanel.tsx:13` Other
+- `features/portfolio/ExposurePanel.tsx:29` By stock
+- `features/portfolio/ExposurePanel.tsx:30` No stocks yet
+- `features/portfolio/ExposurePanel.tsx:30` Once you own a basket, the stocks inside it show up here by weight.
+- `features/portfolio/ExposurePanel.tsx:34` By stock
+- `features/portfolio/PortfolioMobile.tsx:29` Total value
+- `features/portfolio/PortfolioMobile.tsx:37` Baskets
+- `features/portfolio/PortfolioMobile.tsx:38` No baskets yet
+- `features/portfolio/PortfolioMobile.tsx:38` Buy a basket from $5 and it shows up here with its value and return.
+- `features/portfolio/PortfolioMobile.tsx:38` Explore baskets
+- `features/portfolio/PortfolioMobile.tsx:46` ${p.basket.allocation.length} stocks · ${p.weight}%
+- `features/portfolio/PortfolioSummary.tsx:18` Total value
+- `features/portfolio/RebalanceButton.tsx:23` your basket
+- `features/portfolio/RebalanceButton.tsx:23` your ${basketIds.length} baskets
+- `features/portfolio/RebalanceButton.tsx:30` Rebalance queued
+- `features/portfolio/RebalanceButton.tsx:30` Each basket goes back to its target weights. Gas-free.
+- `features/portfolio/RebalanceButton.tsx:33` Couldn’t rebalance
+- `features/portfolio/RebalanceButton.tsx:47` Rebalance now?
+- `features/portfolio/RebalanceButton.tsx:48` This sells and buys inside ${count} to bring each back to its target weights. Gas-free.
+- `features/portfolio/RebalanceButton.tsx:52` Cancel
+- `features/portfolio/RebalanceButton.tsx:55` Rebalance
+- `features/portfolio/RecurringBuyCard.tsx:16` Paused
+- `features/portfolio/RecurringBuyCard.tsx:16` Next ${plan.nextBuy}
+- `features/portfolio/RecurringBuyCard.tsx:16` ${formatUsd(plan.amount * plan.buys)} invested
+- `features/portfolio/RecurringBuyCard.tsx:28` Resume
+- `features/portfolio/RecurringBuyCard.tsx:28` Pause
+- `features/portfolio/RecurringBuys.tsx:27` Recurring buy resumed
+- `features/portfolio/RecurringBuys.tsx:27` Recurring buy paused
+- `features/portfolio/RecurringBuys.tsx:30` Couldn’t change this recurring buy
+- `features/portfolio/RecurringBuys.tsx:30` Try again in a moment.
+- `features/portfolio/RecurringBuys.tsx:37` Recurring buys
+- `features/portfolio/RecurringBuys.tsx:40` New
+- `features/portfolio/RecurringBuys.tsx:47` No recurring buys
+- `features/portfolio/RecurringBuys.tsx:48` Buy a basket every week or month, from $5. Pause or stop any time.
+- `features/portfolio/RecurringBuys.tsx:49` Pick a basket
+- `features/portfolio/TodayMovers.tsx:10` Moving today
+- `features/portfolio/TodayMovers.tsx:11` Today's biggest movers
+- `lib/exposure.ts:10` Other
+
+### iPhone
+
+- `app/(tabs)/portfolio.tsx:30` Portfolio
+- `app/(tabs)/portfolio.tsx:32` Total value
+- `app/(tabs)/portfolio.tsx:40` Baskets
+- `app/(tabs)/portfolio.tsx:42` Rebalance
+- `app/(tabs)/portfolio.tsx:56` all time
+- `app/(tabs)/portfolio.tsx:57` % of portfolio
+- `app/(tabs)/portfolio.tsx:64` No baskets yet
+- `app/(tabs)/portfolio.tsx:64` Buy a basket from $5 and it shows up here with its value and return.
+- `app/(tabs)/portfolio.tsx:64` Explore baskets
+- `app/activity.tsx:19` Activity
+- `app/activity.tsx:35` No activity yet
+- `app/activity.tsx:35` Your buys, sells, gifts, deposits and withdrawals will show up here.
+- `app/activity.tsx:35` Add funds
+- `components/wallet/LoadFailed.tsx:11` Couldn’t load your balance. Your money is safe.
+- `components/wallet/LoadFailed.tsx:13` Try again
+- `components/wallet/PortfolioHeader.tsx:20` Total balance
+- `components/wallet/PortfolioHeader.tsx:28` Show balance
+- `components/wallet/PortfolioHeader.tsx:28` Hide balance
+- `features/portfolio/ExposureLegendRow.tsx:21` ${rest} more
+- `features/portfolio/ExposurePanel.tsx:15` Other
+- `features/portfolio/ExposurePanel.tsx:30` By stock
+- `features/portfolio/ExposurePanel.tsx:31` No stocks yet
+- `features/portfolio/ExposurePanel.tsx:31` Once you own a basket, the stocks inside it show up here by weight.
+- `features/portfolio/ExposurePanel.tsx:35` By stock
+- `features/portfolio/RecurringBuys.tsx:21` Recurring buys
+- `features/portfolio/RecurringBuys.tsx:21` New
+- `features/portfolio/RecurringBuys.tsx:30` Recurring buy resumed
+- `features/portfolio/RecurringBuys.tsx:30` Recurring buy paused
+- `features/portfolio/RecurringBuys.tsx:31` Couldn’t update the recurring buy
+- `features/portfolio/RecurringBuys.tsx:38` Paused
+- `features/portfolio/RecurringBuys.tsx:38` Next ${plan.nextBuy.replace(/^\w+, /, "")}
+- `features/portfolio/RecurringBuys.tsx:41` Resume
+- `features/portfolio/RecurringBuys.tsx:41` Pause
+- `features/portfolio/RecurringBuys.tsx:48` No recurring buys
+- `features/portfolio/RecurringBuys.tsx:48` Buy a basket every week or month, from $5. Pause or stop any time.
+- `features/portfolio/RecurringBuys.tsx:48` Pick a basket
+- `features/portfolio/useRebalance.ts:13` Rebalanced your baskets
+- `features/portfolio/useRebalance.ts:13` Back to target weights. Gas-free.
+- `features/portfolio/useRebalance.ts:14` Couldn’t rebalance
+- `features/portfolio/useRebalance.ts:14` Try again in a moment.
+- `features/portfolio/useRebalance.ts:16` Nothing to rebalance
+- `features/portfolio/useRebalance.ts:16` Buy a basket first.
+- `features/portfolio/useRebalance.ts:18` your basket
+- `features/portfolio/useRebalance.ts:18` your ${basketIds.length} baskets
+- `features/portfolio/useRebalance.ts:19` Rebalance now?
+- `features/portfolio/useRebalance.ts:19` This sells and buys inside ${count} to bring each back to its target weights. Gas-free.
+- `features/portfolio/useRebalance.ts:20` Cancel
+- `features/portfolio/useRebalance.ts:21` Rebalance
+- `services/portfolio.ts:48` Other
+
+## Wallet: add funds and withdraw
+
+### Web
+
+- `components/wallet/DepositButton.tsx:11` Deposit
+- `components/wallet/DepositFlow.tsx:25` Add funds
+- `components/wallet/DepositFlow.tsx:26` Add funds
+- `components/wallet/DepositFlow.tsx:27` It shows in your balance within a few minutes of arriving, and we’ll let you know.
+- `components/wallet/UsdcAddress.tsx:13` Wallet address copied
+- `components/wallet/UsdcAddress.tsx:15` Your wallet is still being set up. Try again in a moment.
+- `components/wallet/UsdcAddress.tsx:19` Your Basquet wallet address as a QR code
+- `components/wallet/UsdcAddress.tsx:21` Send USDC on the Base network to your wallet. Other tokens or networks can be lost.
+- `components/wallet/UsdcAddress.tsx:24` Copy address
+- `features/wallet/WithdrawDialog.tsx:26` To
+- `features/wallet/WithdrawDialog.tsx:27` Network
+- `features/wallet/WithdrawDialog.tsx:27` Base
+- `features/wallet/WithdrawDialog.tsx:28` Fee
+- `features/wallet/WithdrawDialog.tsx:38` ${amount} sent
+- `features/wallet/WithdrawDialog.tsx:38` ${amount} on its way
+- `features/wallet/WithdrawDialog.tsx:39` Your USDC has left your Basquet wallet.
+- `features/wallet/WithdrawDialog.tsx:39` It’s taking longer than usual. We’ll notify you when it’s sent.
+- `features/wallet/WithdrawDialog.tsx:41` Done
+- `features/wallet/WithdrawDialog.tsx:51` Withdrawal didn’t go through
+- `features/wallet/WithdrawDialog.tsx:52` Nothing was sent. Your money is still in your balance.
+- `features/wallet/WithdrawDialog.tsx:53` Try again
+- `features/wallet/WithdrawDialog.tsx:63` Send ${amount}?
+- `features/wallet/WithdrawDialog.tsx:64` Check the address. USDC sent to the wrong address, or to one that isn’t on Base, can’t be recovered.
+- `features/wallet/WithdrawDialog.tsx:69` Back
+- `features/wallet/WithdrawDialog.tsx:70` Send
+- `features/wallet/WithdrawDialog.tsx:80` Withdraw
+- `features/wallet/WithdrawDialog.tsx:81` Withdraw
+- `features/wallet/WithdrawDialog.tsx:89` Sell
+- `features/wallet/WithdrawDialog.tsx:91` ${formatUsd(cash)} available · Gas-free
+- `features/wallet/WithdrawDialog.tsx:95` Send to
+- `features/wallet/WithdrawDialog.tsx:96` Base wallet address, 0x…
+- `features/wallet/WithdrawDialog.tsx:102` On Base only. USDC sent on another network can’t be recovered.
+- `features/wallet/WithdrawDialog.tsx:107` Review ${formatUsdShort(w.value)}
+- `features/wallet/WithdrawDialog.tsx:107` Review
+- `features/wallet/useWithdraw.ts:26` You have $${cash.toFixed(2)} available
+- `features/wallet/useWithdraw.ts:26` Minimum is $${MIN_WITHDRAWAL}
+- `features/wallet/useWithdraw.ts:43` Nothing was sent. Try again in a moment.
+
+### iPhone
+
+- `app/deposit.tsx:12` Add funds
+- `app/deposit.tsx:14` It shows in your balance within a few minutes of arriving, and we’ll let you know.
+- `app/withdraw.tsx:31` ${amount} sent
+- `app/withdraw.tsx:31` ${amount} on its way
+- `app/withdraw.tsx:32` Your USDC has left your Basquet wallet.
+- `app/withdraw.tsx:32` It’s taking longer than usual. We’ll notify you when it’s sent.
+- `app/withdraw.tsx:34` To
+- `app/withdraw.tsx:35` Network
+- `app/withdraw.tsx:35` Base
+- `app/withdraw.tsx:36` Fee
+- `app/withdraw.tsx:38` Done
+- `app/withdraw.tsx:46` Withdrawal didn’t go through
+- `app/withdraw.tsx:47` Nothing was sent. Your money is still in your balance.
+- `app/withdraw.tsx:48` Try again
+- `app/withdraw.tsx:55` Withdraw
+- `app/withdraw.tsx:59` Review ${formatUsdShort(w.value)}
+- `app/withdraw.tsx:59` Review
+- `app/withdraw.tsx:65` ${formatUsd(cash)} available · Gas-free
+- `features/wallet/AddressCard.tsx:23` To
+- `features/wallet/AddressCard.tsx:26` Base
+- `features/wallet/AddressCard.tsx:28` Full address ${address}
+- `features/wallet/AddressField.tsx:22` Send to
+- `features/wallet/AddressField.tsx:34` Base wallet address
+- `features/wallet/AddressField.tsx:40` Address to send to
+- `features/wallet/AddressField.tsx:51` Clear address
+- `features/wallet/AddressField.tsx:51` Paste address
+- `features/wallet/AddressField.tsx:56` Paste
+- `features/wallet/AddressField.tsx:59` On Base only. USDC sent on another network is lost.
+- `features/wallet/RecentWithdrawals.tsx:11` Sending
+- `features/wallet/RecentWithdrawals.tsx:11` Sent
+- `features/wallet/RecentWithdrawals.tsx:11` Failed
+- `features/wallet/RecentWithdrawals.tsx:20` Recent
+- `features/wallet/RecentWithdrawals.tsx:26` To ${shortAddress(w.to)}
+- `features/wallet/UsdcAddress.tsx:13` Your wallet is still being set up. Try again in a moment.
+- `features/wallet/UsdcAddress.tsx:17` Your Basquet wallet address as a QR code
+- `features/wallet/UsdcAddress.tsx:19` Send USDC on the Base network to your wallet. Other tokens or networks can be lost.
+- `features/wallet/UsdcAddress.tsx:21` Wallet address copied
+- `features/wallet/UsdcAddress.tsx:22` Copy address
+- `features/wallet/WithdrawReview.tsx:21` Review
+- `features/wallet/WithdrawReview.tsx:24` Swipe to send ${formatUsdShort(amount)}
+- `features/wallet/WithdrawReview.tsx:30` You’re sending
+- `features/wallet/WithdrawReview.tsx:32` USDC on Base
+- `features/wallet/WithdrawReview.tsx:37` Network
+- `features/wallet/WithdrawReview.tsx:37` Base
+- `features/wallet/WithdrawReview.tsx:38` Fee
+- `features/wallet/WithdrawReview.tsx:39` Balance after
+- `features/wallet/WithdrawReview.tsx:44` Check the address. A send can’t be undone, and USDC sent to the wrong address can’t be recovered.
+- `features/wallet/useWithdrawForm.ts:23` You have $${cash.toFixed(2)} available
+- `features/wallet/useWithdrawForm.ts:23` Minimum is $${MIN_WITHDRAWAL}
+
+## Feed, people and social
+
+### Web
+
+- `app/(app)/feed/page.tsx:9` Feed
+- `app/(app)/feed/page.tsx:17` Feed
+- `app/(app)/people/[handle]/page.tsx:9` Profile
+- `components/forms/Composer.tsx:51` Send
+- `components/menus/ProfileMenu.tsx:35` Couldn’t open Withdraw. Try again.
+- `components/menus/ProfileMenu.tsx:40` ${SITE_URL}/people/${me.handle}
+- `components/menus/ProfileMenu.tsx:41` Profile link copied
+- `components/menus/ProfileMenu.tsx:50` Account menu
+- `components/menus/ProfileMenu.tsx:62` Account
+- `components/menus/ProfileMenu.tsx:63` Settings
+- `components/menus/ProfileMenu.tsx:64` Notifications
+- `components/menus/ProfileMenu.tsx:65` Withdraw
+- `components/menus/ProfileMenu.tsx:66` Copy profile link
+- `components/menus/ProfileMenu.tsx:67` Help and support
+- `components/menus/ProfileMenu.tsx:69` Sign out
+- `components/social/FollowButton.tsx:26` Following ${first}
+- `components/social/FollowButton.tsx:26` Unfollowed ${first}
+- `components/social/FollowButton.tsx:26` Their trades will show in your Feed.
+- `components/social/FollowButton.tsx:29` Following
+- `components/social/FollowButton.tsx:29` Follow
+- `components/social/FriendsHolding.tsx:12` ${first} and ${others} ${others === 1 ? "friend" : "friends"} hold this
+- `components/social/FriendsHolding.tsx:12` ${first} holds this
+- `components/social/LeaderboardPanel.tsx:14` Top investors
+- `components/social/LeaderboardPanel.tsx:14` See all
+- `components/social/LeaderboardPanel.tsx:15` No rankings yet
+- `components/social/LeaderboardPanel.tsx:15` The best returns show up here once people start investing.
+- `components/social/LeaderboardRow.tsx:27` You
+- `components/social/RankBadge.tsx:17` Rank ${rank}
+- `components/social/ReactionPicker.tsx:41` Add reaction
+- `components/social/ReactionPicker.tsx:50` Reactions
+- `components/social/ReactionPicker.tsx:55` Fewer reactions
+- `components/social/ReactionPicker.tsx:55` More reactions
+- `components/social/SafetyMenu.tsx:36` Post options
+- `components/social/SafetyMenu.tsx:36` Profile options
+- `components/social/SafetyMenu.tsx:38` Post options
+- `components/social/SafetyMenu.tsx:38` Profile options
+- `components/social/SafetyMenu.tsx:41` Report post
+- `components/social/SafetyMenu.tsx:45` Report profile
+- `components/social/SafetyMenu.tsx:49` Block
+- `components/social/ShareToXButton.tsx:17` Share to X
+- `components/social/useSafety.ts:18` Thanks for reporting
+- `components/social/useSafety.ts:18` We’ll review this post.
+- `components/social/useSafety.ts:19` Couldn’t report this post
+- `components/social/useSafety.ts:22` Thanks for reporting
+- `components/social/useSafety.ts:22` We’ll review this profile.
+- `components/social/useSafety.ts:23` Couldn’t report this profile
+- `components/social/useSafety.ts:27` Blocked ${atHandle(handle)}
+- `components/social/useSafety.ts:27` You won’t see each other’s posts, and neither of you follows the other.
+- `components/social/useSafety.ts:30` Couldn’t block ${atHandle(handle)}
+- `features/feed/FeedTimeline.tsx:25` Everyone
+- `features/feed/FeedTimeline.tsx:25` Following
+- `features/feed/FeedTimeline.tsx:25` Top
+- `features/feed/FeedTimeline.tsx:37` Following
+- `features/feed/FeedTimeline.tsx:39` Top
+- `features/feed/FeedTimeline.tsx:44` Feed
+- `features/feed/FeedTimeline.tsx:46` Feed
+- `features/feed/FeedTimeline.tsx:47` Posts
+- `features/feed/FeedTimeline.tsx:54` No posts yet
+- `features/feed/FeedTimeline.tsx:54` Nothing from @${person} here. Pick their face again to see everyone.
+- `features/feed/FeedTimeline.tsx:54` Show everyone
+- `features/feed/FeedTimeline.tsx:55` Following
+- `features/feed/FeedTimeline.tsx:56` Nobody to show yet
+- `features/feed/FeedTimeline.tsx:56` Follow people and their trades and notes show up here.
+- `features/feed/FeedTimeline.tsx:56` See everyone
+- `features/feed/FeedTimeline.tsx:58` The feed is quiet for now
+- `features/feed/FeedTimeline.tsx:58` Buys, sells and notes from everyone on Basquet land here. Start it off: buy a basket and say why.
+- `features/feed/FeedTimeline.tsx:58` Explore baskets
+- `features/feed/FollowingStrip.tsx:13` People you follow
+- `features/feed/my-posts-context.ts:8` Bought
+- `features/feed/my-posts-context.ts:8` Sold
+- `features/people/PersonView.tsx:32` Feed
+- `features/people/PersonView.tsx:33` Back to feed
+- `features/people/ProfileHeader.tsx:18` Return
+- `features/people/ProfileHeader.tsx:19` Followers
+- `features/people/ProfileHeader.tsx:20` Created
+- `features/people/ProfileHeader.tsx:21` Holding
+- `features/people/ProfileTabs.tsx:13` Posts
+- `features/people/ProfileTabs.tsx:13` Created
+- `features/people/ProfileTabs.tsx:13` Holding
+- `features/people/ProfileTabs.tsx:19` Posts
+- `features/people/ProfileTabs.tsx:20` Created
+- `features/people/ProfileTabs.tsx:21` Posts
+- `features/people/ProfileTabs.tsx:25` Profile
+- `features/people/ProfileTabs.tsx:36` Posts
+- `features/people/ProfileTabs.tsx:37` Posts
+- `features/people/profile-empty.ts:3` Posts
+- `features/people/profile-empty.ts:3` Created
+- `features/people/profile-empty.ts:3` Holding
+- `features/people/profile-empty.ts:9` Posts
+- `features/people/profile-empty.ts:11` Share your first trade
+- `features/people/profile-empty.ts:11` Post when you buy or sell, and friends see it in their Feed.
+- `features/people/profile-empty.ts:11` Find a basket
+- `features/people/profile-empty.ts:12` No posts yet
+- `features/people/profile-empty.ts:12` When ${first} shares a trade or a note, it shows up here.
+- `features/people/profile-empty.ts:13` Created
+- `features/people/profile-empty.ts:15` Build your first basket
+- `features/people/profile-empty.ts:15` Pick a few stocks, set the weights and share it.
+- `features/people/profile-empty.ts:15` Build a basket
+- `features/people/profile-empty.ts:16` No baskets yet
+- `features/people/profile-empty.ts:16` Baskets ${first} builds will show up here.
+- `features/people/profile-empty.ts:18` Nothing held yet
+- `features/people/profile-empty.ts:18` Buy a basket from $5 and it shows up here.
+- `features/people/profile-empty.ts:18` Explore baskets
+- `features/people/profile-empty.ts:19` Not holding any baskets
+- `features/people/profile-empty.ts:19` Baskets ${first} buys will show up here.
+- `features/settings/useProfileForm.ts:33` Profile saved
+- `features/settings/useProfileForm.ts:36` That username is taken. Try another.
+- `features/settings/useProfileForm.ts:37` Couldn’t save your profile
+- `services/social.ts:33` GET /leaderboard
+- `services/social.ts:76` Sold
+
+### iPhone
+
+- `app/(tabs)/feed.tsx:14` Everyone
+- `app/(tabs)/feed.tsx:14` Following
+- `app/(tabs)/feed.tsx:14` Top this week
+- `app/(tabs)/feed.tsx:21` Following
+- `app/(tabs)/feed.tsx:27` Feed
+- `app/(tabs)/feed.tsx:37` No posts yet
+- `app/(tabs)/feed.tsx:37` Nothing from @${person} here. Tap their face again to see everyone.
+- `app/(tabs)/feed.tsx:37` Show everyone
+- `app/(tabs)/feed.tsx:38` Following
+- `app/(tabs)/feed.tsx:39` Nobody to show yet
+- `app/(tabs)/feed.tsx:39` Follow people and their trades and notes show up here.
+- `app/(tabs)/feed.tsx:39` See everyone
+- `app/(tabs)/feed.tsx:41` No posts yet
+- `app/(tabs)/feed.tsx:41` Trades and notes people share will show up here.
+- `components/forms/Composer.tsx:44` Send
+- `components/social/FollowButton.tsx:23` Following ${first}
+- `components/social/FollowButton.tsx:23` Unfollowed ${first}
+- `components/social/FollowButton.tsx:23` Their trades will show in your Feed.
+- `components/social/FollowButton.tsx:24` Couldn’t update
+- `components/social/FollowButton.tsx:27` Following
+- `components/social/FollowButton.tsx:27` Follow
+- `components/social/FriendsHolding.tsx:15` ${first} and ${others} ${others === 1 ? "friend" : "friends"} hold this
+- `components/social/FriendsHolding.tsx:15` ${first} holds this
+- `components/social/ReactionPicker.tsx:41` Close reactions
+- `components/social/ReactionPicker.tsx:45` Fewer reactions
+- `components/social/ReactionPicker.tsx:45` More reactions
+- `components/social/Reactions.tsx:39` Add reaction
+- `components/social/useConfirmBlock.ts:12` Block ${atHandle(person.handle)}?
+- `components/social/useConfirmBlock.ts:12` You won’t see each other’s posts, and you’ll stop following each other.
+- `components/social/useConfirmBlock.ts:13` Cancel
+- `components/social/useConfirmBlock.ts:15` Block
+- `components/social/useConfirmBlock.ts:20` Blocked ${atHandle(person.handle)}
+- `components/social/useConfirmBlock.ts:23` Couldn’t block
+- `components/social/usePostOptions.ts:15` Thanks for telling us
+- `components/social/usePostOptions.ts:15` We’ll review this post.
+- `components/social/usePostOptions.ts:16` Couldn’t report
+- `components/social/usePostOptions.ts:18` Post options
+- `components/social/usePostOptions.ts:19` Report post
+- `components/social/usePostOptions.ts:20` Block ${atHandle(post.author.handle)}
+- `components/social/usePostOptions.ts:21` Cancel
+- `features/people/ProfileEmpty.tsx:7` Posts
+- `features/people/ProfileEmpty.tsx:7` Created
+- `features/people/ProfileEmpty.tsx:7` Holding
+- `features/people/ProfileEmpty.tsx:11` Posts
+- `features/people/ProfileEmpty.tsx:13` Share your first trade
+- `features/people/ProfileEmpty.tsx:13` Post when you buy or sell, and friends see it in their Feed.
+- `features/people/ProfileEmpty.tsx:13` Find a basket
+- `features/people/ProfileEmpty.tsx:14` No posts yet
+- `features/people/ProfileEmpty.tsx:14` When ${first} shares a trade or a note, it shows up here.
+- `features/people/ProfileEmpty.tsx:15` Created
+- `features/people/ProfileEmpty.tsx:17` Build your first basket
+- `features/people/ProfileEmpty.tsx:17` Pick a few stocks, set the weights and share it.
+- `features/people/ProfileEmpty.tsx:17` Build a basket
+- `features/people/ProfileEmpty.tsx:18` No baskets yet
+- `features/people/ProfileEmpty.tsx:18` Baskets ${first} builds will show up here.
+- `features/people/ProfileEmpty.tsx:20` Nothing held yet
+- `features/people/ProfileEmpty.tsx:20` Buy a basket from $5 and it shows up here.
+- `features/people/ProfileEmpty.tsx:20` Explore baskets
+- `features/people/ProfileEmpty.tsx:21` Not holding any baskets
+- `features/people/ProfileEmpty.tsx:21` Baskets ${first} buys will show up here.
+- `features/people/ProfileMenu.tsx:19` Thanks for reporting
+- `features/people/ProfileMenu.tsx:19` We’ll review this profile.
+- `features/people/ProfileMenu.tsx:20` Couldn’t report this profile
+- `features/people/ProfileMenu.tsx:23` Unblocked ${atHandle(person.handle)}
+- `features/people/ProfileMenu.tsx:24` Couldn’t unblock
+- `features/people/ProfileMenu.tsx:27` Profile options
+- `features/people/ProfileMenu.tsx:30` Report profile
+- `features/people/ProfileMenu.tsx:32` Unblock ${atHandle(person.handle)}
+- `features/people/ProfileMenu.tsx:33` Block ${atHandle(person.handle)}
+- `features/people/ProfileTabs.tsx:12` Posts
+- `features/people/ProfileTabs.tsx:12` Created
+- `features/people/ProfileTabs.tsx:12` Holding
+- `features/people/ProfileTabs.tsx:18` Posts
+- `features/people/ProfileTabs.tsx:19` Created
+- `features/people/ProfileTabs.tsx:24` Posts
+- `features/settings/ProfileHead.tsx:15` · Joined Nov 2026
+- `services/social.ts:37` Sold
+- `services/social.ts:44` Bought
+- `services/social.ts:44` Sold
+
+## Ask
+
+### Web
+
+- `app/(app)/ask/page.tsx:8` Ask
+- `app/(app)/ask/page.tsx:18` Ask
+- `features/ask/AskAnswer.tsx:38` Show more
+- `features/ask/AskThread.tsx:32` Ask
+- `features/ask/AskThread.tsx:32` New chat
+- `features/ask/AskThread.tsx:39` What do you want to know?
+- `features/ask/AskThread.tsx:40` Ask about any basket, stock or your portfolio.
+- `features/ask/AskThread.tsx:43` Ask Basquet
+- `features/ask/AskThread.tsx:43` Ask about any basket or stock
+- `features/ask/AskThread.tsx:49` Conversation
+- `features/ask/AskThread.tsx:63` Thinking…
+- `features/ask/AskThread.tsx:73` Ask Basquet
+- `features/ask/AskThread.tsx:73` Ask is thinking…
+- `features/ask/AskThread.tsx:73` Ask about any basket or stock
+- `features/ask/ChatContext.tsx:18` Chats
+- `features/ask/ChatContext.tsx:18` New chat
+- `features/ask/ChatContext.tsx:20` Your chats from this visit show up here.
+- `features/ask/CompareCard.tsx:24` ${b.swing} swings · 
+- `features/ask/CompareCard.tsx:37` Returns as of today. Past returns don’t predict future ones.
+- `features/ask/PlanCard.tsx:21` every week
+- `features/ask/PlanCard.tsx:21` every month
+- `features/ask/PlanCard.tsx:26` ${title} into ${basket.name}
+- `features/ask/PlanCard.tsx:28` Basket
+- `features/ask/PlanCard.tsx:29` First buy
+- `features/ask/PlanCard.tsx:29` On the next scheduled day
+- `features/ask/PlanCard.tsx:30` Pays from
+- `features/ask/PlanCard.tsx:30` Basquet balance
+- `features/ask/PlanCard.tsx:31` Network fee
+- `features/ask/PlanCard.tsx:47` Started. First buy ${firstBuy}.
+- `features/ask/PlanCard.tsx:47` Paused. Nothing will be bought.
+- `features/ask/PlanCard.tsx:49` Pause plan
+- `features/ask/PlanCard.tsx:49` Resume plan
+- `features/ask/PlanCard.tsx:56` Review
+- `features/ask/PlanCard.tsx:59` Edit
+- `features/ask/PlanCard.tsx:64` ${title} into ${basket.name}
+- `features/ask/PlanReviewDialog.tsx:17` Review plan
+- `features/ask/PlanReviewDialog.tsx:18` Review plan
+- `features/ask/PlanReviewDialog.tsx:22` Start plan
+- `features/ask/PlanReviewDialog.tsx:24` Pause or cancel any time from Portfolio.
+- `features/ask/ask-replies.ts:20` What’s inside Big Tech?
+- `features/ask/ask-replies.ts:20` How do gifts work?
+- `features/ask/ask-replies.ts:20` Explain tokenized stocks
+- `features/ask/usePlan.ts:29` Plan started
+- `features/ask/usePlan.ts:32` Couldn’t start the plan
+- `features/ask/usePlan.ts:42` Couldn’t change the plan
+- `features/ask/usePlan.ts:42` Try again in a moment.
+- `types/basket.ts:29` Low
+- `types/basket.ts:29` Medium
+- `types/basket.ts:29` High
+
+### iPhone
+
+- `app/ask.tsx:24` Ask
+- `app/ask.tsx:24` New chat
+- `app/ask.tsx:29` What do you want to know?
+- `app/ask.tsx:30` Ask about any basket, stock or your portfolio.
+- `app/ask.tsx:51` Thinking…
+- `app/ask.tsx:57` Ask is thinking…
+- `app/ask.tsx:57` Ask about any basket or stock
+- `app/basket/[id].tsx:46` Sell
+- `app/basket/[id].tsx:50` Gift
+- `app/basket/[id].tsx:54` Buy
+- `features/ask/AskAnswer.tsx:33` Show more
+- `features/ask/CompareCard.tsx:21` ${b.swing ?? "Medium"} swings
+- `features/ask/CompareCard.tsx:21` Medium
+- `features/ask/PlanCard.tsx:17` every week
+- `features/ask/PlanCard.tsx:17` every month
+- `features/ask/PlanCard.tsx:35` Couldn’t start the plan
+- `features/ask/PlanCard.tsx:38` Start ${title}?
+- `features/ask/PlanCard.tsx:38` Into ${basket.name}. Paid from your balance, gas-free. Pause or cancel any time in Portfolio.
+- `features/ask/PlanCard.tsx:39` Cancel
+- `features/ask/PlanCard.tsx:40` Start plan
+- `features/ask/PlanCard.tsx:55` Started. Manage it in Portfolio.
+- `features/ask/PlanCard.tsx:59` Basket
+- `features/ask/PlanCard.tsx:59` How often
+- `features/ask/PlanCard.tsx:59` Pays from
+- `features/ask/PlanCard.tsx:59` Basquet balance
+- `features/ask/PlanCard.tsx:59` Network fee
+- `features/ask/PlanCard.tsx:61` Review plan
+- `types/basket.ts:29` Low
+- `types/basket.ts:29` Medium
+- `types/basket.ts:29` High
+
+## Learn
+
+### Web
+
+- `app/(app)/learn/page.tsx:11` Learn
+- `app/(app)/learn/page.tsx:11` How baskets, tokenized stocks on Base, buying, fees, risks, recurring buys and gifts work.
+- `app/(app)/learn/page.tsx:16` Learn
+- `app/(app)/learn/page.tsx:17` Back to menu
+- `app/(app)/learn/page.tsx:17` Learn
+- `app/(app)/learn/page.tsx:23` The basics of investing with Basquet, a minute each.
+- `constants/lessons.ts:10` What a basket is
+- `constants/lessons.ts:12` A basket is a group of stocks bought together, each with a set weight. Put in $25 and it’s split across every stock by those weights, so one tap buys a whole theme.
+- `constants/lessons.ts:13` Curated baskets are made by Basquet; community baskets by people like you. Build your own, or copy one and make it yours.
+- `constants/lessons.ts:19` Tokenized stocks on Base
+- `constants/lessons.ts:21` Each stock is a token on Base, a network built by Coinbase, that tracks the price of the real share. Your tokens sit in a wallet made for you when you sign in.
+- `constants/lessons.ts:22` These tokens are only offered to eligible people outside the US, so we ask where you live before your first buy.
+- `constants/lessons.ts:28` How buying works
+- `constants/lessons.ts:30` You pay in USDC, a digital dollar. Basquet swaps it for each stock’s token on Base in one go, at the market price.
+- `constants/lessons.ts:31` Most orders settle in seconds. You’ll see the basket in Portfolio, and a notification, when it’s done.
+- `constants/lessons.ts:37` Fees and gas-free
+- `constants/lessons.ts:39` Basquet covers the network (gas) fees on buys, sells, gifts and rebalances, so the amount you pick is the amount that’s invested.
+- `constants/lessons.ts:40` Swaps trade at market prices, which can move a little while an order settles.
+- `constants/lessons.ts:46` Risks
+- `constants/lessons.ts:48` Stocks go up and down, and baskets can lose value. Past returns don’t predict future ones, and a basket built around one industry tends to swing more.
+- `constants/lessons.ts:49` Only put in money you can leave invested. Basquet and Ask explain how things work; they don’t give financial advice.
+- `constants/lessons.ts:55` Recurring buys
+- `constants/lessons.ts:57` Choose a weekly or monthly amount and Basquet buys the basket on schedule from your balance. Pause or resume any time from Portfolio.
+- `constants/lessons.ts:58` Buying a little regularly spreads the price you pay over time, instead of all at once.
+- `constants/lessons.ts:64` Gifting
+- `constants/lessons.ts:66` Send any basket to a friend from $5, to their @handle or as a link. They claim it in one tap, and it’s bought for them.
+- `constants/lessons.ts:67` If a gift isn’t claimed in 30 days, the money comes back to you.
+- `features/learn/LessonIndex.tsx:9` Lessons
+- `features/learn/LessonIndex.tsx:21` Explore baskets
+
+### iPhone
+
+- `app/learn/index.tsx:13` Learn
+- `app/learn/index.tsx:14` The basics of baskets, in a minute or two each.
+- `constants/lessons.ts:10` What a basket is
+- `constants/lessons.ts:11` A few stocks bought together, by weight
+- `constants/lessons.ts:13` A basket is a small group of stocks around one idea, like chip makers or big tech. Each stock has a weight, the share of every dollar that goes into it.
+- `constants/lessons.ts:14` When you buy a basket, your money is split across its stocks by those weights in one go. You own the stocks themselves, not a fund that holds them.
+- `constants/lessons.ts:15` Anyone can build a basket and share it. Curated baskets are made by the Basquet team; community baskets are made by people like you.
+- `constants/lessons.ts:21` Tokenized stocks on Base
+- `constants/lessons.ts:22` Stocks as tokens on a public network
+- `constants/lessons.ts:24` A tokenized stock is a token that tracks one share's price and is backed by the real share. Basquet uses tokenized stocks on Base, a network built by Coinbase.
+- `constants/lessons.ts:25` Your tokens sit in a wallet that's yours, created when you sign in. Basquet can't move them without your say.
+- `constants/lessons.ts:26` Tokens can trade whenever the network runs, but their prices follow the real stock market.
+- `constants/lessons.ts:32` How buying works
+- `constants/lessons.ts:33` Pick an amount, swipe, and it's split for you
+- `constants/lessons.ts:35` Choose a basket and an amount, from $5. Swipe to confirm, and Basquet buys each stock in the basket by its weight using your balance.
+- `constants/lessons.ts:36` It takes a few seconds to settle on Base. You'll see the basket in Portfolio when it's done.
+- `constants/lessons.ts:37` Selling works the same way in reverse: the stocks are sold by weight and the cash goes back to your balance.
+- `constants/lessons.ts:43` Fees and gas-free
+- `constants/lessons.ts:44` No network fees to pay yourself
+- `constants/lessons.ts:46` Every transaction on Base has a small network fee, called gas. Basquet pays it for you, so buys, sells and rebalances are gas-free.
+- `constants/lessons.ts:47` Prices come from live market quotes when your order runs. A trade can fill slightly above or below the price you saw, within a set limit.
+- `constants/lessons.ts:53` Risks
+- `constants/lessons.ts:54` Stocks can go down as well as up
+- `constants/lessons.ts:56` Stock prices move every day, and a basket can lose value. Past returns don't tell you what will happen next.
+- `constants/lessons.ts:57` A basket built around one industry tends to swing harder than one spread across many. The swing tag on each basket shows how much it has moved day to day.
+- `constants/lessons.ts:58` Only put in money you're comfortable seeing go down. Basquet doesn't give personal financial advice.
+- `constants/lessons.ts:64` Recurring buys
+- `constants/lessons.ts:65` The same amount, every week or month
+- `constants/lessons.ts:67` A recurring buy puts the same amount into a basket every week or every month, paid from your balance.
+- `constants/lessons.ts:68` Buying on a schedule means you don't have to pick a moment. You can pause or cancel any time from Portfolio.
+- `constants/lessons.ts:74` Gifting
+- `constants/lessons.ts:75` Send a basket to a friend
+- `constants/lessons.ts:77` Send any basket as a gift, to someone's @handle or as a link anyone can claim. The money is set aside from your balance when you send it.
+- `constants/lessons.ts:78` When they claim it, the basket is bought for them. If nobody claims it in 30 days, the money comes back to you.
+
+## Notifications
+
+### Web
+
+- `app/(app)/notifications/page.tsx:10` Notifications
+- `app/(app)/notifications/page.tsx:16` Notifications
+- `app/(app)/notifications/page.tsx:17` Notifications
+- `components/notifications/NotificationItem.tsx:25` Unread
+- `components/notifications/NotificationsLink.tsx:15` Notifications, ${unreadCount} unread
+- `components/notifications/NotificationsLink.tsx:15` Notifications
+- `components/notifications/NotificationsMenu.tsx:27` Notifications, ${unreadCount} unread
+- `components/notifications/NotificationsMenu.tsx:27` Notifications
+- `components/notifications/NotificationsMenu.tsx:33` Notifications
+- `components/notifications/NotificationsMenu.tsx:35` Notifications
+- `components/notifications/NotificationsMenu.tsx:37` Mark all read
+- `components/notifications/NotificationsMenu.tsx:41` No notifications yet
+- `components/notifications/NotificationsMenu.tsx:41` Gifts, buys and big price moves will show up here.
+- `components/notifications/NotificationsMenu.tsx:47` See all notifications
+- `constants/notification-prefs.ts:15` Gifts
+- `constants/notification-prefs.ts:15` When a gift is claimed or comes back to you
+- `constants/notification-prefs.ts:15` Claimed or returned to you
+- `constants/notification-prefs.ts:16` Recurring buys
+- `constants/notification-prefs.ts:16` Each time a scheduled buy goes through
+- `constants/notification-prefs.ts:16` Each scheduled buy
+- `constants/notification-prefs.ts:17` Big price moves
+- `constants/notification-prefs.ts:17` When a basket you own moves 3% in a day
+- `constants/notification-prefs.ts:17` Your baskets moving 3% in a day
+- `constants/notification-prefs.ts:18` Copies and followers
+- `constants/notification-prefs.ts:18` When someone copies your basket or follows you
+- `constants/notification-prefs.ts:18` Copies of your baskets, new followers
+- `features/notifications/NotificationsList.tsx:12` Today
+- `features/notifications/NotificationsList.tsx:13` Earlier
+- `features/notifications/NotificationsList.tsx:18` All
+- `features/notifications/NotificationsList.tsx:19` Unread
+- `features/notifications/NotificationsList.tsx:23` Show
+- `features/notifications/NotificationsList.tsx:23` All
+- `features/notifications/NotificationsList.tsx:23` Unread
+- `features/notifications/NotificationsList.tsx:25` Mark all read
+- `features/notifications/NotificationsList.tsx:47` You’re all caught up
+- `features/notifications/NotificationsList.tsx:47` New gifts, buys and price moves will show up here.
+- `features/notifications/NotifyMeAbout.tsx:17` Notify me about
+- `features/notifications/NotifyMeAbout.tsx:17` All notification settings
+
+### iPhone
+
+- `app/(tabs)/notifications.tsx:14` Today
+- `app/(tabs)/notifications.tsx:15` Earlier
+- `app/(tabs)/notifications.tsx:20` All
+- `app/(tabs)/notifications.tsx:21` Unread
+- `app/(tabs)/notifications.tsx:23` Notifications
+- `app/(tabs)/notifications.tsx:25` All
+- `app/(tabs)/notifications.tsx:25` Unread
+- `app/(tabs)/notifications.tsx:27` Mark all read
+- `app/(tabs)/notifications.tsx:44` Unread
+- `app/(tabs)/notifications.tsx:44` All
+- `components/notifications/NotificationItem.tsx:29` Unread
+- `components/notifications/NotificationsEmpty.tsx:13` Nothing new
+- `components/notifications/NotificationsEmpty.tsx:13` No notifications yet
+- `components/notifications/NotificationsEmpty.tsx:14` You’ve read everything. Gifts, buys and price moves land here first.
+- `components/notifications/NotificationsEmpty.tsx:14` Gifts, buys and big price moves will show up here.
+- `components/notifications/NotificationsEmpty.tsx:15` Show all
+- `components/notifications/NotificationsEmpty.tsx:15` Notification settings
+- `constants/notification-prefs.ts:15` Gifts
+- `constants/notification-prefs.ts:15` When a gift is claimed or comes back to you
+- `constants/notification-prefs.ts:15` Claimed or returned to you
+- `constants/notification-prefs.ts:16` Recurring buys
+- `constants/notification-prefs.ts:16` Each time a scheduled buy goes through
+- `constants/notification-prefs.ts:16` Each scheduled buy
+- `constants/notification-prefs.ts:17` Copies and followers
+- `constants/notification-prefs.ts:17` When someone copies your basket or follows you
+- `constants/notification-prefs.ts:17` Copies of your baskets, new followers
+
+## Settings and account
+
+### Web
+
+- `app/(app)/settings/[section]/page.tsx:16` Settings
+- `app/(app)/settings/[section]/page.tsx:26` Settings
+- `app/(app)/settings/[section]/page.tsx:27` Back to menu
+- `app/(app)/settings/page.tsx:8` Settings
+- `app/(app)/settings/page.tsx:14` Settings
+- `app/(app)/settings/page.tsx:15` Back to menu
+- `app/(app)/settings/page.tsx:15` Settings
+- `constants/account-deletion.ts:5` Your profile, name, handle and photo
+- `constants/account-deletion.ts:5` Your posts and reactions
+- `constants/account-deletion.ts:5` Who you follow and who follows you
+- `constants/account-deletion.ts:6` Records of your trades, deposits and gifts stay, because the law requires us to keep them.
+- `constants/account-deletion.ts:10` Sell your baskets. Open Portfolio and sell everything you hold.
+- `constants/account-deletion.ts:11` Wait for your order to finish. It usually takes a few seconds.
+- `constants/account-deletion.ts:12` Your sent gift is still waiting to be claimed. It comes back to you if nobody claims it in 30 days.
+- `constants/account-deletion.ts:13` You still have cash in your balance. Cash withdrawal isn’t available yet, so email ${SUPPORT_EMAIL} and we’ll help.
+- `constants/account-deletion.ts:16` Account deletion isn’t available yet. Email ${SUPPORT_EMAIL} and we’ll do it for you.
+- `constants/settings.ts:15` Account
+- `constants/settings.ts:15` Name, email, X and wallet
+- `constants/settings.ts:16` Notifications
+- `constants/settings.ts:16` What we tell you about
+- `constants/settings.ts:17` Preferences
+- `constants/settings.ts:17` Appearance and hidden balances
+- `constants/settings.ts:18` Privacy
+- `constants/settings.ts:18` What other people can see
+- `constants/settings.ts:19` Payments
+- `constants/settings.ts:19` Balance and adding funds
+- `constants/settings.ts:20` Security
+- `constants/settings.ts:20` Where you’re signed in
+- `constants/settings.ts:21` Help
+- `constants/settings.ts:21` Support and app version
+- `features/settings/AccountLinks.tsx:27` Wallet address copied
+- `features/settings/AccountLinks.tsx:31` Connected
+- `features/settings/AccountLinks.tsx:31` Your X account and the wallet that holds your stocks.
+- `features/settings/AccountLinks.tsx:36` Show your X handle and photo on Basquet
+- `features/settings/AccountLinks.tsx:37` Connected
+- `features/settings/AccountLinks.tsx:37` Connect
+- `features/settings/AccountLinks.tsx:41` Base wallet
+- `features/settings/AccountLinks.tsx:42` Being created
+- `features/settings/AccountLinks.tsx:46` Copy
+- `features/settings/AccountSettings.tsx:25` Account
+- `features/settings/AccountSettings.tsx:25` How you show up on Basquet.
+- `features/settings/AccountSettings.tsx:38` Display name
+- `features/settings/AccountSettings.tsx:39` Username
+- `features/settings/AccountSettings.tsx:40` Email
+- `features/settings/AccountSettings.tsx:40` We send sign-in codes here.
+- `features/settings/AccountSettings.tsx:45` Cancel
+- `features/settings/AccountSettings.tsx:49` Save changes
+- `features/settings/AddFundsRow.tsx:14` Add funds
+- `features/settings/AddFundsRow.tsx:15` Send USDC on Base from any wallet or exchange
+- `features/settings/AddFundsRow.tsx:18` Add funds
+- `features/settings/DeleteAccountDialog.tsx:16` Delete account
+- `features/settings/DeleteAccountDialog.tsx:17` Delete your account?
+- `features/settings/DeleteAccountDialog.tsx:19` We remove
+- `features/settings/DeleteAccountDialog.tsx:29` Before you can delete it
+- `features/settings/DeleteAccountDialog.tsx:32` Something is still settling. Try again in a few minutes.
+- `features/settings/DeleteAccountDialog.tsx:38` Type ${DELETE_WORD} to confirm
+- `features/settings/DeleteAccountDialog.tsx:40` Delete my account
+- `features/settings/DeleteAccountRow.tsx:21` Delete account
+- `features/settings/DeleteAccountRow.tsx:22` Remove your profile, posts and follows
+- `features/settings/DeleteAccountRow.tsx:25` Delete
+- `features/settings/HelpSettings.tsx:8` Help
+- `features/settings/HelpSettings.tsx:8` Questions, feedback or something broken.
+- `features/settings/HelpSettings.tsx:10` Contact support
+- `features/settings/HelpSettings.tsx:11` Privacy policy
+- `features/settings/HelpSettings.tsx:11` What we collect and why
+- `features/settings/HelpSettings.tsx:12` Terms
+- `features/settings/HelpSettings.tsx:12` The rules for using Basquet
+- `features/settings/HelpSettings.tsx:13` App version
+- `features/settings/NotificationSettings.tsx:11` Notifications
+- `features/settings/NotificationSettings.tsx:11` Choose what we tell you about.
+- `features/settings/PaymentsSettings.tsx:15` Payments
+- `features/settings/PaymentsSettings.tsx:15` Where your money comes from when you buy or gift.
+- `features/settings/PaymentsSettings.tsx:17` Basquet balance
+- `features/settings/PaymentsSettings.tsx:17` ${formatUsd(balance)} available
+- `features/settings/PaymentsSettings.tsx:17` Default
+- `features/settings/PhotoButton.tsx:26` Photo updated
+- `features/settings/PhotoButton.tsx:29` Couldn’t use that photo. Try a JPEG or PNG.
+- `features/settings/PhotoButton.tsx:38` Change photo
+- `features/settings/PreferencesSettings.tsx:11` System
+- `features/settings/PreferencesSettings.tsx:12` Dark
+- `features/settings/PreferencesSettings.tsx:13` Light
+- `features/settings/PreferencesSettings.tsx:18` Dark
+- `features/settings/PreferencesSettings.tsx:20` Preferences
+- `features/settings/PreferencesSettings.tsx:20` How Basquet looks for you.
+- `features/settings/PreferencesSettings.tsx:22` Appearance
+- `features/settings/PreferencesSettings.tsx:23` Hide balances
+- `features/settings/PreferencesSettings.tsx:23` Show asterisks until you tap the eye
+- `features/settings/PrivacySettings.tsx:8` Public profile
+- `features/settings/PrivacySettings.tsx:8` People can find you by your X handle
+- `features/settings/PrivacySettings.tsx:9` Show me on the leaderboard
+- `features/settings/PrivacySettings.tsx:9` Your rank and basket return appear in rankings
+- `features/settings/PrivacySettings.tsx:10` Let others copy my baskets
+- `features/settings/PrivacySettings.tsx:10` Anyone can start their own basket from yours
+- `features/settings/PrivacySettings.tsx:17` Privacy
+- `features/settings/PrivacySettings.tsx:17` Control what other people can see.
+- `features/settings/RecentWithdrawals.tsx:13` Sending
+- `features/settings/RecentWithdrawals.tsx:13` Sent
+- `features/settings/RecentWithdrawals.tsx:13` Failed
+- `features/settings/RecentWithdrawals.tsx:32` Recent withdrawals
+- `features/settings/RecentWithdrawals.tsx:37` To
+- `features/settings/RecentWithdrawals.tsx:44` View on Basescan
+- `features/settings/SecuritySettings.tsx:7` Security
+- `features/settings/SecuritySettings.tsx:7` Where you're signed in, and your account.
+- `features/settings/SecuritySettings.tsx:9` This device
+- `features/settings/SecuritySettings.tsx:9` Signed in with an email code
+- `features/settings/SettingsTabs.tsx:33` Settings sections
+- `features/settings/SettingsTabs.tsx:45` Sign out
+- `features/settings/SettingsTabs.tsx:49` Settings sections
+- `features/settings/SignOutRow.tsx:8` Sign out
+- `features/settings/WithdrawRow.tsx:18` Withdraw
+- `features/settings/WithdrawRow.tsx:19` Send USDC to a wallet or exchange on Base
+- `features/settings/WithdrawRow.tsx:26` Withdraw
+
+### iPhone
+
+- `app/delete-account.tsx:36` Account deletion isn’t available yet. Email ${SUPPORT_EMAIL}.
+- `app/delete-account.tsx:36` Couldn’t delete your account. Try again, or email ${SUPPORT_EMAIL}.
+- `app/delete-account.tsx:43` Delete account
+- `app/delete-account.tsx:47` Delete my account
+- `app/delete-account.tsx:53` This removes your profile, posts, follows, bookmarks and notifications, and signs you out. It can’t be undone.
+- `app/delete-account.tsx:54` Records of your trades, deposits and gifts are kept, because the law requires it. Your wallet stays yours.
+- `app/delete-account.tsx:55` You can only delete an account with no baskets, no cash and nothing pending.
+- `app/delete-account.tsx:63` Type ${WORD} to confirm
+- `app/settings/[section].tsx:13` Public profile
+- `app/settings/[section].tsx:13` People can find you by your X handle
+- `app/settings/[section].tsx:14` Let others copy my baskets
+- `app/settings/[section].tsx:14` Anyone can start their own basket from yours
+- `app/settings/[section].tsx:21` Privacy
+- `app/settings/[section].tsx:21` Control what other people can see.
+- `constants/settings.ts:15` Account
+- `constants/settings.ts:15` Name, email, X and wallet
+- `constants/settings.ts:16` Push notifications
+- `constants/settings.ts:16` What we send to your phone
+- `constants/settings.ts:17` Preferences
+- `constants/settings.ts:17` Appearance and hidden balances
+- `constants/settings.ts:18` Privacy
+- `constants/settings.ts:18` What other people can see
+- `constants/settings.ts:19` Payments
+- `constants/settings.ts:19` Balance, add funds and withdraw
+- `constants/settings.ts:20` Security
+- `constants/settings.ts:20` Where you’re signed in
+- `constants/settings.ts:21` Help
+- `constants/settings.ts:21` Support and app version
+- `features/account/delete-reasons.ts:5` Sell your baskets first.
+- `features/account/delete-reasons.ts:6` Cash withdrawal isn’t available yet. Email ${SUPPORT_EMAIL} and we’ll help you move your cash out.
+- `features/account/delete-reasons.ts:7` Wait for your open order to finish.
+- `features/account/delete-reasons.ts:8` A gift you sent is still waiting to be claimed or to expire.
+- `features/account/delete-reasons.ts:12` Something is still open on your account. Email ${SUPPORT_EMAIL}.
+- `features/settings/AccountSettings.tsx:29` Photo updated
+- `features/settings/AccountSettings.tsx:31` Couldn’t use that photo. Try another.
+- `features/settings/AccountSettings.tsx:55` Profile saved
+- `features/settings/AccountSettings.tsx:57` That username is taken. Try another.
+- `features/settings/AccountSettings.tsx:57` Couldn’t save
+- `features/settings/AccountSettings.tsx:61` Account
+- `features/settings/AccountSettings.tsx:66` Change photo
+- `features/settings/AccountSettings.tsx:75` Display name
+- `features/settings/AccountSettings.tsx:76` Username
+- `features/settings/AccountSettings.tsx:77` Email
+- `features/settings/AccountSettings.tsx:77` We send sign-in codes here.
+- `features/settings/AccountSettings.tsx:81` Cancel
+- `features/settings/AccountSettings.tsx:85` Save changes
+- `features/settings/AccountSettings.tsx:90` Connected
+- `features/settings/AccountSettings.tsx:90` Your X account and the wallet that holds your stocks.
+- `features/settings/AccountSettings.tsx:94` Base wallet
+- `features/settings/AccountSettings.tsx:95` Setting up…
+- `features/settings/AccountSettings.tsx:97` Wallet address copied
+- `features/settings/AccountSettings.tsx:98` Copy
+- `features/settings/NotificationSettings.tsx:13` On for this phone
+- `features/settings/NotificationSettings.tsx:13` Turned off in your phone’s Settings
+- `features/settings/NotificationSettings.tsx:13` Orders, gifts and big moves
+- `features/settings/NotificationSettings.tsx:21` Couldn’t turn on notifications
+- `features/settings/NotificationSettings.tsx:23` Push notifications
+- `features/settings/NotificationSettings.tsx:23` Choose what we send to your phone.
+- `features/settings/NotificationSettings.tsx:26` This phone
+- `features/settings/NotificationSettings.tsx:30` On
+- `features/settings/NotificationSettings.tsx:32` Open Settings
+- `features/settings/NotificationSettings.tsx:35` Turn on
+- `features/settings/NotificationSettings.tsx:42` Price-move alerts
+- `features/settings/NotificationSettings.tsx:43` When a basket you own moves 3% in a day
+- `features/settings/NotificationSettings.tsx:44` Price-move alerts
+- `features/settings/NotificationSettings.tsx:44` Couldn’t save
+- `features/settings/OtherSettings.tsx:17` System
+- `features/settings/OtherSettings.tsx:18` Dark
+- `features/settings/OtherSettings.tsx:19` Light
+- `features/settings/OtherSettings.tsx:23` Dark
+- `features/settings/OtherSettings.tsx:26` Preferences
+- `features/settings/OtherSettings.tsx:27` Appearance
+- `features/settings/OtherSettings.tsx:28` Hide balances
+- `features/settings/OtherSettings.tsx:28` Show asterisks until you tap the eye
+- `features/settings/OtherSettings.tsx:37` Payments
+- `features/settings/OtherSettings.tsx:38` Basquet balance
+- `features/settings/OtherSettings.tsx:38` ${formatUsd(cash)} available
+- `features/settings/OtherSettings.tsx:38` Default
+- `features/settings/OtherSettings.tsx:39` Add funds
+- `features/settings/OtherSettings.tsx:39` Send USDC on Base from any wallet or exchange
+- `features/settings/OtherSettings.tsx:47` Security
+- `features/settings/OtherSettings.tsx:48` This device
+- `features/settings/OtherSettings.tsx:48` Signed in with an email code
+- `features/settings/OtherSettings.tsx:49` Delete account
+- `features/settings/OtherSettings.tsx:49` Remove your profile and sign out for good
+- `features/settings/OtherSettings.tsx:58` Help
+- `features/settings/OtherSettings.tsx:59` Contact support
+- `features/settings/OtherSettings.tsx:59` mailto:${SUPPORT_EMAIL}
+- `features/settings/OtherSettings.tsx:60` Privacy policy
+- `features/settings/OtherSettings.tsx:61` Terms
+- `features/settings/OtherSettings.tsx:62` App version
+- `features/settings/OtherSettings.tsx:62` ${VERSION} · Base mainnet
+- `features/settings/XAccountRow.tsx:11` Connecting X isn’t available yet.
+- `features/settings/XAccountRow.tsx:11` X didn’t finish linking. Try again.
+- `features/settings/XAccountRow.tsx:26` Connected ${atHandle(handle)}
+- `features/settings/XAccountRow.tsx:26` X connected
+- `features/settings/XAccountRow.tsx:28` Couldn’t connect X
+- `features/settings/XAccountRow.tsx:35` Show it on your profile
+- `features/settings/XAccountRow.tsx:38` Connected
+- `features/settings/XAccountRow.tsx:41` Connect
+
+### Landing
+
+- `app/delete-account/page.tsx:6` Delete your account · Basquet
+- `app/delete-account/page.tsx:6` How to delete your Basquet account and what happens to your data.
+- `app/delete-account/page.tsx:9` Delete your Basquet account
+- `app/delete-account/page.tsx:9` You can delete your account in the app or by email. Here’s how, and what happens to your data.
+- `content/delete-account.ts:6` In the app
+- `content/delete-account.ts:8` Open Basquet and go to Settings.
+- `content/delete-account.ts:9` Open Security and tap Delete account.
+- `content/delete-account.ts:10` Type DELETE to confirm. You’ll be signed out.
+- `content/delete-account.ts:12` The same option is in Settings on the web app.
+- `content/delete-account.ts:15` By email
+- `content/delete-account.ts:16` Email ${SUPPORT_EMAIL} from the address you sign in with and ask us to delete your account. We’ll confirm within 7 days.
+- `content/delete-account.ts:19` Before you delete
+- `content/delete-account.ts:21` Sell your baskets and wait for any open order or unclaimed gift to finish. You can’t delete an account that still holds baskets or cash. If you have cash left, email us and we’ll help you move it out.
+- `content/delete-account.ts:25` What’s deleted and what’s kept
+- `content/delete-account.ts:27` Deleted: your profile (name, @handle, photo, X handle, country), posts, reactions, follows, bookmarks, notifications and push tokens.
+- `content/delete-account.ts:28` Kept: records of your trades, deposits and gifts, because the law requires us to keep financial records. They’re no longer linked to your name or email.
+- `content/delete-account.ts:29` Your wallet on Base stays yours.
+
+## Sign in, welcome and eligibility
+
+### Web
+
+- `app/(site)/sign-in/page.tsx:5` Sign in
+- `app/(site)/unavailable/page.tsx:6` Not available here
+- `app/(site)/unavailable/page.tsx:14` Not available here
+- `app/(site)/unavailable/page.tsx:14` Basquet isn’t available here
+- `app/(site)/unavailable/page.tsx:14` Tokenized stocks are only offered in some countries.
+- `app/(site)/welcome/page.tsx:6` Welcome
+- `constants/copy.ts:1` Ask can be wrong. Not financial advice.
+- `constants/copy.ts:3` help@basquet.trade
+- `constants/copy.ts:9` Trading isn’t available for your account
+- `constants/copy.ts:10` Basquet’s tokenized stocks are only for people outside the US. You can still browse, follow and post.
+- `constants/copy.ts:15` Turn on trading
+- `constants/copy.ts:16` One-time approval so Basquet can place the trades you ask for. You stay the owner of your wallet.
+- `constants/copy.ts:17` Couldn’t turn on trading. Try again.
+- `constants/copy.ts:18` Your wallet is still being set up. Try again in a moment.
+- `features/auth/CodeStep.tsx:23` Check your email
+- `features/auth/CodeStep.tsx:24` We sent a 6-digit code to
+- `features/auth/CodeStep.tsx:26` Code
+- `features/auth/CodeStep.tsx:27` Sign in
+- `features/auth/CodeStep.tsx:28` Use a different email
+- `features/auth/EmailStep.tsx:32` Sign in to Basquet
+- `features/auth/EmailStep.tsx:33` We’ll email you a code, no password.
+- `features/auth/EmailStep.tsx:35` Email
+- `features/auth/EmailStep.tsx:35` you@email.com
+- `features/auth/EmailStep.tsx:36` Continue
+- `features/auth/LegalLine.tsx:8` By continuing you agree to the
+- `features/auth/LegalLine.tsx:9` Terms
+- `features/auth/LegalLine.tsx:10` Privacy policy
+- `features/auth/SessionExpiredDialog.tsx:21` Signed out for your safety
+- `features/auth/SessionExpiredDialog.tsx:22` You’ve been away for a while. Sign in again to keep trading.
+- `features/auth/SessionExpiredDialog.tsx:25` Not you?
+- `features/auth/SessionExpiredDialog.tsx:26` Send code
+- `features/auth/SessionExpiredDialog.tsx:30` Email
+- `features/auth/SignInButton.tsx:13` Sign in
+- `features/auth/SignInGate.tsx:8` Sign-in isn’t set up here yet. Add NEXT_PUBLIC_PRIVY_APP_ID to .env.local and restart. You can still browse baskets.
+- `features/auth/SignInModalProvider.tsx:20` Sign in
+- `features/auth/SignInPitch.tsx:10` Gift a basket
+- `features/auth/SignInPitch.tsx:10` Send $5 or more of any basket to a friend.
+- `features/auth/SignInPitch.tsx:11` Buy on repeat
+- `features/auth/SignInPitch.tsx:11` Weekly or monthly. Set it once.
+- `features/auth/SignInPitch.tsx:12` Gas-free
+- `features/auth/SignInPitch.tsx:12` No network fees on buys, sells or gifts.
+- `features/auth/SignInPitch.tsx:20` Baskets of real stocks on Base
+- `features/auth/SignInPitch.tsx:21` Own a slice of the companies you believe in, from $5. Copy friends, gift baskets and share your picks.
+- `features/auth/useEmailSignIn.ts:51` We couldn’t send a code. Check the address and try again.
+- `features/auth/useEmailSignIn.ts:64` That code didn’t work. Check it, or send a new one.
+- `features/welcome/NotEligible.tsx:11` Trading not available
+- `features/welcome/NotEligible.tsx:12` You can’t buy stocks on Basquet
+- `features/welcome/NotEligible.tsx:13` Basquet’s tokenized stocks are only for people outside the US. You can still browse baskets, follow people and read the feed.
+- `features/welcome/NotEligible.tsx:14` Continue to Basquet
+- `features/welcome/WelcomeForm.tsx:26` Welcome to Basquet
+- `features/welcome/WelcomeForm.tsx:26` One more thing
+- `features/welcome/WelcomeForm.tsx:27` Pick how people see you, and tell us where you live.
+- `features/welcome/WelcomeForm.tsx:27` Tell us where you live before you buy or gift.
+- `features/welcome/WelcomeForm.tsx:30` Name
+- `features/welcome/WelcomeForm.tsx:31` Handle
+- `features/welcome/WelcomeForm.tsx:34` Country you live in
+- `features/welcome/WelcomeForm.tsx:34` Choose a country
+- `features/welcome/WelcomeForm.tsx:37` I’m not a US person
+- `features/welcome/WelcomeForm.tsx:38` Not a US citizen, resident or taxpayer
+- `features/welcome/WelcomeForm.tsx:40` I’m not a US person
+- `features/welcome/WelcomeForm.tsx:43` Continue
+- `features/welcome/useWelcome.ts:45` That handle is taken. Try another.
+
+### iPhone
+
+- `app/eligibility.tsx:31` You’re all set
+- `app/eligibility.tsx:31` Buying and gifts are open.
+- `app/eligibility.tsx:34` Trading isn’t available for US persons
+- `app/eligibility.tsx:34` Couldn’t save that
+- `app/eligibility.tsx:41` Where you live
+- `app/eligibility.tsx:45` Confirm
+- `app/eligibility.tsx:51` Basquet can offer trading outside the US to people who aren’t US persons.
+- `app/eligibility.tsx:53` Trading isn’t available in the United States.
+- `app/sign-in.tsx:46` Check your email
+- `app/sign-in.tsx:46` Sign in to Basquet
+- `app/sign-in.tsx:47` We sent a 6-digit code to ${email.trim()}.
+- `app/sign-in.tsx:47` Baskets of tokenized stocks on Base. We’ll email you a code, no password.
+- `app/sign-in.tsx:53` Sign in
+- `app/sign-in.tsx:56` Use a different email
+- `app/sign-in.tsx:61` you@email.com
+- `app/sign-in.tsx:63` Continue
+- `app/sign-in.tsx:66` Keep browsing
+- `app/welcome.tsx:37` Couldn’t save that.
+- `app/welcome.tsx:48` Welcome to Basquet
+- `app/welcome.tsx:49` Pick the name and handle friends will see on your baskets and posts.
+- `app/welcome.tsx:52` Name
+- `app/welcome.tsx:52` Your name
+- `app/welcome.tsx:53` Handle
+- `app/welcome.tsx:53` Letters, numbers and _ only.
+- `app/welcome.tsx:56` Continue
+- `constants/copy.ts:5` Ask can be wrong. Not financial advice.
+- `constants/copy.ts:7` What’s inside Big Tech?
+- `constants/copy.ts:7` How do gifts work?
+- `constants/copy.ts:7` Explain tokenized stocks
+- `constants/copy.ts:11` Turn on trading
+- `constants/copy.ts:12` One-time approval so Basquet can place the trades you ask for. You stay the owner of your wallet.
+- `constants/copy.ts:13` Couldn’t turn on trading. Try again.
+- `constants/copy.ts:14` Your wallet is still being set up. Try again in a moment.
+- `features/auth/LegalNote.tsx:8` By continuing you agree to the
+- `features/auth/LegalNote.tsx:9` Terms
+- `features/auth/LegalNote.tsx:10` Privacy policy
+- `features/auth/MissingConfig.tsx:14` Sign-in isn’t set up
+- `features/auth/MissingConfig.tsx:15` Add EXPO_PUBLIC_PRIVY_APP_ID and EXPO_PUBLIC_PRIVY_CLIENT_ID to .env, then restart the app. The README has the steps.
+- `features/auth/Offline.tsx:12` Can’t reach Basquet
+- `features/auth/Offline.tsx:13` Check your connection and try again. Your money and baskets are safe.
+- `features/auth/Offline.tsx:17` Try again
+- `features/auth/Offline.tsx:20` Sign out
+- `features/eligibility/CountryPicker.tsx:22` Where you live
+- `features/eligibility/CountryPicker.tsx:25` Change
+- `features/eligibility/CountryPicker.tsx:37` Where you live
+- `features/eligibility/CountryPicker.tsx:37` Search countries
+- `features/eligibility/EligibilityFields.tsx:15` I’m not a US person
+- `features/eligibility/EligibilityFields.tsx:15` Not a US citizen, resident or green card holder
+- `features/eligibility/NotEligible.tsx:12` Trading isn’t available for you
+- `features/eligibility/NotEligible.tsx:13` Basquet can’t offer buying, selling or gifts to US persons. You can still explore baskets, follow people and post.
+- `features/eligibility/NotEligible.tsx:17` Confirm where you live
+- `features/eligibility/NotEligible.tsx:20` Close
+- `features/geo/Unavailable.tsx:19` Detected: ${countryName(location.country)}. 
+- `features/geo/Unavailable.tsx:24` We couldn’t confirm where you are
+- `features/geo/Unavailable.tsx:24` Basquet isn’t available in your country
+- `features/geo/Unavailable.tsx:27` Tokenized stocks are only offered in some countries, so we check your location first. Turn off any VPN or proxy and try again.
+- `features/geo/Unavailable.tsx:28` Tokenized stocks aren’t offered where you are, including to anyone in the US. ${detected}
+- `features/geo/Unavailable.tsx:33` Try again
+- `features/geo/Unavailable.tsx:35` mailto:${SUPPORT_EMAIL}
+- `features/geo/Unavailable.tsx:36` Contact support
+
+## Leaderboard (hidden)
+
+### Web
+
+- `app/(app)/leaderboard/page.tsx:11` Leaderboard
+- `app/(app)/leaderboard/page.tsx:26` Leaderboard
+- `app/(app)/leaderboard/page.tsx:27` Leaderboard
+- `features/leaderboard/GlobalRankingRow.tsx:40` You
+- `features/leaderboard/HowRankingWorks.tsx:7` Hold a basket
+- `features/leaderboard/HowRankingWorks.tsx:7` Build your own or copy one you like
+- `features/leaderboard/HowRankingWorks.tsx:8` We track its return
+- `features/leaderboard/HowRankingWorks.tsx:8` Ranked by basket return, not dollars
+- `features/leaderboard/HowRankingWorks.tsx:9` Top 3 get a medal
+- `features/leaderboard/HowRankingWorks.tsx:9` Gold, silver and bronze by their name
+- `features/leaderboard/HowRankingWorks.tsx:15` How ranking works
+- `features/leaderboard/RankHero.tsx:15` Up ${change} ${change === 1 ? "place" : "places"} this week.
+- `features/leaderboard/RankHero.tsx:16` Down ${-change} ${change === -1 ? "place" : "places"} this week.
+- `features/leaderboard/RankHero.tsx:17` Same place as last week.
+- `features/leaderboard/RankHero.tsx:28` Your rank
+- `features/leaderboard/RankHero.tsx:34`  ${gap}% behind ${ahead.name.split(" ")[0]} at #${ahead.rank}.
+- `features/leaderboard/RankHero.tsx:38` View
+- `features/leaderboard/RankMove.tsx:9` Up ${change} since last week
+- `features/leaderboard/RankMove.tsx:9` Down ${-change} since last week
+- `features/leaderboard/RankMove.tsx:9` No change since last week
+- `features/leaderboard/RankingList.tsx:14` Everyone
+- `features/leaderboard/RankingList.tsx:15` Following
+- `features/leaderboard/RankingList.tsx:38` Ranking
+- `features/leaderboard/RankingList.tsx:40` Ranking
+- `features/leaderboard/RankingList.tsx:41` Ranking
+- `features/leaderboard/RankingList.tsx:44` Nobody to rank yet
+- `features/leaderboard/RankingList.tsx:44` Follow people from the Feed and they are ranked here beside you.
+- `features/leaderboard/RankingList.tsx:44` Open Feed
+- `features/leaderboard/RankingList.tsx:46` No rankings yet
+- `features/leaderboard/RankingList.tsx:46` The best returns show up here once people start investing.
+- `features/leaderboard/TrophyIllustration.tsx:19` translate(28 0)
+
+### iPhone
+
+- `features/leaderboard/LeaderboardScreen.tsx:10` Everyone
+- `features/leaderboard/LeaderboardScreen.tsx:10` Following
+- `features/leaderboard/LeaderboardScreen.tsx:14` Everyone
+- `features/leaderboard/LeaderboardScreen.tsx:18` Everyone
+- `features/leaderboard/LeaderboardScreen.tsx:20` Leaderboard
+- `features/leaderboard/RankBadge.tsx:10` Rank ${rank}
+- `features/leaderboard/RankingRow.tsx:29` You
+
+## Navigation, search and menus
+
+### Web
+
+- `app/(app)/menu/page.tsx:15` Menu
+- `app/(app)/menu/page.tsx:25` Menu
+- `app/(app)/menu/page.tsx:26` Back to home
+- `app/(app)/menu/page.tsx:26` Menu
+- `app/(app)/menu/page.tsx:35` Explore
+- `app/(app)/menu/page.tsx:37` Portfolio
+- `app/(app)/menu/page.tsx:37` Your baskets and holdings
+- `app/(app)/menu/page.tsx:38` Activity
+- `app/(app)/menu/page.tsx:38` Buys, sells, gifts and deposits
+- `app/(app)/menu/page.tsx:40` Gifts
+- `app/(app)/menu/page.tsx:40` Send baskets and claim yours
+- `app/(app)/menu/page.tsx:41` Learn
+- `app/(app)/menu/page.tsx:41` How baskets, fees and risks work
+- `app/(app)/menu/page.tsx:44` Settings
+- `app/(app)/menu/page.tsx:51` Support
+- `app/(app)/menu/page.tsx:56` Privacy policy
+- `app/(app)/menu/page.tsx:57` Terms
+- `app/layout.tsx:12` Basquet
+- `app/layout.tsx:12` %s · Basquet
+- `app/layout.tsx:13` Baskets of tokenized stocks on Base. Buy, share, gift and copy them from $5.
+- `app/layout.tsx:14` Basquet
+- `app/layout.tsx:15` Basquet
+- `app/layout.tsx:19` Basquet
+- `app/manifest.ts:9` Basquet
+- `app/manifest.ts:10` Basquet
+- `app/manifest.ts:11` Baskets of tokenized stocks on Base. Buy, share, gift and copy them from $5.
+- `app/manifest.ts:26` Baskets
+- `app/manifest.ts:27` Portfolio
+- `components/brand/Logo.tsx:17` Basquet
+- `components/dialogs/Dialog.tsx:45` input, textarea
+- `components/dialogs/Dialog.tsx:81` Close
+- `components/layout/PageSkeleton.tsx:9` Loading
+- `components/layout/SystemPage.tsx:16` © 2026 Basquet
+- `components/navigation/BackButton.tsx:10` Back
+- `components/navigation/MainAppBar.tsx:34` Home
+- `components/navigation/MainAppBar.tsx:46` Menu
+- `components/navigation/MobileTabBar.tsx:33` Main
+- `components/navigation/SearchBox.tsx:27` Search baskets and stocks
+- `components/navigation/SearchBox.tsx:31` Search baskets and stocks
+- `components/navigation/SearchButton.tsx:12` Search baskets and stocks
+- `components/navigation/SearchModal.tsx:46` Search
+- `components/navigation/SearchModal.tsx:48` Search baskets, stocks and people
+- `components/navigation/SearchModal.tsx:55` Search baskets, stocks and people
+- `components/navigation/SearchResults.tsx:21` Baskets
+- `components/navigation/SearchResults.tsx:21` Stocks
+- `components/navigation/SearchResults.tsx:21` People
+- `components/navigation/SearchResults.tsx:22` Trending baskets
+- `components/navigation/SearchResults.tsx:22` Popular stocks
+- `components/navigation/SearchResults.tsx:22` People
+- `components/navigation/SearchResults.tsx:52` Nothing matches “${query}”
+- `components/navigation/SearchResults.tsx:52` Search baskets, stocks and people
+- `components/navigation/SearchResults.tsx:55` Search results
+- `components/navigation/Sidebar.tsx:21` Main
+- `components/navigation/SiteNav.tsx:12` Site
+- `components/navigation/SiteNav.tsx:21` Sign in
+- `components/navigation/SiteNav.tsx:23` Open app
+- `components/toasts/Toast.tsx:29` Dismiss
+- `constants/nav.ts:14` Home
+- `constants/nav.ts:15` Baskets
+- `constants/nav.ts:16` Feed
+- `constants/nav.ts:17` Ask
+- `constants/nav.ts:18` Portfolio
+- `constants/nav.ts:25` Baskets
+- `constants/nav.ts:25` How it works
+- `constants/nav.ts:25` Gifting
+
+### iPhone
+
+- `app/menu.tsx:25` Explore
+- `app/menu.tsx:26` Activity
+- `app/menu.tsx:26` Buys, sells, gifts and deposits
+- `app/menu.tsx:27` Withdraw
+- `app/menu.tsx:27` Send USDC to a wallet or exchange
+- `app/menu.tsx:28` Gifts
+- `app/menu.tsx:28` Send baskets and claim yours
+- `app/menu.tsx:29` Learn
+- `app/menu.tsx:29` How baskets, buying and gifting work
+- `app/menu.tsx:31` Settings
+- `app/menu.tsx:36` Support
+- `app/menu.tsx:41` Sign in
+- `app/menu.tsx:41` Buy, gift and follow
+- `app/menu.tsx:45` Sign out
+- `app/search.tsx:17` Search
+- `app/search.tsx:19` Search baskets and stocks
+- `app/search.tsx:21` Results
+- `app/search.tsx:21` Trending
+- `app/search.tsx:27` No matches
+- `app/search.tsx:27` Nothing matches “${query}”. Try a ticker like NVDA or a basket name.
+- `components/brand/Logo.tsx:7` Basquet
+- `components/navigation/BackButton.tsx:8` Back
+- `components/navigation/MainAppBar.tsx:40` Ask
+- `components/navigation/MainAppBar.tsx:41` Search baskets and stocks
+- `components/navigation/MainAppBar.tsx:42` Menu
+- `components/navigation/TabBar.tsx:28` ${tab.label}, ${unread} unread
+- `components/ui/GlassMenu.tsx:25` Close menu
+- `constants/nav.ts:6` Home
+- `constants/nav.ts:7` Baskets
+- `constants/nav.ts:8` Portfolio
+- `constants/nav.ts:9` Feed
+- `constants/nav.ts:10` Notifications
+
+## System pages and errors
+
+### Web
+
+- `api/browser.ts:18` Sign in to do that
+- `api/client.ts:38` Request failed (${res.status})
+- `api/client.ts:60` Something went wrong. Try again.
+- `api/mappers.ts:10` Someone
+- `api/mappers.ts:33` every week
+- `api/mappers.ts:33` every month
+- `app/(site)/maintenance/page.tsx:5` Back soon
+- `app/(site)/maintenance/page.tsx:15` Scheduled upgrade
+- `app/(site)/maintenance/page.tsx:16` Back in about 20 minutes
+- `app/(site)/maintenance/page.tsx:17` We’re upgrading trading. Your baskets keep tracking the market, and weekly buys will run as soon as we’re back.
+- `app/(site)/maintenance/page.tsx:18` We’ll email you when it’s back
+- `app/(site)/maintenance/page.tsx:18` Notify me when it’s back
+- `app/(site)/maintenance/page.tsx:20` Upgrade progress
+- `app/(site)/maintenance/page.tsx:23` Started 2:00 PM · Done around 2:30 PM ET
+- `app/error.tsx:25` Error
+- `app/error.tsx:26` We couldn’t load this page
+- `app/error.tsx:27` Your money is safe. This is on our side, and we’re on it.
+- `app/error.tsx:30` Try again
+- `app/global-error.tsx:26` Something broke · Basquet
+- `app/global-error.tsx:32` Error 500
+- `app/global-error.tsx:33` Something broke on our side
+- `app/global-error.tsx:34` Your money and baskets are safe on Base. We’ve been alerted and are fixing it now.
+- `app/global-error.tsx:35` Try again
+- `app/global-error.tsx:37` Ref:
+- `app/global-error.tsx:37` · share this if you contact support
+- `app/not-found.tsx:12` This basket is empty
+- `app/not-found.tsx:13` The page you’re after was moved, sold, or never existed. Here’s where the good stuff is.
+- `app/not-found.tsx:15` Back to home
+- `app/not-found.tsx:16` Explore baskets
+- `app/not-found.tsx:19` Popular this week
+- `app/opengraph-image.tsx:5` Basquet: baskets of tokenized stocks on Base
+- `app/opengraph-image.tsx:11` Tokenized stocks on Base
+- `app/opengraph-image.tsx:11` Buy a whole theme in one tap
+- `app/opengraph-image.tsx:11` Baskets from $5 · no gas · app.basquet.trade
+- `features/share/TextShareImage.tsx:9` radial-gradient(circle at 85% 10%, ${OG.glow}, ${OG.canvas} 60%)
+- `hooks/useCurrentUser.ts:11` useCurrentUser must be used inside CurrentUserProvider
+- `hooks/useNotificationPrefs.ts:21` Couldn’t change price alerts
+- `hooks/useNotificationPrefs.ts:21` Try again in a moment.
+- `hooks/useNotifications.ts:17` useNotifications must be used inside NotificationsProvider
+- `hooks/useSavedSet.ts:27` Check your connection and try again.
+- `hooks/useShareLink.ts:17` AbortError
+- `hooks/useShareLink.ts:21` Share it anywhere. It unfurls as a card.
+- `lib/share.ts:8` I just bought ${name} on Basquet: ${stockCount} stocks in one basket, on Base.
+- `lib/share.ts:9` Just sold some ${name} on Basquet.
+- `lib/share.ts:10` ${name} on Basquet: ${stockCount} stocks in one basket, from $5.
+- `lib/share.ts:15` I just gifted ${to} ${amount} of ${basketName} on Basquet. Claim it here:
+- `lib/share.ts:16` Giving away ${amount} of ${basketName} on Basquet. First to claim it gets it:
+- `services/session.ts:27` Guest
+
+### iPhone
+
+- `api/client.ts:52` Sign in to do that
+- `api/client.ts:68` Request failed (${res.status})
+- `api/mappers.ts:13` Someone
+- `api/mappers.ts:37` every ${dto.cadence === "weekly" ? "week" : "month"}
+- `lib/push.ts:19` Basquet
+- `lib/share.ts:8` ${SITE}/baskets/${basketId}
+- `lib/share.ts:10` ${SITE}/gift/${code}
+- `services/orders.ts:31` order_${order.status === "created" ? "submitted" : order.status}
+- `services/orders.ts:66` rebalance:${basketId}
+- `services/session.ts:8` Guest
+
+## Landing
+
+### Landing
+
+- `app/global-error.tsx:16` Something broke · Basquet
+- `app/global-error.tsx:18` Something broke on our side
+- `app/global-error.tsx:19` We’ve been alerted and are fixing it now.
+- `app/global-error.tsx:21` Try again
+- `app/layout.tsx:9` Basquet: baskets of stocks, from $5
+- `app/layout.tsx:10` Buy a whole theme in one tap: curated baskets of tokenized stocks on Base. Share them, gift them, or copy what your friends own.
+- `app/layout.tsx:16` Basquet
+- `app/layout.tsx:17` Basquet
+- `components/brand/Logo.tsx:17` Basquet
+- `components/ui/Delta.tsx:13` Up
+- `components/ui/Delta.tsx:13` Down
+- `components/ui/Delta.tsx:13` Unchanged
+- `components/wallet/GiftCard.tsx:21` Waiting to be claimed
+- `components/wallet/GiftCard.tsx:21` Claimed ✓
+- `components/wallet/GiftCard.tsx:23` A gift for you
+- `components/wallet/GiftCard.tsx:31` For ${atHandle(to)}
+- `components/wallet/GiftCard.tsx:31` From ${atHandle(from)}
+- `constants/demo-basket.ts:6` Moonshots
+- `constants/demo-basket.ts:7` Rockets, robotaxis and bitcoin: SpaceX, Tesla and Strategy in one basket.
+- `constants/demo-basket.ts:8` Basquet
+- `constants/landing.ts:4` help@basquet.trade
+- `constants/landing.ts:16` Inside
+- `constants/landing.ts:17` How it works
+- `constants/landing.ts:18` Baskets
+- `constants/landing.ts:24` Pick a basket
+- `constants/landing.ts:24` Curated by Basquet, or built by people you follow. Every basket shows what’s inside and how it has done.
+- `constants/landing.ts:25` Buy from $5
+- `constants/landing.ts:25` One tap, no gas, no broker account. Basquet covers the network fees, so $5 buys $5.
+- `constants/landing.ts:26` Share, gift or copy
+- `constants/landing.ts:26` Post why you bought, send a basket to a friend, or copy one in a tap.
+- `constants/landing.ts:27` Recurring buys
+- `constants/landing.ts:27` Buy the same basket every week or month, from $5. Pause or stop any time.
+- `constants/landing.ts:28` Rebalance
+- `constants/landing.ts:28` Prices drift. One tap puts a basket back to the weights it was built with.
+- `constants/landing.ts:29` Ask
+- `constants/landing.ts:29` Ask about any basket or stock in plain words. It explains; you decide.
+- `constants/landing.ts:34` Gas-free
+- `constants/landing.ts:34` Basquet covers the network fees
+- `constants/landing.ts:35` No seed phrase
+- `constants/landing.ts:35` Sign in with email
+- `constants/landing.ts:36` Sell any time
+- `constants/landing.ts:36` The money lands in your balance
+- `constants/landing.ts:40` What is a tokenized stock?
+- `constants/landing.ts:40` A token on Base that tracks the price of a share. Basquet buys them for you and shows them like any other holding.
+- `constants/landing.ts:41` Do I need a crypto wallet?
+- `constants/landing.ts:41` No. Sign in with email and Basquet creates your wallet for you. There’s no seed phrase to write down.
+- `constants/landing.ts:42` How much does it cost?
+- `constants/landing.ts:42` Baskets start at $5. Basquet covers the network fees, so every buy is gas-free.
+- `constants/landing.ts:43` Can I sell any time?
+- `constants/landing.ts:43` Yes. Sell a whole basket or a single stock whenever you like, and the money lands in your balance.
+- `constants/landing.ts:44` What happens when I gift a basket?
+- `constants/landing.ts:44` They get a link. One tap claims it, and new friends get a wallet on the way in.
+- `constants/landing.ts:45` Is Basquet financial advice?
+- `constants/landing.ts:45` No. Baskets, the feed and Ask help you explore, but you decide what to buy. Investing involves risk.
+- `constants/landing.ts:50` Baskets
+- `constants/landing.ts:51` Learn
+- `constants/landing.ts:52` Ask
+- `constants/landing.ts:53` Open the web app
+- `constants/landing.ts:54` iPhone beta
+- `constants/landing.ts:59` Privacy policy
+- `constants/landing.ts:60` Terms
+- `constants/landing.ts:61` Delete your account
+- `constants/landing.ts:65` Investing involves risk, including loss of the money you put in. Past returns don’t guarantee future results. Nothing on Basquet is financial advice. Tokenized stocks aren’t available in every country, including the United States.
+- `features/landing/BasketsSection.tsx:14` Baskets
+- `features/landing/BasketsSection.tsx:14` What people are buying
+- `features/landing/BasketsSection.tsx:16` See all baskets
+- `features/landing/BasketsSection.tsx:26` See all baskets
+- `features/landing/ClosingFrame.tsx:10` Buy your first basket.
+- `features/landing/ClosingFrame.tsx:11` Pick a theme, buy it in one tap and share it with friends. Gas-free, on Base.
+- `features/landing/ClosingFrame.tsx:14` Open the web app
+- `features/landing/ClosingFrame.tsx:17` Get the iPhone beta
+- `features/landing/FaqSection.tsx:10` Questions, answered.
+- `features/landing/FeaturePanels.tsx:16` How it works
+- `features/landing/FeaturePanels.tsx:16` Pick it. Buy it. Share it.
+- `features/landing/Hero.tsx:23` Baskets of stocks.
+- `features/landing/Hero.tsx:25` From $5.
+- `features/landing/Hero.tsx:28` Buy a whole theme in one tap: curated baskets of tokenized stocks, or one you build yourself. Share it, gift it, or copy what your friends own.
+- `features/landing/Hero.tsx:32` Explore baskets
+- `features/landing/Hero.tsx:35` Get the iPhone beta
+- `features/landing/HeroCallouts.tsx:39` Network fees
+- `features/landing/HeroCallouts.tsx:40` $0.00 · gas-free
+- `features/landing/HeroCallouts.tsx:43` Gift a basket
+- `features/landing/HeroCallouts.tsx:44` They claim it with a link
+- `features/landing/HeroCallouts.tsx:48` One tap, one basket
+- `features/landing/InsideSection.tsx:9` to buy a whole basket
+- `features/landing/InsideSection.tsx:10` in network fees, ever
+- `features/landing/InsideSection.tsx:11` to sell a basket or one stock
+- `features/landing/InsideSection.tsx:18` Inside Basquet
+- `features/landing/InsideSection.tsx:18` One basket. The whole theme.
+- `features/landing/InsideSection.tsx:23` Your first basket is on us.
+- `features/landing/LeadBasketCard.tsx:20` Top basket this week
+- `features/landing/LeadBasketCard.tsx:26` by ${atHandle(basket.curator.handle)} · 
+- `features/landing/LeadBasketCard.tsx:36` Past
+- `features/landing/LeadBasketCard.tsx:36` all time
+- `features/landing/SiteFooter.tsx:12` Baskets of tokenized stocks on Base. Buy, share, gift and copy, from $5.
+- `features/landing/SiteFooter.tsx:14` Basquet
+- `features/landing/SiteFooter.tsx:15` Product
+- `features/landing/SiteFooter.tsx:24` Legal
+- `features/landing/SiteFooter.tsx:25` Legal
+- `features/landing/SiteFooter.tsx:37` © 2026 Basquet
+- `features/landing/SiteHeader.tsx:12` Basquet home
+- `features/landing/SiteHeader.tsx:15` Sections
+- `features/landing/SiteHeader.tsx:23` Open web app
+- `features/landing/TickerStrip.tsx:15` Real tokenized stocks inside
+- `features/landing/WeightsCard.tsx:10` What's inside ${basket.name}
+- `features/landing/WeightsCard.tsx:12` What’s inside
+- `features/landing/WeightsCard.tsx:34` Weights are the basket’s targets; Rebalance puts it back to them in one tap.
+- `features/legal/LegalPage.tsx:18` Last updated
+- `services/baskets.ts:8` Someone
+- `types/basket.ts:27` Low
+- `types/basket.ts:27` Medium
+- `types/basket.ts:27` High
+
+## Legal
+
+### Landing
+
+- `app/privacy/page.tsx:6` Privacy policy · Basquet
+- `app/privacy/page.tsx:6` What Basquet collects, why, and your choices.
+- `app/privacy/page.tsx:9` Privacy policy
+- `app/privacy/page.tsx:9` This explains what Basquet collects when you use the app and website, why, who we share it with, and the choices you have.
+- `app/terms/page.tsx:6` Terms · Basquet
+- `app/terms/page.tsx:6` The terms for using Basquet.
+- `app/terms/page.tsx:9` Terms
+- `app/terms/page.tsx:9` These terms apply when you use the Basquet app or website. By using Basquet you agree to them.
+- `content/privacy.ts:6` What we collect
+- `content/privacy.ts:8` Your email address, to sign you in with a one-time code (handled by Privy).
+- `content/privacy.ts:9` The name, @handle and photo you choose for your profile, and your X handle and photo if you connect X.
+- `content/privacy.ts:10` The country you live in and whether you are a US person, because we can only offer trading outside the United States.
+- `content/privacy.ts:11` Your wallet address on Base, created for you when you sign up.
+- `content/privacy.ts:12` Your trades, deposits, gifts, recurring buys and balances.
+- `content/privacy.ts:13` What you post, react to, follow, bookmark, report or block.
+- `content/privacy.ts:14` Questions you ask in Ask.
+- `content/privacy.ts:15` A push notification token for your phone, if you allow notifications.
+- `content/privacy.ts:16` Crash and error reports, without your name, email or messages.
+- `content/privacy.ts:17` How you use the app (screens opened, buttons tapped), linked to your account ID.
+- `content/privacy.ts:18` Your IP address, for security, rate limits and when you add funds, and the country it places you in, because Basquet can only be used where tokenized stocks are offered. We don't store your location.
+- `content/privacy.ts:22` How we use it
+- `content/privacy.ts:24` To run Basquet: sign you in, place your trades, show your portfolio and send gifts.
+- `content/privacy.ts:25` To check you can use Basquet where you live.
+- `content/privacy.ts:26` To keep accounts safe and stop abuse.
+- `content/privacy.ts:27` To send the notifications you turned on.
+- `content/privacy.ts:28` To find bugs and make the app better.
+- `content/privacy.ts:30` We don’t sell your data and we don’t use it for advertising.
+- `content/privacy.ts:33` What other people can see
+- `content/privacy.ts:35` Your profile, posts, reactions, the baskets you made and the baskets you hold are visible to other Basquet users. Trades on Base are recorded on a public blockchain, where anyone can see transactions for a wallet address.
+- `content/privacy.ts:39` Who we share it with
+- `content/privacy.ts:40` Only the services that help us run Basquet, and only what each one needs:
+- `content/privacy.ts:42` Privy, for sign-in and your wallet.
+- `content/privacy.ts:43` Coinbase, when you add funds: your wallet address and IP address.
+- `content/privacy.ts:44` Anthropic, to answer questions you ask in Ask.
+- `content/privacy.ts:45` Sentry, for crash and error reports.
+- `content/privacy.ts:46` PostHog, for product analytics.
+- `content/privacy.ts:47` Expo, to deliver push notifications.
+- `content/privacy.ts:48` Railway, which hosts our servers and database.
+- `content/privacy.ts:52` How long we keep it
+- `content/privacy.ts:54` We keep your account data while you have an account. When you delete your account we remove your profile, posts, follows, bookmarks, notifications and devices. We keep records of trades, deposits and gifts for as long as the law requires.
+- `content/privacy.ts:58` Your choices
+- `content/privacy.ts:60` Delete your account in the app: Settings, Security, Delete account. You can also ask us by email.
+- `content/privacy.ts:61` Turn notifications off at any time in Settings or on your phone.
+- `content/privacy.ts:62` Ask us for a copy of your data, or to correct it, at ${SUPPORT_EMAIL}.
+- `content/privacy.ts:66` Children
+- `content/privacy.ts:67` Basquet is for people aged 18 and over. We don’t knowingly collect data from anyone younger.
+- `content/privacy.ts:70` Changes and contact
+- `content/privacy.ts:71` If we change this policy we’ll update the date above and tell you in the app if the change matters. Questions: ${SUPPORT_EMAIL}.
+- `content/terms.ts:6` Who can use Basquet
+- `content/terms.ts:8` You must be 18 or over.
+- `content/terms.ts:9` You must not be a US person, and you must not use Basquet from the United States or its territories.
+- `content/terms.ts:10` You must not live in a place where using Basquet is against the law. Tokenized stocks aren’t available everywhere.
+- `content/terms.ts:11` The information you give us, including where you live, must be true.
+- `content/terms.ts:15` What you’re buying
+- `content/terms.ts:17` Basquet lets you buy baskets of tokenized stocks on Base. A tokenized stock is a token that tracks the price of a share. It is not the share itself, and it may not give you the rights a shareholder has, such as voting.
+- `content/terms.ts:18` Baskets, the feed, leaderboards and Ask help you explore. None of it is financial advice, and you decide what to buy.
+- `content/terms.ts:22` Risk
+- `content/terms.ts:24` Investing involves risk, including losing the money you put in. Prices move, and past returns don’t predict future ones. A basket can fall in value. The price you get can differ slightly from the price you saw, because markets move while an order fills.
+- `content/terms.ts:28` Your account and wallet
+- `content/terms.ts:30` When you sign up, a wallet on Base is created for you through Privy. You let Basquet place trades from it, and Basquet only does that for actions you confirm, such as a buy, a sell or a recurring buy you set up. Keep access to your email safe, since it signs you in.
+- `content/terms.ts:31` Basquet pays the network fees for trades it places for you.
+- `content/terms.ts:35` Gifts
+- `content/terms.ts:37` When you send a gift, the money is held until it’s claimed. If it isn’t claimed before it expires, it comes back to your balance. Whoever claims a gift link gets the gift, so share links only with the person they’re for.
+- `content/terms.ts:41` What you post
+- `content/terms.ts:43` You’re responsible for what you post. Don’t post anything illegal, misleading, hateful, or meant to push other people to buy or sell.
+- `content/terms.ts:44` Don’t pretend to be someone else.
+- `content/terms.ts:45` We may remove posts and suspend accounts that break these rules. You can report posts and block people at any time.
+- `content/terms.ts:49` Fair use
+- `content/terms.ts:51` Don’t try to break, overload or get around Basquet’s security or limits.
+- `content/terms.ts:52` Don’t use Basquet for money laundering, fraud or anything else illegal.
+- `content/terms.ts:56` The service
+- `content/terms.ts:58` We work hard to keep Basquet running, but it may sometimes be unavailable or have bugs, and features can change. Basquet is provided as it is, and to the extent the law allows we aren’t liable for indirect losses or for losses caused by market movements, blockchain networks or services we don’t control.
+- `content/terms.ts:62` Ending your account
+- `content/terms.ts:64` You can delete your account in the app at any time, once you hold no baskets or cash and nothing is pending. We may close accounts that break these terms or when the law requires it.
+- `content/terms.ts:68` Changes and contact
+- `content/terms.ts:69` If we change these terms we’ll update the date above and tell you in the app if the change matters. Questions: ${SUPPORT_EMAIL}.
+
+## Other
+
+### Web
+
+- `components/dialogs/ProgressSteps.tsx:27` (in progress)
+- `components/forms/PaymentMethodList.tsx:15` Pay with
+- `components/session/SavedProvider.tsx:14` Couldn’t update who you follow
+- `components/session/SavedProvider.tsx:15` Couldn’t update your saved baskets
+- `components/ui/Delta.tsx:13` Up
+- `components/ui/Delta.tsx:13` Down
+- `components/ui/Delta.tsx:13` Unchanged
+- `features/system/UnavailableReason.tsx:22` Not available here
+- `features/system/UnavailableReason.tsx:23` We couldn’t confirm where you are
+- `features/system/UnavailableReason.tsx:23` Basquet isn’t available in your country
+- `features/system/UnavailableReason.tsx:26` Tokenized stocks are only offered in some countries, so we check your location first. Turn off any VPN or proxy and reload.
+- `features/system/UnavailableReason.tsx:27` Tokenized stocks aren’t offered where you are, including to anyone in the US.
+- `features/system/UnavailableReason.tsx:31` Detected: ${detected} · 
+- `features/system/UnavailableReason.tsx:31` Not right? Email
+
+### iPhone
+
+- `components/brand/Backdrop.tsx:20` url(#smoke)
+- `components/brand/Backdrop.tsx:21` url(#ember)
+- `components/ui/GasFree.tsx:10` Gas-free
