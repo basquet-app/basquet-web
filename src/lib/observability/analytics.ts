@@ -22,7 +22,6 @@ export type AnalyticsEvent =
   | "recurring_started"
   | "gift_sent"
   | "gift_claimed"
-  | "gift_declined"
   | "gift_cancelled"
   | "basket_created"
   | "basket_copied";
