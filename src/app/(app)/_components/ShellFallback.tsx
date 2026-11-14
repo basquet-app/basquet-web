@@ -1,9 +1,16 @@
+import { Suspense } from "react";
+import { AppFrame } from "@/components/layout/AppFrame";
 import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { SidebarSkeleton } from "@/components/navigation/SidebarSkeleton";
+import { RouteSkeleton } from "./RouteSkeleton";
 
+// The page skeleton needs the path, which an unknown id only gives at request time, so the plain one stands in when prerendered.
 export function ShellFallback() {
   return (
-    <div className="mx-auto w-full max-w-160 px-4 sm:px-6 lg:max-w-none lg:px-8">
-      <PageSkeleton />
-    </div>
+    <AppFrame sidebar={<SidebarSkeleton />}>
+      <Suspense fallback={<PageSkeleton />}>
+        <RouteSkeleton />
+      </Suspense>
+    </AppFrame>
   );
 }

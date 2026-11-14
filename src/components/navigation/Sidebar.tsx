@@ -12,9 +12,12 @@ type SidebarProps = {
   signedIn: boolean;
 };
 
+/** The sidebar's frame, shared with its loading skeleton. */
+export const SIDEBAR = "sticky top-0 hidden h-dvh flex-col gap-7 overflow-y-auto border-r border-line bg-canvas/60 px-4 pt-7 pb-6 lg:flex";
+
 export function Sidebar({ me, signedIn }: SidebarProps) {
   return (
-    <aside className="sticky top-0 hidden h-dvh flex-col gap-7 overflow-y-auto border-r border-line bg-canvas/60 px-4 pt-7 pb-6 lg:flex">
+    <aside className={SIDEBAR}>
       <Link href="/" className="self-start rounded-sm px-2.5 focus-ring">
         <Logo size="md" />
       </Link>
