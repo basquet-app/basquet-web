@@ -19,7 +19,8 @@ export function GiftHero({ sent }: GiftHeroProps) {
         <div className="flex flex-col gap-2">
           <p className="text-caption font-semibold tracking-label text-lime uppercase">Your gifts</p>
           <h2 className="text-heading">
-            {sent.length ? `${formatUsdShort(total)} gifted to ${friends} ${friends === 1 ? "friend" : "friends"}` : "Gift a basket of stocks"}
+            {/* Unclaimed links have nobody to count yet, so "to 0 friends" is left off. */}
+            {sent.length ? (friends ? `${formatUsdShort(total)} gifted to ${friends} ${friends === 1 ? "friend" : "friends"}` : `${formatUsdShort(total)} gifted`) : "Gift a basket of stocks"}
           </h2>
           <p className="text-control text-ink-2">
             {!sent.length ? "Send a friend a basket from $5. They claim it with a link." : waiting ? `${waiting} still waiting to be claimed.` : "Every gift has been claimed."}
