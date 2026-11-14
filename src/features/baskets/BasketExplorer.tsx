@@ -48,7 +48,7 @@ export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps)
             kind="info"
             icon="basket"
             title="No baskets here yet"
-            description={tab === "Saved" ? "Tap the bookmark on any basket to keep it here." : "Build your own from any stocks you like. It takes a minute."}
+            description={tab === "Saved" ? "Tap the bookmark on any basket to keep it here." : "Pick a few stocks and set the weights. It takes a minute."}
             actions={tab === "Saved" ? undefined : <Button icon="plus" onClick={builder.start}>Build a basket</Button>}
           />
         </div>

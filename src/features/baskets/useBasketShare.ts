@@ -36,7 +36,7 @@ export function useBasketShare({ basketId, basketName, stockCount }: ShareTarget
       setCopying(true);
       try {
         const copy = await copyBasket(basketId);
-        toast({ kind: "ok", title: `Copied ${basketName}`, description: "It’s your basket now. Buy it or share it." });
+        toast({ kind: "ok", title: `Copied ${basketName}`, description: "It’s in Yours with the same weights." });
         router.push(`/baskets/${copy.id}`);
       } catch (error) {
         toast({ kind: "err", title: `Couldn’t copy ${basketName}`, description: errorMessage(error) });

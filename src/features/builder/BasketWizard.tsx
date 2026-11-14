@@ -49,7 +49,7 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
     setCreating(true);
     try {
       const basket = await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: wholeWeights(draft.items) });
-      toast({ kind: "ok", title: `${basket.name} is live`, description: "Anyone can find and copy it." });
+      toast({ kind: "ok", title: `${basket.name} is live`, description: "Anyone can find, buy and copy it." });
       onCreated();
       router.push(`/baskets/${basket.id}`);
     } catch (error) {
