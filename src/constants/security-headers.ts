@@ -1,6 +1,7 @@
-// Privy's embedded wallet runs in an iframe from auth.privy.io; this policy follows Privy's CSP guidance and adds only what
+// Privy runs from our custom auth domain (privy.basquet.trade) with auth.privy.io as its fallback; this policy follows Privy's CSP guidance and adds only what
 // Basquet loads: stock logos from Coinbase, demo portraits and X avatars. The API, PostHog and Sentry go through this origin.
-const PRIVY_FRAMES = "https://auth.privy.io https://verify.walletconnect.com https://verify.walletconnect.org";
+const PRIVY = "https://privy.basquet.trade https://auth.privy.io";
+const PRIVY_FRAMES = `${PRIVY} https://verify.walletconnect.com https://verify.walletconnect.org`;
 const dev = process.env.NODE_ENV !== "production";
 
 const CSP = [
@@ -17,7 +18,7 @@ const CSP = [
   "frame-ancestors 'none'",
   `child-src ${PRIVY_FRAMES}`,
   `frame-src ${PRIVY_FRAMES} https://challenges.cloudflare.com`,
-  `connect-src 'self' https://auth.privy.io wss://relay.walletconnect.com wss://relay.walletconnect.org wss://www.walletlink.org https://*.rpc.privy.systems https://explorer-api.walletconnect.com${dev ? " ws://localhost:* http://localhost:*" : ""}`,
+  `connect-src 'self' ${PRIVY} wss://relay.walletconnect.com wss://relay.walletconnect.org wss://www.walletlink.org https://*.rpc.privy.systems https://explorer-api.walletconnect.com${dev ? " ws://localhost:* http://localhost:*" : ""}`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   // Anything still asked for over http is fetched over https instead (production only: local dev is http).
