@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { safeNextPath } from "@/lib/safe-next";
 
-const ORIGIN = "https://basquet.app";
+const ORIGIN = "https://basquet.trade";
 
 describe("safe next path after sign-in", () => {
   it("keeps same-site paths with their query and hash", () => {
