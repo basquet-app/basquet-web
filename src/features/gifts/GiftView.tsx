@@ -15,9 +15,9 @@ type GiftViewProps = {
 // Why a gift link no longer works, by what happened to it.
 const GONE: Record<Exclude<Gift["status"], "ready">, { title: string; why: string }> = {
   claimed: { title: "This gift was already claimed", why: "Each gift link works once." },
-  expired: { title: "This gift has expired", why: "Unclaimed gifts go back after 30 days." },
+  expired: { title: "This gift has expired", why: "It wasn’t claimed in 30 days, so the money went back to the sender." },
   returned: { title: "This gift was returned", why: "It went back to the sender." },
-  cancelled: { title: "This gift was cancelled", why: "The sender took it back." },
+  cancelled: { title: "This gift was cancelled", why: "The sender cancelled it and has their money back." },
 };
 
 export async function GiftView({ params }: GiftViewProps) {

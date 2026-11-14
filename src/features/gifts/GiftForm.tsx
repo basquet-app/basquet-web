@@ -51,14 +51,14 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
           </Chip>
         ))}
       </div>
-      <TextField label="To" placeholder="@handle, or leave empty for a link" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="New to Basquet? Leave it empty and share the link." />
-      <TextField label="Message" placeholder="Optional" value={message} onChange={(e) => setMessage(e.target.value)} />
+      <TextField label="To" placeholder="@handle" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="Leave it empty to get a link you can send anyone." />
+      <TextField label="Message (optional)" placeholder="A note for them" value={message} onChange={(e) => setMessage(e.target.value)} />
       <footer className="flex items-center justify-between gap-3">
         <span className="text-small text-ink-2">
           {short ? (
             <span className="text-down">More than your {formatUsdShort(balance ?? 0)} balance</span>
           ) : (
-            <>Paid from your balance · <span className="font-semibold text-ink">No fees</span></>
+            <>Paid from your balance. <span className="font-semibold text-ink">No network fees.</span></>
           )}
         </span>
         <Button icon="gift" disabled={!ready} loading={sending} onClick={() => send({ basketId: basket.id, basketName: basket.name, amount, to, message })}>

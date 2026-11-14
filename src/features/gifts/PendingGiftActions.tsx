@@ -36,8 +36,8 @@ export function PendingGiftActions({ id, code, amount }: PendingGiftActionsProps
   if (asking)
     return (
       <span className="flex items-center gap-2">
-        <Button variant="tertiary" size="sm" loading={cancelling} onClick={cancel}>Yes, cancel</Button>
-        <TextButton onClick={() => setAsking(false)}>Keep</TextButton>
+        <Button variant="tertiary" size="sm" loading={cancelling} onClick={cancel}>Cancel gift</Button>
+        <TextButton onClick={() => setAsking(false)}>Keep it</TextButton>
       </span>
     );
   return (

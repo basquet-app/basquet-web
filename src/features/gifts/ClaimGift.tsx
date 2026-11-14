@@ -59,7 +59,7 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
   if (flow.is("returned"))
     return (
       <div className="flex w-full max-w-110 flex-col gap-4">
-        <EmptyState kind="ok" icon="gift" title="Gift returned" description={`${formatUsdShort(gift.amount)} is back with ${gift.from ? atHandle(gift.from) : "the sender"}. They have been told.`} actions={<ButtonLink href="/">Go to Home</ButtonLink>} />
+        <EmptyState kind="ok" icon="gift" title="Gift returned" description={`${formatUsdShort(gift.amount)} went back to ${gift.from ? atHandle(gift.from) : "the sender"}. We let them know.`} actions={<ButtonLink href="/">Go to Home</ButtonLink>} />
       </div>
     );
   return (
@@ -92,16 +92,16 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          <p className="text-small text-ink-2">Claiming creates your wallet. It’s free.</p>
+          <p className="text-small text-ink-2">Claiming sets up your wallet. It’s free.</p>
           {/* Stock tokens aren't available everywhere; someone who can't hold them returns the money instead of leaving it to expire. */}
           {!authenticated ? null : flow.is("asking") || flow.is("returning") ? (
             <div className="flex flex-wrap items-center gap-2.5">
-              <span className="text-small text-ink-2">Return {formatUsdShort(gift.amount)} to the sender?</span>
-              <Button size="sm" variant="tertiary" loading={flow.is("returning")} onClick={sendBack}>Yes, return it</Button>
+              <span className="text-small text-ink-2">Return this gift? {formatUsdShort(gift.amount)} goes back to {gift.from ? atHandle(gift.from) : "the sender"}.</span>
+              <Button size="sm" variant="tertiary" loading={flow.is("returning")} onClick={sendBack}>Return it</Button>
               <TextButton onClick={() => flow.reset()}>Keep it</TextButton>
             </div>
           ) : (
-            <TextButton className="self-start" onClick={() => flow.setStep("asking")}>Can’t accept it? Return it to the sender</TextButton>
+            <TextButton className="self-start" onClick={() => flow.setStep("asking")}>Return it to {gift.from ? atHandle(gift.from) : "the sender"}</TextButton>
           )}
         </div>
       )}
