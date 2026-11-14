@@ -39,7 +39,7 @@ export function AccountLinks({ xHandle, wallet }: AccountLinksProps) {
         <SettingsRow
           icon="wallet"
           title="Base wallet"
-          detail={wallet ? shortAddress(wallet) : "Being created"}
+          detail={wallet ? shortAddress(wallet) : "Setting up…"}
           end={
             wallet ? (
               <Button variant="tertiary" size="sm" icon="copy" onClick={copyWallet} className={ROW_BUTTON}>
