@@ -6,6 +6,7 @@ import { TopBar } from "@/components/navigation/TopBar";
 import { LESSONS } from "@/constants/lessons";
 import { LessonCard } from "@/features/learn/LessonCard";
 import { LessonIndex } from "@/features/learn/LessonIndex";
+import { OpenLessonFromHash } from "@/features/learn/OpenLessonFromHash";
 
 export const metadata: Metadata = { title: "Learn", description: "How baskets, tokenized stocks on Base, buying, fees, risks, recurring buys and gifts work." };
 
@@ -19,10 +20,11 @@ export default function LearnPage() {
         mobileRail="hidden"
         main={
           <div className="flex flex-col">
-            <p className="max-w-140 pb-2 text-lead text-ink-2">The basics of investing with Basquet, a minute each.</p>
-            {LESSONS.map((l) => (
-              <LessonCard key={l.id} lesson={l} />
+            <p className="max-w-140 pb-4 text-lead text-ink-2">The basics of investing with Basquet, a minute each.</p>
+            {LESSONS.map((l, i) => (
+              <LessonCard key={l.id} lesson={l} open={i === 0} />
             ))}
+            <OpenLessonFromHash />
           </div>
         }
         rail={<LessonIndex />}
