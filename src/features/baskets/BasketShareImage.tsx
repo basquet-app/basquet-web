@@ -1,18 +1,10 @@
-import { HeroCard } from "@/features/share/og/HeroCard";
-import { pctHero, returnCaption } from "@/features/share/og/share-copy";
+import { BasketCard } from "@/features/share/og/BasketCard";
 import { isCurated } from "@/lib/curated";
+import { returnPeriod } from "@/lib/return-period";
 import type { Basket } from "@/types/basket";
 
-type BasketShareImageProps = { basket: Basket; logos: (string | undefined)[] };
-
-// The card a basket link unfurls as: its return as the big number, and who made it when a person did.
-export function BasketShareImage({ basket, logos }: BasketShareImageProps) {
-  const by = isCurated(basket) ? undefined : `Made by ${basket.curator.handle ? `@${basket.curator.handle}` : basket.curator.name}`;
-  return (
-    <HeroCard
-      kicker={by}
-      basket={{ name: basket.name, tickers: basket.allocation.map((a) => a.label), logos }}
-      hero={{ ...pctHero(basket.returnPct), label: returnCaption(basket) }}
-    />
-  );
+// The card a basket link unfurls as: the basket as the headline, its return, and who made it when a person did.
+export function BasketShareImage({ basket, logos }: { basket: Basket; logos: (string | undefined)[] }) {
+  const maker = isCurated(basket) ? undefined : basket.curator.handle ? `@${basket.curator.handle}` : basket.curator.name;
+  return <BasketCard name={basket.name} tickers={basket.allocation.map((a) => a.label)} logos={logos} pct={basket.returnPct} period={returnPeriod(basket)} maker={maker} />;
 }
