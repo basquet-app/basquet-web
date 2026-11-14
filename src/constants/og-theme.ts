@@ -2,7 +2,11 @@
 export const OG = {
   canvas: "#0b0c09",
   surface: "#151613",
-  glow: "#232a0e",
+  glow: "#2f302a",
+  glow2: "#232a0e",
+  glass2: "rgba(255, 255, 255, 0.08)",
+  glassLine: "rgba(255, 255, 255, 0.08)",
+  up: "#d4f36b",
   ink: "#f4f5f0",
   ink2: "#a6a99e",
   lime: "#d4f36b",

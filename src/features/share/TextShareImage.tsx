@@ -6,7 +6,7 @@ type TextShareImageProps = { kicker: string; title: string; detail: string };
 // next/og only understands inline styles, so this file uses them, like BasketShareImage.
 export function TextShareImage({ kicker, title, detail }: TextShareImageProps) {
   return (
-    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, color: OG.ink, background: `radial-gradient(circle at 85% 10%, ${OG.glow}, ${OG.canvas} 60%)` }}>
+    <div style={{ width: "100%", height: "100%", display: "flex", flexDirection: "column", justifyContent: "space-between", padding: 72, color: OG.ink, background: `radial-gradient(circle at 85% 10%, ${OG.glow2}, ${OG.canvas} 60%)` }}>
       <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 34, fontWeight: 700 }}>
         <div style={{ width: 22, height: 22, borderRadius: 11, background: OG.lime }} />
         <span>basquet</span>
