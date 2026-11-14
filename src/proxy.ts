@@ -16,7 +16,22 @@ function withoutCredentials(request: NextRequest) {
   return NextResponse.next({ request: { headers } });
 }
 
-export function proxy(request: NextRequest) {
+// A page can't choose its status and a rewrite keeps 200, so for a full page load the page is fetched from this same server
+// and sent with 451, the status for "unavailable for legal reasons". In-app navigations (RSC) and any failure keep the rewrite.
+async function unavailable(request: NextRequest, url: URL) {
+  const rewrite = () => NextResponse.rewrite(url, { status: 451 });
+  if (request.headers.has("rsc") || request.headers.get("sec-fetch-dest") === "empty") return rewrite();
+  try {
+    const local = new URL(`${url.pathname}${url.search}`, `http://127.0.0.1:${process.env.PORT ?? request.nextUrl.port ?? 3000}`);
+    const page = await fetch(local, { headers: { accept: "text/html" }, cache: "no-store" });
+    if (!page.ok) return rewrite();
+    return new NextResponse(page.body, { status: 451, headers: { "content-type": page.headers.get("content-type") ?? "text/html; charset=utf-8" } });
+  } catch {
+    return rewrite();
+  }
+}
+
+export async function proxy(request: NextRequest) {
   if (THIRD_PARTY.test(request.nextUrl.pathname)) return withoutCredentials(request);
   const where = locate(request.headers);
   const { pathname } = request.nextUrl;
@@ -26,7 +41,7 @@ export function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.pathname = UNAVAILABLE;
     url.search = new URLSearchParams({ reason: where.reason ?? "unknown", ...(where.country ? { country: where.country } : {}) }).toString();
-    return NextResponse.rewrite(url, { status: 451 });
+    return unavailable(request, url);
   }
 
   // Never pass on a secret the visitor sent; only ours.
