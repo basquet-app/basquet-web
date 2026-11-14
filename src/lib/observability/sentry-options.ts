@@ -1,12 +1,12 @@
 import type { ErrorEvent, EventHint } from "@sentry/nextjs";
 import { ApiError } from "@/api/client";
 import { APP_ENV, SENTRY_DSN } from "@/constants/env";
+import { scrubGiftCode } from "@/lib/scrub-gift-code";
 
 // A 4xx is the backend saying no (signed out, not eligible, not found): expected, so not an error to report.
 export const isClientError = (error: unknown) => error instanceof ApiError && error.status >= 400 && error.status < 500;
 
-// Gift links are secrets anyone can claim with, so the code is cut from the page address before an event leaves.
-const scrub = (text?: string) => text?.replace(/\/gift\/[^/?#]+/g, "/gift/[code]");
+const scrub = (text?: string) => (text ? scrubGiftCode(text) : text);
 
 export function dropClientErrors(event: ErrorEvent, hint: EventHint): ErrorEvent | null {
   if (isClientError(hint.originalException)) return null;

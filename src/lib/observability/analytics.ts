@@ -1,3 +1,4 @@
+import { scrubGiftCode } from "@/lib/scrub-gift-code";
 import posthog from "posthog-js";
 import { POSTHOG_HOST, POSTHOG_KEY } from "@/constants/env";
 
@@ -22,11 +23,10 @@ export type AnalyticsEvent =
   | "gift_sent"
   | "gift_claimed"
   | "gift_declined"
+  | "gift_cancelled"
   | "basket_created"
   | "basket_copied";
 
-// A gift link is a secret anyone can claim with, so its code never leaves in a page view.
-export const scrubGiftCode = (text: string) => text.replace(/\/gift\/[^/?#]+/g, "/gift/[code]");
 
 let started = false;
 
