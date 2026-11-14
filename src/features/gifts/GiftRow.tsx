@@ -40,7 +40,7 @@ export function GiftRow({ person, headline, basketName, items, when, amount, val
         <span className="text-control font-semibold tabular-nums">{formatUsdShort(amount)}</span>
         {gain != null ? (
           <span className={cn("text-small font-medium tabular-nums", gain >= 0 ? "text-up" : "text-down")}>
-            {gain >= 0 ? "↑" : "↓"} {formatPct(Math.abs(gain), 1).replace(/^[+-]/, "")} · {formatUsd(value ?? amount)}
+            {formatPct(gain, 1)} · {formatUsd(value ?? amount)}
           </span>
         ) : pendingNote ? (
           <span className="text-small text-ink-3">{pendingNote}</span>

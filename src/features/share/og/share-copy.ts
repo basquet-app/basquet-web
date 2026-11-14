@@ -7,5 +7,5 @@ export const pctHero = (pct: number) => ({ value: `${pct >= 0 ? "+" : "−"}${Ma
 // "1Y return" / "Return if held since Aug 5": a return always says over what.
 export const returnCaption = (b: Pick<Basket, "period" | "since" | "hypothetical">) => `Return, ${returnPeriod(b)}`;
 
-// "↑ 4.4% since Aug 5": always with its period, never a bare number.
-export const pctLine = (pct: number, period: string) => `${pct >= 0 ? "↑" : "↓"} ${Math.abs(pct).toFixed(1)}% ${period}`;
+// "+4.4% since Aug 5": always with its period, never a bare number.
+export const pctLine = (pct: number, period: string) => `${pct >= 0 ? "+" : "−"}${Math.abs(pct).toFixed(1)}% ${period}`;

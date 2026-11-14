@@ -9,7 +9,6 @@ type DeltaProps = {
 };
 
 const SIZES = { sm: "text-small", md: "text-body", lg: "text-section" };
-const ARROWS = { up: "↑", down: "↓", flat: "–" };
 const WORDS = { up: "Up", down: "Down", flat: "Unchanged" };
 const COLORS = { up: "text-up", down: "text-down", flat: "text-ink-2" };
 
@@ -25,7 +24,6 @@ export function Delta({ value, period, size = "md", className }: DeltaProps) {
       )}
     >
       <span className="sr-only">{`${WORDS[dir]} ${Math.abs(value).toFixed(2)}%${period ? `, ${period}` : ""}`}</span>
-      <span aria-hidden>{ARROWS[dir]}</span>
       <span aria-hidden>{formatPct(value)}</span>
       {period ? <span aria-hidden className="ml-1 font-medium text-ink-2">{period}</span> : null}
     </span>

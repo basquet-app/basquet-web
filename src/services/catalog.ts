@@ -58,13 +58,6 @@ export async function getBasketSeries(id: string): Promise<Series> {
   };
 }
 
-// One line for a share card's chart: the basket's index over a period, from a given day on when there is one; empty if it fails.
-export async function getBasketLine(id: string, period: Basket["period"], fromDay?: string): Promise<number[]> {
-  const history = await serverApi<HistoryDto>(`/baskets/${encodeURIComponent(id)}/history?period=${period}`).catch(() => undefined);
-  const points = (history?.points ?? []).filter((p) => !fromDay || p.day >= fromDay.slice(0, 10));
-  return points.map((p) => Number(p.value));
-}
-
 // Every stock you can buy on Base, for the basket picker, ones already in baskets first.
 export async function listStockPool(): Promise<Stock[]> {
   const [stocks, baskets] = await Promise.all([listStocks(), listBaskets()]);

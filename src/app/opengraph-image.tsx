@@ -8,7 +8,7 @@ export const size = OG_SIZE;
 export const contentType = "image/png";
 
 // Well-known tickers, so the card reads at a glance as "stocks".
-const TICKERS = ["NVDA", "AAPL", "TSLA", "MSFT"];
+const TICKERS = ["NVDA", "AAPL", "TSLA"];
 
 // The card any Basquet link unfurls as when its page has no card of its own (home, portfolio, settings), and the landing page's.
 export default async function Image() {
@@ -17,7 +17,6 @@ export default async function Image() {
     <HeroCard
       basket={{ name: "Many stocks, one tap", tickers: TICKERS, logos }}
       hero={{ value: "From $5", tone: "lime", label: "Baskets of tokenized stocks on Base" }}
-      cta="Buy a basket"
     />,
     { ...size, fonts },
   );
