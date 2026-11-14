@@ -3,7 +3,7 @@ import { cn } from "@/lib/cn";
 import { hashString, initials } from "@/lib/identity";
 import { avatarFor } from "@/services/media";
 
-const SIZES = {
+export const AVATAR_SIZES = {
   xs: { box: "size-5.5 text-micro", px: 22 },
   sm: { box: "size-6 text-tiny", px: 24 },
   md: { box: "size-9 text-control", px: 36 },
@@ -16,7 +16,7 @@ type AvatarProps = {
   name: string;
   /** Their uploaded or X photo; seeded demo people fall back to a portrait by name. */
   src?: string;
-  size?: keyof typeof SIZES;
+  size?: keyof typeof AVATAR_SIZES;
   className?: string;
 };
 
@@ -30,12 +30,12 @@ export function Avatar({ name, src, size = "lg", className }: AvatarProps) {
       className={cn(
         "relative inline-grid flex-none place-items-center overflow-hidden rounded-full leading-none font-semibold",
         lime ? "bg-lime text-on-lime" : "bg-glass-2 text-ink",
-        SIZES[size].box,
+        AVATAR_SIZES[size].box,
         className,
       )}
     >
       {initials(name)}
-      {photo ? <Image src={photo} alt="" width={SIZES[size].px * 2} height={SIZES[size].px * 2} className="absolute inset-0 size-full object-cover" /> : null}
+      {photo ? <Image src={photo} alt="" width={AVATAR_SIZES[size].px * 2} height={AVATAR_SIZES[size].px * 2} className="absolute inset-0 size-full object-cover" /> : null}
     </span>
   );
 }
