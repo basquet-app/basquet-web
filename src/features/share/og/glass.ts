@@ -19,18 +19,17 @@ export const BACKDROP = {
 // A stock logo's glass ring: a thin light edge and a small shadow, so each ball looks set into the pill.
 export const BALL_RING = { border: "1.5px solid rgba(255,255,255,0.22)", boxShadow: "0 4px 10px rgba(0,0,0,0.45)" };
 
-// The big frosted card on the right of a share image: same drawn glass as the pills, with a wider rim and a deeper shadow.
-export const GLASS_TILE = {
-  backgroundImage: "linear-gradient(150deg, rgba(255,255,255,0.16) 0%, rgba(255,255,255,0.05) 40%, rgba(255,255,255,0.02) 100%)",
-  backgroundColor: "rgba(21,22,19,0.86)",
-  border: "1.5px solid rgba(255,255,255,0.16)",
-  boxShadow: "inset 0 2px 0 rgba(255,255,255,0.22), inset 0 -3px 0 rgba(0,0,0,0.35), 0 30px 60px rgba(0,0,0,0.65)",
+
+// A small frosted chip, e.g. who made the trade, at the top of a share card.
+export const GLASS_CHIP = {
+  backgroundImage: "linear-gradient(160deg, rgba(255,255,255,0.14) 0%, rgba(255,255,255,0.04) 60%)",
+  backgroundColor: "rgba(21,22,19,0.7)",
+  border: "1.5px solid rgba(255,255,255,0.14)",
+  boxShadow: "inset 0 1.5px 0 rgba(255,255,255,0.25), 0 12px 24px rgba(0,0,0,0.5)",
 };
 
-// The cards stacked behind it: emptier glass, so they read as depth rather than content.
-export const GLASS_GHOST = {
-  backgroundImage: "linear-gradient(150deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 60%)",
-  backgroundColor: "rgba(21,22,19,0.55)",
-  border: "1.5px solid rgba(255,255,255,0.10)",
-  boxShadow: "0 24px 48px rgba(0,0,0,0.5)",
+// Light on a logo ball from the top left and shade at the bottom right, so a flat logo reads as a glossy sphere.
+export const SPHERE_SHINE = {
+  backgroundImage: "radial-gradient(circle at 32% 24%, rgba(255,255,255,0.42) 0%, rgba(255,255,255,0.08) 26%, transparent 46%), radial-gradient(circle at 72% 82%, rgba(0,0,0,0.38) 0%, transparent 55%)",
+  border: "1.5px solid rgba(255,255,255,0.25)",
 };

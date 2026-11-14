@@ -1,31 +1,36 @@
 import { ImageResponse } from "next/og";
 import { OG, OG_SIZE } from "@/constants/og-theme";
-import { ShareCard } from "@/features/share/og/ShareCard";
+import { HeroCard } from "@/features/share/og/HeroCard";
+import { pctHero, returnCaption } from "@/features/share/og/share-copy";
 import { imageData, interFonts, stockLogos } from "@/lib/og-assets";
-import { listBasketsBy } from "@/services/catalog";
+import { getBasketLine, listBasketsBy } from "@/services/catalog";
 import { avatarFor } from "@/services/media";
-import { getProfile, listBasketsHeldBy } from "@/services/social";
+import { getProfile } from "@/services/social";
 
-export const alt = "A Basquet profile: the baskets someone makes and holds";
+export const alt = "A Basquet profile: the baskets someone makes";
 export const size = OG_SIZE;
 export const contentType = "image/png";
 
-// What a profile link unfurls as: the stocks in the baskets this person made or holds, on the glass card, and "Follow @them".
+// What a profile link unfurls as: their best basket's return as the big number over its chart, and "Follow @them".
 export default async function Image({ params }: { params: Promise<{ handle: string }> }) {
   const handle = (await params).handle;
-  const [profile, made, held] = await Promise.all([getProfile(handle), listBasketsBy(handle).catch(() => []), listBasketsHeldBy(handle).catch(() => [])]);
+  const [profile, made] = await Promise.all([getProfile(handle), listBasketsBy(handle).catch(() => [])]);
   if (!profile) return new ImageResponse(<div style={{ width: "100%", height: "100%", display: "flex", background: OG.canvas }} />, size);
-  const tickers = [...new Set([...made, ...held].flatMap((b) => b.allocation.map((a) => a.label)))].slice(0, 6);
-  const [logos, avatar, fonts] = await Promise.all([stockLogos(tickers), imageData(profile.person.avatar ?? avatarFor(profile.person.name)), interFonts([600, 700])]);
-  const counts = [made.length ? `${made.length} ${made.length === 1 ? "basket" : "baskets"} made` : "", `${profile.followers} ${profile.followers === 1 ? "follower" : "followers"}`].filter(Boolean).join(" · ");
+  const best = [...made].sort((a, b) => b.returnPct - a.returnPct)[0];
+  const tickers = best?.allocation.map((a) => a.label) ?? [];
+  const [logos, avatar, series, fonts] = await Promise.all([
+    stockLogos(tickers.slice(0, 4)),
+    imageData(profile.person.avatar ?? avatarFor(profile.person.name)),
+    best ? getBasketLine(best.id, best.period === "ALL" ? "1Y" : best.period, best.since ?? undefined) : Promise.resolve([]),
+    interFonts([600, 700]),
+  ]);
+  const followers = `${profile.followers} ${profile.followers === 1 ? "follower" : "followers"}`;
   return new ImageResponse(
-    <ShareCard
-      lead={`@${profile.person.handle}`}
-      accent="on Basquet."
-      sub={`${profile.person.name} · ${counts}`}
-      title={profile.person.name}
-      titleImage={avatar}
-      items={tickers.map((label, i) => ({ label, logo: logos[i] }))}
+    <HeroCard
+      who={{ name: profile.person.name, avatar, line: `@${profile.person.handle} · ${followers}` }}
+      basket={best ? { name: `Best basket: ${best.name}`, tickers, logos } : { name: profile.person.name, tickers: [], logos: [] }}
+      hero={best ? { ...pctHero(best.returnPct), label: returnCaption(best) } : { value: `${made.length}`, tone: "lime", label: "baskets made on Basquet" }}
+      series={series}
       cta={`Follow @${profile.person.handle}`}
     />,
     { ...size, fonts },

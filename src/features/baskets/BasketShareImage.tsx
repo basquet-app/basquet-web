@@ -1,22 +1,19 @@
-import { ShareCard } from "@/features/share/og/ShareCard";
-import { countWord, returnLine } from "@/features/share/og/share-copy";
+import { HeroCard } from "@/features/share/og/HeroCard";
+import { pctHero, returnCaption } from "@/features/share/og/share-copy";
 import { isCurated } from "@/lib/curated";
-import { atHandle } from "@/lib/identity";
 import type { Basket } from "@/types/basket";
 
-type BasketShareImageProps = { basket: Basket; logos: (string | undefined)[] };
+type BasketShareImageProps = { basket: Basket; logos: (string | undefined)[]; maker?: string; series: number[] };
 
-// The card a basket link unfurls as: its stocks and weights on the glass card, "Buy <basket>", with the return and the maker underneath.
-export function BasketShareImage({ basket, logos }: BasketShareImageProps) {
-  const n = basket.allocation.length;
-  const maker = isCurated(basket) ? "" : ` · made by ${atHandle(basket.curator.handle) || basket.curator.name}`;
+// The card a basket link unfurls as: its return as the big number over its chart, and who made it when a person did.
+export function BasketShareImage({ basket, logos, maker, series }: BasketShareImageProps) {
+  const by = isCurated(basket) ? undefined : { name: basket.curator.name, avatar: maker, line: basket.curator.handle ? `Made by @${basket.curator.handle}` : `Made by ${basket.curator.name}` };
   return (
-    <ShareCard
-      lead={`${countWord(n)} ${n === 1 ? "stock" : "stocks"}.`}
-      accent="One tap."
-      sub={`${returnLine(basket)}${maker}`}
-      title={basket.name}
-      items={basket.allocation.map((a, i) => ({ label: a.label, weight: a.weight, logo: logos[i] }))}
+    <HeroCard
+      who={by}
+      basket={{ name: basket.name, tickers: basket.allocation.map((a) => a.label), logos }}
+      hero={{ ...pctHero(basket.returnPct), label: returnCaption(basket) }}
+      series={series}
       cta={`Buy ${basket.name}`}
     />
   );
