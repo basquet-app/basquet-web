@@ -24,6 +24,7 @@ describe("requests leaving for PostHog and Sentry", () => {
     expect(matcher.test("/ingest/e/")).toBe(true);
     expect(matcher.test("/monitoring")).toBe(true);
     expect(matcher.test("/_next/static/chunk.js")).toBe(false);
+    expect(matcher.test("/.well-known/apple-app-site-association")).toBe(false);
   });
 });
 

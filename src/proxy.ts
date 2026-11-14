@@ -57,6 +57,6 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Skip Next's own files and static assets. Analytics and error tunnels do pass through, to have their cookies removed.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|icon.svg|apple-icon.png|manifest.webmanifest|.*\\.(?:png|jpg|svg|webp|ico)$).*)"],
+  // Skip Next's own files, static assets and /.well-known (Apple's link check). Analytics and error tunnels do pass through, to have their cookies removed.
+  matcher: ["/((?!_next/static|_next/image|\\.well-known|favicon.ico|icon.svg|apple-icon.png|manifest.webmanifest|.*\\.(?:png|jpg|svg|webp|ico)$).*)"],
 };
