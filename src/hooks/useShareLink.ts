@@ -18,6 +18,6 @@ export function useShareLink() {
       }
     }
     navigator.clipboard?.writeText(url).catch(() => undefined);
-    toast({ kind: "ok", title: copied, description: "Share it anywhere. It unfurls as a card." });
+    toast({ kind: "ok", title: copied, description: "Share it anywhere. It shows up as a card with a preview." });
   };
 }

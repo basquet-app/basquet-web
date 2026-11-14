@@ -44,7 +44,7 @@ export function NotificationsList() {
         </div>
       ) : (
         <div className="py-14">
-          <EmptyState kind="ok" icon="check" title="You’re all caught up" description="New gifts, buys and price moves will show up here." />
+          <EmptyState kind="ok" icon="check" title="You’re all caught up" description="Gifts, buys and big price moves show up here." />
         </div>
       )}
     </div>

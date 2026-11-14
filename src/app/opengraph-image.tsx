@@ -8,5 +8,5 @@ export const contentType = "image/png";
 
 // The card any Basquet link unfurls as when its page has no card of its own (home, profiles, portfolio).
 export default function Image() {
-  return new ImageResponse(<TextShareImage kicker="Tokenized stocks on Base" title="Buy a whole theme in one tap" detail="Baskets from $5 · no gas · app.basquet.trade" />, size);
+  return new ImageResponse(<TextShareImage kicker="Tokenized stocks on Base" title="A group of stocks in one tap" detail="Baskets from $5 · no network fees · app.basquet.trade" />, size);
 }

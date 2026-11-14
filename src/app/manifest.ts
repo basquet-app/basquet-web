@@ -8,7 +8,7 @@ export default function manifest(): MetadataRoute.Manifest {
     id: "/",
     name: "Basquet",
     short_name: "Basquet",
-    description: "Baskets of tokenized stocks on Base. Buy, share, gift and copy them from $5.",
+    description: "Baskets of tokenized stocks on Base, from $5. Buy them, share them or send them as gifts.",
     start_url: "/",
     scope: "/",
     display: "standalone",

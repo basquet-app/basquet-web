@@ -49,7 +49,7 @@ export function SearchResults({
       >
         {hits === null ? null : hits.length === 0 ? (
           <p className="px-3 py-6 text-center text-small text-ink-2">
-            {query ? `Nothing matches “${query}”` : "Search baskets, stocks and people"}
+            {query ? `Nothing matches “${query}”. Try a ticker like NVDA or a basket name.` : "Search baskets, stocks and people"}
           </p>
         ) : (
           <ul id={id} role="listbox" aria-label="Search results">

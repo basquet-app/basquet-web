@@ -18,7 +18,7 @@ export function TrendingBaskets({ baskets, size = "sm" }: TrendingBasketsProps) 
   return (
     <section className="flex flex-col gap-2">
       <SectionHead size={size} title="Trending baskets" action={<TextLink href="/baskets">See all</TextLink>} />
-      {baskets.length ? null : <EmptyNote icon="trend-up" title="Nothing new to show" description="Baskets you don’t own yet show up here as they gain holders." />}
+      {baskets.length ? null : <EmptyNote icon="trend-up" title="Nothing new right now" description="Baskets you don’t own yet show up here as people buy them." />}
       <div className="-mx-4 flex flex-col">
         {baskets.map((b) => (
           <Link key={b.id} href={`/baskets/${b.id}`} className="flex items-center gap-3 rounded-md px-4 py-2 transition-colors hover:bg-glass focus-ring">

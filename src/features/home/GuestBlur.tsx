@@ -12,7 +12,7 @@ export function GuestBlur({ guest, children }: { guest: boolean; children: React
       </div>
       <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-center">
         <p className="text-title font-semibold">Sign in to see more</p>
-        <p className="max-w-80 text-ink-2">Your balance, baskets and returns show up here.</p>
+        <p className="max-w-80 text-ink-2">Your balance and baskets will show here.</p>
         <SignInButton className="mt-1" />
       </div>
     </div>

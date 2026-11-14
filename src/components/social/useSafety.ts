@@ -24,7 +24,7 @@ export function useSafety() {
     block: (handle: string) =>
       blockPerson(handle)
         .then(() => {
-          toast({ kind: "ok", title: `Blocked ${atHandle(handle)}`, description: "You won’t see each other’s posts, and neither of you follows the other." });
+          toast({ kind: "ok", title: `Blocked ${atHandle(handle)}`, description: "You won’t see each other’s posts, and you’ll stop following each other." });
           router.refresh();
         })
         .catch(fail(`Couldn’t block ${atHandle(handle)}`)),

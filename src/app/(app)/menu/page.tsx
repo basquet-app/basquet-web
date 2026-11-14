@@ -35,10 +35,10 @@ export default async function MenuPage() {
         <SettingsSection title="Explore">
           <ul className="flex flex-col">
             {me.handle ? <SettingsRow icon="pie" title="Portfolio" detail="Your baskets and holdings" href="/portfolio" /> : null}
-            <SettingsRow icon="swap" title="Activity" detail="Buys, sells, gifts and deposits" href="/activity" />
+            <SettingsRow icon="swap" title="Activity" detail="Buys, sells, gifts and transfers" href="/activity" />
             <WithdrawRow balance={me.cash} menu />
             <SettingsRow icon="gift" title="Gifts" detail="Send baskets and claim yours" href="/gifts" />
-            <SettingsRow icon="help" title="Learn" detail="How baskets, fees and risks work" href="/learn" />
+            <SettingsRow icon="help" title="Learn" detail="How baskets, buying and gifting work" href="/learn" />
           </ul>
         </SettingsSection>
         <SettingsSection title="Settings">

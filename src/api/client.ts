@@ -57,4 +57,4 @@ export async function orFallback<T>(promise: Promise<T>, fallback: T): Promise<T
   }
 }
 
-export const errorMessage = (error: unknown, fallback = "Something went wrong. Try again.") => (error instanceof Error && error.message ? error.message : fallback);
+export const errorMessage = (error: unknown, fallback = "That didn’t work. Try again in a moment.") => (error instanceof Error && error.message ? error.message : fallback);

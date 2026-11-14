@@ -20,7 +20,7 @@ export default function LearnPage() {
         mobileRail="hidden"
         main={
           <div className="flex flex-col">
-            <p className="max-w-140 pb-4 text-lead text-ink-2">The basics of investing with Basquet, a minute each.</p>
+            <p className="max-w-140 pb-4 text-lead text-ink-2">The basics of baskets, in a minute or two each.</p>
             {LESSONS.map((l, i) => (
               <LessonCard key={l.id} lesson={l} open={i === 0} />
             ))}

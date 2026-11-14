@@ -10,7 +10,7 @@ const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Basquet", template: "%s · Basquet" },
-  description: "Baskets of tokenized stocks on Base. Buy, share, gift and copy them from $5.",
+  description: "Baskets of tokenized stocks on Base, from $5. Buy them, share them or send them as gifts.",
   applicationName: "Basquet",
   openGraph: { type: "website", siteName: "Basquet" },
   // A large card on X; the image comes from each page's opengraph-image (or the site-wide one).

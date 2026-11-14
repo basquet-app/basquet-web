@@ -9,8 +9,8 @@ export default function NotFound() {
   return (
     <SystemPage>
       <NotFoundCode />
-      <h1 className="mt-8 text-display sm:text-display-xl">This basket is empty</h1>
-      <p className="mt-4 max-w-130 text-lead text-ink-2">The page you’re after was moved, sold, or never existed. Here’s where the good stuff is.</p>
+      <h1 className="mt-8 text-display sm:text-display-xl">We couldn’t find that page</h1>
+      <p className="mt-4 max-w-130 text-lead text-ink-2">The link may be old or mistyped. Here are some baskets to look at instead.</p>
       <div className="mt-6 flex flex-wrap justify-center gap-2.5">
         <ButtonLink href="/" size="lg" icon="home">Back to home</ButtonLink>
         <ButtonLink href="/baskets" size="lg" variant="tertiary" icon="search">Explore baskets</ButtonLink>

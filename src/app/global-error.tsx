@@ -31,10 +31,10 @@ export default function GlobalError({ error, retry }: GlobalErrorProps) {
             icon="alert"
             kicker="Error 500"
             title="Something broke on our side"
-            description="Your money and baskets are safe on Base. We’ve been alerted and are fixing it now."
+            description="Your money and baskets are safe on Base. We know about it and are fixing it."
             actions={<Button size="lg" icon="repeat" onClick={retry}>Try again</Button>}
           >
-            {digest ? <p className="mt-6 text-small text-ink-3">Ref: {digest} · share this if you contact support</p> : null}
+            {digest ? <p className="mt-6 text-small text-ink-3">Ref: {digest} · include this if you contact support</p> : null}
           </EmptyState>
         </SystemPage>
       </body>

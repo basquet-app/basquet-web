@@ -24,7 +24,7 @@ export default function AppError({ error, retry }: AppErrorProps) {
         icon="alert"
         kicker="Error"
         title="We couldn’t load this page"
-        description="Your money is safe. This is on our side, and we’re on it."
+        description="Your money is safe. The problem is on our side. Try again in a moment."
         actions={
           <Button icon="repeat" onClick={retry}>
             Try again
