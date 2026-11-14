@@ -13,6 +13,7 @@ import { totalReactions } from "@/lib/reactions";
 import type { Person } from "@/types/person";
 import type { Post } from "@/types/social";
 import { FollowingStrip } from "./FollowingStrip";
+import { FollowSuggestions } from "./FollowSuggestions";
 import { useMyPosts } from "./my-posts-context";
 
 type FeedTimelineProps = {
@@ -38,6 +39,8 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
   });
   const visible = tab === "Top" ? [...posts].sort((a, b) => totalReactions(b.reactions) - totalReactions(a.reactions)) : posts;
   const faces = following.flatMap((h) => people.find((p) => p.handle === h) ?? []);
+  // People posting lately whom you don't follow yet, for the empty Following tab.
+  const suggested = [...new Map(initialPosts.map((p) => [p.author.handle, p.author])).values()].filter((p) => p.handle && p.handle !== me && !following.includes(p.handle)).slice(0, 3);
 
   return (
     <div className="flex flex-col gap-4">
@@ -53,7 +56,9 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
             {person ? (
               <EmptyState kind="info" icon="users" title="No posts yet" description={`Nothing from @${person} here. Click their photo again to see everyone.`} actions={<Button variant="tertiary" size="sm" onClick={() => setPerson(null)}>Show everyone</Button>} />
             ) : tab === "Following" ? (
-              <EmptyState kind="info" icon="users" title="Nobody to show yet" description="Follow people and their trades and notes show up here." actions={<Button variant="tertiary" size="sm" onClick={() => setTab(TABS[0])}>See everyone</Button>} />
+              <EmptyState kind="info" icon="users" title="Follow people to fill this up" description="Their trades and notes show up here." actions={suggested.length ? undefined : <Button variant="tertiary" size="sm" onClick={() => setTab(TABS[0])}>See everyone</Button>}>
+                {suggested.length ? <FollowSuggestions people={suggested} /> : null}
+              </EmptyState>
             ) : (
               <EmptyState kind="info" icon="users" title="No posts yet" description="Buys, sells and notes from everyone on Basquet show up here. Buy a basket and say why to start it off." actions={<ButtonLink href="/baskets" icon="basket">Explore baskets</ButtonLink>} />
             )}
