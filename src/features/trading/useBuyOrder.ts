@@ -50,7 +50,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
       const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value }, keys);
       setOrderId(order.id);
       track(`order_${order.status === "created" ? "submitted" : order.status}`, { kind: order.kind, basketId, amount: value });
-      if (order.status === "failed") throw new Error(order.failureReason ?? "The order didn’t go through. Nothing was charged.");
+      if (order.status === "failed") throw new Error(order.failureReason ?? "Nothing was charged. Try again in a moment.");
       // The buy is done either way: a repeat that couldn't be set up is its own message, never "your order failed".
       if (side === "Buy" && CADENCE[frequency]) {
         await startRecurring(basketId, value, CADENCE[frequency])
@@ -59,7 +59,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
       }
       flow.setStep(isPending(order) ? "pending" : "bought");
     } catch (e) {
-      setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "The order didn’t go through. Nothing was charged."));
+      setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "Nothing was charged. Try again in a moment."));
       flow.setStep("failed");
     } finally {
       router.refresh();

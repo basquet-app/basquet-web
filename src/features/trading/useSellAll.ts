@@ -28,14 +28,14 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
       const placed = await placeOrder({ ...order, amount: "all" }, keys);
       setOrderId(placed.id);
       track(`order_${placed.status === "created" ? "submitted" : placed.status}`, { kind: placed.kind, basketId: order.basketId });
-      if (placed.status === "failed") throw new Error(placed.failureReason ?? "The sale didn’t go through. Nothing was sold.");
+      if (placed.status === "failed") throw new Error(placed.failureReason ?? "Nothing was sold. Try again in a moment.");
       if (isPending(placed)) flow.setStep("pending");
       else if (onSold) {
         flow.reset();
         onSold();
       } else flow.setStep("sold");
     } catch (e) {
-      setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "The sale didn’t go through. Nothing was sold."));
+      setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "Nothing was sold. Try again in a moment."));
       flow.setStep("failed");
     } finally {
       router.refresh();
