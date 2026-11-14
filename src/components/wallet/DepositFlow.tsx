@@ -2,7 +2,7 @@
 
 import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
-import { useState, type ReactNode } from "react";
+import { useContext, useState, type ReactNode } from "react";
 import { errorMessage } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
 import { BrandIcon } from "@/components/ui/BrandIcon";
@@ -12,12 +12,15 @@ import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
 import { PAYMENT_METHODS, type PaymentMethodId } from "@/constants/payment-methods";
 import { useFlow } from "@/hooks/useFlow";
 import { formatUsd, formatUsdShort } from "@/lib/format";
-import { useSignedIn } from "@/hooks/useSignedIn";
+import { SessionContext, useSignedIn } from "@/hooks/useSignedIn";
+import { useCardLimit } from "@/hooks/useCardLimit";
+import { depositPicks, startingAmount } from "@/lib/deposit-amounts";
 import { track } from "@/lib/observability/analytics";
 import { addFunds } from "@/services/client/funding";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { PaymentFailedDialog } from "./PaymentFailedDialog";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
+import { UsdcAddress } from "./UsdcAddress";
 
 type Step = "idle" | "amount" | "paying" | "done" | "failed";
 
@@ -38,6 +41,9 @@ export function DepositFlow({ children }: DepositFlowProps) {
   const router = useRouter();
   const signIn = useSignInPrompt();
   const toast = useToast();
+  const { wallet } = useContext(SessionContext);
+  const maxUsd = useCardLimit(flow.is("amount"), (max) => setAmount(startingAmount(max)));
+  const overLimit = maxUsd !== null && value > maxUsd;
 
   async function pay() {
     flow.setStep("paying");
@@ -77,23 +83,27 @@ export function DepositFlow({ children }: DepositFlowProps) {
         <AmountInput
           value={amount}
           onChange={setAmount}
-          quick={[25, 100, 250, 500]}
+          quick={depositPicks(maxUsd)}
           min={MIN_DEPOSIT}
-          note="Arrives as USDC on Base, usually within a few minutes."
+          note={overLimit ? `Card purchases are up to ${formatUsdShort(maxUsd)} each for now. For more, pay in USDC.` : "Arrives as USDC on Base, usually within a few minutes."}
           className="w-full px-0 pt-2 pb-1"
         />
         <PaymentMethodList value={methodId} onChange={setMethodId} />
-        <Button
-          size="lg"
-          block
-          leading={methodId === "apple-pay" ? <BrandIcon name="apple" /> : undefined}
-          loading={flow.is("paying")}
-          disabled={value < MIN_DEPOSIT}
-          onClick={pay}
-          className="mt-2"
-        >
-          Add {formatUsdShort(value)} {method.cta}
-        </Button>
+        {methodId === "usdc" ? (
+          <UsdcAddress wallet={wallet ?? null} />
+        ) : (
+          <Button
+            size="lg"
+            block
+            leading={methodId === "apple-pay" ? <BrandIcon name="apple" /> : undefined}
+            loading={flow.is("paying")}
+            disabled={value < MIN_DEPOSIT || overLimit}
+            onClick={pay}
+            className="mt-2"
+          >
+            Add {formatUsdShort(value)} {method.cta}
+          </Button>
+        )}
       </Dialog>
       <PaymentFailedDialog open={flow.is("failed")} onClose={flow.reset} onRetry={() => flow.setStep("amount")} amount={value} method={method.title} reason={error} />
       <StatusDialog

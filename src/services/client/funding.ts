@@ -19,3 +19,8 @@ export async function addFunds(amount: number): Promise<Funding> {
   await api("/dev/deposits", { method: "POST", body: { amount: toAmount(amount), reference: `web-${key}` }, idempotencyKey: key });
   return { kind: "dev" };
 }
+
+export type CardLimit = { available: boolean; maxUsd: number };
+
+// What the card checkout accepts right now; Coinbase's trial mode caps each purchase.
+export const cardLimit = () => api<CardLimit>("/onramp/limits");
