@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Switch } from "@/components/ui/Switch";
 import { cn } from "@/lib/cn";
@@ -14,6 +14,7 @@ const EVERY_MS = 60_000;
 // Pick the period the numbers cover, and keep the page fresh: while the switch is on and the tab is visible, it reloads its data every minute.
 export function AdminToolbar({ period, generatedAt }: { period: AdminPeriod; generatedAt: string }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [live, setLive] = useState(true);
 
   useEffect(() => {
@@ -30,7 +31,7 @@ export function AdminToolbar({ period, generatedAt }: { period: AdminPeriod; gen
         {ADMIN_PERIODS.map((p) => (
           <Link
             key={p}
-            href={p === "1d" ? "/admin" : `/admin?period=${p}`}
+            href={p === "1d" ? pathname : `${pathname}?period=${p}`}
             aria-current={p === period ? "page" : undefined}
             className={cn("rounded-sm text-control transition-colors focus-ring", p === period ? "font-semibold text-ink" : "font-medium text-ink-3 hover:text-ink")}
           >

@@ -8,10 +8,12 @@ import { cn } from "@/lib/cn";
 type SidebarLinkProps = {
   href: string;
   children: ReactNode;
+  /** Only the page itself, not pages under it: for a section's overview link. */
+  exact?: boolean;
 };
 
-export function SidebarLink({ href, children }: SidebarLinkProps) {
-  const active = useIsActive(href);
+export function SidebarLink({ href, children, exact }: SidebarLinkProps) {
+  const active = useIsActive(href, exact);
   return (
     <Link
       href={href}

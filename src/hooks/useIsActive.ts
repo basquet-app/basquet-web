@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 
-export function useIsActive(href: string) {
+export function useIsActive(href: string, exact = href === "/") {
   const pathname = usePathname();
-  if (href === "/") return pathname === href;
+  if (exact) return pathname === href;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
