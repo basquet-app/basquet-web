@@ -25,7 +25,8 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
   const order = useBuyOrder({ basketId: basket.id, balance, minAmount: basket.minAmount, initialAmount });
   const [submitted, setSubmitted] = useState(false);
   const stockCount = basket.allocation.length;
-  const sources: PaymentMethod[] = [{ id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "" }];
+  // Too little cash shows as the balance row turning red, not as a sentence under the amount.
+  const sources: PaymentMethod[] = [{ id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "", tone: order.value > balance ? "down" : undefined }];
 
   // Once the processing and success screens close, the whole flow is done.
   useEffect(() => {
@@ -41,7 +42,7 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
     <>
       <Dialog open={!submitted} onClose={onClose} label={`Buy ${basket.name}`}>
         <h2 className="text-status">Buy {basket.name}</h2>
-        <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={balance} showAvailable={false} min={basket.minAmount} className="w-full px-0 pt-2 pb-1" />
+        <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} min={basket.minAmount} className="w-full px-0 pt-2 pb-1" />
         <SegmentedControl label="How often" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="w-full" />
         <PaymentMethodList methods={sources} value="balance" onChange={() => undefined} />
         <Button size="lg" block disabled={order.invalid} onClick={submit} className="mt-2">

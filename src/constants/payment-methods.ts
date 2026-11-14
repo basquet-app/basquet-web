@@ -8,4 +8,6 @@ export type PaymentMethod = {
   detail: string;
   icon?: IconName;
   cta: string;
+  /** "down" turns the detail red, e.g. a balance too small for the amount. */
+  tone?: "down";
 };

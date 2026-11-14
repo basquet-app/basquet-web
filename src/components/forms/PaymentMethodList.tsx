@@ -30,7 +30,7 @@ export function PaymentMethodList({ methods, value, onChange }: PaymentMethodLis
           </span>
           <span className="min-w-0 flex-1">
             <span className="block truncate text-lead font-semibold">{m.title}</span>
-            <span className="block truncate text-small text-ink-2">{m.detail}</span>
+            <span className={cn("block truncate text-small", m.tone === "down" ? "text-down" : "text-ink-2")}>{m.detail}</span>
           </span>
           <Radio checked={m.id === value} />
         </button>

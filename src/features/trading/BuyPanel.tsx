@@ -4,12 +4,14 @@ import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { formatUsdShort } from "@/lib/format";
+import { formatUsd, formatUsdShort } from "@/lib/format";
+import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
 import { FREQUENCIES } from "./frequencies";
 import { GasFree } from "./GasFree";
 import { OrderDialogs } from "./OrderDialogs";
 import { TradeGate } from "./TradeGate";
 import { useBuyOrder } from "./useBuyOrder";
+import { useSignedIn } from "@/hooks/useSignedIn";
 
 const SIDES = ["Buy", { value: "Sell", label: "Sell", tone: "down" as const }];
 
@@ -25,6 +27,7 @@ type BuyPanelProps = {
 
 export function BuyPanel({ basketId, basketName, stockCount, balance, held, minAmount }: BuyPanelProps) {
   const [side, setSide] = useState<"Buy" | "Sell">("Buy");
+  const signedIn = useSignedIn();
   const selling = side === "Sell";
   const limit = selling ? held : balance;
   const order = useBuyOrder({ basketId, balance: limit, minAmount: selling ? Math.min(minAmount, held) : minAmount });
@@ -32,9 +35,17 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={(v) => setSide(v as "Buy" | "Sell")} />
-      <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={limit} min={minAmount} side={side} className="-mx-2" />
+      <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={minAmount} side={side} className="-mx-2" />
       <SegmentedControl label="How often" block neutral={selling} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
       <div className="mt-5 flex flex-col gap-3">
+        {/* Buying: the cash it comes from, red when the amount is more than you have. */}
+        {selling || !signedIn ? null : (
+          <PaymentMethodList
+            methods={[{ id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "", tone: order.value > balance ? "down" : undefined }]}
+            value="balance"
+            onChange={() => undefined}
+          />
+        )}
         <TradeGate>
           <Button size="lg" block variant={selling ? "danger" : "primary"} disabled={order.invalid} onClick={() => order.submit(side)} loading={order.flow.is("processing")}>
             {side} for {formatUsdShort(order.value)}
