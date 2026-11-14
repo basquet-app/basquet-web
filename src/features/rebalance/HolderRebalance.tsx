@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Button } from "@/components/ui/Button";
 import { Icon } from "@/components/ui/Icon";
 import { useTradingGate } from "@/features/trading/trading-gate-context";
 import type { HeldPosition } from "@/types/rebalance";
 import { pairsAgainst, pct, SHOW_DRIFT_BPS } from "@/lib/drift";
+import { DriftCard } from "./DriftCard";
 import { RebalanceDialog } from "./RebalanceDialog";
 import { WeightsUpdateCard } from "./WeightsUpdateCard";
 
@@ -42,12 +42,7 @@ export function HolderRebalance({ basketId, basketName, position }: HolderRebala
       {position.update && !kept ? (
         <WeightsUpdateCard update={position.update} onAccept={() => start("update")} onKeep={keep} />
       ) : drift >= SHOW_DRIFT_BPS ? (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg bg-glass-2 px-4 py-3">
-          <p className="text-control">
-            Your {basketName} is <span className="font-semibold">{pct(drift)} off target</span>
-          </p>
-          <Button size="sm" variant="secondary" icon="swap" onClick={() => start("drift")}>Rebalance</Button>
-        </div>
+        <DriftCard driftBps={drift} weights={position.weights} onRebalance={() => start("drift")} />
       ) : position.driftBps !== null ? (
         <p className="flex items-center gap-2 text-small text-ink-2">
           <Icon name="check" size={14} /> Your {basketName} is on target

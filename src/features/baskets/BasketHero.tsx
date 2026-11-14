@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { FriendsHolding } from "@/components/social/FriendsHolding";
 import { PersonLink } from "@/components/social/PersonLink";
 import { Avatar } from "@/components/ui/Avatar";
@@ -16,6 +17,8 @@ type BasketHeroProps = {
   basket: Basket;
   /** People you follow who hold it. */
   friends: Person[];
+  /** A control at the end of the maker line, e.g. Edit weights for the basket's maker. */
+  action?: ReactNode;
 };
 
 function BasketTags({ basket, className }: { basket: Basket; className?: string }) {
@@ -31,7 +34,7 @@ function BasketTags({ basket, className }: { basket: Basket; className?: string 
   );
 }
 
-export function BasketHero({ basket, friends }: BasketHeroProps) {
+export function BasketHero({ basket, friends, action }: BasketHeroProps) {
   const updated = basket.weightsUpdatedAt ? new Date(basket.weightsUpdatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null;
   const stats = basket.holders > 0 || Boolean(updated);
   return (
@@ -51,30 +54,33 @@ export function BasketHero({ basket, friends }: BasketHeroProps) {
         <BasketTags basket={basket} className="-translate-y-1.5 max-lg:hidden" />
       </div>
       <p className="max-w-140 text-lead text-ink-2">{basket.description}</p>
-      {/* One line on desktop; on phones the curator and the stats each get a clean line. */}
-      <div className="flex flex-col gap-1 text-small text-ink-2 lg:flex-row lg:items-center lg:gap-2">
-        {/* Curated baskets are Basquet's own, so naming the maker only matters for people's baskets. */}
-        {isCurated(basket) ? null : (
-          <>
-            <PersonLink handle={basket.curator.handle} className="flex items-center gap-2">
-              <Avatar name={basket.curator.name} size="sm" />
-              Made by {atHandle(basket.curator.handle)}
-            </PersonLink>
-            {stats ? (
-              <span aria-hidden className="max-lg:hidden">
-                ·
-              </span>
-            ) : null}
-          </>
-        )}
-        {/* Holders, then when the maker last changed the weights (nothing rebalances baskets on a schedule). */}
-        {stats ? (
-          <span className="flex items-center gap-2">
-            <HolderCount count={basket.holders} />
-            {basket.holders && updated ? <span aria-hidden>·</span> : null}
-            {updated ? `Weights updated ${updated}` : null}
-          </span>
-        ) : null}
+      <div className="flex items-center justify-between gap-3">
+        {/* One line on desktop; on phones the curator and the stats each get a clean line. */}
+        <div className="flex flex-col gap-1 text-small text-ink-2 lg:flex-row lg:items-center lg:gap-2">
+          {/* Curated baskets are Basquet's own, so naming the maker only matters for people's baskets. */}
+          {isCurated(basket) ? null : (
+            <>
+              <PersonLink handle={basket.curator.handle} className="flex items-center gap-2">
+                <Avatar name={basket.curator.name} size="sm" />
+                Made by {atHandle(basket.curator.handle)}
+              </PersonLink>
+              {stats ? (
+                <span aria-hidden className="max-lg:hidden">
+                  ·
+                </span>
+              ) : null}
+            </>
+          )}
+          {/* Holders, then when the maker last changed the weights (nothing rebalances baskets on a schedule). */}
+          {stats ? (
+            <span className="flex items-center gap-2">
+              <HolderCount count={basket.holders} />
+              {basket.holders && updated ? <span aria-hidden>·</span> : null}
+              {updated ? `Weights updated ${updated}` : null}
+            </span>
+          ) : null}
+        </div>
+        {action}
       </div>
       <FriendsHolding friends={friends} />
     </div>

@@ -63,12 +63,11 @@ export async function BasketView({ params }: BasketViewProps) {
         mobileRail="hidden"
         main={
           <div className="flex flex-col gap-10">
-            <BasketHero basket={basket} friends={friends} />
-            {maker ? (
-              <div className="-mt-6">
-                <EditWeightsButton basketId={basket.id} allocation={basket.allocation} names={Object.fromEntries(stocks.map((s) => [s.ticker, s.name]))} />
-              </div>
-            ) : null}
+            <BasketHero
+              basket={basket}
+              friends={friends}
+              action={maker ? <EditWeightsButton basketId={basket.id} allocation={basket.allocation} names={Object.fromEntries(stocks.map((s) => [s.ticker, s.name]))} /> : null}
+            />
             {position ? <HolderRebalance basketId={basket.id} basketName={basket.name} position={position} /> : null}
             <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced />
             <BasketTabs
