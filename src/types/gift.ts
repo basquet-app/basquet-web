@@ -18,6 +18,8 @@ export type SentGift = {
   id: string;
   code: string;
   to: Person;
+  /** Set for a gift sent to an email address. */
+  toEmail?: string;
   amount: number;
   basketName: string;
   status: Exclude<GiftStatus, "ready">;

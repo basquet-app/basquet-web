@@ -13,7 +13,7 @@ export function SentGifts({ gifts }: SentGiftsProps) {
         <GiftRow
           key={g.id}
           person={g.to}
-          headline={g.to.handle ? `You sent ${g.to.name.split(" ")[0]}` : "You sent a gift link"}
+          headline={g.to.handle ? `You sent ${g.to.name.split(" ")[0]}` : g.toEmail ? `You sent ${g.toEmail}` : "You sent a gift link"}
           basketName={g.basketName}
           items={g.items}
           when={g.when}

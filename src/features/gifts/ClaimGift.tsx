@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
-import { errorMessage } from "@/api/client";
+import { ApiError, errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/Button";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { GiftCard } from "@/components/wallet/GiftCard";
@@ -23,7 +24,9 @@ type ClaimGiftProps = {
 export function ClaimGift({ gift, items }: ClaimGiftProps) {
   const flow = useFlow<"ready" | "claiming" | "claimed">("ready");
   const toast = useToast();
-  const { authenticated } = useAuth();
+  const { authenticated, logout } = useAuth();
+  // An email gift opened while signed in with another address: shown on the page, not as a passing toast.
+  const [wrongEmail, setWrongEmail] = useState<string | null>(null);
   const signIn = useSignInPrompt();
   const router = useRouter();
 
@@ -37,6 +40,7 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
       flow.reset();
       // Usually a first sign-in from this link: pick a handle and say where you live, then come back here to claim.
       if (isNotEligible(error)) return router.push(`/welcome?next=${encodeURIComponent(`/gift/${gift.code}`)}`);
+      if (error instanceof ApiError && error.code === "wrong_email") return setWrongEmail(error.message);
       toast({ kind: "err", title: "Couldn’t claim this gift", description: errorMessage(error) });
     }
   }
@@ -69,6 +73,13 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
         <div className="flex flex-col gap-2.5 sm:flex-row sm:[&>*]:flex-1">
           <ButtonLink href="/portfolio" size="lg">Go to portfolio</ButtonLink>
           <ButtonLink href={`/baskets/${gift.basketId}`} size="lg" variant="tertiary">See what’s inside</ButtonLink>
+        </div>
+      ) : wrongEmail ? (
+        <div role="alert" className="flex flex-col gap-2.5">
+          <p className="text-small text-down">{wrongEmail}</p>
+          <Button size="lg" variant="tertiary" onClick={() => logout(`/gift/${gift.code}`)}>
+            Sign in with another email
+          </Button>
         </div>
       ) : (
         <p className="text-small text-ink-2">Claiming sets up your wallet. It’s free.</p>

@@ -24,7 +24,8 @@ export function toSentGifts(gifts: GiftDto[], baskets: Basket[], now = Date.now(
   return gifts.filter(live).map((g) => ({
     id: g.id,
     code: g.code,
-    to: g.to ?? LINK,
+    to: g.to ?? (g.toEmail ? { name: g.toEmail, handle: "" } : LINK),
+    toEmail: g.toEmail ?? undefined,
     amount: toMoney(g.amount),
     basketName: g.basketName,
     status: g.status === "claimed" ? "claimed" : "pending",

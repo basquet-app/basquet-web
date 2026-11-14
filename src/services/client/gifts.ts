@@ -5,12 +5,12 @@ import { SITE_URL } from "@/constants/env";
 import type { IntentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 
-type NewGift = { basketId: string; amount: number; toHandle?: string; message?: string };
+type NewGift = { basketId: string; amount: number; toHandle?: string; toEmail?: string; message?: string };
 
-// Paid from your cash and held until it's claimed or expires; with no handle it's a link anyone can claim.
+// Paid from your cash and held until it's claimed or expires; to an email only that address can claim it; with neither it's a link anyone can claim.
 // Sending the same gift again after a dropped connection reuses its key, so it can't be sent twice.
-export async function sendGift({ basketId, amount, toHandle, message }: NewGift, keys: IntentKeys) {
-  const body = { basketId, amount: toAmount(amount), toHandle: toHandle || undefined, message: message || undefined };
+export async function sendGift({ basketId, amount, toHandle, toEmail, message }: NewGift, keys: IntentKeys) {
+  const body = { basketId, amount: toAmount(amount), toHandle: toHandle || undefined, toEmail: toEmail || undefined, message: message || undefined };
   const { gift } = await api<{ gift: GiftDto }>("/gifts", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
   keys.settled();
   return gift;

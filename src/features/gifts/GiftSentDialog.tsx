@@ -5,7 +5,7 @@ import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useShareLink } from "@/hooks/useShareLink";
 import { ShareToXButton } from "@/components/social/ShareToXButton";
 import { formatUsd, formatUsdShort } from "@/lib/format";
-import { giftShareText } from "@/lib/share";
+import { giftShareText, isEmailRecipient } from "@/lib/share";
 import { giftLink } from "@/services/client/gifts";
 
 type GiftSentDialogProps = {
@@ -19,14 +19,15 @@ type GiftSentDialogProps = {
 
 export function GiftSentDialog({ open, onClose, to, amount, basketName, code }: GiftSentDialogProps) {
   const shareUrl = useShareLink();
+  const byEmail = isEmailRecipient(to);
   return (
     <StatusDialog
       open={open}
       onClose={onClose}
       kind="ok"
       icon="gift"
-      title={to.startsWith("@") ? `Gift sent to ${to}` : "Your gift link is ready"}
-      description={`${!to.startsWith("@") ? "Anyone with this link can claim it, so send it to one person, not in a public post. " : "We’ll let you know when they claim it. "}If it isn’t claimed in 30 days, the ${formatUsd(amount)} comes back to you.`}
+      title={to.startsWith("@") || byEmail ? `Gift sent to ${to}` : "Your gift link is ready"}
+      description={byEmail ? "We emailed them a link. Only that email can claim it, within 30 days." : `${!to.startsWith("@") ? "Anyone with this link can claim it, so send it to one person, not in a public post. " : "We’ll let you know when they claim it. "}If it isn’t claimed in 30 days, the ${formatUsd(amount)} comes back to you.`}
       details={[{ label: "Gift", value: `${formatUsd(amount)} of ${basketName}` }, { label: "Expires", value: "In 30 days" }]}
       actions={
         <>
