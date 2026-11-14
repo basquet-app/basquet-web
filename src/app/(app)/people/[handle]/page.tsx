@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { PageSkeleton } from "@/components/layout/PageSkeleton";
+import { PersonSkeleton } from "@/features/people/PersonSkeleton";
 import { PersonView } from "@/features/people/PersonView";
 import { getProfile } from "@/services/social";
 
@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: PageProps<"/people/[handle]">
 
 export default function PersonPage({ params }: PageProps<"/people/[handle]">) {
   return (
-    <Suspense fallback={<PageSkeleton />}>
+    <Suspense fallback={<PersonSkeleton />}>
       <PersonView params={params} />
     </Suspense>
   );
