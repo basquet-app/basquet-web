@@ -5,6 +5,7 @@ import { Tag } from "@/components/ui/Tag";
 import { useToast } from "@/components/toasts/useToast";
 import { useAuth } from "@/hooks/useAuth";
 import { atHandle, shortAddress } from "@/lib/identity";
+import { ROW_BUTTON } from "./row-button";
 import { SettingsRow } from "./SettingsRow";
 import { SettingsSection } from "./SettingsSection";
 
@@ -12,9 +13,6 @@ type AccountLinksProps = {
   xHandle: string | null;
   wallet: string | null;
 };
-
-// Same height as the Connected tag, so the rows line up.
-const ROW_BUTTON = "h-6.5 gap-1 px-2.5 text-caption";
 
 // Connected X account and the Base wallet tied to the profile.
 export function AccountLinks({ xHandle, wallet }: AccountLinksProps) {
