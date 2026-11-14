@@ -26,7 +26,7 @@ export function GiftSentDialog({ open, onClose, to, amount, basketName, code }: 
       kind="ok"
       icon="gift"
       title={to.startsWith("@") ? `Gift sent to ${to}` : "Your gift link is ready"}
-      description={`We’ll let you know when they claim it. If it isn’t claimed in 30 days, the ${formatUsd(amount)} comes back to you.`}
+      description={`${!to.startsWith("@") ? "Anyone with this link can claim it, so send it to one person, not in a public post. " : "We’ll let you know when they claim it. "}If it isn’t claimed in 30 days, the ${formatUsd(amount)} comes back to you.`}
       details={[{ label: "Gift", value: `${formatUsd(amount)} of ${basketName}` }, { label: "Expires", value: "In 30 days" }]}
       actions={
         <>

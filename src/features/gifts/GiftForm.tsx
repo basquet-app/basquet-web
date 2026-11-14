@@ -51,7 +51,7 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
           </Chip>
         ))}
       </div>
-      <TextField label="To" placeholder="@handle" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="Leave it empty to get a link you can send anyone." />
+      <TextField label="To" placeholder="@handle" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="Leave it empty to get a link. Anyone who has the link can claim it." />
       <TextField label="Message (optional)" placeholder="A note for them" value={message} onChange={(e) => setMessage(e.target.value)} />
       <footer className="flex items-center justify-between gap-3">
         <span className="text-small text-ink-2">
