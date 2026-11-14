@@ -2,10 +2,12 @@ import { TopBar } from "@/components/navigation/TopBar";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { LiveTrades } from "@/features/home/LiveTrades";
+import { AllBaskets } from "@/features/home/AllBaskets";
+import { GuestBlur } from "@/features/home/GuestBlur";
 import { HomeBaskets } from "@/features/home/HomeBaskets";
 import { HomeMobile } from "@/features/home/HomeMobile";
 import { PortfolioOverview } from "@/features/home/PortfolioOverview";
-import { getBasketsByIds, listTrendingBaskets } from "@/services/catalog";
+import { getBasketsByIds, listBaskets, listTrendingBaskets } from "@/services/catalog";
 import { getPortfolio, getPortfolioSeries } from "@/services/portfolio";
 import { viewer } from "@/services/session";
 import { listLiveTrades } from "@/services/social";
@@ -16,7 +18,8 @@ export const instant = false;
 export default async function HomePage() {
   const [me, portfolio, series] = await Promise.all([viewer(), getPortfolio(), getPortfolioSeries()]);
   const ownedIds = portfolio.positions.map((p) => p.basketId);
-  const [baskets, trending, trades] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds), listLiveTrades(me.handle)]);
+  const [baskets, trending, trades, all] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds), listLiveTrades(me.handle), listBaskets()]);
+  const guest = !me.handle;
   const positions = portfolio.positions.flatMap((p) => {
     const basket = baskets.find((b) => b.id === p.basketId);
     return basket ? [{ ...p, basket }] : [];
@@ -24,14 +27,16 @@ export default async function HomePage() {
   return (
     <>
       <TopBar title={<h1 className="text-title font-medium text-ink-2">Good morning, <span className="text-ink">{me.name.split(" ")[0]}</span></h1>} />
-      <HomeMobile portfolio={portfolio} positions={positions} series={series} trending={trending} trades={trades} />
+      <HomeMobile portfolio={portfolio} positions={positions} series={series} trending={trending} trades={trades} all={all} guest={guest} />
       <TwoColumn
         airy
         className="hidden lg:grid"
         main={
           <div className="flex flex-col gap-10">
-            <PortfolioOverview portfolio={portfolio} series={series} />
-            {positions.length ? <HomeBaskets positions={positions} /> : null}
+            <GuestBlur guest={guest}>
+              <PortfolioOverview portfolio={portfolio} series={series} />
+            </GuestBlur>
+            {positions.length ? <HomeBaskets positions={positions} /> : <AllBaskets baskets={all} />}
           </div>
         }
         rail={

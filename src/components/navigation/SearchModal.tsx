@@ -20,7 +20,8 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   // Empty field: trending baskets, so the window is useful before you type.
-  const hits = useSearch(query, open);
+  const results = useSearch(query, open);
+  const hits = results ?? [];
   const typed = query.trim().length > 0;
 
   function close() {
@@ -61,7 +62,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
         }}
         onKeyDown={onKeyDown}
       />
-      <SearchResults inline id={listId} query={typed ? query.trim() : ""} hits={hits} active={active} onHover={setActive} onPick={close} />
+      <SearchResults inline id={listId} query={typed ? query.trim() : ""} hits={results} active={active} onHover={setActive} onPick={close} />
     </Dialog>
   );
 }

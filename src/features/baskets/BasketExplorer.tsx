@@ -8,7 +8,7 @@ import { BuildBasketDialog } from "@/features/builder/BuildBasketDialog";
 import { useBuilder } from "@/features/builder/useBuilder";
 import type { Basket } from "@/types/basket";
 import type { Stock } from "@/types/stock";
-import { BasketListRow } from "./BasketListRow";
+import { BasketList } from "./BasketList";
 import { BasketSortMenu } from "./BasketSortMenu";
 import { useBookmarks } from "@/hooks/useBookmarks";
 import { BASKET_TABS, filterBaskets, type BasketSort, type BasketTab } from "./filter-baskets";
@@ -40,19 +40,7 @@ export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps)
       </div>
       {visible.length ? (
         <div className="flex flex-col gap-6">
-          <div className="-mx-3 flex flex-col">
-            <div className="hidden grid-cols-basket-list gap-6 px-3 text-small text-ink-3 sm:grid">
-              <span>Basket</span>
-              <span className="text-right">Holders</span>
-              <span />
-              <span className="text-right">1Y return</span>
-            </div>
-            <ul className="flex flex-col">
-              {rows.map((b) => (
-                <BasketListRow key={b.id} basket={b} />
-              ))}
-            </ul>
-          </div>
+          <BasketList baskets={rows} />
         </div>
       ) : (
         <div className="py-20">

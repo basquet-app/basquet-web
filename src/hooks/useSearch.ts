@@ -9,7 +9,8 @@ const DEBOUNCE_MS = 180;
 
 // Results for the query, keeping the last ones on screen while the next arrive.
 export function useSearch(query: string, enabled: boolean) {
-  const [hits, setHits] = useState<SearchHit[]>([]);
+  // null until the first answer arrives, so the window can tell "still loading" from "no matches".
+  const [hits, setHits] = useState<SearchHit[] | null>(null);
   useEffect(() => {
     if (!enabled) return;
     let live = true;

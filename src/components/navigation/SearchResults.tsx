@@ -9,7 +9,8 @@ import { MatchText } from "./MatchText";
 type SearchResultsProps = {
   id: string;
   query: string;
-  hits: SearchHit[];
+  /** null while the first results load. */
+  hits: SearchHit[] | null;
   active: number;
   onHover: (index: number) => void;
   onPick: () => void;
@@ -46,9 +47,9 @@ export function SearchResults({
           inline ? "h-search fade-bottom pb-6 max-sm:h-search-sheet" : "max-h-popover p-1.5",
         )}
       >
-        {hits.length === 0 ? (
+        {hits === null ? null : hits.length === 0 ? (
           <p className="px-3 py-6 text-center text-small text-ink-2">
-            Nothing matches “{query}”
+            {query ? `Nothing matches “${query}”` : "Search baskets, stocks and people"}
           </p>
         ) : (
           <ul id={id} role="listbox" aria-label="Search results">
