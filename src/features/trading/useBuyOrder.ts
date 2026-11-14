@@ -25,7 +25,7 @@ type BuyOrderOptions = {
 const CADENCE: Record<string, Cadence> = { Monday: "weekly", "1st of the month": "monthly" };
 
 // One buy or sell against the backend: amount, how often, then processing → done, still processing, or failed.
-export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 0, initialFrequency = "once" }: BuyOrderOptions) {
+export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once" }: BuyOrderOptions) {
   const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
   const [keys] = useState(intentKeys);
   const toast = useToast();

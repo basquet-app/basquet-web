@@ -15,6 +15,7 @@ type AmountInputProps = {
   balance?: number;
   min?: number;
   note?: string;
+  showAvailable?: boolean;
   /** White instead of lime for the picked quick amount. */
   neutral?: boolean;
   /** "Sell" treats balance as what you hold, for the over-limit message. */
@@ -26,10 +27,10 @@ type AmountInputProps = {
   className?: string;
 };
 
-export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, neutral, side, hideLabel, max, className }: AmountInputProps) {
+export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, showAvailable, neutral, side, hideLabel, max, className }: AmountInputProps) {
   const id = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue, onChange);
-  const hint = amountHint({ value: current, balance, min, note, side });
+  const hint = amountHint({ value: current, balance, min, note, side, showAvailable });
   const n = parseFloat(current) || 0;
   return (
     <div className={cn("flex flex-col items-center gap-4 px-4 py-6", className)}>

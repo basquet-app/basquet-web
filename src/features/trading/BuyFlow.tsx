@@ -41,7 +41,7 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
     <>
       <Dialog open={!submitted} onClose={onClose} label={`Buy ${basket.name}`}>
         <h2 className="text-status">Buy {basket.name}</h2>
-        <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={balance} min={basket.minAmount} note={`Gas-free. Spread across ${stockCount} stocks by weight.`} className="w-full px-0 pt-2 pb-1" />
+        <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={balance} showAvailable={false} min={basket.minAmount} className="w-full px-0 pt-2 pb-1" />
         <SegmentedControl label="Frequency" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="w-full" />
         <PaymentMethodList methods={sources} value="balance" onChange={() => undefined} />
         <Button size="lg" block disabled={order.invalid} onClick={submit} className="mt-2">
