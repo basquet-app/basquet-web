@@ -76,7 +76,7 @@ export function WithdrawDialog({ open, onClose, cash }: WithdrawDialogProps) {
       </StatusDialog>
     );
   return (
-    // Laid out like Add funds: the amount big in the middle with quick picks, then where it goes, then one button.
+    // Laid out like Deposit: the amount big in the middle with quick picks, then where it goes, then one button.
     <Dialog open={open} onClose={close} label="Withdraw">
       <h2 className="text-status">Withdraw</h2>
       <AmountInput

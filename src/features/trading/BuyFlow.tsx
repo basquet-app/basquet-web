@@ -20,7 +20,7 @@ type BuyFlowProps = {
   onClose: () => void;
 };
 
-// Buy modal styled like Add funds (narrow, centred), then the processing and success screens.
+// Buy modal styled like Deposit (narrow, centred), then the processing and success screens.
 export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProps) {
   const order = useBuyOrder({ basketId: basket.id, balance, minAmount: basket.minAmount, initialAmount });
   const [submitted, setSubmitted] = useState(false);

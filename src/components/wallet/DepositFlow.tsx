@@ -11,7 +11,7 @@ type DepositFlowProps = {
   children: (open: () => void) => ReactNode;
 };
 
-// Add funds: send USDC on Base to your wallet. Card and Apple Pay are off until they can happen inside Basquet.
+// Deposit: send USDC on Base to your wallet. Card and Apple Pay are off until they can happen inside Basquet.
 export function DepositFlow({ children }: DepositFlowProps) {
   const flow = useFlow<"idle" | "open">("idle");
   const signedIn = useSignedIn();
@@ -22,8 +22,8 @@ export function DepositFlow({ children }: DepositFlowProps) {
   return (
     <>
       {children(start)}
-      <Dialog open={flow.is("open")} onClose={flow.reset} label="Add funds">
-        <h2 className="text-status">Add funds</h2>
+      <Dialog open={flow.is("open")} onClose={flow.reset} label="Deposit">
+        <h2 className="text-status">Deposit</h2>
         <p className="text-center text-ink-2">It shows in your balance a few minutes after it arrives. We’ll let you know.</p>
         <UsdcAddress wallet={wallet ?? null} />
       </Dialog>

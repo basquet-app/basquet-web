@@ -7,7 +7,7 @@ import { WithdrawDialog } from "@/features/wallet/WithdrawDialog";
 import { SettingsRow } from "./SettingsRow";
 
 // The way out, next to the way in: opens Withdraw for the balance shown above it.
-// In a menu the whole row is the control, with the same arrow as the rows around it; in settings it has a button, like Add funds.
+// In a menu the whole row is the control, with the same arrow as the rows around it; in settings it has a button, like Deposit.
 export function WithdrawRow({ balance, menu = false }: { balance: number; menu?: boolean }) {
   const [open, setOpen] = useState(false);
   const show = () => setOpen(true);
