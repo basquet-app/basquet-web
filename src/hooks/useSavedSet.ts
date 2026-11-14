@@ -5,7 +5,8 @@ import { useCallback, useState } from "react";
 import { api } from "@/api/browser";
 import { useToast } from "@/components/toasts/useToast";
 
-export type SavedSet = { items: string[]; toggle: (id: string) => boolean };
+// toggle returns true when added, false when removed, null when nothing changed (a guest is asked to sign in instead).
+export type SavedSet = { items: string[]; toggle: (id: string) => boolean | null };
 
 // A set of ids (follows, bookmarks) that changes straight away, then tells the server (PUT to add, DELETE to remove) and rolls back if it says no.
 export function useSavedSet(initial: string[], pathFor: (id: string) => string, signedIn: boolean, failure: string): SavedSet {
@@ -17,7 +18,7 @@ export function useSavedSet(initial: string[], pathFor: (id: string) => string, 
     (id: string) => {
       if (!signedIn) {
         signIn();
-        return false;
+        return null;
       }
       const before = items;
       const adding = !before.includes(id);

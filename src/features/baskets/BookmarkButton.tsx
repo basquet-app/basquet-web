@@ -27,6 +27,7 @@ export function BookmarkButton({ basketId, basketName, variant = "ghost", classN
       aria-pressed={saved}
       onClick={() => {
         const now = toggle(basketId);
+        if (now === null) return;
         toast({ kind: "ok", title: now ? "Saved" : "Removed from saved", description: now ? `${basketName} is in your Saved baskets.` : undefined });
       }}
       className={cn(variant === "ghost" && NO_HOVER_FILL, saved && "text-lime [&_path]:fill-current", className)}

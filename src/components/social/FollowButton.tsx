@@ -23,6 +23,7 @@ export function FollowButton({ person, size = "sm", className }: FollowButtonPro
       className={className}
       onClick={() => {
         const now = toggle(person.handle);
+        if (now === null) return;
         toast({ kind: "ok", title: now ? `Following ${first}` : `Unfollowed ${first}`, description: now ? "Their trades will show in your Feed." : undefined });
       }}
     >

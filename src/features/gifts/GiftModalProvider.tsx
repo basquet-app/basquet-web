@@ -5,7 +5,8 @@ import { Dialog } from "@/components/dialogs/Dialog";
 import { GIFT_BASKET_IDS } from "@/constants/gifts";
 import type { Basket } from "@/types/basket";
 import { NotEligibleDialog } from "@/components/dialogs/NotEligibleDialog";
-import { useBlocked } from "@/hooks/useSignedIn";
+import { useBlocked, useSignedIn } from "@/hooks/useSignedIn";
+import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { GiftForm } from "./GiftForm";
 import type { SentSummary } from "./useSendGift";
 import { GiftSentDialog } from "./GiftSentDialog";
@@ -21,7 +22,10 @@ export function GiftModalProvider({ baskets, children }: GiftModalProviderProps)
   const [prefill, setPrefill] = useState<GiftPrefill>({});
   const [open, setOpen] = useState(false);
   const [sent, setSent] = useState<SentSummary | null>(null);
-  const value = useMemo(() => ({ open: (p: GiftPrefill = {}) => { setPrefill(p); setOpen(true); } }), []);
+  const signedIn = useSignedIn();
+  const signIn = useSignInPrompt();
+  // Sending a gift spends your cash, so guests sign in first instead of filling in a form they can't send.
+  const value = useMemo(() => ({ open: (p: GiftPrefill = {}) => (signedIn ? (setPrefill(p), setOpen(true)) : signIn()) }), [signedIn, signIn]);
   const blocked = useBlocked();
   const picks = GIFT_BASKET_IDS.flatMap((id) => baskets.find((b) => b.id === id) ?? []);
   const defaults = picks.length ? picks : baskets.slice(0, 3);
