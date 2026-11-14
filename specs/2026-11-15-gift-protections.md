@@ -46,8 +46,12 @@ Backend vitest for A, C, D (limits, edges, ledger zero). Simulator for B (Face I
 ## Rollout
 Backend first (A, C, D), web copy, iPhone in build 19 (B). E after Resend is set up.
 
-## Open questions
-1. Which items to build (A–E), and are $500 per gift / $1,000 a day the right caps?
+## Decisions (2026-11-15)
+- Build C (link safety) and D (no links in messages). Then the user asked for the one protection judged best: A (caps, $500 / $1,000).
+- B (Face ID) not now. E comes with gift-by-email.
 
 ## Result
-(filled in after building)
+- C: warning on the To hint and the link-ready screen (web and iPhone); `claim_limit` 429 after 5 open-link claims in 24h (`gift-money.ts` `OPEN_CLAIMS_PER_DAY`, `gifts.repo.ts` `countOpenClaimsSince`). Not done: web's link-ready dialog still has Share to X, which posts the link publicly.
+- D: `src/lib/text.ts` `hasLink`; `message_links` 422 in `POST /gifts`; iPhone shows it under the message field, web as a toast.
+- A: `MAX_GIFT_MICROS` $500 and `DAILY_GIFT_MICROS` $1,000 per rolling 24h (cancelled excluded) in `sendGift`, with the user row locked; `above_gift_limit` / `daily_gift_limit` 422 saying what's left. iPhone shows it under the amount chips (checked in the simulator), web as a toast.
+- Tests: `test/gift-protections.test.ts` (backend 220 passing).
