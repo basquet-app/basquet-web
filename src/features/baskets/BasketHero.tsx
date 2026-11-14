@@ -32,6 +32,8 @@ function BasketTags({ basket, className }: { basket: Basket; className?: string 
 }
 
 export function BasketHero({ basket, friends }: BasketHeroProps) {
+  const updated = basket.weightsUpdatedAt ? new Date(basket.weightsUpdatedAt).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : null;
+  const stats = basket.holders > 0 || Boolean(updated);
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-wrap items-center gap-3">
@@ -58,16 +60,21 @@ export function BasketHero({ basket, friends }: BasketHeroProps) {
               <Avatar name={basket.curator.name} size="sm" />
               Made by {atHandle(basket.curator.handle)}
             </PersonLink>
-            <span aria-hidden className="max-lg:hidden">
-              ·
-            </span>
+            {stats ? (
+              <span aria-hidden className="max-lg:hidden">
+                ·
+              </span>
+            ) : null}
           </>
         )}
-        <span className="flex items-center gap-2">
-          <HolderCount count={basket.holders} />
-          {basket.holders ? <span aria-hidden>·</span> : null}
-          Rebalanced every quarter
-        </span>
+        {/* Holders, then when the maker last changed the weights (nothing rebalances baskets on a schedule). */}
+        {stats ? (
+          <span className="flex items-center gap-2">
+            <HolderCount count={basket.holders} />
+            {basket.holders && updated ? <span aria-hidden>·</span> : null}
+            {updated ? `Weights updated ${updated}` : null}
+          </span>
+        ) : null}
       </div>
       <FriendsHolding friends={friends} />
     </div>

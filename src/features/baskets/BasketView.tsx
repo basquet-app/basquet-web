@@ -12,6 +12,11 @@ import { SellSheetButton } from "@/features/trading/SellSheetButton";
 import { BuyPanel } from "@/features/trading/BuyPanel";
 import { getBasket, getBasketSeries, getBasketStocks } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
+import { getHeldPosition } from "@/services/rebalance";
+import { getCurrentUser } from "@/services/session";
+import { isCurated } from "@/lib/curated";
+import { EditWeightsButton } from "@/features/rebalance/EditWeightsButton";
+import { HolderRebalance } from "@/features/rebalance/HolderRebalance";
 import { friendsHolding, listHolders, listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
 import { BasketTabs } from "./BasketTabs";
@@ -27,14 +32,18 @@ type BasketViewProps = {
 export async function BasketView({ params }: BasketViewProps) {
   const basket = await getBasket((await params).id);
   if (!basket) notFound();
-  const [stocks, series, portfolio, posts, holders, friends] = await Promise.all([
+  const [stocks, series, portfolio, posts, holders, friends, position, me] = await Promise.all([
     getBasketStocks(basket),
     getBasketSeries(basket.id),
     getPortfolio(),
     listPostsFor(basket.id),
     listHolders(basket.id),
     friendsHolding(basket.id),
+    getHeldPosition(basket.id),
+    getCurrentUser(),
   ]);
+  // Makers change their own baskets' weights; Basquet's curated ones change from admin.
+  const maker = Boolean(me.handle) && basket.curator.handle === me.handle && !isCurated(basket);
   const held = portfolio.positions.find((p) => p.basketId === basket.id)?.value;
   return (
     <>
@@ -55,6 +64,12 @@ export async function BasketView({ params }: BasketViewProps) {
         main={
           <div className="flex flex-col gap-10">
             <BasketHero basket={basket} friends={friends} />
+            {maker ? (
+              <div className="-mt-6">
+                <EditWeightsButton basketId={basket.id} allocation={basket.allocation} names={Object.fromEntries(stocks.map((s) => [s.ticker, s.name]))} />
+              </div>
+            ) : null}
+            {position ? <HolderRebalance basketId={basket.id} basketName={basket.name} position={position} /> : null}
             <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced />
             <BasketTabs
               tabs={[
