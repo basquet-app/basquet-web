@@ -1,10 +1,21 @@
-import { BasketCard } from "@/features/share/og/BasketCard";
+import { DsCard } from "@/features/share/og/DsCard";
+import { pctHero } from "@/features/share/og/share-copy";
 import { isCurated } from "@/lib/curated";
+import { atHandle } from "@/lib/identity";
 import { returnPeriod } from "@/lib/return-period";
 import type { Basket } from "@/types/basket";
 
-// The card a basket link unfurls as: the basket as the headline, its return, and who made it when a person did.
-export function BasketShareImage({ basket, logos }: { basket: Basket; logos: (string | undefined)[] }) {
-  const maker = isCurated(basket) ? undefined : basket.curator.handle ? `@${basket.curator.handle}` : basket.curator.name;
-  return <BasketCard name={basket.name} tickers={basket.allocation.map((a) => a.label)} logos={logos} pct={basket.returnPct} period={returnPeriod(basket)} maker={maker} />;
+type BasketShareImageProps = { basket: Basket; logos: (string | undefined)[]; avatar?: string };
+
+// The card a basket link unfurls as: its name, its return with the period, its stocks by weight, and the maker's pill (none on Basquet's own).
+export function BasketShareImage({ basket, logos, avatar }: BasketShareImageProps) {
+  return (
+    <DsCard
+      pill={isCurated(basket) ? undefined : { label: atHandle(basket.curator.handle) || basket.curator.name, image: avatar }}
+      title={basket.name}
+      hero={{ ...pctHero(basket.returnPct), suffix: returnPeriod(basket) }}
+      stocks={basket.allocation.map((a, i) => ({ label: a.label, weight: a.weight, logo: logos[i] }))}
+      footer="Tokenized stocks on Base"
+    />
+  );
 }
