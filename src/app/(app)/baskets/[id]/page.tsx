@@ -6,7 +6,9 @@ import { getBasket } from "@/services/catalog";
 
 export async function generateMetadata({ params }: PageProps<"/baskets/[id]">): Promise<Metadata> {
   const basket = await getBasket((await params).id);
-  return { title: basket?.name ?? "Basket" };
+  if (!basket) return { title: "Basket" };
+  const description = `${basket.description} ${basket.allocation.length} stocks, from $5 on Basquet.`;
+  return { title: basket.name, description, openGraph: { title: basket.name, description }, twitter: { title: basket.name, description } };
 }
 
 export default function BasketPage({ params }: PageProps<"/baskets/[id]">) {

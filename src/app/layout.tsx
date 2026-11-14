@@ -12,6 +12,9 @@ export const metadata: Metadata = {
   title: { default: "Basquet", template: "%s · Basquet" },
   description: "Baskets of tokenized stocks on Base. Buy, share, gift and copy them from $5.",
   applicationName: "Basquet",
+  openGraph: { type: "website", siteName: "Basquet" },
+  // A large card on X; the image comes from each page's opengraph-image (or the site-wide one).
+  twitter: { card: "summary_large_image", creator: "@deeksharungta" },
   // Opens full screen from the iPhone home screen; a solid black status bar keeps content clear of it.
   appleWebApp: { capable: true, title: "Basquet", statusBarStyle: "black" },
   formatDetection: { telephone: false },

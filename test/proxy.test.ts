@@ -26,3 +26,12 @@ describe("requests leaving for PostHog and Sentry", () => {
     expect(matcher.test("/_next/static/chunk.js")).toBe(false);
   });
 });
+
+describe("link-preview crawlers", () => {
+  const fromUs = (ua: string) => proxy(new NextRequest("https://basquet.test/baskets/big-tech", { headers: { "cf-ipcountry": "US", "user-agent": ua, rsc: "1" } }));
+
+  it("reach public pages from a blocked country, so shared links unfurl on X", async () => {
+    expect((await fromUs("Twitterbot/1.0")).status).not.toBe(451);
+    expect((await fromUs("Mozilla/5.0 (Macintosh) Safari/605")).status).toBe(451);
+  });
+});

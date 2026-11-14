@@ -31,13 +31,18 @@ async function unavailable(request: NextRequest, url: URL) {
   }
 }
 
+// Link-preview crawlers (X's is in the US) read the page tags and card image to unfurl a shared link. They can't sign in, and
+// the backend refuses blocked countries on every signed-in call, so letting them see public pages opens nothing to trade.
+const PREVIEW_BOT = /Twitterbot|facebookexternalhit|LinkedInBot|Slackbot|Discordbot|TelegramBot|WhatsApp|Applebot|redditbot/i;
+const isPreviewBot = (request: NextRequest) => request.method === "GET" && PREVIEW_BOT.test(request.headers.get("user-agent") ?? "");
+
 export async function proxy(request: NextRequest) {
   if (THIRD_PARTY.test(request.nextUrl.pathname)) return withoutCredentials(request);
   const where = locate(request.headers);
   const { pathname } = request.nextUrl;
   const isApi = pathname.startsWith("/api/");
 
-  if (!where.allowed && !isApi && pathname !== UNAVAILABLE) {
+  if (!where.allowed && !isApi && pathname !== UNAVAILABLE && !isPreviewBot(request)) {
     const url = request.nextUrl.clone();
     url.pathname = UNAVAILABLE;
     url.search = new URLSearchParams({ reason: where.reason ?? "unknown", ...(where.country ? { country: where.country } : {}) }).toString();
