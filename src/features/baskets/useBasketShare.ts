@@ -6,6 +6,7 @@ import { useState } from "react";
 import { errorMessage } from "@/api/client";
 import { useToast } from "@/components/toasts/useToast";
 import { SITE_URL } from "@/constants/env";
+import { useShareLink } from "@/hooks/useShareLink";
 import { useSignedIn } from "@/hooks/useSignedIn";
 import { basketShareText, xIntentUrl } from "@/lib/share";
 import { copyBasket } from "@/services/client/baskets";
@@ -18,14 +19,14 @@ export function useBasketShare({ basketId, basketName, stockCount }: ShareTarget
   const router = useRouter();
   const signIn = useSignInPrompt();
   const signedIn = useSignedIn();
+  const shareUrl = useShareLink();
   const [copying, setCopying] = useState(false);
   const link = () => `${SITE_URL}/baskets/${basketId}`;
 
   return {
     copying,
     shareLink() {
-      navigator.clipboard?.writeText(link()).catch(() => undefined);
-      toast({ kind: "ok", title: "Link copied", description: "Share it anywhere. It unfurls as a card." });
+      shareUrl({ url: link(), title: basketName, text: basketShareText(basketName, stockCount), copied: "Link copied" });
     },
     shareToX() {
       window.open(xIntentUrl(basketShareText(basketName, stockCount), link()), "_blank", "noopener,noreferrer");

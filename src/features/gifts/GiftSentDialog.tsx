@@ -2,7 +2,7 @@
 
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
-import { useToast } from "@/components/toasts/useToast";
+import { useShareLink } from "@/hooks/useShareLink";
 import { ShareToXButton } from "@/components/social/ShareToXButton";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import { giftShareText } from "@/lib/share";
@@ -18,7 +18,7 @@ type GiftSentDialogProps = {
 };
 
 export function GiftSentDialog({ open, onClose, to, amount, basketName, code }: GiftSentDialogProps) {
-  const toast = useToast();
+  const shareUrl = useShareLink();
   return (
     <StatusDialog
       open={open}
@@ -35,10 +35,7 @@ export function GiftSentDialog({ open, onClose, to, amount, basketName, code }: 
           <Button
             size="lg"
             icon="share"
-            onClick={() => {
-              navigator.clipboard?.writeText(giftLink(code)).catch(() => undefined);
-              toast({ kind: "ok", title: "Gift link copied" });
-            }}
+            onClick={() => shareUrl({ url: giftLink(code), title: "A gift on Basquet", text: giftShareText(to, formatUsdShort(amount), basketName), copied: "Gift link copied" })}
           >
             Share gift link
           </Button>
