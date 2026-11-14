@@ -1,10 +1,9 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { Icon } from "@/components/ui/Icon";
 import { useTradingGate } from "@/features/trading/trading-gate-context";
 import type { HeldPosition } from "@/types/rebalance";
-import { pairsAgainst, pct, SHOW_DRIFT_BPS } from "@/lib/drift";
+import { pairsAgainst, SHOW_DRIFT_BPS } from "@/lib/drift";
 import { DriftCard } from "./DriftCard";
 import { RebalanceDialog } from "./RebalanceDialog";
 import { WeightsUpdateCard } from "./WeightsUpdateCard";
@@ -21,7 +20,7 @@ const readKept = (key: string) => {
   }
 };
 
-// For holders on the basket page: a waiting weights update first, else how far the basket has drifted, with Rebalance.
+// For holders on the basket page: a waiting weights update first, else how far the basket has drifted, with Rebalance. On target shows nothing.
 export function HolderRebalance({ basketId, basketName, position }: HolderRebalanceProps) {
   const allowed = useTradingGate();
   const [open, setOpen] = useState<"drift" | "update" | null>(null);
@@ -43,10 +42,6 @@ export function HolderRebalance({ basketId, basketName, position }: HolderRebala
         <WeightsUpdateCard update={position.update} onAccept={() => start("update")} onKeep={keep} />
       ) : drift >= SHOW_DRIFT_BPS ? (
         <DriftCard driftBps={drift} weights={position.weights} onRebalance={() => start("drift")} />
-      ) : position.driftBps !== null ? (
-        <p className="flex items-center gap-2 text-small text-ink-2">
-          <Icon name="check" size={14} /> Your {basketName} is on target
-        </p>
       ) : null}
       <RebalanceDialog
         open={open !== null}

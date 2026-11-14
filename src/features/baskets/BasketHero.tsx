@@ -55,8 +55,8 @@ export function BasketHero({ basket, friends, action }: BasketHeroProps) {
       </div>
       <p className="max-w-140 text-lead text-ink-2">{basket.description}</p>
       <div className="flex items-center justify-between gap-3">
-        {/* One line on desktop; on phones the curator and the stats each get a clean line. */}
-        <div className="flex flex-col gap-1 text-small text-ink-2 lg:flex-row lg:items-center lg:gap-2">
+        {/* One line, wrapping only when the maker, holders and update date don't fit. */}
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-ink-2">
           {/* Curated baskets are Basquet's own, so naming the maker only matters for people's baskets. */}
           {isCurated(basket) ? null : (
             <>
@@ -65,7 +65,7 @@ export function BasketHero({ basket, friends, action }: BasketHeroProps) {
                 Made by {atHandle(basket.curator.handle)}
               </PersonLink>
               {stats ? (
-                <span aria-hidden className="max-lg:hidden">
+                <span aria-hidden>
                   ·
                 </span>
               ) : null}
@@ -82,7 +82,8 @@ export function BasketHero({ basket, friends, action }: BasketHeroProps) {
         </div>
         {action}
       </div>
-      <FriendsHolding friends={friends} />
+      {/* The maker is already named above, so they aren't repeated as a friend who holds it. */}
+      <FriendsHolding friends={friends.filter((f) => f.handle !== basket.curator.handle)} />
     </div>
   );
 }
