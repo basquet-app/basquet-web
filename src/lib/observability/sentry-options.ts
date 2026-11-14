@@ -8,8 +8,12 @@ export const isClientError = (error: unknown) => error instanceof ApiError && er
 
 const scrub = (text?: string) => (text ? scrubGiftCode(text) : text);
 
+// Next cancels work still pending when a prerender finishes; React handles it and the page renders, so it isn't a fault.
+const PRERENDER_CANCELLED = /^During prerendering, /;
+const isPrerenderCancel = (error: unknown) => error instanceof Error && PRERENDER_CANCELLED.test(error.message);
+
 export function dropClientErrors(event: ErrorEvent, hint: EventHint): ErrorEvent | null {
-  if (isClientError(hint.originalException)) return null;
+  if (isClientError(hint.originalException) || isPrerenderCancel(hint.originalException)) return null;
   if (event.request?.url) event.request.url = scrub(event.request.url);
   if (event.transaction) event.transaction = scrub(event.transaction);
   return event;
