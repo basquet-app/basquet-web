@@ -16,7 +16,7 @@ import { SessionContext, useSignedIn } from "@/hooks/useSignedIn";
 import { useCardLimit } from "@/hooks/useCardLimit";
 import { depositPicks, startingAmount } from "@/lib/deposit-amounts";
 import { track } from "@/lib/observability/analytics";
-import { addFunds } from "@/services/client/funding";
+import { openTopUp } from "@/lib/open-top-up";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { PaymentFailedDialog } from "./PaymentFailedDialog";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
@@ -47,26 +47,17 @@ export function DepositFlow({ children }: DepositFlowProps) {
 
   async function pay() {
     flow.setStep("paying");
-    // Opened now, on the click: a tab opened after waiting for the backend is blocked by Safari and most popup blockers.
-    const tab = window.open("", "_blank");
     try {
       track("deposit_started", { amount: value });
-      const funding = await addFunds(value);
+      const funding = await openTopUp(value);
       if (funding.kind === "onramp") {
-        // Cut the new tab's link back to this page before sending it to Coinbase; if it was blocked anyway, go there in this tab.
-        if (tab) {
-          tab.opener = null;
-          tab.location.href = funding.url;
-        } else window.location.assign(funding.url);
         flow.reset();
         return toast({ kind: "ok", title: "Finish in Coinbase", description: "Your USDC shows in your balance within a few minutes, and we’ll notify you when it does." });
       }
-      tab?.close();
       track("deposit_completed", { amount: value, test: true });
       flow.setStep("done");
       router.refresh();
     } catch (e) {
-      tab?.close();
       track("deposit_failed", { amount: value });
       setError(errorMessage(e, "The payment didn’t go through."));
       flow.setStep("failed");

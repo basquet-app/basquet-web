@@ -12,6 +12,7 @@ import { formatUsd, formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { FREQUENCIES, frequencyCta } from "./frequencies";
 import { OrderDialogs } from "./OrderDialogs";
+import { useApplePayBuy } from "./useApplePayBuy";
 import { useBuyOrder } from "./useBuyOrder";
 
 type BuyFlowProps = {
@@ -27,9 +28,12 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
   const [source, setSource] = useState<PaymentMethodId>("balance");
   const [submitted, setSubmitted] = useState(false);
   const stockCount = basket.allocation.length;
+  const applePay = useApplePayBuy(source === "apple-pay", onClose);
+  const byCard = source === "apple-pay";
+  const cardNote = applePay.overCap(order.value) ? `Apple Pay is up to ${formatUsdShort(applePay.maxUsd ?? 0)} at a time for now.` : null;
   const sources: PaymentMethod[] = [
     { id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "" },
-    { id: "apple-pay", title: "Apple Pay", detail: "Top up as you buy", cta: "" },
+    { id: "apple-pay", title: "Apple Pay", detail: "Add the money now, then buy", cta: "" },
   ];
 
   // Once the processing and success screens close, the whole flow is done.
@@ -46,12 +50,18 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
     <>
       <Dialog open={!submitted} onClose={onClose} label={`Buy ${basket.name}`}>
         <h2 className="text-status">Buy {basket.name}</h2>
-        <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={balance} min={basket.minAmount} note={`Gas-free. Spread across ${stockCount} stocks by weight.`} className="w-full px-0 pt-2 pb-1" />
+        <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} balance={byCard ? undefined : balance} min={basket.minAmount} note={cardNote ?? `Gas-free. Spread across ${stockCount} stocks by weight.`} className="w-full px-0 pt-2 pb-1" />
         <SegmentedControl label="Frequency" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="w-full" />
         <PaymentMethodList methods={sources} value={source} onChange={setSource} />
-        <Button size="lg" block disabled={order.invalid} onClick={submit} leading={source === "apple-pay" ? <BrandIcon name="apple" /> : undefined} className="mt-2">
-          {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
-        </Button>
+        {byCard ? (
+          <Button size="lg" block loading={applePay.paying} disabled={order.value < basket.minAmount || applePay.overCap(order.value)} onClick={() => applePay.pay(order.value)} leading={<BrandIcon name="apple" />} className="mt-2">
+            {`Add ${formatUsdShort(order.value)} with Apple Pay`}
+          </Button>
+        ) : (
+          <Button size="lg" block disabled={order.invalid} onClick={submit} className="mt-2">
+            {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
+          </Button>
+        )}
       </Dialog>
       <OrderDialogs order={order} basketId={basket.id} basketName={basket.name} stockCount={stockCount} />
     </>
