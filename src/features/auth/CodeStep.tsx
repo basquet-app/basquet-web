@@ -3,6 +3,7 @@
 import type { FormEvent } from "react";
 import { LogoMark } from "@/components/brand/LogoMark";
 import { Button } from "@/components/ui/Button";
+import { TextButton } from "@/components/ui/TextButton";
 import { TextField } from "@/components/forms/TextField";
 import { AUTH_BARE, AUTH_CARD } from "./auth-card";
 import type { useEmailSignIn } from "./useEmailSignIn";
@@ -24,7 +25,7 @@ export function CodeStep({ signIn, bare }: CodeStepProps) {
       </div>
       <TextField label="Code" inputMode="numeric" autoComplete="one-time-code" maxLength={6} autoFocus value={signIn.code} error={signIn.error} onChange={(e) => signIn.setCode(e.target.value)} />
       <Button type="submit" size="lg" block loading={signIn.flow.is("checking")}>Sign in</Button>
-      <Button variant="tertiary" size="lg" onClick={signIn.restart}>Use a different email</Button>
+      <TextButton onClick={signIn.restart} className="self-center text-small">Use a different email</TextButton>
     </form>
   );
 }
