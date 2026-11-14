@@ -1,6 +1,7 @@
 import { returnPeriod } from "@/lib/return-period";
 import { OG } from "@/constants/og-theme";
 import { atHandle } from "@/lib/identity";
+import { isCurated } from "@/lib/curated";
 import type { Basket } from "@/types/basket";
 
 // The share card as an image. next/og only understands inline styles, so this one file uses them.
@@ -14,7 +15,8 @@ export function BasketShareImage({ basket }: { basket: Basket }) {
           <div style={{ width: 22, height: 22, borderRadius: 11, background: OG.lime }} />
           <span>basquet</span>
         </div>
-        <div style={{ display: "flex", color: OG.ink2 }}>{`Made by ${atHandle(basket.curator.handle) || basket.curator.name}`}</div>
+        {/* Basquet's own baskets don't name a maker, matching the basket page. */}
+        {isCurated(basket) ? null : <div style={{ display: "flex", color: OG.ink2 }}>{`Made by ${atHandle(basket.curator.handle) || basket.curator.name}`}</div>}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
         <div style={{ fontSize: 96, fontWeight: 700, letterSpacing: -3, lineHeight: 1 }}>{basket.name}</div>
