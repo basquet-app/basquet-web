@@ -67,4 +67,10 @@ Migration first (additive), backend + worker, then web; iPhone in the next build
 3. One reminder email 5 days before expiry.
 
 ## Result
-(filled in after building)
+- Schema (migration `0033_gift_email`): `users.email` (unique on `lower(email)`), `gifts.recipient_email`, `emailed_at`, `reminded_at`, partial index on pending `lower(recipient_email)`.
+- Verified email: `auth/privy-email.ts` `LookupEmail` (Privy linked account `email`; seeded dev accounts have none), `users/verified-email.ts` (`syncEmail` always asks Privy, `verifiedEmail` uses the stored one first). Refreshed at `/me/wallet/sync`; cleared on account deletion.
+- `POST /gifts` takes `toEmail` (exclusive with `toHandle`): `invalid_email` 422, own address `own_gift` 422 (checked against Privy's record), `email_gift_limit` 429 after 10 email gifts in 24h, `email_gifts_off` 503 in production without `RESEND_API_KEY` (this replaces the `GIFT_EMAIL_ENABLED` flag). An address that already belongs to someone also sets `recipient_id` (notice + push); the sender sees `to: null` either way.
+- Claim: `wrong_email` 403 unless Privy's current email for the claimer matches. Received and `returnGiftsFor` include gifts waiting at the person's email. Public `GET /gifts/:code` never has the address; `toEmail` is only in the sender's sent list and send response.
+- Email: `modules/email/` (Resend over fetch, Idempotency-Key `gift-email:<id>` / `gift-reminder:<id>`, from `Basquet <gifts@basquet.trade>`, HTML + text, escaped, no images). Worker queue `gift-emails` every minute sends the first email and one reminder within 5 days of expiry; development without a key logs the email. `APP_URL` (default https://app.basquet.trade) builds the Claim link.
+- Apps: To field "@handle or email"; sent screen "Gift sent to …" / "We emailed them a link. Only that email can claim it, within 30 days."; sent rows show the address; wrong-email claim shows the message with "Sign in with another email" (iPhone screen, web inline). Checked in the simulator (send, dev log, wrong-email claim) and the web preview (form, validation, sent list).
+- Not done: basket logos in the email; bounce handling beyond logging.
