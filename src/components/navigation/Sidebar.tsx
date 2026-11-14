@@ -19,7 +19,7 @@ export function Sidebar({ me, signedIn }: SidebarProps) {
         <Logo size="md" />
       </Link>
       <nav aria-label="Main" className="flex flex-col gap-1">
-        {NAV_ITEMS.map((item) => (
+        {NAV_ITEMS.filter((item) => signedIn || !item.signedIn).map((item) => (
           <SidebarLink key={item.href} href={item.href}>
             <Icon name={item.icon} />
             {item.label}

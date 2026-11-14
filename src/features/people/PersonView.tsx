@@ -4,12 +4,12 @@ import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
-import { LeaderboardPanel } from "@/components/social/LeaderboardPanel";
+import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { ProfileHeader } from "./ProfileHeader";
 import { ProfileTabs } from "./ProfileTabs";
-import { listBasketsBy } from "@/services/catalog";
+import { listBasketsBy, listTrendingBaskets } from "@/services/catalog";
 import { getCurrentUser } from "@/services/session";
-import { getMyRank, getProfile, listBasketsHeldBy, listLeaders, listPostsBy } from "@/services/social";
+import { getMyRank, getProfile, listBasketsHeldBy, listPostsBy } from "@/services/social";
 
 // Someone's profile: who they are and how they're doing, then their posts and baskets.
 type PersonViewProps = { params: PageProps<"/people/[handle]">["params"] };
@@ -19,13 +19,13 @@ export async function PersonView({ params }: PersonViewProps) {
   const profile = await getProfile(handle);
   if (!profile) notFound();
   const { person, followers } = profile;
-  const [me, rank, posts, created, held, leaders] = await Promise.all([
+  const [me, rank, posts, created, held, trending] = await Promise.all([
     getCurrentUser(),
     getMyRank(handle),
     listPostsBy(handle),
     listBasketsBy(handle),
     listBasketsHeldBy(handle),
-    listLeaders(4),
+    listTrendingBaskets(3),
   ]);
   return (
     <>
@@ -39,7 +39,7 @@ export async function PersonView({ params }: PersonViewProps) {
             <ProfileTabs posts={posts} created={created} held={held} mine={handle === me.handle} first={person.name.split(" ")[0] ?? person.name} />
           </div>
         }
-        rail={<LeaderboardPanel leaders={leaders} />}
+        rail={<TrendingBaskets baskets={trending} />}
       />
     </>
   );

@@ -5,7 +5,7 @@ type TwoColumnProps = {
   main: ReactNode;
   rail: ReactNode;
   mobileRail?: "first" | "last" | "hidden";
-  /** The side column stays in view while the main column scrolls (on by default). */
+  /** The side column stays in view while the main column scrolls (on by default), stuck right under the 88px top bar so it never shifts. */
   stickyRail?: boolean;
   /** Wider gaps between the columns and between rail sections (on by default, so every page matches). */
   airy?: boolean;
@@ -22,7 +22,7 @@ export function TwoColumn({ main, rail, mobileRail = "last", stickyRail = true, 
   return (
     <div className={cn("grid items-start gap-5 lg:gap-6", airy && "xl:gap-x-12", "xl:grid-cols-rail", className)}>
       <div className="flex min-w-0 flex-col gap-5 lg:gap-6">{main}</div>
-      <div className={cn("flex min-w-0 flex-col gap-5 lg:gap-6", airy && "lg:gap-10", MOBILE_RAIL[mobileRail], stickyRail && "xl:sticky xl:top-24")}>{rail}</div>
+      <div className={cn("flex min-w-0 flex-col gap-5 lg:gap-6", airy && "lg:gap-10", MOBILE_RAIL[mobileRail], stickyRail && "xl:sticky xl:top-22")}>{rail}</div>
     </div>
   );
 }

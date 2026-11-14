@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/Button";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { BuildBasketDialog } from "@/features/builder/BuildBasketDialog";
+import { useBuilder } from "@/features/builder/useBuilder";
 import type { Basket } from "@/types/basket";
 import type { Stock } from "@/types/stock";
 import { BasketListRow } from "./BasketListRow";
@@ -21,7 +22,7 @@ type BasketExplorerProps = {
 export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps) {
   const [tab, setTab] = useState<BasketTab>("All");
   const [sort, setSort] = useState<BasketSort>("best");
-  const [building, setBuilding] = useState(false);
+  const builder = useBuilder();
   const { items: saved } = useBookmarks();
   const visible = filterBaskets(baskets, tab, sort, myHandle, saved);
   // Featured first, then the rest, all as open rows like Home and Portfolio; its tag marks it out.
@@ -32,7 +33,7 @@ export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps)
         <SegmentedControl label="Basket type" options={[...BASKET_TABS]} value={tab} onChange={(v) => setTab(v as BasketTab)} className="max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4" />
         <div className="hidden flex-wrap gap-2.5 lg:flex">
           <BasketSortMenu value={sort} onChange={setSort} />
-          <Button icon="plus" onClick={() => setBuilding(true)}>
+          <Button icon="plus" onClick={builder.start}>
             Build your own
           </Button>
         </div>
@@ -54,17 +55,17 @@ export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps)
           </div>
         </div>
       ) : (
-        <div className="glass glass-rim rounded-lg px-6 py-16">
+        <div className="py-20">
           <EmptyState
             kind="info"
             icon="basket"
             title="No baskets here yet"
             description={tab === "Saved" ? "Tap the bookmark on any basket to keep it here." : "Build your own from any stocks you like. It takes a minute."}
-            actions={tab === "Saved" ? undefined : <Button icon="plus" onClick={() => setBuilding(true)}>Build a basket</Button>}
+            actions={tab === "Saved" ? undefined : <Button icon="plus" onClick={builder.start}>Build a basket</Button>}
           />
         </div>
       )}
-      <BuildBasketDialog open={building} onClose={() => setBuilding(false)} pool={pool} />
+      <BuildBasketDialog open={builder.open} onClose={builder.close} pool={pool} />
     </div>
   );
 }

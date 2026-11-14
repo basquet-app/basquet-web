@@ -3,7 +3,6 @@ import { PerformanceChart } from "@/components/charts/PerformanceChart";
 import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { DepositButton } from "@/components/wallet/DepositButton";
-import type { ReactNode } from "react";
 import type { Basket } from "@/types/basket";
 import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
 import type { Post } from "@/types/social";
@@ -18,11 +17,10 @@ type HomeMobileProps = {
   trending: Basket[];
   trades: Post[];
   /** Your first basket, while the portfolio is empty. */
-  starter: ReactNode;
 };
 
 // Phone Home: balance and its chart like desktop, then your baskets, live trades and what's trending.
-export function HomeMobile({ portfolio, positions, series, trending, trades, starter }: HomeMobileProps) {
+export function HomeMobile({ portfolio, positions, series, trending, trades }: HomeMobileProps) {
   return (
     <>
       {/* Outside the spaced column so it stays pinned and sits closer to the balance than sections sit to each other. */}
@@ -37,7 +35,7 @@ export function HomeMobile({ portfolio, positions, series, trending, trades, sta
           header={<PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
           rangeAction={<DepositButton size="sm" />}
         />
-        {positions.length ? <HomeBaskets positions={positions} /> : starter}
+        {positions.length ? <HomeBaskets positions={positions} /> : null}
         <LiveTrades trades={trades} size="md" />
         <TrendingBaskets baskets={trending} size="md" />
       </div>

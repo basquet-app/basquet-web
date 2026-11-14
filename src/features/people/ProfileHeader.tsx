@@ -1,7 +1,6 @@
 import { FollowButton } from "@/components/social/FollowButton";
 import { SafetyMenu } from "@/components/social/SafetyMenu";
 import { Avatar } from "@/components/ui/Avatar";
-import { Tag } from "@/components/ui/Tag";
 import { cn } from "@/lib/cn";
 import { formatPct } from "@/lib/format";
 import { atHandle } from "@/lib/identity";
@@ -28,7 +27,7 @@ export function ProfileHeader({ person, rank, followers, created, held }: Profil
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="text-page sm:text-page-lg">{person.name}</h1>
-            {rank ? <Tag tone="up" icon="trophy">{`#${rank.rank} on the leaderboard`}</Tag> : null}
+
           </div>
           <p className="text-lead text-ink-2">{atHandle(person.handle)}</p>
         </div>

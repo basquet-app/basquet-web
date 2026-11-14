@@ -34,7 +34,7 @@ export default async function MenuPage() {
         </div>
         <SettingsSection title="Explore">
           <ul className="flex flex-col">
-            <SettingsRow icon="pie" title="Portfolio" detail="Your baskets and holdings" href="/portfolio" />
+            {me.handle ? <SettingsRow icon="pie" title="Portfolio" detail="Your baskets and holdings" href="/portfolio" /> : null}
             <SettingsRow icon="swap" title="Activity" detail="Buys, sells, gifts and deposits" href="/activity" />
             <WithdrawRow balance={me.cash} menu />
             <SettingsRow icon="gift" title="Gifts" detail="Send baskets and claim yours" href="/gifts" />

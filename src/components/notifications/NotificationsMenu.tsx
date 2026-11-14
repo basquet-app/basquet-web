@@ -7,6 +7,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { NotificationItem } from "@/components/notifications/NotificationItem";
 import { useDismissable } from "@/hooks/useDismissable";
 import { useNotifications } from "@/hooks/useNotifications";
+import { useSignedIn } from "@/hooks/useSignedIn";
 import { UnreadBadge } from "./UnreadBadge";
 import { cn } from "@/lib/cn";
 
@@ -20,6 +21,9 @@ type NotificationsMenuProps = {
 export function NotificationsMenu({ size = "md", className }: NotificationsMenuProps) {
   const { open, setOpen, ref } = useDismissable<HTMLDivElement>();
   const { items, unreadCount, markRead, markAllRead } = useNotifications();
+  const signedIn = useSignedIn();
+  // Guests have no notifications, so no bell.
+  if (!signedIn) return null;
   const label = unreadCount ? `Notifications, ${unreadCount} unread` : "Notifications";
   return (
     <div ref={ref} className={cn("relative", className)}>

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { SearchBox } from "./SearchBox";
-import { DepositButton } from "@/components/wallet/DepositButton";
+import { TopBarAction } from "./TopBarAction";
 import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
 
 type TopBarProps = {
@@ -19,7 +19,7 @@ export function TopBar({ title, action, flush }: TopBarProps) {
         <SearchBox />
       </div>
       <NotificationsMenu />
-      {action === undefined ? <DepositButton /> : action}
+      {action === undefined ? <TopBarAction /> : action}
     </div>
   );
 }
