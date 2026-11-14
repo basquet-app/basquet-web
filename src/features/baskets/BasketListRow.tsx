@@ -33,7 +33,7 @@ export function BasketListRow({ basket }: BasketListRowProps) {
           </span>
         </span>
         <span className="text-right text-small text-ink-2 tabular-nums max-sm:hidden">{basket.holders ? basket.holders.toLocaleString("en-US") : ""}</span>
-        <Sparkline values={basket.spark} className="h-9 max-sm:hidden" />
+        <Sparkline values={basket.spark} tone={basket.returnPct >= 0 ? "up" : "down"} className="h-9 max-sm:hidden" />
         <span className="text-right">
           <Delta value={basket.returnPct} size="sm" />
         </span>
