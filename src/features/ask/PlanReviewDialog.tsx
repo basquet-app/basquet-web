@@ -11,15 +11,15 @@ type PlanReviewDialogProps = {
   rows: DetailRow[];
 };
 
-// The last look before a plan Ask drafted goes live: nothing starts until you tap Start plan here.
+// The last look before a plan Ask drafted goes live: nothing starts until you tap Start recurring buy here.
 export function PlanReviewDialog({ open, onClose, onConfirm, saving, title, rows }: PlanReviewDialogProps) {
   return (
-    <Dialog open={open} onClose={onClose} label="Review plan">
-      <span className="text-small font-semibold text-lime">Review plan</span>
+    <Dialog open={open} onClose={onClose} label="Review recurring buy">
+      <span className="text-small font-semibold text-lime">Review recurring buy</span>
       <h2 className="text-status">{title}</h2>
       <DetailRows rows={rows} />
       <Button size="lg" block loading={saving} onClick={onConfirm} className="mt-2">
-        Start plan
+        Start recurring buy
       </Button>
       <p className="text-small text-ink-2">Pause or cancel any time from Portfolio.</p>
     </Dialog>

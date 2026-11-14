@@ -26,10 +26,10 @@ export function usePlan(plan: AskPlan, title: string) {
       const recurring = await startRecurring(plan.basketId, plan.amount, plan.cadence);
       setSaved({ id: recurring.id, firstBuy: shortDay(recurring.nextRunAt) });
       setState("live");
-      toast({ kind: "ok", title: "Plan started", description: title });
+      toast({ kind: "ok", title: "Recurring buy started", description: title });
     } catch (error) {
       setState("review");
-      toast(isNotEligible(error) ? { kind: "err", ...NOT_ELIGIBLE } : { kind: "err", title: "Couldn’t start the plan", description: errorMessage(error) });
+      toast(isNotEligible(error) ? { kind: "err", ...NOT_ELIGIBLE } : { kind: "err", title: "Couldn’t start the recurring buy", description: errorMessage(error) });
     }
   }
 
@@ -39,7 +39,7 @@ export function usePlan(plan: AskPlan, title: string) {
     setState(pausing ? "paused" : "live");
     setRecurringPaused(saved.id, pausing).catch(() => {
       setState(pausing ? "live" : "paused");
-      toast({ kind: "err", title: "Couldn’t change the plan", description: "Try again in a moment." });
+      toast({ kind: "err", title: "Couldn’t change the recurring buy", description: "Try again in a moment." });
     });
   }
 

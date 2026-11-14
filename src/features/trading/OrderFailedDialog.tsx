@@ -21,9 +21,9 @@ export function OrderFailedDialog({ open, onClose, onRetry, basketName, amount, 
       onClose={onClose}
       kind="err"
       icon="alert"
-      kicker="Order stopped"
+      kicker="Order failed"
       title="Your order didn’t go through"
-      description={reason ?? "We stopped it before anything was charged. Try again in a moment."}
+      description={reason ?? "Nothing was charged. Try again in a moment."}
       details={[
         { label: "You tried", value: amount > 0 ? `${formatUsd(amount)} of ${basketName}` : basketName },
         { label: "Charged", value: "$0.00" },

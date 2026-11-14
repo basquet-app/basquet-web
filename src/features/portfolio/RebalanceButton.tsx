@@ -27,7 +27,7 @@ export function RebalanceButton({ basketIds, ...button }: RebalanceButtonProps) 
     setBusy(true);
     try {
       await rebalanceAll(basketIds, keys);
-      toast({ kind: "ok", title: "Rebalance queued", description: "Each basket goes back to its target weights. Gas-free." });
+      toast({ kind: "ok", title: "Rebalance queued", description: "Each basket goes back to its target weights. No network fees." });
       router.refresh();
     } catch (error) {
       toast({ kind: "err", title: "Couldn’t rebalance", description: errorMessage(error) });
@@ -45,7 +45,7 @@ export function RebalanceButton({ basketIds, ...button }: RebalanceButtonProps) 
         kind="ok"
         icon="swap"
         title="Rebalance now?"
-        description={`This sells and buys inside ${count} to bring each back to its target weights. Gas-free.`}
+        description={`This sells and buys inside ${count} to bring each back to its target weights. No network fees.`}
         actions={
           <>
             <Button size="lg" variant="tertiary" onClick={() => setAsking(false)}>

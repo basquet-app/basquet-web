@@ -46,7 +46,7 @@ export function PlanCard({ plan, basket }: PlanCardProps) {
             {state === "live" ? <Icon name="check" size={16} /> : null}
             {state === "live" ? `Started. First buy ${firstBuy}.` : "Paused. Nothing will be bought."}
           </span>
-          <TextButton onClick={togglePause}>{state === "live" ? "Pause plan" : "Resume plan"}</TextButton>
+          <TextButton onClick={togglePause}>{state === "live" ? "Pause" : "Resume"}</TextButton>
         </div>
       ) : (
         <>

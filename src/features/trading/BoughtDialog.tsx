@@ -43,7 +43,7 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
       icon="check"
       title={sold ? `Sold ${formatUsd(amount)} of ${basketName}` : `You own ${basketName}`}
       description={
-        sold ? "The cash is back in your balance." : `${formatUsd(amount)} bought across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in ${repeats}.` : ""}`
+        sold ? "The cash is back in your balance." : `Your ${formatUsd(amount)} is spread across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in ${repeats}.` : ""}`
       }
       details={[
         { label: "Amount", value: formatUsd(amount) },

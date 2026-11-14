@@ -55,7 +55,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
       if (side === "Buy" && CADENCE[frequency]) {
         await startRecurring(basketId, value, CADENCE[frequency])
           .then(() => track("recurring_started", { basketId, amount: value, cadence: CADENCE[frequency] }))
-          .catch(() => toast({ kind: "err", title: "Couldn’t set up the repeat", description: "Your buy went through. Set the repeat again from the basket." }));
+          .catch(() => toast({ kind: "err", title: "Couldn’t set up the recurring buy", description: "Your buy went through. Set up the recurring buy again from the basket." }));
       }
       flow.setStep(isPending(order) ? "pending" : "bought");
     } catch (e) {

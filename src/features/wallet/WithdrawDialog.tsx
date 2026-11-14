@@ -88,7 +88,7 @@ export function WithdrawDialog({ open, onClose, cash }: WithdrawDialogProps) {
         min={MIN_WITHDRAWAL}
         side="Sell"
         neutral
-        note={`${formatUsd(cash)} available · Gas-free`}
+        note={`${formatUsd(cash)} available · No network fees`}
         className="w-full px-0 pt-2 pb-1"
       />
       <TextField

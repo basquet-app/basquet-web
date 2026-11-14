@@ -20,7 +20,7 @@ export function OrderPendingDialog({ open, onClose, basketName, side = "Buy" }: 
       icon="repeat"
       kicker="Order placed"
       title={side === "Sell" ? `Still selling ${basketName}` : `Still buying ${basketName}`}
-      description="It’s taking longer than usual. It will show in your portfolio when it’s done, and we’ll notify you. No need to try again."
+      description="This is taking longer than usual. It will show in Portfolio when it’s done, and we’ll let you know. You don’t need to try again."
       actions={
         <Button size="lg" onClick={onClose}>
           Done

@@ -42,7 +42,7 @@ export function SellSheetButton({ basketId, basketName, stockCount, held, minAmo
           quick={[25, 100, 500]}
           balance={held}
           min={minAmount}
-          note={`You hold ${formatUsd(held)}. Gas-free, sold across ${stockCount} stocks by weight.`}
+          note={`You hold ${formatUsd(held)}. We sell all ${stockCount} stocks by weight, with no network fees.`}
           className="w-full px-0 pt-2 pb-1"
         />
         <Button size="lg" block variant="danger" disabled={order.invalid} onClick={submit} className="mt-2">

@@ -26,7 +26,7 @@ export function ProcessingDialog({ open, onClose, basketName, amount, stockCount
       icon="basket"
       visual={<Spinner className="size-18 border-6 border-glass-3 border-t-lime border-r-glass-3" />}
       title={`${side === "Sell" ? "Selling" : "Buying"} ${basketName}`}
-      description="This takes a few seconds. You can close this, and we’ll let you know when it’s done."
+      description="This takes a few seconds. You can close this. We’ll let you know when it’s done."
       actions={<Button size="lg" variant="tertiary" onClick={onClose}>Close</Button>}
     >
       <ProgressSteps
@@ -34,13 +34,13 @@ export function ProcessingDialog({ open, onClose, basketName, amount, stockCount
           side === "Sell"
             ? [
                 { label: `Selling ${stockCount} stocks`, state: "done" },
-                { label: "Settling on Base", state: "now" },
+                { label: "Confirming on Base", state: "now" },
                 { label: `Back in your balance · ${formatUsd(amount)}`, state: "todo" },
               ]
             : [
-                { label: `Payment confirmed · ${formatUsd(amount)}`, state: "done" },
-                { label: `Splitting across ${stockCount} stocks`, state: "now" },
-                { label: "Settling on Base", state: "todo" },
+                { label: `Paid ${formatUsd(amount)}`, state: "done" },
+                { label: `Buying ${stockCount} stocks`, state: "now" },
+                { label: "Confirming on Base", state: "todo" },
               ]
         }
       />
