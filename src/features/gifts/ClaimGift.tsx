@@ -13,6 +13,7 @@ import { isNotEligible } from "@/hooks/useSignedIn";
 import { useToast } from "@/components/toasts/useToast";
 import { formatUsdShort } from "@/lib/format";
 import { claimGift } from "@/services/client/gifts";
+import { GetTheApp } from "./GetTheApp";
 import type { Gift } from "@/types/gift";
 import type { AllocationItem } from "@/types/stock";
 
@@ -54,6 +55,7 @@ export function ClaimGift({ gift, items }: ClaimGiftProps) {
           {formatUsdShort(gift.amount)} of {gift.basketName}
         </h1>
       </div>
+      {claimed ? null : <GetTheApp code={gift.code} />}
       <div className="text-left">
         <GiftCard
           from={gift.from}

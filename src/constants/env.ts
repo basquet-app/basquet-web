@@ -14,6 +14,8 @@ export const PRIVY_POLICY_IDS = process.env.NEXT_PUBLIC_PRIVY_POLICY_ID ? [proce
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3100").replace(/\/$/, "");
 // The marketing site: legal pages, and where you land after deleting your account.
 export const LANDING_URL = (process.env.NEXT_PUBLIC_LANDING_URL || "https://basquet.trade").replace(/\/$/, "");
+// Where people get the iPhone app: the TestFlight beta until it is on the App Store.
+export const APP_STORE_URL = process.env.NEXT_PUBLIC_APP_STORE_URL || "https://testflight.apple.com/join/qjH9WjCV";
 export const PRIVACY_URL = `${LANDING_URL}/privacy`;
 export const TERMS_URL = `${LANDING_URL}/terms`;
 
