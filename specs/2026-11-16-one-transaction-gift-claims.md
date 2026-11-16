@@ -61,4 +61,9 @@ When someone claims a gift, the stocks should land in their wallet in a single B
 None.
 
 ## Result
-(Filled in after building.)
+Built as specced (backend only, no migration).
+- `ExecutionRequest.recipient` (`chain/executor.ts`); `aerodrome-executor.ts` sends bought stocks to it, checks the stock's transfer policy with it as receiver, and reads fills from the paying wallet (USDC in) and the recipient (stocks out). A recipient with sell legs is a programming error and throws.
+- `modules/orders/gift-funding.ts`: `fundFromGift` (the USDC transfer) is replaced by `giftBuy`, which returns the sender's wallet as payer and the claimer's address as recipient for a claim with no transfer recorded; gifts already transferred the old way return nothing and buy from the claimer's wallet as before. Its `bounce` keeps the old meaning (claimer's hold back to the sender, gift cancelled, both told) and now also logs the failure details.
+- `execute-order.ts` passes that payer and recipient on the buy; a rejection on a gift buy bounces the gift instead of releasing to the claimer.
+- Tests: executor delivers to the recipient and fills from it (`test/aerodrome.test.ts`); gift claims trade from the sender's wallet to the claimer with no transfer, old-way gifts keep the claimer's wallet, and a refused buy bounces (`test/gift-transfer.test.ts`). All 276 backend tests pass.
+- Not yet checked on production: one real $5 gift between two accounts, to see the single transaction on Basescan.
