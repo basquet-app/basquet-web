@@ -27,8 +27,10 @@ const PAGES = [
 ];
 
 export default async function StatesPage() {
-  const baskets = await getBasketsByIds(["ai-picks-and-shovels", "chip-kings", "coffee-and-code"]);
-  const stocks = await getBasketStocks(baskets[1]);
+  // The seeded community baskets exist locally; production only has curated ones, so those fill in.
+  const baskets = (await getBasketsByIds(["ai-picks-and-shovels", "chip-kings", "coffee-and-code", "ai-chips", "big-tech", "moonshots"])).slice(0, 3);
+  const sample = baskets[1] ?? baskets[0];
+  const stocks = sample ? await getBasketStocks(sample) : [];
   return (
     <>
       <TopBar title="Interaction states" />

@@ -9,6 +9,7 @@ import { BoughtDialog } from "@/features/trading/BoughtDialog";
 import { ConfirmSellDialog } from "@/features/trading/ConfirmSellDialog";
 import { OrderFailedDialog } from "@/features/trading/OrderFailedDialog";
 import { ProcessingDialog } from "@/features/trading/ProcessingDialog";
+import { SessionContext } from "@/hooks/useSignedIn";
 import { StateSection } from "./StateSection";
 
 type DialogKey = "bought" | "failed" | "processing" | "sell" | "session" | "gift";
@@ -23,6 +24,7 @@ const TRIGGERS: { key: DialogKey; label: string }[] = [
 ];
 
 const ORDER = { basketName: "Chip Kings", amount: 25, stockCount: 6 };
+const PREVIEW_SESSION = { signedIn: true, wallet: "0x8a3f1c2b9d4e5f60718293a4b5c6d7e8f9012345" };
 
 export function DialogStates() {
   const [open, setOpen] = useState<DialogKey | null>(null);
@@ -35,7 +37,10 @@ export function DialogStates() {
             {t.label}
           </Button>
         ))}
-        <DepositButton />
+        {/* As a signed-in person sees it, so the card and USDC tabs can be checked without an account. */}
+        <SessionContext.Provider value={PREVIEW_SESSION}>
+          <DepositButton />
+        </SessionContext.Provider>
       </div>
       <BoughtDialog open={open === "bought"} onClose={close} {...ORDER} repeats="Monday" />
       <OrderFailedDialog open={open === "failed"} onClose={close} onRetry={close} basketName={ORDER.basketName} amount={ORDER.amount} />
