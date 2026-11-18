@@ -2,13 +2,14 @@ import type { Metadata } from "next";
 import { AskMark } from "@/components/brand/AskMark";
 import { TopBar } from "@/components/navigation/TopBar";
 import { AskWorkspace } from "@/features/ask/AskWorkspace";
+import { listAskChats } from "@/services/ask";
 import { listBaskets } from "@/services/catalog";
 import { viewer } from "@/services/session";
 
 export const metadata: Metadata = { title: "Ask" };
 
 export default async function AskPage() {
-  const [, baskets] = await Promise.all([viewer(), listBaskets()]);
+  const [, baskets, chats] = await Promise.all([viewer(), listBaskets(), listAskChats()]);
   return (
     <>
       <TopBar
@@ -19,7 +20,7 @@ export default async function AskPage() {
           </div>
         }
       />
-      <AskWorkspace baskets={baskets} />
+      <AskWorkspace baskets={baskets} chats={chats} />
     </>
   );
 }

@@ -21,7 +21,7 @@ Ask chats are saved to your account, so they're still there after a reload, on a
 **Backend**
 1. **Migration:** two tables.
    - `ask_chats`: `id` uuid primary key, `user_id` (fk), `title` text (the first question, cut to 80 characters), `created_at`, `updated_at`, and an index on `(user_id, updated_at desc)`.
-   - `ask_messages`: `id`, `chat_id` (fk), `role` (`user` or `assistant`), `content` text (the cleaned reply as the apps receive it, serialised), `created_at`.
+   - `ask_messages`: `id`, `chat_id` (fk, on delete cascade), `role` (`user` or `assistant`), `content` jsonb (`{ text }` for a question; the cleaned reply exactly as the apps receive it for an answer), `created_at`.
 2. **`POST /ask`** keeps its body and gains an optional `chatId`. It returns `{ reply, chatId }`.
    - No `chatId`: create a chat.
    - With one: it must belong to you, or the answer is 404.
@@ -29,7 +29,7 @@ Ask chats are saved to your account, so they're still there after a reload, on a
    - A failed answer saves nothing, so a chat never ends on a question without its answer.
    - Old clients that send no `chatId` keep working; each of their questions starts a saved chat.
 3. **New routes:**
-   - `GET /ask/chats`: your chats, newest first, 50 per page, with id, title and updatedAt.
+   - `GET /ask/chats`: your chats, newest first, 50 per page, with id, title and updatedAt. Returns `{ chats, next }`; pass `next` back as `?before=` for the next page.
    - `GET /ask/chats/:id`: that chat's messages, oldest first, only if it's yours.
    - `DELETE /ask/chats/:id`: deletes your chat and its messages.
 4. **Account deletion** (`account/erase.ts`) deletes all your chats.
@@ -69,8 +69,8 @@ This starts storing what people ask, which today's anonymous counts never did:
 - [ ] Ask on the web, reload, and the chat is in the rail. Opening it shows the whole conversation.
 - [ ] A chat asked in the app (build 20 or later) shows up in the web's rail.
 - [ ] Deleting a chat removes it everywhere.
-- [ ] Another user can't open, continue or delete your chat.
-- [ ] Deleting the account removes its chats.
+- [x] Another user can't open, continue or delete your chat. (Backend tests.)
+- [x] Deleting the account removes its chats. (Backend tests.)
 
 ## Test plan
 - Backend tests:
@@ -90,7 +90,12 @@ This starts storing what people ask, which today's anonymous counts never did:
 3. The app's history screen comes in a later build.
 
 ## Open questions
-1. **How long to keep chats:** until the person deletes them (recommended), or automatically after, say, 90 days?
+1. **How long to keep chats:** until the person deletes them (built this way), or automatically after, say, 90 days?
 
 ## Result
-Filled in after building.
+Built, not yet deployed.
+- **Backend** (`basquet-backend`): migration `0043_ask_chats`, `src/db/schema/ask.ts`, `src/modules/ask/ask-chats.ts` (storage) and `ask-chats.routes.ts` (list, open, delete). `POST /ask` takes an optional `chatId`, checks it's yours before calling the model, saves the question and reply together, and returns `{ reply, chatId }`. Account deletion erases chats. 5 new tests; all 325 pass.
+- **Web**: the page loads your chats on the server (`src/services/ask.ts`). `useChat` opens, continues, starts and deletes chats. The Chats rail shows relative times and a delete with a confirm (`DeleteChatDialog`). "Your Ask chats" is added to what account deletion removes. All 116 tests pass.
+- **Changed from the plan:** `content` is jsonb rather than serialised text, so answers reopen exactly as they came. Pages use a `before` cursor.
+- **Retention:** kept until the person deletes them or their account (the recommended option; no choice was made).
+- **Still to do:** the privacy policy line on the landing site, the by-hand check after deploy, and the app's history screen in the next build.

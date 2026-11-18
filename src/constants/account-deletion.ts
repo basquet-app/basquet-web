@@ -2,7 +2,7 @@ import { SUPPORT_EMAIL } from "./copy";
 
 export const DELETE_WORD = "DELETE";
 
-export const DELETE_REMOVES = ["Your profile, name, handle and photo", "Your posts and reactions", "Who you follow and who follows you"];
+export const DELETE_REMOVES = ["Your profile, name, handle and photo", "Your posts and reactions", "Who you follow and who follows you", "Your Ask chats"];
 export const DELETE_KEEPS = "Records of your trades, deposits and gifts stay, because the law requires us to keep them.";
 
 // What each 409 reason means for the person, and what to do about it.

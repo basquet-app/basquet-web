@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { Spinner } from "@/components/ui/Spinner";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { AskBubble } from "@/components/social/AskBubble";
 import { Composer } from "@/components/forms/Composer";
@@ -16,16 +17,16 @@ import { PlanCard } from "./PlanCard";
 import { useScrollToEnd } from "./useScrollToEnd";
 
 type AskThreadProps = {
-  chat: { messages: AskMessage[]; thinking: boolean; ask: (question: string) => void };
+  chat: { messages: AskMessage[]; thinking: boolean; opening?: boolean; ask: (question: string) => void };
   /** Baskets that reply cards (plans, comparisons) can show. */
   baskets: Basket[];
   onNewChat: () => void;
 };
 
 export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
-  const { messages, thinking, ask } = chat;
+  const { messages, thinking, opening, ask } = chat;
   const end = useScrollToEnd<HTMLDivElement>(`${messages.length}-${thinking}`);
-  const empty = messages.length === 0;
+  const empty = messages.length === 0 && !opening;
   const find = (id: string) => baskets.find((b) => b.id === id);
   return (
     <div className="flex flex-col gap-5 lg:min-h-chat">
@@ -47,6 +48,12 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
         </div>
       ) : (
         <div role="log" aria-live="polite" aria-label="Conversation" className="flex flex-col gap-5 lg:pt-4">
+          {opening ? (
+            <div role="status" className="grid min-h-stage place-items-center">
+              <Spinner className="size-6 text-ink-3" />
+              <span className="sr-only">Opening chat</span>
+            </div>
+          ) : null}
           {messages.map((m) => {
             const pair = m.compare ? m.compare.map(find) : [];
             const plan = m.plan ? find(m.plan.basketId) : undefined;
