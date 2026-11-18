@@ -1,6 +1,6 @@
 import type { IconName } from "./icons";
 
-export type SettingsSectionKey = "account" | "notifications" | "preferences" | "privacy" | "payments" | "security" | "help";
+export type SettingsSectionKey = "account" | "notifications" | "payments" | "security" | "help";
 
 export type SettingsSectionMeta = {
   key: SettingsSectionKey;
@@ -10,13 +10,11 @@ export type SettingsSectionMeta = {
   detail: string;
 };
 
-// The settings sections, in order: the desktop tabs and the phone Menu rows both read this.
+// The settings sections, in order, the same as the app: the desktop tabs and the phone Menu rows both read this.
 export const SETTINGS_SECTIONS: SettingsSectionMeta[] = [
   { key: "account", label: "Account", icon: "users", detail: "Name, email, X and wallet" },
-  { key: "notifications", label: "Notifications", icon: "bell", detail: "What we tell you about" },
-  { key: "preferences", label: "Preferences", icon: "sliders", detail: "Appearance and hidden balances" },
-  { key: "privacy", label: "Privacy", icon: "lock", detail: "What other people can see" },
-  { key: "payments", label: "Payments", icon: "card", detail: "Balance, deposits and withdrawals" },
+  { key: "notifications", label: "Push notifications", icon: "bell", detail: "What we send to your phone" },
+  { key: "payments", label: "Payments", icon: "card", detail: "Balance and deposits" },
   { key: "security", label: "Security", icon: "shield", detail: "Where you’re signed in" },
   { key: "help", label: "Help", icon: "help", detail: "Support and app version" },
 ];

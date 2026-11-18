@@ -6,8 +6,6 @@ import { AccountSettings } from "./AccountSettings";
 import { HelpSettings } from "./HelpSettings";
 import { NotificationSettings } from "./NotificationSettings";
 import { PaymentsSettings } from "./PaymentsSettings";
-import { PreferencesSettings } from "./PreferencesSettings";
-import { PrivacySettings } from "./PrivacySettings";
 import { SecuritySettings } from "./SecuritySettings";
 import type { SettingsSectionTab } from "./SettingsTabs";
 
@@ -16,10 +14,8 @@ export async function getSettingsSections(): Promise<SettingsSectionTab[]> {
   // The balance comes with the person, so Settings needs no portfolio, recurring or activity read.
   const [me, blocked] = await Promise.all([viewer(), listBlocked()]);
   const content: Record<SettingsSectionKey, ReactNode> = {
-    account: <AccountSettings me={me} />,
+    account: <AccountSettings me={me} blocked={blocked} />,
     notifications: <NotificationSettings prefs={me} />,
-    preferences: <PreferencesSettings />,
-    privacy: <PrivacySettings blocked={blocked} />,
     payments: <PaymentsSettings balance={me.cash} />,
     security: <SecuritySettings />,
     help: <HelpSettings />,

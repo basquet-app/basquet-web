@@ -5,6 +5,7 @@ import { ProfileMenu } from "@/components/menus/ProfileMenu";
 import { SignInButton } from "@/features/auth/SignInButton";
 import { NAV_ITEMS } from "@/constants/nav";
 import type { Person } from "@/types/person";
+import { NavUnread } from "./NavUnread";
 import { SidebarLink } from "./SidebarLink";
 
 type SidebarProps = {
@@ -26,6 +27,7 @@ export function Sidebar({ me, signedIn }: SidebarProps) {
           <SidebarLink key={item.href} href={item.href}>
             <Icon name={item.icon} />
             {item.label}
+            {item.href === "/notifications" ? <NavUnread inline /> : null}
           </SidebarLink>
         ))}
       </nav>

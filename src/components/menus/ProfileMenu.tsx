@@ -7,8 +7,6 @@ import { Icon } from "@/components/ui/Icon";
 import { MenuItem } from "@/components/menus/MenuItem";
 import { MenuPanel } from "@/components/menus/MenuPanel";
 import { MenuSeparator } from "@/components/menus/MenuSeparator";
-import { SUPPORT_EMAIL } from "@/constants/copy";
-import { SITE_URL } from "@/constants/env";
 import { useAuth } from "@/hooks/useAuth";
 import { useDismissable } from "@/hooks/useDismissable";
 import { useToast } from "@/components/toasts/useToast";
@@ -35,12 +33,6 @@ export function ProfileMenu({ me }: ProfileMenuProps) {
       .catch(() => toast({ kind: "err", title: "Couldn’t open Withdraw. Try again." }));
   }
 
-  function copyProfile() {
-    close();
-    navigator.clipboard?.writeText(`${SITE_URL}/people/${me.handle}`).catch(() => undefined);
-    toast({ kind: "ok", title: "Profile link copied" });
-  }
-
   return (
     <div ref={ref} className="relative">
       <button
@@ -60,11 +52,14 @@ export function ProfileMenu({ me }: ProfileMenuProps) {
       </button>
       {open ? (
         <MenuPanel label="Account" className="right-0 bottom-15 left-0">
-          <MenuItem icon="sliders" href="/settings" onSelect={close}>Settings</MenuItem>
-          <MenuItem icon="bell" href="/notifications" onSelect={close}>Notifications</MenuItem>
+          {/* The app's Menu in the same order: Explore, then Settings and Help, then sign out. */}
+          <MenuItem icon="swap" href="/activity" onSelect={close}>Activity</MenuItem>
           <MenuItem icon="arrow-up" onSelect={withdraw}>Withdraw</MenuItem>
-          <MenuItem icon="copy" onSelect={copyProfile}>Copy profile link</MenuItem>
-          <MenuItem icon="help" href={`mailto:${SUPPORT_EMAIL}`} onSelect={close}>Help and support</MenuItem>
+          <MenuItem icon="gift" href="/gifts" onSelect={close}>Gifts</MenuItem>
+          <MenuItem icon="sparkle" href="/learn" onSelect={close}>Learn</MenuItem>
+          <MenuSeparator />
+          <MenuItem icon="sliders" href="/settings" onSelect={close}>Settings</MenuItem>
+          <MenuItem icon="help" href="/settings/help" onSelect={close}>Help</MenuItem>
           <MenuSeparator />
           <MenuItem icon="log-out" tone="danger" onSelect={() => { close(); logout(); }}>Sign out</MenuItem>
         </MenuPanel>

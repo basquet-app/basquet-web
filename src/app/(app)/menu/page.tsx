@@ -3,7 +3,6 @@ import { Avatar } from "@/components/ui/Avatar";
 import { TopBar } from "@/components/navigation/TopBar";
 import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
-import { PRIVACY_URL, TERMS_URL } from "@/constants/env";
 import { SETTINGS_SECTIONS } from "@/constants/settings";
 import { SettingsRow } from "@/features/settings/SettingsRow";
 import { SettingsSection } from "@/features/settings/SettingsSection";
@@ -17,7 +16,8 @@ export const metadata: Metadata = { title: "Menu" };
 const SETTINGS = SETTINGS_SECTIONS.filter((s) => s.key !== "help");
 const HELP = SETTINGS_SECTIONS.filter((s) => s.key === "help");
 
-// The phone avatar opens this: you, the pages that aren't tabs, every settings section, help and sign out.
+// The phone avatar opens this, laid out like the app's Menu: you, the pages that aren't tabs (Explore), the settings sections,
+// then Help and sign out. Privacy policy and Terms live inside Help, as in the app.
 export default async function MenuPage() {
   const me = await viewer();
   return (
@@ -34,11 +34,10 @@ export default async function MenuPage() {
         </div>
         <SettingsSection title="Explore">
           <ul className="flex flex-col">
-            {me.handle ? <SettingsRow icon="pie" title="Portfolio" detail="Your baskets and holdings" href="/portfolio" /> : null}
             <SettingsRow icon="swap" title="Activity" detail="Buys, sells, gifts and transfers" href="/activity" />
             <WithdrawRow balance={me.cash} menu />
             <SettingsRow icon="gift" title="Gifts" detail="Send baskets and claim yours" href="/gifts" />
-            <SettingsRow icon="help" title="Learn" detail="How baskets, buying and gifting work" href="/learn" />
+            <SettingsRow icon="sparkle" title="Learn" detail="How baskets, buying and gifting work" href="/learn" />
           </ul>
         </SettingsSection>
         <SettingsSection title="Settings">
@@ -53,9 +52,7 @@ export default async function MenuPage() {
             {HELP.map((s) => (
               <SettingsRow key={s.key} icon={s.icon} title={s.label} detail={s.detail} href={`/settings/${s.key}`} />
             ))}
-            <SettingsRow icon="lock" title="Privacy policy" href={PRIVACY_URL} />
-            <SettingsRow icon="shield" title="Terms" href={TERMS_URL} />
-            <SignOutRow />
+            {me.handle ? <SignOutRow /> : <SettingsRow icon="log-out" title="Sign in" detail="Buy, gift and follow" href="/sign-in" />}
           </ul>
         </SettingsSection>
       </div>

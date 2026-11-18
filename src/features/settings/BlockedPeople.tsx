@@ -9,6 +9,7 @@ import { atHandle } from "@/lib/identity";
 import { blockPerson } from "@/services/client/posts";
 import type { Person } from "@/types/person";
 import { ROW_BUTTON } from "./row-button";
+import { SettingsSection } from "./SettingsSection";
 
 // People you blocked, each with Unblock; their posts show again once unblocked.
 export function BlockedPeople({ people }: { people: Person[] }) {
@@ -32,8 +33,7 @@ export function BlockedPeople({ people }: { people: Person[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-3 pt-4">
-      <h3 className="text-lead font-semibold">Blocked people</h3>
+    <SettingsSection title="Blocked people" description="You won’t see their posts, and they can’t follow you.">
       {shown.length ? (
         <ul className="flex flex-col">
           {shown.map((p) => (
@@ -52,6 +52,6 @@ export function BlockedPeople({ people }: { people: Person[] }) {
       ) : (
         <p className="text-small text-ink-2">You haven’t blocked anyone. Block someone from their profile or a post’s menu.</p>
       )}
-    </div>
+    </SettingsSection>
   );
 }

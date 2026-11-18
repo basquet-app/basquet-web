@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { SearchBox } from "./SearchBox";
 import { TopBarAction } from "./TopBarAction";
-import { NotificationsMenu } from "@/components/notifications/NotificationsMenu";
+import { AskButton } from "./AskButton";
 
 type TopBarProps = {
   title: ReactNode;
@@ -21,7 +21,7 @@ export function TopBar({ title, action, flush }: TopBarProps) {
       <div className="ml-auto w-95">
         <SearchBox />
       </div>
-      <NotificationsMenu />
+      <AskButton />
       {action === undefined ? <TopBarAction /> : action}
     </div>
   );

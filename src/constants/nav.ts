@@ -4,22 +4,21 @@ export type NavItem = {
   href: string;
   label: string;
   icon: IconName;
-  /** In the phone tab bar; Portfolio lives in the Menu on phones instead. */
-  mobile?: boolean;
-  /** Only for signed-in people (a guest has no portfolio). */
+  /** Only for signed-in people (a guest has no portfolio or notifications). */
   signedIn?: boolean;
 };
 
+// The same tabs as the app, in its order; Ask is a button in the header, like the app. Leaderboard is hidden for now
+// (its page stays at /leaderboard).
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/", label: "Home", icon: "home", mobile: true },
-  { href: "/baskets", label: "Baskets", icon: "basket", mobile: true },
-  { href: "/feed", label: "Feed", icon: "users", mobile: true },
-  { href: "/ask", label: "Ask", icon: "sparkle", mobile: true },
+  { href: "/", label: "Home", icon: "home" },
+  { href: "/baskets", label: "Baskets", icon: "basket" },
   { href: "/portfolio", label: "Portfolio", icon: "pie", signedIn: true },
-  // Leaderboard is hidden for now; its page stays at /leaderboard.
+  { href: "/feed", label: "Feed", icon: "users" },
+  { href: "/notifications", label: "Notifications", icon: "bell", signedIn: true },
 ];
 
-// The phone tab bar.
-export const MOBILE_TABS = NAV_ITEMS.filter((item) => item.mobile);
+// The phone tab bar shows the same tabs.
+export const MOBILE_TABS = NAV_ITEMS;
 
 export const SITE_LINKS = ["Baskets", "How it works", "Gifting"];
