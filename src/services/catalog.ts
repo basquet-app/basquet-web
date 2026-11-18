@@ -4,11 +4,11 @@ import { isStatus } from "@/api/client";
 import { toBasket, toStock } from "@/api/mappers";
 import { serverApi } from "@/api/server";
 import type { BasketDto, HistoryDto, StockDto } from "@/api/types";
+import { ASSET_PERIODS, toSeries } from "@/lib/series";
 import { colorAt } from "@/lib/stock-color";
 import type { Basket } from "@/types/basket";
 import type { Stock } from "@/types/stock";
 
-const SERIES_PERIODS = ["1M", "6M", "1Y"] as const;
 
 export const listBaskets = cache(async (): Promise<Basket[]> => (await serverApi<{ baskets: BasketDto[] }>("/baskets")).baskets.map(toBasket));
 
@@ -51,11 +51,27 @@ export async function getBasketStocks(basket: Basket): Promise<Stock[]> {
 
 // Each range as the growth of $100: the backend sends an index that starts at 1.
 export async function getBasketSeries(id: string): Promise<Series> {
-  const histories = await Promise.all(SERIES_PERIODS.map((period) => serverApi<HistoryDto>(`/baskets/${encodeURIComponent(id)}/history?period=${period}`)));
-  return {
-    values: Object.fromEntries(SERIES_PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value) * 100)])),
-    days: Object.fromEntries(SERIES_PERIODS.map((period, i) => [period, histories[i].points.map((p) => p.day)])),
-  };
+  const histories = await Promise.all(ASSET_PERIODS.map((period) => serverApi<HistoryDto>(`/baskets/${encodeURIComponent(id)}/history?period=${period}`)));
+  return toSeries(ASSET_PERIODS, histories, (p) => Number(p.value) * 100);
+}
+
+// One stock with today's price and move; undefined when Basquet doesn't list it.
+export async function getStock(ticker: string): Promise<Stock | undefined> {
+  return (await listStocks())[ticker.toUpperCase()];
+}
+
+// The stock's share price over each range, in dollars.
+export async function getStockSeries(ticker: string): Promise<Series> {
+  const histories = await Promise.all(ASSET_PERIODS.map((period) => serverApi<HistoryDto>(`/stocks/${encodeURIComponent(ticker)}/history?period=${period}`)));
+  return toSeries(ASSET_PERIODS, histories, (p) => Number(p.price));
+}
+
+// Baskets holding a stock, the biggest share of it first.
+export async function basketsWith(ticker: string): Promise<{ basket: Basket; weight: number }[]> {
+  return (await listBaskets())
+    .map((basket) => ({ basket, weight: basket.allocation.find((a) => a.label === ticker)?.weight ?? 0 }))
+    .filter((x) => x.weight > 0)
+    .sort((a, b) => b.weight - a.weight);
 }
 
 // Every stock you can buy on Base, for the basket picker, ones already in baskets first.

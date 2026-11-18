@@ -7,8 +7,10 @@ import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { HIDDEN_AMOUNT } from "@/constants/copy";
 import { useBalanceVisibility } from "@/hooks/useBalanceVisibility";
 import { changePct, formatUsd } from "@/lib/format";
-import { dayLabels, periodLabel } from "@/lib/range-dates";
+import { dayLabels, periodLabel, rangeStart } from "@/lib/range-dates";
+import { tradeMarks } from "@/lib/trade-marks";
 import type { Series } from "@/types/chart";
+import type { Trade } from "@/types/portfolio";
 import { LineChart, type ChartHeight } from "./LineChart";
 
 type PerformanceChartProps = {
@@ -24,9 +26,11 @@ type PerformanceChartProps = {
   rangeAction?: ReactNode;
   /** What it is worth right now: drawn as a level line while there is too little history to plot. */
   current?: number;
+  /** Your trades, shown as B, S and G badges on the line. */
+  trades?: Trade[];
 };
 
-export function PerformanceChart({ series, defaultRange, header, tipValue, height, label, priced, rangeAction, current }: PerformanceChartProps) {
+export function PerformanceChart({ series, defaultRange, header, tipValue, height, label, priced, rangeAction, current, trades }: PerformanceChartProps) {
   const [range, setRange] = useState(defaultRange);
   const { hidden } = useBalanceVisibility();
   const history = series.values[range] ?? [];
@@ -53,7 +57,7 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
           <SegmentedControl label="Time range" options={Object.keys(series.values)} value={range} onChange={setRange} />
         )}
       </div>
-      <LineChart values={values} height={height} labels={young ? undefined : dayLabels(days)} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
+      <LineChart values={values} height={height} labels={young ? undefined : dayLabels(days)} marks={young ? [] : tradeMarks(days, trades, rangeStart(range))} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(values[values.length - 1] ?? 0)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
     </div>
   );
 }

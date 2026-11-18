@@ -1,6 +1,7 @@
 import type { Series } from "@/types/chart";
 import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
+import { allTrades } from "@/lib/trade-marks";
 import type { Portfolio } from "@/types/portfolio";
 
 type PortfolioOverviewProps = {
@@ -18,6 +19,7 @@ export function PortfolioOverview({ portfolio, series }: PortfolioOverviewProps)
         defaultRange="1Y"
         tipValue
         current={portfolio.value}
+        trades={allTrades(portfolio.positions)}
         header={<PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
       />
     </section>

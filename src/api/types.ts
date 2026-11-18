@@ -1,5 +1,6 @@
 import type { Basket, BasketTag } from "@/types/basket";
 import type { Person } from "@/types/person";
+import type { Trade } from "@/types/portfolio";
 import type { AllocationItem } from "@/types/stock";
 import type { Reaction, SubjectPreview } from "@/types/social";
 
@@ -25,11 +26,12 @@ export type PortfolioDto = {
   total: string;
   change: string;
   changePct: number;
-  positions: { basketId: string; name: string; value: string; cost: string; returnPct: number; weight: number; driftBps?: number | null }[];
+  positions: { basketId: string; name: string; value: string; cost: string; returnPct: number; weight: number; driftBps?: number | null; trades?: Trade[] }[];
   exposure: { ticker: string; value: string; weight: number }[];
 };
 
-export type HistoryDto = { period: string; points: { day: string; value: number | string }[] };
+// On 1H and 1D each point also has its time; stock history sends a share price instead of an index value.
+export type HistoryDto = { period: string; points: { day: string; at?: string; value?: number | string; price?: string }[] };
 
 export type PostDto = {
   id: string;

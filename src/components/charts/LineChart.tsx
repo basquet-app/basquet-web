@@ -4,6 +4,8 @@ import { useId, useState, type PointerEvent } from "react";
 import { useElementWidth } from "@/hooks/useElementWidth";
 import { areaPath, scalePoints, smoothPath } from "@/lib/chart";
 import { cn } from "@/lib/cn";
+import type { ChartMark } from "@/lib/trade-marks";
+import { ChartMarks } from "./ChartMarks";
 
 const HEIGHTS = {
   md: { px: 170, className: "h-42.5" },
@@ -22,6 +24,8 @@ type LineChartProps = {
   formatValue?: (value: number) => string;
   /** Marker, guide and price tag turn red, for a range that ended in a loss. */
   down?: boolean;
+  /** B, S and G badges on the points where you traded. */
+  marks?: ChartMark[];
 };
 
 const PAD = 14;
@@ -29,7 +33,7 @@ const GRID = [0.25, 0.5, 0.75];
 const TIP_BOX = { width: 200, height: 28, edge: 56, gap: 14 };
 const TICKS = 4;
 
-export function LineChart({ values, height = "md", tip, label, labels, formatValue, down = false }: LineChartProps) {
+export function LineChart({ values, height = "md", tip, label, labels, formatValue, down = false, marks = [] }: LineChartProps) {
   const [ref, width] = useElementWidth<HTMLDivElement>();
   const [hover, setHover] = useState<number | null>(null);
   const uid = useId().replace(/:/g, "");
@@ -68,6 +72,8 @@ export function LineChart({ values, height = "md", tip, label, labels, formatVal
             <path d={line} fill="none" className={down ? "stroke-down" : "stroke-up"} strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" />
             {point ? <line x1={point[0]} x2={point[0]} y1={point[1]} y2={h} className={down ? "stroke-down" : "stroke-lime"} strokeWidth={1.5} strokeDasharray="3 4" /> : null}
             {point ? <circle cx={point[0]} cy={point[1]} r={5} className={cn(down ? "fill-down" : "fill-lime", "stroke-canvas")} strokeWidth={2} /> : null}
+            {/* Over the end dot, so a trade made today still shows. */}
+            <ChartMarks marks={marks} points={points} width={width} />
             {point && text ? (
               <foreignObject x={tipX} y={tipY} width={TIP_BOX.width} height={TIP_BOX.height} className="pointer-events-none overflow-visible">
                 <div className="flex justify-center">

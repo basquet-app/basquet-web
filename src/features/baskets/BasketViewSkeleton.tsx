@@ -32,7 +32,7 @@ export function BasketViewSkeleton() {
         main={
           <div className="flex flex-col gap-10">
             <BasketHeroSkeleton />
-            <PerformanceChartSkeleton ranges={["1M", "6M", "1Y"]} height="lg" priced />
+            <PerformanceChartSkeleton ranges={["1H", "1D", "1M", "1Y"]} height="lg" priced />
             <section className="flex flex-col gap-3">
               <SegmentedControlSkeleton options={["What’s inside", "Feed"]} className="self-start" />
               <BasketStocksTableSkeleton />

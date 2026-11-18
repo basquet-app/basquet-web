@@ -7,12 +7,13 @@ import { toActivity } from "@/api/social-mappers";
 import type { ActivityDto, HistoryDto, PortfolioDto, RecurringDto } from "@/api/types";
 import { toExposure } from "@/lib/exposure";
 import { pickMovers } from "@/lib/movers";
+import { ASSET_PERIODS, toSeries } from "@/lib/series";
 import type { Basket } from "@/types/basket";
 import type { ActivityItem, Portfolio, RecurringBuy } from "@/types/portfolio";
 import type { AllocationItem, Stock } from "@/types/stock";
 import { getBasketStocks } from "./catalog";
 
-const PERIODS = ["1M", "6M", "1Y", "ALL"] as const;
+const PERIODS = [...ASSET_PERIODS, "ALL"] as const;
 const EMPTY: Portfolio = { value: 0, change: 0, changePct: 0, balance: 0, positions: [], activity: [], recurring: [] };
 
 // Signed-out visitors (and expired sessions) simply have nothing yet.
@@ -33,7 +34,7 @@ export async function getPortfolio(): Promise<Portfolio> {
     change: toMoney(dto.change),
     changePct: dto.changePct,
     balance: toMoney(dto.cash),
-    positions: dto.positions.map((p) => ({ basketId: p.basketId, value: toMoney(p.value), returnPct: p.returnPct, weight: p.weight, driftBps: p.driftBps ?? null })),
+    positions: dto.positions.map((p) => ({ basketId: p.basketId, value: toMoney(p.value), returnPct: p.returnPct, weight: p.weight, driftBps: p.driftBps ?? null, trades: p.trades ?? [] })),
     activity,
     recurring,
   };
@@ -47,10 +48,7 @@ export async function getExposure(): Promise<AllocationItem[]> {
 export async function getPortfolioSeries(): Promise<Series> {
   const empty: HistoryDto = { period: "", points: [] };
   const histories = await Promise.all(PERIODS.map((period) => signedInRead(`/portfolio/history?period=${period}`, empty)));
-  return {
-    values: Object.fromEntries(PERIODS.map((period, i) => [period, histories[i].points.map((p) => Number(p.value))])),
-    days: Object.fromEntries(PERIODS.map((period, i) => [period, histories[i].points.map((p) => p.day)])),
-  };
+  return toSeries(PERIODS, histories, (p) => Number(p.value));
 }
 
 // The stocks inside your baskets that moved most today, biggest swing first.

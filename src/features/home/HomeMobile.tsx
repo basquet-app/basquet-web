@@ -1,5 +1,6 @@
 import type { Series } from "@/types/chart";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
+import { allTrades } from "@/lib/trade-marks";
 import { PortfolioHeader } from "@/components/wallet/PortfolioHeader";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { DepositButton } from "@/components/wallet/DepositButton";
@@ -37,6 +38,7 @@ export function HomeMobile({ portfolio, positions, series, trending, trades, all
           defaultRange="1Y"
           tipValue
           current={portfolio.value}
+          trades={allTrades(portfolio.positions)}
           header={<PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
           rangeAction={<DepositButton size="sm" />}
         />

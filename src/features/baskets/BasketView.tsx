@@ -44,7 +44,8 @@ export async function BasketView({ params }: BasketViewProps) {
   ]);
   // Makers change their own baskets' weights; Basquet's curated ones change from admin.
   const maker = Boolean(me.handle) && basket.curator.handle === me.handle && !isCurated(basket);
-  const held = portfolio.positions.find((p) => p.basketId === basket.id)?.value;
+  const mine = portfolio.positions.find((p) => p.basketId === basket.id);
+  const held = mine?.value;
   return (
     <>
       <TopBar
@@ -69,7 +70,7 @@ export async function BasketView({ params }: BasketViewProps) {
               action={maker ? <EditWeightsButton basketId={basket.id} allocation={basket.allocation} names={Object.fromEntries(stocks.map((s) => [s.ticker, s.name]))} /> : null}
             />
             {position ? <HolderRebalance basketId={basket.id} basketName={basket.name} position={position} /> : null}
-            <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced />
+            <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced trades={mine?.trades} />
             <BasketTabs
               tabs={[
                 { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} owned={Boolean(held)} /> },

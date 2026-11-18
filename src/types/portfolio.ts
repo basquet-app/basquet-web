@@ -1,5 +1,8 @@
 import type { IconName } from "@/constants/icons";
 
+/** A day you bought, sold or received a gift of a basket; `at` places it on the 1H and 1D charts. */
+export type Trade = { day: string; side: "buy" | "sell" | "gift"; at?: string };
+
 export type PortfolioPosition = {
   basketId: string;
   value: number;
@@ -7,6 +10,7 @@ export type PortfolioPosition = {
   weight: number;
   /** How far it sits from its target weights, in basis points; null when a price is missing. */
   driftBps?: number | null;
+  trades: Trade[];
 };
 
 export type ActivityItem = {

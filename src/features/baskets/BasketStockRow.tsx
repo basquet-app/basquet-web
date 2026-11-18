@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { WeightRing } from "@/components/charts/WeightRing";
 import { StockIcon } from "@/components/market/StockIcon";
 import { Delta } from "@/components/ui/Delta";
@@ -18,7 +19,9 @@ export function BasketStockRow({ stock, weight, action }: BasketStockRowProps) {
       <span className="flex min-w-0 items-center gap-3">
         <StockIcon ticker={stock.ticker} color={stock.color} size={40} />
         <span className="min-w-0">
-          <span className="block truncate font-semibold">{stock.name}</span>
+          <Link href={`/stocks/${encodeURIComponent(stock.ticker)}`} className="block truncate font-semibold hover:underline focus-ring">
+            {stock.name}
+          </Link>
           <span className="block text-small text-ink-2">
             <span className="font-semibold tracking-ticker">{stock.ticker}</span>
             <span className="lg:hidden"> · {weight}%</span>

@@ -4,7 +4,9 @@ import type { SearchDto, SearchHitDto } from "@/api/types";
 import type { Person } from "@/types/person";
 import type { SearchHit } from "@/types/search";
 
-const toHit = (h: SearchHitDto): SearchHit => ({ ...h, href: toWebHref(h.href), items: withColors(h.items ?? []) });
+// The backend sends a stock to a basket holding it (the app's choice); the web has a page for each stock.
+const hrefOf = (h: SearchHitDto) => (h.kind === "stock" && h.id.startsWith("stock:") ? `/stocks/${encodeURIComponent(h.id.slice(6))}` : toWebHref(h.href));
+const toHit = (h: SearchHitDto): SearchHit => ({ ...h, href: hrefOf(h), items: withColors(h.items ?? []) });
 const personHit = (p: Person): SearchHit => ({ id: `person:${p.handle}`, kind: "person", title: p.name, caption: `@${p.handle}`, href: `/people/${p.handle}`, items: [] });
 
 // Baskets, stocks and people that match; an empty query returns what's trending.

@@ -10,7 +10,7 @@ import { PortfolioHeaderSkeleton } from "@/components/wallet/PortfolioHeaderSkel
 import { HomeBasketsSkeleton } from "./HomeBasketsSkeleton";
 import { LiveTradesSkeleton } from "./LiveTradesSkeleton";
 
-const RANGES = ["1M", "6M", "1Y", "ALL"];
+const RANGES = ["1H", "1D", "1M", "1Y", "ALL"];
 
 // Home while it loads, phone and desktop, laid out like HomePage and HomeMobile.
 export function HomeSkeleton() {
