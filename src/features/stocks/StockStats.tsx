@@ -10,12 +10,15 @@ type StockStatsProps = { series: Series; baskets: number };
 export function StockStats({ series, baskets }: StockStatsProps) {
   const month = series.values["1M"] ?? [];
   const long = series.values["1Y"] ?? [];
+  // "Since Nov 12" reads "since Nov 12" after Low or High; only the first word drops its capital.
+  const span = periodLabel("1Y", series.days["1Y"] ?? []);
+  const after = span.charAt(0).toLowerCase() + span.slice(1);
   const first = month[0];
   const last = month.at(-1);
   const stats = [
     { label: periodLabel("1M", series.days["1M"] ?? []), value: first && last ? <Delta value={((last - first) / first) * 100} size="md" /> : "–" },
-    { label: `Low ${periodLabel("1Y", series.days["1Y"] ?? []).toLowerCase()}`, value: long.length ? formatUsd(Math.min(...long)) : "–" },
-    { label: `High ${periodLabel("1Y", series.days["1Y"] ?? []).toLowerCase()}`, value: long.length ? formatUsd(Math.max(...long)) : "–" },
+    { label: `Low ${after}`, value: long.length ? formatUsd(Math.min(...long)) : "–" },
+    { label: `High ${after}`, value: long.length ? formatUsd(Math.max(...long)) : "–" },
     { label: "In baskets", value: String(baskets) },
   ];
   return (
