@@ -4,7 +4,7 @@ import { toMoney } from "@/api/mappers";
 
 export type Eligibility = "eligible" | "not_eligible" | "unavailable";
 
-export function saveProfile(changes: { name?: string; handle?: string; alerts?: boolean }) {
+export function saveProfile(changes: { name?: string; handle?: string; alerts?: boolean; notifications?: Record<string, boolean> }) {
   return api("/me", { method: "PATCH", body: changes });
 }
 
@@ -28,6 +28,10 @@ export async function confirmEligibility(country: string, notUsPerson: boolean):
 // The backend reads the linked X account from Privy, never from the request.
 export function syncX() {
   return api("/me/x/sync", { method: "POST" });
+}
+
+export function forgetX() {
+  return api("/me/x", { method: "DELETE" });
 }
 
 // Your spendable cash, read by sheets that pay from it (a gift) when they open.

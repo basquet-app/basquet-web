@@ -6,12 +6,12 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Glyph } from "@/components/ui/Glyph";
 import { ICON_TONES, NEUTRAL_TONE } from "@/constants/icon-tones";
 import { NOTIFICATION_PREFS } from "@/constants/notification-prefs";
-import { useNotificationPrefs } from "@/hooks/useNotificationPrefs";
+import { useNotificationPrefs, type NotificationSettingsOf } from "@/hooks/useNotificationPrefs";
 import { cn } from "@/lib/cn";
 
 // Side column on Notifications: quick switches for what you hear about, next to the alerts themselves.
-export function NotifyMeAbout({ alerts }: { alerts: boolean }) {
-  const { values, set } = useNotificationPrefs(alerts);
+export function NotifyMeAbout({ prefs }: { prefs: NotificationSettingsOf }) {
+  const { values, set } = useNotificationPrefs(prefs);
   return (
     <section className="flex flex-col gap-4">
       <SectionHead size="sm" title="Notify me about" action={<ButtonLink href="/settings" variant="ghost" size="sm" icon="sliders" aria-label="All notification settings" className="-my-2 -mr-2" />} />

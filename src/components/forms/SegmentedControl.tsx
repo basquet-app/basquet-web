@@ -16,6 +16,8 @@ type SegmentedControlProps = {
   defaultValue?: string;
   onChange?: (value: string) => void;
   block?: boolean;
+  /** Shown but not changeable, e.g. a setting that's coming soon. */
+  disabled?: boolean;
   /** Show only each option's icon; the label stays for screen readers. */
   iconOnly?: boolean;
   /** White instead of lime for the selected option. */
@@ -23,14 +25,14 @@ type SegmentedControlProps = {
   className?: string;
 };
 
-export function SegmentedControl({ label, options, value, defaultValue, onChange, block, iconOnly, neutral, className }: SegmentedControlProps) {
+export function SegmentedControl({ label, options, value, defaultValue, onChange, block, iconOnly, neutral, disabled, className }: SegmentedControlProps) {
   const opts = options.map((o) => (typeof o === "string" ? { value: o, label: o, tone: undefined, icon: undefined } : o));
   const [current, setCurrent] = useControllableState(value, defaultValue ?? opts[0]?.value ?? "", onChange);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     const i = opts.findIndex((o) => o.value === current);
     const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
-    if (!step) return;
+    if (!step || disabled) return;
     event.preventDefault();
     setCurrent(opts[(i + step + opts.length) % opts.length].value);
   }
@@ -39,7 +41,7 @@ export function SegmentedControl({ label, options, value, defaultValue, onChange
   const down = opts[index]?.tone === "down";
 
   return (
-    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={cn(block ? "relative isolate flex gap-1 rounded-full bg-glass-2 p-1 shadow-hairline" : "inline-flex flex-wrap gap-0.5", className)}>
+    <div role="radiogroup" aria-label={label} aria-disabled={disabled || undefined} onKeyDown={onKeyDown} className={cn(disabled && "opacity-45", block ? "relative isolate flex gap-1 rounded-full bg-glass-2 p-1 shadow-hairline" : "inline-flex flex-wrap gap-0.5", className)}>
       {block ? <span aria-hidden className={cn("seg-thumb -z-10 rounded-full motion-reduce:transition-none", `seg-count-${opts.length}`, `seg-index-${index}`, down ? "bg-down" : neutral ? "bg-paper" : "bg-lime")} /> : null}
       {opts.map((o) => {
         const on = o.value === current;
@@ -51,6 +53,7 @@ export function SegmentedControl({ label, options, value, defaultValue, onChange
             role="radio"
             aria-checked={on}
             tabIndex={on ? 0 : -1}
+            disabled={disabled}
             onClick={() => setCurrent(o.value)}
             className={cn(
               "h-9 rounded-full px-3.5 text-small tabular-nums focus-ring",

@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Tag } from "@/components/ui/Tag";
 import { useToast } from "@/components/toasts/useToast";
@@ -17,7 +18,20 @@ type AccountLinksProps = {
 // Connected X account and the Base wallet tied to the profile.
 export function AccountLinks({ xHandle, wallet }: AccountLinksProps) {
   const toast = useToast();
-  const { linkX } = useAuth();
+  const { linkX, unlinkX } = useAuth();
+  const [busy, setBusy] = useState(false);
+
+  async function disconnectX() {
+    setBusy(true);
+    try {
+      await unlinkX();
+      toast({ kind: "ok", title: "X disconnected" });
+    } catch {
+      toast({ kind: "err", title: "Couldn’t disconnect X", description: "Try again in a moment." });
+    } finally {
+      setBusy(false);
+    }
+  }
 
   function copyWallet() {
     if (!wallet) return;
@@ -32,7 +46,20 @@ export function AccountLinks({ xHandle, wallet }: AccountLinksProps) {
           icon="x-logo"
           title="X"
           detail={xHandle ? atHandle(xHandle) : "Show your X handle and photo on Basquet"}
-          end={xHandle ? <Tag tone="up">Connected</Tag> : <Button variant="tertiary" size="sm" onClick={linkX} className={ROW_BUTTON}>Connect</Button>}
+          end={
+            xHandle ? (
+              <span className="flex items-center gap-2">
+                <Tag tone="up">Connected</Tag>
+                <Button variant="tertiary" size="sm" disabled={busy} onClick={disconnectX} className={ROW_BUTTON}>
+                  Disconnect
+                </Button>
+              </span>
+            ) : (
+              <Button variant="tertiary" size="sm" onClick={linkX} className={ROW_BUTTON}>
+                Connect
+              </Button>
+            )
+          }
         />
         <SettingsRow
           icon="wallet"

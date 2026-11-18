@@ -15,7 +15,7 @@ export default async function NotificationsPage() {
     <>
       <TopBar title="Notifications" />
       <AppBar left={<BackButton href="/" />} title="Notifications" />
-      <TwoColumn airy mobileRail="hidden" main={<NotificationsList />} rail={<NotifyMeAbout alerts={me.alerts} />} />
+      <TwoColumn airy mobileRail="hidden" main={<NotificationsList />} rail={<NotifyMeAbout prefs={me} />} />
     </>
   );
 }

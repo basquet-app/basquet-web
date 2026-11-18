@@ -17,6 +17,8 @@ export type MeDto = Person & {
   eligible?: boolean;
   xHandle?: string | null;
   alerts?: boolean;
+  // Which kinds of notice reach their phone (gifts, recurring, social, drift, all), every one filled in by the backend.
+  notifications?: Record<string, boolean>;
 };
 
 export type PortfolioDto = {

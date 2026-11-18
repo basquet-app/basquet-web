@@ -1,11 +1,11 @@
 "use client";
 
-import { useLinkAccount, usePrivy } from "@privy-io/react-auth";
+import { useLinkAccount, usePrivy, useUnlinkOAuth } from "@privy-io/react-auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, type ReactNode } from "react";
 import { api, setTokenGetter } from "@/api/browser";
 import { setSessionIdentity } from "@/lib/observability/session-identity";
-import { syncX } from "@/services/client/account";
+import { forgetX, syncX } from "@/services/client/account";
 import { AuthContext, type AuthState } from "@/hooks/useAuth";
 import { useEnsureWallet } from "./useEnsureWallet";
 
@@ -24,6 +24,8 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
         .finally(() => router.refresh());
     },
   });
+  const { unlink: unlinkOAuth } = useUnlinkOAuth();
+  const xSubject = user?.twitter?.subject;
   const wallet = user?.wallet?.address;
   const userId = authenticated ? (user?.id ?? null) : null;
 
@@ -55,8 +57,13 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
         router.refresh();
       },
       linkX: linkTwitter,
+      unlinkX: async () => {
+        if (xSubject) await unlinkOAuth({ provider: "twitter", subject: xSubject });
+        await forgetX();
+        router.refresh();
+      },
     }),
-    [ready, authenticated, user, getAccessToken, logout, linkTwitter, router],
+    [ready, authenticated, user, getAccessToken, logout, linkTwitter, unlinkOAuth, xSubject, router],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

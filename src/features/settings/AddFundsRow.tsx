@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/Button";
 import { DepositFlow } from "@/components/wallet/DepositFlow";
 import { SettingsRow } from "./SettingsRow";
 
-// Opens Deposit (USDC on Base); nothing is saved here.
+// Opens Deposit (by card, or USDC on Base); nothing is saved here.
 export function AddFundsRow() {
   return (
     <DepositFlow>
@@ -12,7 +12,7 @@ export function AddFundsRow() {
         <SettingsRow
           icon="wallet"
           title="Deposit"
-          detail="Send USDC on Base from any wallet or exchange"
+          detail="Pay by card, or send USDC on Base from any wallet or exchange"
           end={
             <Button variant="tertiary" size="sm" onClick={open}>
               Deposit

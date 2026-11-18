@@ -14,4 +14,6 @@ export type Me = Person & {
   eligible?: boolean;
   xHandle: string | null;
   alerts: boolean;
+  /** Which kinds of notice reach their phone, by the backend's name for each (gifts, recurring, social, drift). */
+  notifications: Record<string, boolean>;
 };

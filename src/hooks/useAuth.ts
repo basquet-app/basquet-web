@@ -13,6 +13,8 @@ export type AuthState = {
   /** Signs out of Privy, then goes to sign-in, or to `leaveTo` (another site) with every cache dropped. */
   logout: (leaveTo?: string) => Promise<void>;
   linkX: () => void;
+  /** Unlinks X in Privy, then clears the handle (and X's photo) here, so a later sync can't bring it back. */
+  unlinkX: () => Promise<void>;
 };
 
 export const SIGNED_OUT: AuthState = {
@@ -23,6 +25,7 @@ export const SIGNED_OUT: AuthState = {
   refreshSession: async () => null,
   logout: async () => undefined,
   linkX: () => undefined,
+  unlinkX: async () => undefined,
 };
 
 export const AuthContext = createContext<AuthState>(SIGNED_OUT);

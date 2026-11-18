@@ -1,6 +1,5 @@
 "use client";
 
-import { useState } from "react";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { Switch } from "@/components/ui/Switch";
 import { useBalanceVisibility } from "@/hooks/useBalanceVisibility";
@@ -15,11 +14,11 @@ const THEMES = [
 
 export function PreferencesSettings() {
   const { hidden, toggle } = useBalanceVisibility();
-  const [theme, setTheme] = useState("Dark");
   return (
     <SettingsSection title="Preferences" description="How Basquet looks for you.">
       <ul className="flex flex-col">
-        <SettingsRow icon="sliders" title="Appearance" end={<SegmentedControl label="Appearance" options={THEMES} value={theme} onChange={setTheme} block iconOnly />} />
+        {/* Basquet is dark only for now; the picker shows what's coming without pretending to switch. */}
+        <SettingsRow icon="sliders" title="Appearance" detail="Light mode coming soon" end={<SegmentedControl label="Appearance" options={THEMES} value="Dark" block iconOnly disabled />} />
         <SettingsRow icon="lock" title="Hide balances" detail="Show asterisks until you tap the eye" end={<Switch label="Hide balances" checked={hidden} onChange={toggle} />} />
       </ul>
     </SettingsSection>
