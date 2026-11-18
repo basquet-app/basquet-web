@@ -59,7 +59,7 @@ export default async function PortfolioPage() {
         rail={
           <>
             <ExposurePanel items={exposure} stockCount={countStocks(baskets)} />
-            <ActivityPanel items={portfolio.activity} />
+            <ActivityPanel items={portfolio.activity} limit={5} />
           </>
         }
       />

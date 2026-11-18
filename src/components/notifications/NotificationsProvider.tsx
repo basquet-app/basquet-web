@@ -15,6 +15,13 @@ const sendRead = (ids?: string[]) => api("/notifications/read", { method: "POST"
 
 export function NotificationsProvider({ initial, children }: NotificationsProviderProps) {
   const [items, setItems] = useState(initial);
+  const [from, setFrom] = useState(initial);
+  // The shell stays mounted across pages, so take the server's list again whenever it sends a new one (after signing in, or a
+  // refresh); otherwise a list that was empty when the app first loaded stays empty until a full reload.
+  if (from !== initial) {
+    setFrom(initial);
+    setItems(initial);
+  }
   const markRead = useCallback((id: string) => {
     setItems((list) => list.map((n) => (n.id === id ? { ...n, unread: false } : n)));
     sendRead([id]);

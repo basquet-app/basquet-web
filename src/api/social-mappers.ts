@@ -32,8 +32,10 @@ const ACTIVITY_ICONS: Record<ActivityKind, IconName> = {
 };
 
 export function toActivity(dto: ActivityDto): ActivityItem {
-  const parts = [dayLabel(dto.createdAt), dto.amount ? formatUsd(toMoney(dto.amount)) : null, dto.detail || null];
-  return { id: dto.id, icon: ACTIVITY_ICONS[dto.kind] ?? "swap", title: dto.title, detail: parts.filter(Boolean).join(" · "), txUrl: dto.txHash ? txUrl(dto.txHash) : undefined };
+  const date = dayLabel(dto.createdAt);
+  const amount = dto.amount ? formatUsd(toMoney(dto.amount)) : null;
+  const detail = [date, amount, dto.detail || null].filter(Boolean).join(" · ");
+  return { id: dto.id, icon: ACTIVITY_ICONS[dto.kind] ?? "swap", title: dto.title, detail, date, amount, status: dto.detail, txUrl: dto.txHash ? txUrl(dto.txHash) : undefined };
 }
 
 export function toLeader(dto: LeaderDto): Leader {

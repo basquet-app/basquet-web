@@ -5,19 +5,17 @@ import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/forms/TextField";
 import { useAuth } from "@/hooks/useAuth";
 import { atHandle } from "@/lib/identity";
-import type { Me, Person } from "@/types/person";
+import type { Me } from "@/types/person";
 import { AccountLinks } from "./AccountLinks";
-import { BlockedPeople } from "./BlockedPeople";
 import { PhotoButton } from "./PhotoButton";
 import { SettingsSection } from "./SettingsSection";
 import { HANDLE_HINT, useProfileForm } from "./useProfileForm";
 
 type AccountSettingsProps = {
   me: Me;
-  blocked: Person[];
 };
 
-export function AccountSettings({ me, blocked }: AccountSettingsProps) {
+export function AccountSettings({ me }: AccountSettingsProps) {
   const { email } = useAuth();
   const profile = useProfileForm({ name: me.name, handle: me.handle });
   const { name, setName, dirty } = profile;
@@ -54,7 +52,6 @@ export function AccountSettings({ me, blocked }: AccountSettingsProps) {
         </form>
       </SettingsSection>
       <AccountLinks xHandle={me.xHandle} wallet={me.walletAddress} />
-      <BlockedPeople people={blocked} />
     </div>
   );
 }

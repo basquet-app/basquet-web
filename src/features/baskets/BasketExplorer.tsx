@@ -29,7 +29,7 @@ export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps)
   const rows = [...visible].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
   return (
     <div className="flex flex-col gap-2">
-      <div className="sticky-fade sticky top-18 z-10 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-21.5 lg:-mx-8 lg:px-8">
+      <div className="sticky-fade sticky top-18 z-15 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-21.5 lg:-mx-8 lg:px-8">
         <SegmentedControl label="Basket type" options={[...BASKET_TABS]} value={tab} onChange={(v) => setTab(v as BasketTab)} className="max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4" />
         <div className="hidden flex-wrap gap-2.5 lg:flex">
           <BasketSortMenu value={sort} onChange={setSort} />

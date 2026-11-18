@@ -1,8 +1,7 @@
 import { SectionHead } from "@/components/data-display/SectionHead";
-import { ButtonLink } from "@/components/ui/ButtonLink";
 import { LESSONS } from "@/constants/lessons";
 
-// The side column: jump to a lesson, then a way in.
+// The side column: jump to a lesson.
 export function LessonIndex() {
   return (
     <section className="flex flex-col gap-4">
@@ -17,9 +16,6 @@ export function LessonIndex() {
           </li>
         ))}
       </ol>
-      <ButtonLink href="/baskets" icon="basket" className="self-start">
-        Explore baskets
-      </ButtonLink>
     </section>
   );
 }

@@ -66,12 +66,6 @@ export async function listBasketsHeldBy(handle: string): Promise<Basket[]> {
   return (await orFallback(serverApi<{ baskets: BasketDto[] }>(`/users/${path(handle)}/holdings`), { baskets: [] })).baskets.map(toBasket);
 }
 
-// People you blocked, for unblocking them in Settings.
-export const listBlocked = cache(async (): Promise<Person[]> => {
-  if (!(await sessionToken())) return [];
-  return (await orFallback(serverApi<{ people: Person[] }>("/me/blocked"), { people: [] })).people;
-});
-
 export const listFollowing = cache(async (): Promise<Person[]> => {
   if (!(await sessionToken())) return [];
   return (await orFallback(serverApi<{ people: Person[] }>("/me/following"), { people: [] })).people;

@@ -7,6 +7,8 @@ export const ICON_TONES: Partial<Record<IconName, string>> = {
   "trend-up": "bg-up-soft text-up",
   gift: "bg-violet/15 text-violet",
   "arrow-down-left": "bg-sky/15 text-sky",
+  deposit: "bg-sky/15 text-sky",
+  withdraw: "bg-amber/15 text-amber",
   users: "bg-sky/15 text-sky",
   copy: "bg-sky/15 text-sky",
   swap: "bg-amber/15 text-amber",

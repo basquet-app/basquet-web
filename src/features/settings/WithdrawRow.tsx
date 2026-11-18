@@ -14,7 +14,7 @@ export function WithdrawRow({ balance, menu = false }: { balance: number; menu?:
   return (
     <>
       <SettingsRow
-        icon="arrow-up"
+        icon="withdraw"
         title="Withdraw"
         detail="Send USDC to a wallet or exchange on Base"
         onClick={menu ? show : undefined}

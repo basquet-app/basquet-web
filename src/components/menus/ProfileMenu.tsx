@@ -54,7 +54,7 @@ export function ProfileMenu({ me }: ProfileMenuProps) {
         <MenuPanel label="Account" className="right-0 bottom-15 left-0">
           {/* The app's Menu in the same order: Explore, then Settings and Help, then sign out. */}
           <MenuItem icon="swap" href="/activity" onSelect={close}>Activity</MenuItem>
-          <MenuItem icon="arrow-up" onSelect={withdraw}>Withdraw</MenuItem>
+          <MenuItem icon="withdraw" onSelect={withdraw}>Withdraw</MenuItem>
           <MenuItem icon="gift" href="/gifts" onSelect={close}>Gifts</MenuItem>
           <MenuItem icon="sparkle" href="/learn" onSelect={close}>Learn</MenuItem>
           <MenuSeparator />

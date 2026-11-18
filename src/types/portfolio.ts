@@ -18,6 +18,10 @@ export type ActivityItem = {
   icon: IconName;
   title: string;
   detail: string;
+  /** The same detail in parts, for the desktop table's columns: "Nov 16", "$5.00", "Completed". */
+  date: string;
+  amount: string | null;
+  status: string;
   /** The Base transaction that moved the money, on a block explorer; absent while nothing has been sent. */
   txUrl?: string;
 };

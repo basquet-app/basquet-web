@@ -42,4 +42,21 @@ export const EVENT_GLYPHS: Partial<Record<IconName, ReactNode>> = {
       <path d="M12 16.5v-9M8 11.3l4-3.8 4 3.8" />
     </>
   ),
+  // The app's money in and out: an arrow into (or out of) a tray.
+  deposit: (
+    <>
+      <Soft>
+        <path d="M4 14h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      </Soft>
+      <path d="M12 3.5v11M8 10.5l4 4 4-4M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+    </>
+  ),
+  withdraw: (
+    <>
+      <Soft>
+        <path d="M4 14h16v4a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" />
+      </Soft>
+      <path d="M12 14.5v-11M8 7.5l4-4 4 4M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+    </>
+  ),
 };

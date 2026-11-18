@@ -7,7 +7,7 @@ export function DepositButton(props: Omit<ButtonProps, "onClick">) {
   return (
     <DepositFlow>
       {(open) => (
-        <Button variant="secondary" icon="arrow-down-left" onClick={open} {...props}>
+        <Button variant="secondary" icon="deposit" onClick={open} {...props}>
           Deposit
         </Button>
       )}

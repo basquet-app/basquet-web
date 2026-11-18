@@ -12,7 +12,7 @@ type TextFieldProps = Omit<InputHTMLAttributes<HTMLInputElement>, "prefix"> & {
   suffix?: ReactNode;
 };
 
-export function TextField({ label, hint, error, prefix, suffix, className, id, disabled, ...rest }: TextFieldProps) {
+export function TextField({ label, hint, error, prefix, suffix, className, id, disabled, readOnly, ...rest }: TextFieldProps) {
   const autoId = useId();
   const inputId = id ?? autoId;
   const message = error ?? hint;
@@ -23,14 +23,16 @@ export function TextField({ label, hint, error, prefix, suffix, className, id, d
           {label}
         </label>
       ) : null}
-      <div className={fieldBox(Boolean(error))}>
+      {/* Read-only (e.g. the email you sign in with) reads as plain text, not as a box you could type in. */}
+      <div className={readOnly ? "flex h-12 items-center gap-2 rounded-sm border border-dashed border-line px-4" : fieldBox(Boolean(error))}>
         {prefix ? <span className="inline-flex text-ink-2">{prefix}</span> : null}
         <input
           id={inputId}
           disabled={disabled}
           aria-invalid={error ? true : undefined}
           aria-describedby={message ? `${inputId}-hint` : undefined}
-          className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-ink-3 disabled:cursor-not-allowed"
+          readOnly={readOnly}
+          className={cn("min-w-0 flex-1 bg-transparent outline-none placeholder:text-ink-3 disabled:cursor-not-allowed", readOnly ? "cursor-default text-ink-2" : "text-ink")}
           {...rest}
         />
         {suffix ? <span className="inline-flex text-ink-2">{suffix}</span> : null}
