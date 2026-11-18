@@ -8,6 +8,7 @@ import { GIFT_AMOUNTS } from "@/constants/gifts";
 import { formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { GiftBasketRow } from "./GiftBasketRow";
+import { PeopleSuggest } from "./PeopleSuggest";
 import { useGiftBalance } from "./useGiftBalance";
 import { useSendGift, type SentSummary } from "./useSendGift";
 
@@ -52,6 +53,7 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
         ))}
       </div>
       <TextField label="To" placeholder="@handle or email" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="Leave it empty to get a link. Anyone who has the link can claim it." />
+      <PeopleSuggest query={to} onPick={(p) => setTo(`@${p.handle}`)} />
       <TextField label="Message (optional)" placeholder="A note for them" value={message} onChange={(e) => setMessage(e.target.value)} />
       <footer className="flex items-center justify-between gap-3">
         <span className="text-small text-ink-2">

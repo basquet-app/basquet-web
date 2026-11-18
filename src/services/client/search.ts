@@ -9,6 +9,11 @@ const hrefOf = (h: SearchHitDto) => (h.kind === "stock" && h.id.startsWith("stoc
 const toHit = (h: SearchHitDto): SearchHit => ({ ...h, href: hrefOf(h), items: withColors(h.items ?? []) });
 const personHit = (p: Person): SearchHit => ({ id: `person:${p.handle}`, kind: "person", title: p.name, caption: `@${p.handle}`, href: `/people/${p.handle}`, items: [] });
 
+// Basquet people matching a name or handle, e.g. while typing who a gift is for.
+export async function searchPeople(query: string): Promise<Person[]> {
+  return (await api<SearchDto>(`/search?q=${encodeURIComponent(query.trim())}`)).people;
+}
+
 // Baskets, stocks and people that match; an empty query returns what's trending.
 export async function searchCatalog(query: string): Promise<SearchHit[]> {
   const dto = await api<SearchDto>(`/search?q=${encodeURIComponent(query.trim())}`);

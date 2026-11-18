@@ -111,4 +111,27 @@ Change from the spec: card payment lives inside **Deposit**, as a Card tab next 
 - The buy-flow shortcut for a low balance.
 - A real card purchase. That's yours to complete.
 
-Part 2 hasn't started.
+**Part 2 built Nov 18 2026: committed and tested, not yet deployed.**
+1. **Stock pages** at `/stocks/[ticker]`.
+   - The header shows a live price and today's move.
+   - The chart offers 1H/1D/1M/1Y and marks your trades in baskets that hold the stock.
+   - Below the chart, the baskets that hold it. Beside it, a "Buy in a basket" panel with the builder.
+   - Search hits for stocks and basket stock names link to the page. The backend still sends stock hits to a basket for the app.
+2. **Live prices.** One `/stream/prices` connection through the web's own `/api`, open while the tab is in front, checked to stream through the proxy. Stock rows and the stock page update in place, with polling every 15 s while the stream is down.
+3. **Charts.**
+   - Basket and stock charts offer 1H/1D/1M/1Y (6M dropped, like the app); the portfolio also has ALL.
+   - Time labels on 1H/1D.
+   - B/S/G marks from the portfolio's trades.
+   - The "Since …" labels already existed on web.
+4. **Settings.**
+   - Every notification switch saves to the account (Off target added, matching the app).
+   - X disconnect: unlinks in Privy, then `DELETE /me/x`.
+   - A Blocked people list with Unblock under Privacy.
+   - Open question 1, settled by the recommendation: the Privacy switches and the theme picker are shown but disabled, marked "Coming soon".
+5. **Gifts:** people suggestions while typing a recipient. Emails and yourself are skipped.
+
+**Not done**
+- The buy-flow low-balance shortcut.
+- Basket values (as opposed to stock prices) update on a page load, not live.
+- Light theme.
+- Privacy storage.
