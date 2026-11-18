@@ -31,7 +31,7 @@ export function PeoplePanels({ data }: { data: AdminOverview }) {
           empty="No sign-ups yet."
           rows={data.recent.signups.map((s) => ({
             label: s.handle ? `@${s.handle}` : "(no username yet)",
-            detail: [s.name, s.country, s.tradingOn ? "trading on" : null].filter(Boolean).join(" · "),
+            detail: [s.name, s.country, s.device, s.tradingOn ? "trading on" : null].filter(Boolean).join(" · "),
             value: timeAgo(s.at),
           }))}
         />

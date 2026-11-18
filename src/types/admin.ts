@@ -33,7 +33,7 @@ export type AdminOverview = {
   people: Record<"total" | "period" | "week" | "onboarded" | "eligible" | "countryMismatch" | "wallets" | "tradingOn" | "xLinked" | "deleted", number>;
   countries: { country: string; count: number }[];
   social: Record<"posts" | "postsPeriod" | "follows" | "reports" | "profileReports" | "blocks" | "iosDevices" | "androidDevices", number>;
-  recent: { signups: { handle: string | null; name: string | null; country: string | null; tradingOn: boolean; at: string }[]; orders: AdminOrder[] };
+  recent: { signups: { handle: string | null; name: string | null; country: string | null; tradingOn: boolean; at: string; device: string | null }[]; orders: AdminOrder[] };
   orders: {
     byStatus: { status: string; total: number; period: number; week: number; volume: string; volumePeriod: string }[];
     open: { count: number; oldest: string | null };
