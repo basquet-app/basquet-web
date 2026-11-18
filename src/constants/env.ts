@@ -24,6 +24,8 @@ export const BROWSER_API_BASE = "/api";
 
 // Privy mirrors the access token into this cookie (or sets it HttpOnly when that setting is on).
 export const PRIVY_TOKEN_COOKIE = "privy-token";
+// Privy keeps this while a session can be renewed, even after the access token above has expired.
+export const PRIVY_SESSION_COOKIE = "privy-session";
 
 // Observability: each is off when its key is unset.
 export const SENTRY_DSN = process.env.NEXT_PUBLIC_SENTRY_DSN ?? "";
