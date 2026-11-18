@@ -108,4 +108,8 @@ People using app.basquet.trade get real browser notifications for the same event
 None that change the build.
 
 ## Result
-Filled in after building.
+**Not shipping (Nov 18 2026). You decided the web shows the same in-app notifications as the app, every type, in the Notifications page and the header bell, with no browser push.**
+
+- The built code was dropped before any push or deploy.
+- The VAPID keys were removed from Railway.
+- Nothing reached production.

@@ -11,12 +11,13 @@ type TopBarSkeletonProps = {
   flush?: boolean;
 };
 
-// TopBar while the page loads: the real title, then search and the main button as placeholders.
+// TopBar while the page loads: the real title, then search, the bell and the main button as placeholders.
 export function TopBarSkeleton({ title, action, flush }: TopBarSkeletonProps) {
   return (
     <div className={cn(TOP_BAR, flush ? "bg-canvas" : "sticky-fade")}>
       {typeof title === "string" ? <h1 className="text-heading">{title}</h1> : title}
       <Skeleton className="ml-auto h-12 w-95 rounded-sm" />
+      <ButtonSkeleton icon />
       {action ?? <ButtonSkeleton icon>Deposit</ButtonSkeleton>}
     </div>
   );

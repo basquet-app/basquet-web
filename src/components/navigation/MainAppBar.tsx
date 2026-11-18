@@ -7,6 +7,7 @@ import { Logo } from "@/components/brand/Logo";
 import { Avatar } from "@/components/ui/Avatar";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useSignedIn } from "@/hooks/useSignedIn";
+import { NotificationsLink } from "@/components/notifications/NotificationsLink";
 import { AppBar } from "./AppBar";
 import { AskButton } from "./AskButton";
 import { SearchButton } from "./SearchButton";
@@ -39,9 +40,10 @@ export function MainAppBar({ title, action, flush }: MainAppBarProps) {
       right={
         <div className="flex flex-none items-center gap-2">
           {action}
-          {/* Ask, search and the avatar, like the app; Notifications is a tab. Same 36px as the avatar. */}
+          {/* Ask, search, the bell and the avatar. Same 36px as the avatar. */}
           <AskButton />
           <SearchButton size="sm" />
+          <NotificationsLink />
           {signedIn ? (
             <Link href="/menu" aria-label="Menu" className="rounded-full focus-ring">
               <Avatar name={me.name} src={me.avatar} />
