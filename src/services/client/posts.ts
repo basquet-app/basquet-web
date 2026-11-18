@@ -11,17 +11,3 @@ export function setReaction(postId: string, emoji: string, on: boolean) {
   return api(`${post(postId)}/reactions/${encodeURIComponent(emoji)}`, { method: on ? "PUT" : "DELETE" });
 }
 
-// Idempotent per person and post; Apple requires a way to report what people post.
-export function reportPost(postId: string, reason?: string) {
-  return api(`${post(postId)}/report`, { method: "POST", body: reason ? { reason } : {} });
-}
-
-// Idempotent per person: flags their profile (name, photo or behaviour) for review.
-export function reportPerson(handle: string) {
-  return api(`/users/${encodeURIComponent(handle)}/report`, { method: "POST", body: {} });
-}
-
-// Blocking also unfollows both ways and hides their posts from you.
-export function blockPerson(handle: string, blocked = true) {
-  return api(`/users/${encodeURIComponent(handle)}/block`, { method: blocked ? "PUT" : "DELETE" });
-}

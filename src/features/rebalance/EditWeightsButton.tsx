@@ -7,7 +7,7 @@ import { Dialog } from "@/components/dialogs/Dialog";
 import { TextField } from "@/components/forms/TextField";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
-import { nudgeWeight, wholeWeights } from "@/features/builder/draft";
+import { setWeight, toWeights } from "@/features/builder/draft";
 import { WeightStep } from "@/features/builder/WeightStep";
 import { updateWeights } from "@/services/client/rebalance";
 import type { AllocationItem } from "@/types/stock";
@@ -22,12 +22,12 @@ export function EditWeightsButton({ basketId, allocation, names }: EditWeightsBu
   const [busy, setBusy] = useState(false);
   const toast = useToast();
   const router = useRouter();
-  const changed = wholeWeights(items).some((w) => w.weight !== Math.round(allocation.find((a) => a.label === w.ticker)?.weight ?? 0));
+  const changed = toWeights(items).some((w) => w.weight !== Math.round(allocation.find((a) => a.label === w.ticker)?.weight ?? 0));
 
   async function save() {
     setBusy(true);
     try {
-      await updateWeights(basketId, wholeWeights(items), note.trim() || undefined);
+      await updateWeights(basketId, toWeights(items), note.trim() || undefined);
       toast({ kind: "ok", title: "Weights updated", description: "People who hold this basket have been told. New buys use these weights." });
       setOpen(false);
       router.refresh();
@@ -46,7 +46,7 @@ export function EditWeightsButton({ basketId, allocation, names }: EditWeightsBu
       <Dialog open={open} onClose={() => setOpen(false)} label="Edit weights" size="md">
         <h2 className="text-title">Edit weights</h2>
         <p className="text-ink-2">Holders get a note and choose whether to rebalance. You can change weights once a day.</p>
-        <WeightStep items={items} names={names} onNudge={(ticker, delta) => setItems((now) => nudgeWeight(now, ticker, delta))} />
+        <WeightStep items={items} names={names} onSet={(ticker, pct) => setItems((now) => setWeight(now, ticker, pct))} />
         <TextField label="What changed (optional)" placeholder="e.g. More AMD after its new chips" value={note} maxLength={200} onChange={(e) => setNote(e.target.value)} />
         <Button size="lg" block loading={busy} disabled={!changed} onClick={save}>
           Save new weights

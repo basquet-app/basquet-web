@@ -12,7 +12,7 @@ import { createBasket } from "@/services/client/baskets";
 import type { Stock } from "@/types/stock";
 import type { Draft } from "./draft";
 import { DetailsStep } from "./DetailsStep";
-import { addToDraft, MAX_STOCKS, nudgeWeight, removeFromDraft, wholeWeights } from "./draft";
+import { addToDraft, MAX_STOCKS, removeFromDraft, setWeight, toWeights } from "./draft";
 import { PickStep } from "./PickStep";
 import { WeightStep } from "./WeightStep";
 
@@ -48,7 +48,7 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
     if (!signedIn) return signIn();
     setCreating(true);
     try {
-      const basket = await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: wholeWeights(draft.items) });
+      const basket = await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: toWeights(draft.items) });
       toast({ kind: "ok", title: `${basket.name} is live`, description: "Anyone can find, buy and copy it." });
       onCreated();
       router.push(`/baskets/${basket.id}`);
@@ -69,7 +69,7 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
       </header>
       <div className="flex h-wizard flex-col">
         {step === 0 ? <PickStep pool={pool} picked={picked} full={picked.length >= MAX_STOCKS} onToggle={toggle} /> : null}
-        {step === 1 ? <WeightStep items={draft.items} names={names} onNudge={(t, d) => setDraft({ ...draft, items: nudgeWeight(draft.items, t, d) })} /> : null}
+        {step === 1 ? <WeightStep items={draft.items} names={names} onSet={(t, pct) => setDraft({ ...draft, items: setWeight(draft.items, t, pct) })} /> : null}
         {step === 2 ? <DetailsStep draft={draft} onChange={setDraft} /> : null}
       </div>
       <footer className="flex items-center justify-between gap-3">

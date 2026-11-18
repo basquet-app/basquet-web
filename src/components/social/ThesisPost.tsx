@@ -5,7 +5,6 @@ import { PersonLink } from "./PersonLink";
 import { PostFollow } from "./PostFollow";
 import { PostSubject } from "./PostSubject";
 import { Reactions } from "./Reactions";
-import { SafetyMenu } from "./SafetyMenu";
 
 type ThesisPostProps = {
   post: Post;
@@ -30,7 +29,6 @@ export function ThesisPost({ post }: ThesisPostProps) {
               <span className="text-small text-ink-3">{post.time}</span>
             </div>
             <PostFollow author={post.author} />
-            <SafetyMenu handle={post.author.handle} postId={post.id} className="-mr-2" />
           </header>
           {post.body ? <p className="mt-2 text-lead whitespace-pre-wrap wrap-anywhere sm:mt-1">{post.body}</p> : null}
         </div>

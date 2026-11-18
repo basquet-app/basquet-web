@@ -1,5 +1,4 @@
 import { FollowButton } from "@/components/social/FollowButton";
-import { SafetyMenu } from "@/components/social/SafetyMenu";
 import { Avatar } from "@/components/ui/Avatar";
 import { cn } from "@/lib/cn";
 import { formatPct } from "@/lib/format";
@@ -27,12 +26,10 @@ export function ProfileHeader({ person, rank, followers, created, held }: Profil
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             <h1 className="text-page sm:text-page-lg">{person.name}</h1>
-
           </div>
           <p className="text-lead text-ink-2">{atHandle(person.handle)}</p>
         </div>
         <FollowButton person={person} size="md" className="min-w-32 max-sm:hidden" />
-        <SafetyMenu handle={person.handle} className="-mr-2" />
       </div>
       <dl className="flex flex-wrap gap-x-10 gap-y-4">
         {stats.map((s) => (

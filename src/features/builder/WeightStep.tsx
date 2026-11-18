@@ -6,12 +6,12 @@ import { WeightStepper } from "./WeightStepper";
 type WeightStepProps = {
   items: AllocationItem[];
   names: Record<string, string>;
-  onNudge: (ticker: string, delta: number) => void;
+  onSet: (ticker: string, pct: number) => void;
 };
 
-const STEP = 5;
-
-export function WeightStep({ items, names, onNudge }: WeightStepProps) {
+// Each stock with the app's − % + pill; the other stocks share what's left, so the total stays 100%.
+export function WeightStep({ items, names, onSet }: WeightStepProps) {
+  const most = 100 - (items.length - 1);
   return (
     <ul className="fade-bottom min-h-0 flex-1 overflow-y-auto pb-8">
       {items.map((it) => (
@@ -21,13 +21,7 @@ export function WeightStep({ items, names, onNudge }: WeightStepProps) {
             <span className="block truncate text-control font-semibold">{names[it.label] ?? it.label}</span>
             <span className="block text-small font-semibold tracking-ticker text-ink-3">{it.label}</span>
           </span>
-          <WeightStepper
-            label={it.label}
-            value={weightPct(items, it)}
-            canLower={it.weight > STEP}
-            onLower={() => onNudge(it.label, -STEP)}
-            onRaise={() => onNudge(it.label, STEP)}
-          />
+          <WeightStepper label={it.label} value={weightPct(items, it)} max={most} onSet={(pct) => onSet(it.label, pct)} />
         </li>
       ))}
     </ul>
