@@ -55,3 +55,10 @@ export type AdminOverview = {
   posthog: PosthogSummary | null;
   sentry: SentrySummary | null;
 };
+
+// One line of an admin timeline or request trace: something that happened to the person, or a request they made.
+export type TimelineRow =
+  | { type: "event"; at: string; kind: string; subject: string | null; source: string; requestId: string | null; data: Record<string, unknown> | null }
+  | { type: "request"; at: string; method: string; route: string; status: number; errorCode: string | null; durationMs: number; client: string; clientVersion: string | null; country: string | null; requestId: string };
+
+export type AdminTimeline = { timeline: TimelineRow[]; next: string | null };

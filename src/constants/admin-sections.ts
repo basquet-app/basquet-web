@@ -9,6 +9,7 @@ export const ADMIN_NAV: { href: string; label: string; icon: IconName }[] = [
   { href: "/admin/reports", label: "Reports", icon: "shield" },
   { href: "/admin/people", label: "People", icon: "users" },
   { href: "/admin/errors", label: "Errors", icon: "alert" },
+  { href: "/admin/timeline", label: "Timeline", icon: "search" },
   { href: "/admin/usage", label: "Usage", icon: "trend-up" },
   { href: "/admin/system", label: "System", icon: "wrench" },
 ];
