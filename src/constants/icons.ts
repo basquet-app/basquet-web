@@ -17,6 +17,8 @@ export const ICON_PATHS = {
   "trend-down": ["M3 7l6 6 4-4 8 8", "M15 17h6v-6"],
   "arrow-up": ["M12 19V5", "M6 11l6-6 6 6"],
   "arrow-down-left": ["M17 7 7 17", "M16 17H7V8"],
+  // Opens another site (a transaction on Basescan).
+  "arrow-up-right": ["M7 17 17 7", "M8 7h9v9"],
   // The app's money in and out: an arrow into (or out of) a tray.
   deposit: ["M12 3.5v11", "M8 10.5l4 4 4-4", "M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"],
   withdraw: ["M12 14.5v-11", "M8 7.5l4-4 4 4", "M4 14v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"],

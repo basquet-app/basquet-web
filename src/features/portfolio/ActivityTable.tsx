@@ -6,7 +6,7 @@ import { cn } from "@/lib/cn";
 import type { ActivityItem } from "@/types/portfolio";
 
 // The Activity page on desktop: one row per buy, sell, gift, deposit or withdrawal, with its amount, status and date in their own
-// columns, and Basescan for anything that moved on Base. Phones keep the stacked list.
+// columns, and View transaction (on Basescan) for anything that moved on Base. Phones keep the stacked list.
 export function ActivityTable({ items }: { items: ActivityItem[] }) {
   if (!items.length) return <EmptyNote icon="swap" title="No activity yet" description="Your buys, sells, gifts, deposits and withdrawals will show up here." />;
   return (
@@ -38,8 +38,8 @@ export function ActivityTable({ items }: { items: ActivityItem[] }) {
             <td className="border-t border-line py-3 pr-6 text-small whitespace-nowrap text-ink-2">{item.date}</td>
             <td className="border-t border-line py-3 text-right">
               {item.txUrl ? (
-                <a href={item.txUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-small text-ink-2 hover:text-ink focus-ring">
-                  Basescan <Icon name="chevron-right" size={14} />
+                <a href={item.txUrl} target="_blank" rel="noreferrer" aria-label={`${item.title}: view the transaction on Basescan`} className="inline-flex items-center gap-1 rounded-full px-2 py-1 text-small text-ink-2 hover:text-ink focus-ring">
+                  View transaction <Icon name="arrow-up-right" size={14} />
                 </a>
               ) : null}
             </td>
