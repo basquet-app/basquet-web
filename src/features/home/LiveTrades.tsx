@@ -28,7 +28,7 @@ export function LiveTrades({ trades, size = "sm" }: { trades: Post[]; size?: "sm
         {trades.map((t) => (
           <li key={t.id} className="flex items-center gap-3 rounded-md px-4 py-2">
             <PersonLink handle={t.author.handle}>
-              <Avatar name={t.author.name} size="md" />
+              <Avatar name={t.author.name} src={t.author.avatar} size="md" />
             </PersonLink>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-control text-ink-2">
