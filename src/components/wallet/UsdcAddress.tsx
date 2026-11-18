@@ -4,7 +4,7 @@ import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
 import { QrCode } from "./QrCode";
 
-// Paying in USDC means sending it here from any wallet or exchange, so the choice shows the address instead of a checkout.
+// Paying in USDC means sending it here from any wallet or exchange: the QR code and Copy address, without the long address printed out.
 export function UsdcAddress({ wallet }: { wallet: string | null }) {
   const toast = useToast();
   function copy() {
@@ -19,7 +19,6 @@ export function UsdcAddress({ wallet }: { wallet: string | null }) {
         <QrCode value={wallet} label="Your Basquet wallet address as a QR code" />
       </div>
       <p className="text-small text-ink-2">Send only USDC on Base to this address. Other tokens, or USDC on other networks, can be lost.</p>
-      <p className="font-mono text-small break-all text-ink">{wallet}</p>
       <Button variant="secondary" size="lg" block icon="copy" onClick={copy}>
         Copy address
       </Button>

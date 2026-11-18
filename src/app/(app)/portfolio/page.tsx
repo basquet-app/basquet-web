@@ -7,6 +7,7 @@ import { TwoColumn } from "@/components/layout/TwoColumn";
 import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { ActivityPanel } from "@/features/portfolio/ActivityPanel";
+import { EmptyPortfolio } from "@/features/portfolio/EmptyPortfolio";
 import { ExposurePanel } from "@/features/portfolio/ExposurePanel";
 import { PortfolioBasketsTable } from "@/features/portfolio/PortfolioBasketsTable";
 import { PortfolioMobile } from "@/features/portfolio/PortfolioMobile";
@@ -15,7 +16,7 @@ import { RebalanceButton } from "@/features/portfolio/RebalanceButton";
 import { RecurringBuys } from "@/features/portfolio/RecurringBuys";
 import { TodayMovers } from "@/features/portfolio/TodayMovers";
 import { countStocks } from "@/lib/holdings";
-import { getBasketsByIds } from "@/services/catalog";
+import { getBasketsByIds, listTrendingBaskets } from "@/services/catalog";
 import { getExposure, getPortfolio, todaysMovers } from "@/services/portfolio";
 import { viewer } from "@/services/session";
 
@@ -26,6 +27,10 @@ export default async function PortfolioPage() {
   const [portfolio, exposure] = await Promise.all([getPortfolio(), getExposure()]);
   const heldIds = portfolio.positions.map((p) => p.basketId);
   const baskets = await getBasketsByIds(heldIds);
+  // Recurring buys can be for baskets you don't hold right now, so their names come from the catalog too.
+  const named = await getBasketsByIds([...new Set([...heldIds, ...portfolio.recurring.map((r) => r.basketId)])]);
+  const empty = portfolio.positions.length === 0;
+  const suggestions = empty ? await listTrendingBaskets(3) : [];
   const movers = await todaysMovers(baskets);
   const positions = portfolio.positions.flatMap((p) => {
     const basket = baskets.find((b) => b.id === p.basketId);
@@ -37,9 +42,9 @@ export default async function PortfolioPage() {
       <AppBar
         left={<BackButton href="/menu" label="Back to menu" />}
         title="Portfolio"
-        right={<RebalanceButton basketIds={heldIds} variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" />}
+        right={empty ? undefined : <RebalanceButton basketIds={heldIds} variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" />}
       />
-      <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} movers={movers} />
+      <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} movers={movers} named={named} suggestions={suggestions} />
       <TwoColumn
         className="hidden lg:grid"
         airy
@@ -49,16 +54,17 @@ export default async function PortfolioPage() {
               value={portfolio.value}
               change={portfolio.change}
               changePct={portfolio.changePct}
-              below={<TodayMovers stocks={movers} />}
-              actions={<RebalanceButton basketIds={heldIds} variant="tertiary" icon="swap">Rebalance</RebalanceButton>}
+              below={empty ? null : <TodayMovers stocks={movers} />}
+              actions={empty ? null : <RebalanceButton basketIds={heldIds} variant="tertiary" icon="swap">Rebalance</RebalanceButton>}
             />
-            <PortfolioBasketsTable positions={positions} />
-            <RecurringBuys items={portfolio.recurring} baskets={baskets} />
+            {/* With nothing held yet, a proper start instead of an empty table: popular baskets and a way in. */}
+            {empty ? <EmptyPortfolio suggestions={suggestions} /> : <PortfolioBasketsTable positions={positions} />}
+            <RecurringBuys items={portfolio.recurring} baskets={named} />
           </div>
         }
         rail={
           <>
-            <ExposurePanel items={exposure} stockCount={countStocks(baskets)} />
+            {empty ? null : <ExposurePanel items={exposure} stockCount={countStocks(baskets)} />}
             <ActivityPanel items={portfolio.activity} limit={5} />
           </>
         }

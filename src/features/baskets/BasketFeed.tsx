@@ -21,7 +21,7 @@ export function BasketFeed({ basketId, basketName, initialPosts, holders, holder
   return (
     <div className="flex flex-col">
       {posts.length ? (
-        <div className="flex flex-col">
+        <div className="flex flex-col gap-3">
           {posts.map((post) => (
             <ThesisPost key={post.id} post={post} />
           ))}

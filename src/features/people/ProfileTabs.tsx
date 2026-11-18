@@ -34,7 +34,7 @@ export function ProfileTabs({ posts, created, held, mine, first }: ProfileTabsPr
           />
         </div>
       ) : tab === "Posts" ? (
-        <section aria-label="Posts" className="flex flex-col">
+        <section aria-label="Posts" className="flex flex-col gap-3">
           {posts.map((p) => (
             <ThesisPost key={p.id} post={p} />
           ))}

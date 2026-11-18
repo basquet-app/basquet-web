@@ -28,6 +28,15 @@ export const ICON_TONES: Partial<Record<IconName, string>> = {
   check: "bg-up-soft text-up",
   "copy-trade": "bg-sky/15 text-sky",
   "arrow-up": "bg-amber/15 text-amber",
+  // The app's tones for the glyphs it added (glyphs-more).
+  minus: "bg-down-soft text-down",
+  sparkle: "bg-lime/15 text-lime",
+  globe: "bg-sky/15 text-sky",
+  pencil: "bg-sky/15 text-sky",
+  bookmark: "bg-gold/15 text-gold",
+  search: "bg-sky/15 text-sky",
+  send: "bg-violet/15 text-violet",
+  help: "bg-sky/15 text-sky",
 };
 
 export const NEUTRAL_TONE = "bg-glass-2 text-ink";

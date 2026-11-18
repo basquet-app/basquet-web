@@ -1,6 +1,5 @@
 import { notFound } from "next/navigation";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
-import { SectionHead } from "@/components/data-display/SectionHead";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { LiveChange, LiveMoney } from "@/components/market/LiveQuote";
 import { StockIcon } from "@/components/market/StockIcon";
@@ -8,10 +7,10 @@ import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
-import { BasketListRow } from "@/features/baskets/BasketListRow";
-import { BuildBasketButton } from "@/features/builder/BuildBasketButton";
 import { basketsWith, getStock, getStockSeries, listStockPool } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
+import { StockBaskets } from "./StockBaskets";
+import { StockStats } from "./StockStats";
 
 type StockViewProps = { params: PageProps<"/stocks/[ticker]">["params"] };
 
@@ -46,27 +45,10 @@ export async function StockView({ params }: StockViewProps) {
               </div>
             </header>
             <PerformanceChart label={`${stock.name} share price`} series={series} defaultRange="1M" height="lg" tipValue trades={trades} />
-            <section className="flex flex-col gap-3">
-              <SectionHead title={holding.length ? `In ${holding.length} ${holding.length === 1 ? "basket" : "baskets"}` : "Not in a basket yet"} />
-              {holding.length ? (
-                <ul className="-mx-3 flex flex-col">
-                  {holding.map(({ basket }) => (
-                    <BasketListRow key={basket.id} basket={basket} />
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-small text-ink-2">{`Build a basket with ${stock.ticker} to buy it.`}</p>
-              )}
-            </section>
+            <StockStats series={series} baskets={holding.length} />
           </div>
         }
-        rail={
-          <section className="glass glass-rim flex flex-col gap-3 rounded-lg p-5 sm:p-6">
-            <h2 className="text-section">Buy {stock.ticker} in a basket</h2>
-            <p className="text-small text-ink-2">Stocks are bought through baskets. Pick one that holds {stock.ticker}, or build your own with it.</p>
-            <BuildBasketButton pool={pool} />
-          </section>
-        }
+        rail={<StockBaskets stock={stock} holding={holding} pool={pool} />}
       />
     </>
   );

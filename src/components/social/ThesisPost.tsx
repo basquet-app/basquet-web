@@ -1,5 +1,8 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { Icon } from "@/components/ui/Icon";
+import { POST_ACTIONS } from "@/constants/post-actions";
+import { atHandle } from "@/lib/identity";
+import { cn } from "@/lib/cn";
 import type { Post } from "@/types/social";
 import { PersonLink } from "./PersonLink";
 import { PostFollow } from "./PostFollow";
@@ -10,41 +13,39 @@ type ThesisPostProps = {
   post: Post;
 };
 
+// A post like the app's card: who (with a badge for what they did), "Bought · @handle · 1d", Follow if you don't yet, their
+// note, the basket inset, then reactions below.
 export function ThesisPost({ post }: ThesisPostProps) {
+  const a = POST_ACTIONS[post.action] ?? POST_ACTIONS.Copied;
   return (
-    <article className="group relative flex gap-3 py-4 max-sm:not-first:border-t max-sm:not-first:border-line sm:divider-inset-13">
-      <PersonLink handle={post.author.handle} className="max-sm:hidden">
-        <Avatar name={post.author.name} src={post.author.avatar} />
-      </PersonLink>
-      <div className="flex min-w-0 flex-1 flex-col gap-2.5">
-        <div>
-          <header className="flex min-h-9 items-center gap-2.5 sm:items-start">
-            <PersonLink handle={post.author.handle} className="sm:hidden">
-              <Avatar name={post.author.name} src={post.author.avatar} size="md" />
-            </PersonLink>
-            <div className="flex min-w-0 flex-1 flex-wrap items-baseline gap-x-1.5 sm:pt-0.5">
-              <PersonLink handle={post.author.handle} className="font-semibold">
-                {post.author.name}
-              </PersonLink>
-              <span className="text-small text-ink-3">{post.time}</span>
-            </div>
-            <PostFollow author={post.author} />
-          </header>
-          {post.body ? <p className="mt-2 text-lead whitespace-pre-wrap wrap-anywhere sm:mt-1">{post.body}</p> : null}
+    <article className="glass glass-rim flex flex-col gap-3.5 rounded-lg p-4">
+      <header className="flex items-center gap-3">
+        <PersonLink handle={post.author.handle} className="relative flex-none">
+          <Avatar name={post.author.name} src={post.author.avatar} />
+          <span className={cn("absolute -right-1 -bottom-1 grid size-5 place-items-center rounded-full border-2 border-canvas", a.badge)}>
+            <Icon name={a.icon} size={10} strokeWidth={3} className={a.badgeInk} />
+          </span>
+        </PersonLink>
+        <div className="min-w-0 flex-1">
+          <PersonLink handle={post.author.handle} className="block truncate font-semibold">
+            {post.author.name}
+          </PersonLink>
+          <p className="truncate text-small text-ink-3">
+            <span className={cn("font-semibold", a.ink)}>{post.action}</span> · {atHandle(post.author.handle)} · {post.time}
+          </p>
         </div>
-        {/* The trade and its reactions share one line, so a post nobody has reacted to yet has no empty row under it. */}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-          {post.preview ? (
-            <PostSubject action={post.action} subject={post.subject} preview={post.preview} />
-          ) : (
-            <span className="flex items-center gap-2 text-small text-ink-2">
-              <Icon name={post.subject.type === "stock" ? "trend-up" : "basket"} size={16} />
-              {post.action} <span className="font-semibold text-ink">{post.subject.name}</span>
-            </span>
-          )}
-          <Reactions postId={post.id} initial={post.reactions} />
-        </div>
-      </div>
+        <PostFollow author={post.author} />
+      </header>
+      {post.body ? <p className="text-lead whitespace-pre-wrap wrap-anywhere">{post.body}</p> : null}
+      {post.preview ? (
+        <PostSubject subject={post.subject} preview={post.preview} />
+      ) : (
+        <span className="flex items-center gap-2 self-start text-small text-ink-2">
+          <Icon name={post.subject.type === "stock" ? "trend-up" : "basket"} size={16} />
+          <span className="font-semibold text-ink">{post.subject.name}</span>
+        </span>
+      )}
+      <Reactions postId={post.id} initial={post.reactions} />
     </article>
   );
 }

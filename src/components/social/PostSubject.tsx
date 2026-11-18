@@ -5,28 +5,28 @@ import { Delta } from "@/components/ui/Delta";
 import type { PostSubject as Subject, SubjectPreview } from "@/types/social";
 
 type PostSubjectProps = {
-  action: string;
   subject: Subject;
   preview: SubjectPreview;
 };
 
-const LINE = "flex max-w-full items-center gap-2 self-start text-small";
+const CARD = "flex items-center gap-3 rounded-md bg-glass-2 p-3";
 
-export function PostSubject({ action, subject, preview }: PostSubjectProps) {
+// The basket or stock a post is about, as an inset card like the app: logos, name and return; clicks through.
+export function PostSubject({ subject, preview }: PostSubjectProps) {
   const body: ReactNode = (
     <>
-      <Spheres items={preview.items} size={20} />
-      <span className="truncate text-ink-2">
-        {action} <span className="font-semibold text-ink">{subject.name}</span>
+      <Spheres items={preview.items} size={28} />
+      <span className="min-w-0 flex-1">
+        <span className="block truncate text-control font-semibold">{subject.name}</span>
+        <Delta value={preview.returnPct} period={preview.period} size="sm" />
       </span>
-      <Delta value={preview.returnPct} size="sm" className="flex-none" />
     </>
   );
   return preview.href ? (
-    <Link href={preview.href} className={`${LINE} rounded-sm transition-colors hover:text-ink focus-ring`}>
+    <Link href={preview.href} className={`${CARD} transition-colors hover:bg-glass-3 focus-ring`}>
       {body}
     </Link>
   ) : (
-    <div className={LINE}>{body}</div>
+    <div className={CARD}>{body}</div>
   );
 }

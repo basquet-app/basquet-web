@@ -49,9 +49,8 @@ export function Reactions({ postId, initial }: ReactionsProps) {
           {r.count}
         </button>
       ))}
-      <div className="reveal-on-hover">
-        <ReactionPicker mine={reactions.filter((r) => r.mine).map((r) => r.emoji)} onPick={react} />
-      </div>
+      {/* Always there, like the app, so you can react without hovering first. */}
+      <ReactionPicker mine={reactions.filter((r) => r.mine).map((r) => r.emoji)} onPick={react} />
     </div>
   );
 }
