@@ -93,7 +93,7 @@ This starts storing what people ask, which today's anonymous counts never did:
 1. **How long to keep chats:** until the person deletes them (built this way), or automatically after, say, 90 days?
 
 ## Result
-Built, not yet deployed.
+Built and deployed Nov 18 2026 (backend and web).
 - **Backend** (`basquet-backend`): migration `0043_ask_chats`, `src/db/schema/ask.ts`, `src/modules/ask/ask-chats.ts` (storage) and `ask-chats.routes.ts` (list, open, delete). `POST /ask` takes an optional `chatId`, checks it's yours before calling the model, saves the question and reply together, and returns `{ reply, chatId }`. Account deletion erases chats. 5 new tests; all 325 pass.
 - **Web**: the page loads your chats on the server (`src/services/ask.ts`). `useChat` opens, continues, starts and deletes chats. The Chats rail shows relative times and a delete with a confirm (`DeleteChatDialog`). "Your Ask chats" is added to what account deletion removes. All 116 tests pass.
 - **Changed from the plan:** `content` is jsonb rather than serialised text, so answers reopen exactly as they came. Pages use a `before` cursor.

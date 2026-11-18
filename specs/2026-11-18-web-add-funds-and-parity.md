@@ -111,7 +111,7 @@ Change from the spec: card payment lives inside **Deposit**, as a Card tab next 
 - The buy-flow shortcut for a low balance.
 - A real card purchase. That's yours to complete.
 
-**Part 2 built Nov 18 2026: committed and tested, not yet deployed.**
+**Part 2 built Nov 18 2026; deployed with the later web deploys the same day.**
 1. **Stock pages** at `/stocks/[ticker]`.
    - The header shows a live price and today's move.
    - The chart offers 1H/1D/1M/1Y and marks your trades in baskets that hold the stock.
