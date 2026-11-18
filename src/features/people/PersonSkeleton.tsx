@@ -20,7 +20,7 @@ export function PersonSkeleton() {
       <TwoColumn
         mobileRail="hidden"
         main={
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-6">
             <ProfileHeaderSkeleton />
             <section className="flex flex-col gap-3">
               <SegmentedControlSkeleton options={["Posts", "Created", "Holding"]} className="self-start" />

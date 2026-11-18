@@ -11,31 +11,29 @@ type ProfileHeaderProps = { person: Person; rank?: Leader; followers: number; cr
 
 const count = (n: number) => n.toLocaleString("en-US");
 
-// Open hero like the basket page: photo, big name with rank beside it, then the numbers that matter.
+// Photo, name and handle at a calm size, then the numbers that matter in one line, like a profile on X.
 export function ProfileHeader({ person, rank, followers, created, held }: ProfileHeaderProps) {
   const stats: Stat[] = [
     ...(rank ? [{ label: "Return", value: formatPct(rank.returnPct), up: true }] : []),
-    { label: "Followers", value: count(followers) },
+    { label: followers === 1 ? "Follower" : "Followers", value: count(followers) },
     { label: "Created", value: count(created) },
     { label: "Holding", value: count(held) },
   ];
   return (
-    <section className="flex flex-col gap-6 border-b border-glass-3 pb-10">
-      <div className="flex items-center gap-4 sm:gap-5">
-        <Avatar name={person.name} src={person.avatar} size="2xl" />
+    <section className="flex flex-col gap-5 border-b border-line pb-8">
+      <div className="flex items-center gap-4">
+        <Avatar name={person.name} src={person.avatar} size="xl" />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <h1 className="text-page sm:text-page-lg">{person.name}</h1>
-          </div>
-          <p className="text-lead text-ink-2">{atHandle(person.handle)}</p>
+          <h1 className="truncate text-heading">{person.name}</h1>
+          <p className="truncate text-ink-2">{atHandle(person.handle)}</p>
         </div>
         <FollowButton person={person} size="md" className="min-w-32 max-sm:hidden" />
       </div>
-      <dl className="flex flex-wrap gap-x-10 gap-y-4">
+      <dl className="flex flex-wrap gap-x-6 gap-y-2">
         {stats.map((s) => (
-          <div key={s.label} className="flex flex-col">
-            <dd className={cn("text-title font-semibold tabular-nums", s.up && "text-up")}>{s.value}</dd>
-            <dt className="order-first text-small text-ink-2">{s.label}</dt>
+          <div key={s.label} className="flex items-baseline gap-1.5">
+            <dd className={cn("font-semibold tabular-nums", s.up && "text-up")}>{s.value}</dd>
+            <dt className="text-ink-2">{s.label}</dt>
           </div>
         ))}
       </dl>

@@ -13,12 +13,12 @@ type ThesisPostProps = {
   post: Post;
 };
 
-// A post like the app's card: who (with a badge for what they did), "Bought · @handle · 1d", Follow if you don't yet, their
+// A post like the app's, divided from the next by a line: who (with a badge for what they did), "Bought · @handle · 1d", Follow if you don't yet, their
 // note, the basket inset, then reactions below.
 export function ThesisPost({ post }: ThesisPostProps) {
   const a = POST_ACTIONS[post.action] ?? POST_ACTIONS.Copied;
   return (
-    <article className="glass glass-rim flex flex-col gap-3.5 rounded-lg p-4">
+    <article className="flex flex-col gap-3.5 py-5 first:pt-1 not-first:border-t not-first:border-line">
       <header className="flex items-center gap-3">
         <PersonLink handle={post.author.handle} className="relative flex-none">
           <Avatar name={post.author.name} src={post.author.avatar} />

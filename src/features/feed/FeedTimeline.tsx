@@ -47,7 +47,7 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
       <MainAppBar title="Feed" />
       <FollowingStrip people={faces} selected={person} onSelect={setPerson} />
       <SegmentedControl label="Feed" options={TABS} value={tab} onChange={setTab} />
-      <section aria-label="Posts" className="flex flex-col gap-3">
+      <section aria-label="Posts" className="flex flex-col">
         {visible.map((post) => (
           <ThesisPost key={post.id} post={post} />
         ))}

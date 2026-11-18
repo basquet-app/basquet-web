@@ -9,6 +9,7 @@ import { useFlow } from "@/hooks/useFlow";
 import { SessionContext, useSignedIn } from "@/hooks/useSignedIn";
 import { onrampLimits, type OnrampLimits } from "@/services/client/onramp";
 import { CardDeposit } from "./CardDeposit";
+import { Spinner } from "@/components/ui/Spinner";
 import { UsdcAddress } from "./UsdcAddress";
 
 type DepositFlowProps = {
@@ -32,9 +33,10 @@ export function DepositFlow({ children }: DepositFlowProps) {
   const start = () => (signedIn ? flow.setStep("open") : signIn());
   const card = !!limits?.available;
 
+  // Read early (it's one cached call), so the dialog opens on the right tab instead of flashing the USDC address first.
   useEffect(() => {
-    if (flow.is("open") && !limits) onrampLimits().then(setLimits);
-  }, [flow, limits]);
+    if (signedIn && !limits) onrampLimits().then(setLimits);
+  }, [signedIn, limits]);
 
   function started() {
     flow.reset();
@@ -47,7 +49,12 @@ export function DepositFlow({ children }: DepositFlowProps) {
       <Dialog open={flow.is("open")} onClose={flow.reset} label="Deposit">
         <h2 className="text-status">Deposit</h2>
         {card ? <SegmentedControl label="How to deposit" block options={WAYS} value={way} onChange={setWay} className="w-full" /> : null}
-        {card && way === "card" ? (
+        {!limits ? (
+          <div role="status" className="grid h-60 w-full place-items-center">
+            <Spinner className="size-6 text-ink-3" />
+            <span className="sr-only">Loading deposit options</span>
+          </div>
+        ) : card && way === "card" ? (
           <CardDeposit maxUsd={limits.maxUsd} onStarted={started} />
         ) : (
           <>

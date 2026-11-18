@@ -8,25 +8,21 @@ const STATS = 4;
 // ProfileHeader while it loads: photo, name and handle, Follow and options, then the row of numbers.
 export function ProfileHeaderSkeleton() {
   return (
-    <section className="flex flex-col gap-6 border-b border-glass-3 pb-10">
-      <div className="flex items-center gap-4 sm:gap-5">
-        <AvatarSkeleton size="2xl" />
+    <section className="flex flex-col gap-5 border-b border-line pb-8">
+      <div className="flex items-center gap-4">
+        <AvatarSkeleton size="xl" />
         <div className="min-w-0 flex-1">
-          {/* A sample name as bars: a full name wraps beside Follow on desktop, as the real one does. */}
-          <p className="text-page sm:text-page-lg">
+          <p className="text-heading">
             <SkeletonWords>Jordan Hayes</SkeletonWords>
           </p>
-          <SkeletonText className="w-28 text-lead" />
+          <SkeletonText className="w-28" />
         </div>
         <ButtonSkeleton className="min-w-32 max-sm:hidden">Follow</ButtonSkeleton>
         <ButtonSkeleton size="sm" ghost className="-mr-2" />
       </div>
-      <div className="flex flex-wrap gap-x-10 gap-y-4">
+      <div className="flex flex-wrap gap-x-6 gap-y-2">
         {Array.from({ length: STATS }, (_, i) => (
-          <div key={i} className="flex flex-col">
-            <SkeletonText className="w-14 text-small" />
-            <SkeletonText className="w-10 text-title" />
-          </div>
+          <SkeletonText key={i} className="w-24" />
         ))}
       </div>
       <ButtonSkeleton block className="sm:hidden">
