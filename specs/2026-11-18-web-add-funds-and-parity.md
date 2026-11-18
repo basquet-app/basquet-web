@@ -97,4 +97,18 @@ None. Everything listed already exists on the backend.
 2. **Coinbase reviewer access.** Do they need a demo login? Add funds needs a signed-in account with a wallet, and the reviewers may not be able to sign up from their location if it's blocked.
 
 ## Result
-Filled in after building.
+**Part 1 shipped Nov 18 2026; it's live on app.basquet.trade.**
+
+Change from the spec: card payment lives inside **Deposit**, as a Card tab next to USDC on Base, instead of a separate Add funds button (your call: "it's the same thingy").
+
+**What's in it**
+- `src/services/client/onramp.ts`, `src/components/wallet/CardDeposit.tsx`, and an updated `src/components/wallet/DepositFlow.tsx`.
+- Quick amounts follow the backend's limit, which is $5 during Coinbase's trial.
+- An amount over the limit shows "Up to $5 at a time by card" and disables Pay.
+- The tabs hide when the onramp is unavailable.
+
+**Not done**
+- The buy-flow shortcut for a low balance.
+- A real card purchase. That's yours to complete.
+
+Part 2 hasn't started.
