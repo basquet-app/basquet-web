@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
 import { AppShell } from "@/components/layout/AppShell";
 import { CurrentUserProvider } from "@/components/session/CurrentUserProvider";
+import { LivePricesProvider } from "@/components/session/LivePricesProvider";
 import { SavedProvider } from "@/components/session/SavedProvider";
 import { SignInModalProvider } from "@/features/auth/SignInModalProvider";
 import { MyPostsProvider } from "@/features/feed/MyPostsProvider";
@@ -28,9 +29,11 @@ export async function AppSession({ children }: { children: ReactNode }) {
         <MyPostsProvider me={person} baskets={baskets}>
           <GiftModalProvider baskets={baskets}>
             <BuyModalProvider baskets={baskets} balance={me?.cash ?? 0}>
-              <AppShell me={person} signedIn={session.signedIn} notifications={notifications}>
-                {children}
-              </AppShell>
+              <LivePricesProvider>
+                <AppShell me={person} signedIn={session.signedIn} notifications={notifications}>
+                  {children}
+                </AppShell>
+              </LivePricesProvider>
             </BuyModalProvider>
           </GiftModalProvider>
         </MyPostsProvider>

@@ -2,13 +2,12 @@ import { notFound } from "next/navigation";
 import { PerformanceChart } from "@/components/charts/PerformanceChart";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { TwoColumn } from "@/components/layout/TwoColumn";
+import { LiveChange, LiveMoney } from "@/components/market/LiveQuote";
 import { StockIcon } from "@/components/market/StockIcon";
 import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
-import { Delta } from "@/components/ui/Delta";
-import { Money } from "@/components/ui/Money";
 import { BasketListRow } from "@/features/baskets/BasketListRow";
 import { BuildBasketButton } from "@/features/builder/BuildBasketButton";
 import { basketsWith, getStock, getStockSeries, listStockPool } from "@/services/catalog";
@@ -42,8 +41,8 @@ export async function StockView({ params }: StockViewProps) {
                 </div>
               </div>
               <div className="flex items-baseline gap-3">
-                <Money value={stock.price} className="text-display" />
-                <Delta value={stock.change} period="Today" />
+                <LiveMoney ticker={stock.ticker} price={stock.price} change={stock.change} className="text-display" />
+                <LiveChange ticker={stock.ticker} price={stock.price} change={stock.change} period="Today" />
               </div>
             </header>
             <PerformanceChart label={`${stock.name} share price`} series={series} defaultRange="1M" height="lg" tipValue trades={trades} />

@@ -1,8 +1,7 @@
 import type { ReactNode } from "react";
-import { Delta } from "@/components/ui/Delta";
+import { LiveChange, LivePrice } from "@/components/market/LiveQuote";
 import { StockIcon } from "@/components/market/StockIcon";
 import { cn } from "@/lib/cn";
-import { formatUsd } from "@/lib/format";
 import type { Stock } from "@/types/stock";
 
 type StockRowProps = Stock & {
@@ -30,8 +29,8 @@ export function StockRow({ ticker, name, color, price, change, meta, trailing, c
         </span>
       </span>
       <span className="flex flex-col items-end gap-0.5 tabular-nums">
-        <span className="text-lead font-semibold">{formatUsd(price)}</span>
-        <Delta value={change} size="sm" />
+        <LivePrice ticker={ticker} price={price} change={change} className="text-lead font-semibold" />
+        <LiveChange ticker={ticker} price={price} change={change} size="sm" />
       </span>
       {trailing}
     </div>

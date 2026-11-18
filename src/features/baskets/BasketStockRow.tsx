@@ -1,8 +1,7 @@
 import Link from "next/link";
 import { WeightRing } from "@/components/charts/WeightRing";
 import { StockIcon } from "@/components/market/StockIcon";
-import { Delta } from "@/components/ui/Delta";
-import { formatUsd } from "@/lib/format";
+import { LiveChange, LivePrice } from "@/components/market/LiveQuote";
 import type { ReactNode } from "react";
 import type { Stock } from "@/types/stock";
 
@@ -34,8 +33,8 @@ export function BasketStockRow({ stock, weight, action }: BasketStockRowProps) {
       </span>
       <span className="flex items-center gap-3">
         <span className="flex flex-col items-end">
-          <span className="font-semibold tabular-nums">{formatUsd(stock.price)}</span>
-          <Delta value={stock.change} size="sm" />
+          <LivePrice ticker={stock.ticker} price={stock.price} change={stock.change} className="font-semibold tabular-nums" />
+          <LiveChange ticker={stock.ticker} price={stock.price} change={stock.change} size="sm" />
         </span>
         {action}
       </span>
