@@ -50,7 +50,7 @@ export function AskSkeleton() {
         rail={
           <section className="flex flex-col gap-3">
             <SectionHead size="sm" title="Chats" action={<ButtonSkeleton size="sm" icon />} />
-            <p className="text-small text-ink-2">Your chats from this visit show up here.</p>
+            <p className="text-small text-ink-2">Your chats show up here.</p>
           </section>
         }
       />
