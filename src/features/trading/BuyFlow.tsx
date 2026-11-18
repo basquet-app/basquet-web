@@ -6,6 +6,7 @@ import { AmountInput } from "@/components/forms/AmountInput";
 import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { Button } from "@/components/ui/Button";
+import { DepositButton } from "@/components/wallet/DepositButton";
 import type { PaymentMethod } from "@/constants/payment-methods";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
@@ -45,9 +46,14 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
         <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} min={basket.minAmount} className="w-full px-0 pt-2 pb-1" />
         <SegmentedControl label="How often" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="w-full" />
         <PaymentMethodList methods={sources} value="balance" onChange={() => undefined} />
-        <Button size="lg" block disabled={order.invalid} onClick={submit} className="mt-2">
-          {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
-        </Button>
+        {/* Not enough to buy: the next step is adding money, so Deposit takes Buy's place, like the app. */}
+        {order.value > balance ? (
+          <DepositButton size="lg" block variant="primary" className="mt-2" />
+        ) : (
+          <Button size="lg" block disabled={order.invalid} onClick={submit} className="mt-2">
+            {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
+          </Button>
+        )}
       </Dialog>
       <OrderDialogs order={order} basketId={basket.id} basketName={basket.name} stockCount={stockCount} />
     </>

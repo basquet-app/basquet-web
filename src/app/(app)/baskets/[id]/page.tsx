@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import { RefreshEvery } from "@/components/session/RefreshEvery";
 import { BasketViewSkeleton } from "@/features/baskets/BasketViewSkeleton";
 import { BasketView } from "@/features/baskets/BasketView";
 import { getBasket } from "@/services/catalog";
@@ -14,8 +15,11 @@ export async function generateMetadata({ params }: PageProps<"/baskets/[id]">): 
 
 export default function BasketPage({ params }: PageProps<"/baskets/[id]">) {
   return (
-    <Suspense fallback={<BasketViewSkeleton />}>
-      <BasketView params={params} />
-    </Suspense>
+    <>
+      <RefreshEvery />
+      <Suspense fallback={<BasketViewSkeleton />}>
+        <BasketView params={params} />
+      </Suspense>
+    </>
   );
 }

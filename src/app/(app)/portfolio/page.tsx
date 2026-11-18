@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { RefreshEvery } from "@/components/session/RefreshEvery";
 import { NO_HOVER_FILL } from "@/components/ui/button-styles";
 import { cn } from "@/lib/cn";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -38,6 +39,7 @@ export default async function PortfolioPage() {
   });
   return (
     <>
+      <RefreshEvery />
       <TopBar title="Portfolio" action={<ButtonLink href="/baskets" icon="plus">Buy</ButtonLink>} />
       <AppBar
         left={<BackButton href="/menu" label="Back to menu" />}

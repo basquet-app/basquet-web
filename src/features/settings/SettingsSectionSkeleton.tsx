@@ -10,7 +10,6 @@ function RowEnd({ end }: { end?: SkeletonRowEnd }) {
   if (end === "switch") return <Skeleton className="h-6 w-10 flex-none rounded-full sm:h-8 sm:w-13" />;
   if (end === "tag") return <Skeleton className="h-6.5 w-16 flex-none rounded-full" />;
   // Three 40px icon segments in SegmentedControl's padded track.
-  if (end === "appearance") return <Skeleton className="h-11 w-34 flex-none rounded-full" />;
   if (end === "chevron") return <Skeleton className="size-4.5 flex-none rounded-full" />;
   return <ButtonSkeleton size="sm">{end}</ButtonSkeleton>;
 }

@@ -3,7 +3,6 @@
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useShareLink } from "@/hooks/useShareLink";
-import { ShareToXButton } from "@/components/social/ShareToXButton";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import { giftShareText, isEmailRecipient } from "@/lib/share";
 import { giftLink } from "@/services/client/gifts";
@@ -32,7 +31,6 @@ export function GiftSentDialog({ open, onClose, to, amount, basketName, code }: 
       actions={
         <>
           <Button size="lg" variant="tertiary" onClick={onClose}>Done</Button>
-          <ShareToXButton size="lg" text={giftShareText(to, formatUsdShort(amount), basketName)} path={`/gift/${code}`} />
           <Button
             size="lg"
             icon="share"

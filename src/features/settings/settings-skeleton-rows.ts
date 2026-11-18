@@ -2,8 +2,8 @@ import { SUPPORT_EMAIL } from "@/constants/copy";
 import { NOTIFICATION_PREFS } from "@/constants/notification-prefs";
 import type { SettingsSectionKey } from "@/constants/settings";
 
-/** What sits at a row's end: a switch, tag, the appearance picker, a chevron, or a small button with this label. */
-export type SkeletonRowEnd = "switch" | "tag" | "appearance" | "chevron" | (string & {});
+/** What sits at a row's end: a switch, tag, a chevron, or a small button with this label. */
+export type SkeletonRowEnd = "switch" | "tag" | "chevron" | (string & {});
 export type SkeletonRow = { detail?: string; end?: SkeletonRowEnd };
 
 // Each section's rows as its screen shows them, so detail lines wrap and ends take room the same way while it loads.

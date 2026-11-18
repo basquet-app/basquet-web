@@ -1,4 +1,5 @@
 import { TopBar } from "@/components/navigation/TopBar";
+import { RefreshEvery } from "@/components/session/RefreshEvery";
 import { TwoColumn } from "@/components/layout/TwoColumn";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { LiveTrades } from "@/features/home/LiveTrades";
@@ -27,6 +28,7 @@ export default async function HomePage() {
   });
   return (
     <>
+      <RefreshEvery />
       <TopBar title={<HomeGreeting firstName={guest ? null : (me.name.split(" ")[0] ?? me.name)} />} />
       <HomeMobile portfolio={portfolio} positions={positions} series={series} trending={trending} trades={trades} all={all} guest={guest} />
       <TwoColumn

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
+import { DepositButton } from "@/components/wallet/DepositButton";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { formatUsd, formatUsdShort } from "@/lib/format";
@@ -46,11 +47,16 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
             onChange={() => undefined}
           />
         )}
-        <TradeGate>
-          <Button size="lg" block variant={selling ? "danger" : "primary"} disabled={order.invalid} onClick={() => order.submit(side)} loading={order.flow.is("processing")}>
-            {side} for {formatUsdShort(order.value)}
-          </Button>
-        </TradeGate>
+        {/* Not enough to buy: Deposit takes Buy's place, like the app. */}
+        {!selling && signedIn && order.value > balance ? (
+          <DepositButton size="lg" block variant="primary" />
+        ) : (
+          <TradeGate>
+            <Button size="lg" block variant={selling ? "danger" : "primary"} disabled={order.invalid} onClick={() => order.submit(side)} loading={order.flow.is("processing")}>
+              {side} for {formatUsdShort(order.value)}
+            </Button>
+          </TradeGate>
+        )}
         <p className="flex justify-center text-small">
           <GasFree />
         </p>
