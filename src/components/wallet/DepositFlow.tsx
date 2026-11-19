@@ -10,6 +10,7 @@ import { SessionContext, useSignedIn } from "@/hooks/useSignedIn";
 import { onrampLimits, type OnrampLimits } from "@/services/client/onramp";
 import { CardDeposit } from "./CardDeposit";
 import { Spinner } from "@/components/ui/Spinner";
+import { PrivyCardFunding } from "./PrivyCardFunding";
 import { UsdcAddress } from "./UsdcAddress";
 
 type DepositFlowProps = {
@@ -21,7 +22,7 @@ const WAYS = [
   { value: "usdc", label: "USDC on Base", icon: "wallet" as const },
 ];
 
-// Deposit: pay by card through Coinbase (when it's on), or send USDC on Base to your wallet.
+// Deposit: pay by card through Coinbase (when it's on) or Privy's onramps (MoonPay, Stripe), or send USDC on Base to your wallet.
 export function DepositFlow({ children }: DepositFlowProps) {
   const flow = useFlow<"idle" | "open">("idle");
   const signedIn = useSignedIn();
@@ -43,6 +44,8 @@ export function DepositFlow({ children }: DepositFlowProps) {
     toast({ kind: "ok", title: "Finish paying on Coinbase", description: "Your balance updates when the USDC arrives. We’ll let you know." });
   }
 
+  const cardStarted = () => toast({ kind: "ok", title: "Payment sent", description: "Your balance updates when the USDC arrives. We’ll let you know." });
+
   return (
     <>
       {children(start)}
@@ -58,6 +61,7 @@ export function DepositFlow({ children }: DepositFlowProps) {
           <CardDeposit maxUsd={limits.maxUsd} onStarted={started} />
         ) : (
           <>
+            {card ? null : <PrivyCardFunding wallet={wallet ?? null} beforeOpen={flow.reset} onStarted={cardStarted} />}
             <p className="text-center text-ink-2">It shows in your balance a few minutes after it arrives. We’ll let you know.</p>
             <UsdcAddress wallet={wallet ?? null} />
           </>
