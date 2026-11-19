@@ -7,7 +7,8 @@ const PRIVY_FRAMES = `${PRIVY} https://verify.walletconnect.com https://verify.w
 // Link and the embedded crypto onramp.
 const STRIPE_SCRIPTS = "https://js.stripe.com https://*.js.stripe.com https://crypto-js.stripe.com";
 const STRIPE_FRAMES = "https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://crypto.link.com https://link.com https://*.link.com";
-const ONRAMP_CONNECT = "https://api.stripe.com https://crypto.link.com https://link.com https://*.link.com https://api.moonpay.com";
+// google.com/pay is where the browser checks whether Google Pay is available.
+const ONRAMP_CONNECT = "https://api.stripe.com https://crypto.link.com https://link.com https://*.link.com https://api.moonpay.com https://google.com https://pay.google.com";
 const dev = process.env.NODE_ENV !== "production";
 
 const CSP = [
