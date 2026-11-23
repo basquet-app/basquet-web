@@ -6,10 +6,11 @@ import { useRef, useState } from "react";
 import { api } from "@/api/browser";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
-import { PRIVY_POLICY_IDS, PRIVY_SIGNER_ID } from "@/constants/env";
+import { PRIVY_POLICY_ID, PRIVY_SIGNER_ID } from "@/constants/env";
 import { TRADING_OFF } from "@/constants/copy";
 import { track } from "@/lib/observability/analytics";
 import { report } from "@/lib/observability/report";
+import { basquetSigner } from "./basquet-signer";
 
 // One-time approval: adds Basquet's key to the person's wallet as a signer, so the backend can place the trades they ask for
 // (and their recurring buys) while the app is closed. Then the backend re-reads the wallet from Privy.
@@ -26,7 +27,7 @@ export function TurnOnTrading({ wallet }: { wallet: string | null }) {
     setBusy(true);
     try {
       track("trading_on_started");
-      if (!added.current) await addSigners({ address: wallet, signers: [{ signerId: PRIVY_SIGNER_ID, policyIds: PRIVY_POLICY_IDS }] });
+      if (!added.current) await addSigners({ address: wallet, signers: [basquetSigner(PRIVY_SIGNER_ID, PRIVY_POLICY_ID)] });
       added.current = true;
       await api("/me/wallet/sync", { method: "POST" });
       track("trading_on_succeeded");
