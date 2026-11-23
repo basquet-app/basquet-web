@@ -14,7 +14,8 @@ const dev = process.env.NODE_ENV !== "production";
 const CSP = [
   "default-src 'self'",
   // Next's inline bootstrap scripts need 'unsafe-inline'; dev also needs eval for fast refresh.
-  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com ${STRIPE_SCRIPTS}${dev ? " 'unsafe-eval'" : ""}`,
+  // Cloudflare injects its Web Analytics beacon into every page it serves; it reports back to cloudflareinsights.com.
+  `script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com ${STRIPE_SCRIPTS}${dev ? " 'unsafe-eval'" : ""}`,
   "style-src 'self' 'unsafe-inline'",
   "img-src 'self' data: blob: https://api.coinbase.com https://metadata.coinbase.com https://randomuser.me https://pbs.twimg.com https://*.stripe.com https://*.link.com",
   "font-src 'self'",
@@ -25,7 +26,7 @@ const CSP = [
   "frame-ancestors 'none'",
   `child-src ${PRIVY_FRAMES} ${STRIPE_FRAMES}`,
   `frame-src ${PRIVY_FRAMES} https://challenges.cloudflare.com ${STRIPE_FRAMES}`,
-  `connect-src 'self' ${PRIVY} wss://relay.walletconnect.com wss://relay.walletconnect.org wss://www.walletlink.org https://*.rpc.privy.systems https://explorer-api.walletconnect.com ${ONRAMP_CONNECT}${dev ? " ws://localhost:* http://localhost:*" : ""}`,
+  `connect-src 'self' ${PRIVY} wss://relay.walletconnect.com wss://relay.walletconnect.org wss://www.walletlink.org https://*.rpc.privy.systems https://explorer-api.walletconnect.com https://cloudflareinsights.com ${ONRAMP_CONNECT}${dev ? " ws://localhost:* http://localhost:*" : ""}`,
   "worker-src 'self' blob:",
   "manifest-src 'self'",
   // Anything still asked for over http is fetched over https instead (production only: local dev is http).
