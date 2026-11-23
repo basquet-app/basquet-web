@@ -2,12 +2,21 @@
 
 import { createContext, useContext } from "react";
 
+export type SignInMethod = "email" | "google" | "apple";
+type OAuthProvider = Exclude<SignInMethod, "email">;
+
 export type AuthState = {
   /** False when NEXT_PUBLIC_PRIVY_APP_ID is empty: the app runs read-only and sign-in explains why. */
   configured: boolean;
   ready: boolean;
   authenticated: boolean;
+  /** The sign-in email: the email-code address, else Google's or Apple's (which may be an Apple relay address). */
   email: string;
+  method: SignInMethod;
+  /** Leaves for Apple or Google and comes back signed in; `next` is where to land when it isn't this page. */
+  loginWith: (provider: OAuthProvider, next?: string) => Promise<void>;
+  oauthLoading: boolean;
+  oauthError?: string;
   /** A fresh access token; also refreshes the cookie Server Components read. */
   refreshSession: () => Promise<string | null>;
   /** Signs out of Privy, then goes to sign-in, or to `leaveTo` (another site) with every cache dropped. */
@@ -22,6 +31,9 @@ export const SIGNED_OUT: AuthState = {
   ready: true,
   authenticated: false,
   email: "",
+  method: "email",
+  loginWith: async () => undefined,
+  oauthLoading: false,
   refreshSession: async () => null,
   logout: async () => undefined,
   linkX: () => undefined,

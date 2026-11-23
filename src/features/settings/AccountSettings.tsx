@@ -3,6 +3,7 @@
 import { Avatar } from "@/components/ui/Avatar";
 import { Button } from "@/components/ui/Button";
 import { TextField } from "@/components/forms/TextField";
+import { EMAIL_HINT } from "@/features/auth/sign-in-method-copy";
 import { useAuth } from "@/hooks/useAuth";
 import { atHandle } from "@/lib/identity";
 import type { Me } from "@/types/person";
@@ -16,7 +17,7 @@ type AccountSettingsProps = {
 };
 
 export function AccountSettings({ me }: AccountSettingsProps) {
-  const { email } = useAuth();
+  const { email, method } = useAuth();
   const profile = useProfileForm({ name: me.name, handle: me.handle });
   const { name, setName, dirty } = profile;
 
@@ -37,7 +38,7 @@ export function AccountSettings({ me }: AccountSettingsProps) {
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Display name" value={name} onChange={(e) => setName(e.target.value)} />
             <TextField label="Username" prefix="@" autoCapitalize="none" autoComplete="off" spellCheck={false} value={profile.handle} error={profile.handleError} hint={HANDLE_HINT} onChange={(e) => profile.setHandle(e.target.value)} />
-            <TextField label="Email" type="email" value={email} readOnly hint="We send sign-in codes here." />
+            <TextField label="Email" type="email" value={email} readOnly hint={EMAIL_HINT[method]} />
           </div>
           <div className="flex items-center justify-end gap-2">
             {dirty ? (

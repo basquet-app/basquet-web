@@ -7,7 +7,7 @@ import { PRIVY_APP_ID, PRIVY_CLIENT_ID } from "@/constants/env";
 import { AuthContext, SIGNED_OUT } from "@/hooks/useAuth";
 import { PrivyBridge } from "./PrivyBridge";
 
-// Email sign-in with an Ethereum embedded wallet on Base, made for anyone who doesn't have one.
+// Email, Apple or Google sign-in with an Ethereum embedded wallet on Base, made for anyone who doesn't have one.
 export function AuthProvider({ children }: { children: ReactNode }) {
   if (!PRIVY_APP_ID) return <AuthContext.Provider value={SIGNED_OUT}>{children}</AuthContext.Provider>;
   return (
@@ -15,7 +15,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       appId={PRIVY_APP_ID}
       clientId={PRIVY_CLIENT_ID || undefined}
       config={{
-        loginMethods: ["email"],
+        loginMethods: ["email", "apple", "google"],
         appearance: { theme: "dark", accentColor: "#d4f36b" },
         embeddedWallets: { ethereum: { createOnLogin: "users-without-wallets" } },
         defaultChain: base,
