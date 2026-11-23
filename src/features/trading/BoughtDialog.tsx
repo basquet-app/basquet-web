@@ -8,6 +8,7 @@ import { useMyPosts } from "@/features/feed/my-posts-context";
 import { formatUsd } from "@/lib/format";
 import { basketShareText } from "@/lib/share";
 import { GasFree } from "./GasFree";
+import { ShareTradeButton } from "./ShareTradeButton";
 import { TradeNoteField } from "./TradeNoteField";
 
 type BoughtDialogProps = {
@@ -28,6 +29,7 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
   const [note, setNote] = useState("");
   const { share } = useMyPosts();
   const sold = side === "Sell";
+  const shareText = basketShareText(basketName, stockCount, sold ? "sold" : "own");
 
   function close() {
     if (basketId && orderId) share({ basketId, orderId, action: sold ? "Sold" : "Bought", body: note.trim() });
@@ -52,7 +54,11 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
       ]}
       actions={
         <>
-          {basketId ? <ShareToXButton size="lg" text={basketShareText(basketName, stockCount, sold ? "sold" : "own")} path={`/baskets/${basketId}`} /> : null}
+          {basketId && orderId ? (
+            <ShareTradeButton size="lg" trade={{ basketId, orderId, action: sold ? "Sold" : "Bought", body: note.trim() }} text={note.trim() || shareText} fallbackPath={`/baskets/${basketId}`} />
+          ) : basketId ? (
+            <ShareToXButton size="lg" text={shareText} path={`/baskets/${basketId}`} />
+          ) : null}
           <Button size="lg" onClick={close}>
             Done
           </Button>

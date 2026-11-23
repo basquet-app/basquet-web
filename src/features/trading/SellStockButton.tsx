@@ -1,47 +1,51 @@
 "use client";
 
-import { StatusDialog } from "@/components/dialogs/StatusDialog";
-import { useToast } from "@/components/toasts/useToast";
+import { useState } from "react";
+import { Dialog } from "@/components/dialogs/Dialog";
+import { AmountInput } from "@/components/forms/AmountInput";
 import { Button } from "@/components/ui/Button";
-import { OrderFailedDialog } from "./OrderFailedDialog";
-import { OrderPendingDialog } from "./OrderPendingDialog";
-import { useSellAll } from "./useSellAll";
+import { formatUsd, formatUsdShort } from "@/lib/format";
+import { sellPicks } from "@/lib/sell-stock";
+import { OrderDialogs } from "./OrderDialogs";
+import { useBuyOrder } from "./useBuyOrder";
 
-type SellStockButtonProps = { basketId: string; basketName: string; ticker: string; stockName: string };
+type SellStockButtonProps = { basketId: string; basketName: string; ticker: string; stockName: string; held: number };
 
-// Sell one stock out of a basket you own (everything of it), leaving the rest of the basket as it is.
-export function SellStockButton({ basketId, basketName, ticker, stockName }: SellStockButtonProps) {
-  const toast = useToast();
-  const { flow, error, confirm } = useSellAll({ kind: "sell_stock", basketId, ticker }, () =>
-    toast({ kind: "ok", title: `Sold your ${ticker}`, description: `The cash from ${basketName} is back in your balance.` }),
-  );
+// Sell some or all of one stock out of a basket you own, up to its share of your holding; the rest of the basket stays put.
+export function SellStockButton({ basketId, basketName, ticker, stockName, held }: SellStockButtonProps) {
+  const [open, setOpen] = useState(false);
+  const order = useBuyOrder({ basketId, balance: held, minAmount: 0.01, initialAmount: Math.min(5, held), ticker });
+
+  function submit() {
+    setOpen(false);
+    order.submit("Sell");
+  }
 
   return (
     <>
-      <Button variant="tertiary" size="sm" aria-label={`Sell ${ticker}`} onClick={() => flow.setStep("confirm")}>
+      <Button variant="tertiary" size="sm" aria-label={`Sell ${ticker}`} onClick={() => setOpen(true)}>
         Sell
       </Button>
-      <StatusDialog
-        open={flow.is("confirm") || flow.is("selling")}
-        onClose={flow.reset}
-        dismissible={!flow.is("selling")}
-        kind="warn"
-        icon="alert"
-        title={`Sell all your ${stockName}?`}
-        description={`We’ll sell the ${ticker} in your ${basketName} at market price and move the cash to your balance. The other stocks stay put.`}
-        actions={
-          <>
-            <Button size="lg" variant="tertiary" onClick={flow.reset} disabled={flow.is("selling")}>
-              Keep it
-            </Button>
-            <Button size="lg" variant="danger" onClick={confirm} loading={flow.is("selling")}>
-              Sell {ticker}
-            </Button>
-          </>
-        }
-      />
-      <OrderPendingDialog open={flow.is("pending")} onClose={flow.reset} basketName={`${ticker} in ${basketName}`} side="Sell" />
-      <OrderFailedDialog open={flow.is("failed")} onClose={flow.reset} onRetry={confirm} basketName={`${ticker} in ${basketName}`} amount={0} reason={error} />
+      <Dialog open={open} onClose={() => setOpen(false)} label={`Sell ${ticker}`}>
+        <h2 className="text-status">Sell {stockName}</h2>
+        <AmountInput
+          side="Sell"
+          neutral
+          value={order.amount}
+          onChange={order.setAmount}
+          quick={sellPicks(held)}
+          max={held > 0 ? held : undefined}
+          balance={held}
+          holding={ticker}
+          min={0.01}
+          note={`You hold ${formatUsd(held)} of ${ticker} in ${basketName}. The other stocks stay, so the basket ends up off its target mix until you rebalance.`}
+          className="w-full px-0 pt-2 pb-1"
+        />
+        <Button size="lg" block variant="danger" disabled={order.invalid} onClick={submit} className="mt-2">
+          Sell {formatUsdShort(order.value)} of {ticker}
+        </Button>
+      </Dialog>
+      <OrderDialogs order={order} basketId={basketId} basketName={`${ticker} from ${basketName}`} stockCount={1} side="Sell" />
     </>
   );
 }

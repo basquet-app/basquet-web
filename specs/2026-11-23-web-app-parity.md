@@ -127,3 +127,34 @@ Differences from the app:
 - Portfolio's short list now uses the same rows: "Today, 2:14 PM", the amount on the right, and a link to the detail instead of Basescan. The desktop table keeps its View transaction column.
 - The detail loads on the server. Only the polling while pending runs in the browser, and it needs the Privy session.
 - The local seed data had no creator fee rows and no deposits with a source or transaction, so those parts are covered by tests only.
+
+**Batch 2 (Your money on the basket page and trading): built.**
+- **Holding card:** "Your holding" and "Your gain" or "Your loss" (`HoldingSummary`). `getPortfolio` now keeps `cost` and `tradeHistory`.
+- **Buy form:** the "Your $X buys" split by stock (`OrderSplit`), with a Creator fee row in place of the one-line note, plus "Next buy {date}. Pause or cancel any time." (`lib/next-run.ts`). This is in both the buy panel and the buy modal.
+- **Sell one stock:** the Sell button on each stock opens an amount sheet. It has quick picks under what you hold, and Max, which is the stock's target-weight share of your holding, rounded down to the cent and sent as `all`. The sell then uses the normal processing and Sold screens.
+- **Trade marks:** the basket, stock and portfolio charts read `tradeHistory`, so B and S stay after you sell out.
+- **Rebalance:**
+  - Each stock shows "Sell $X" or "Buy $X", with "About $X moves between stocks" underneath (`lib/rebalance-preview.ts`).
+  - The drift card hides when no swap clears $1.
+  - `on_target` reads "Already close enough, nothing traded".
+  - The success toast says what traded.
+  - The maker's update card names the stock that moved most, after their note.
+- **Share after a trade:** posts the trade, or fills in the post made when it filled, then opens X with `/p/:id`. If that fails, it falls back to the basket link.
+
+Checked in the browser at 375 and 1280 against the local backend (simulated executor), signed in as seed users with the dev cookie:
+- the holding card and chart marks
+- the split with the fee row: coffee-and-code as @leowatches, since @niabuilds has a wallet
+- the weekly and monthly next-buy dates
+- a $5 buy, then Share, which produced `/p/:id` with the "@leowatches bought…" card
+- selling $1 of MSFT and $25 of NVDA
+- B and S marks after selling out
+- the drift card hidden at 16% drift on a $4 holding
+- the rebalance preview, and a real rebalance
+
+Client writes need a Privy token, which this local setup has none of. For the check only, the browser's token getter read the dev cookie, and that change was reverted.
+
+Differences from the app:
+- Split rows show the ticker and weight, without a share estimate. The web has no client-side stock names or prices until the price stream sends them.
+- The rebalance preview stays in the web's dialog, not a separate screen.
+
+Found, not fixed (backend): a buy is refused with "The creator fee changed" when the maker has no wallet. The basket card hides the fee, so the web sends 0, but `creatorFeeFor` checks the shown rate before it checks the maker's wallet. This hits chip-kings by @rohanbuys locally, and the app hits it too.

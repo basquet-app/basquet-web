@@ -9,6 +9,7 @@ import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
 import { basketsWith, getStock, getStockSeries, listStockPool } from "@/services/catalog";
 import { getPortfolio } from "@/services/portfolio";
+import { tradesOf } from "@/lib/trade-marks";
 import { StockBaskets } from "./StockBaskets";
 import { StockStats } from "./StockStats";
 
@@ -21,8 +22,7 @@ export async function StockView({ params }: StockViewProps) {
   const stock = await getStock(ticker);
   if (!stock) notFound();
   const [series, holding, portfolio, pool] = await Promise.all([getStockSeries(ticker), basketsWith(ticker), getPortfolio(), listStockPool()]);
-  const held = new Set(holding.map((h) => h.basket.id));
-  const trades = portfolio.positions.filter((p) => held.has(p.basketId)).flatMap((p) => p.trades);
+  const trades = tradesOf(portfolio.tradeHistory, holding.map((h) => h.basket.id));
   return (
     <>
       <TopBar title={<BackLink href="/baskets">Baskets</BackLink>} />

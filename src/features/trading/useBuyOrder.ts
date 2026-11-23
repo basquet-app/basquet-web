@@ -4,7 +4,6 @@ import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorMessage } from "@/api/client";
-import type { Cadence } from "@/api/types";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useToast } from "@/components/toasts/useToast";
 import { useFlow } from "@/hooks/useFlow";
@@ -12,6 +11,7 @@ import { isNotEligible, useSignedIn } from "@/hooks/useSignedIn";
 import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 import { isPending, placeOrder, startRecurring } from "@/services/client/orders";
+import { CADENCE } from "./frequencies";
 import { useTradingGate } from "./trading-gate-context";
 
 type BuyOrderOptions = {
@@ -22,12 +22,12 @@ type BuyOrderOptions = {
   initialFrequency?: string;
   /** The creator fee this screen shows, sent with buys. */
   creatorFeeBps?: number;
+  /** Sells just this stock's part of the basket. */
+  ticker?: string;
 };
 
-const CADENCE: Record<string, Cadence> = { Monday: "weekly", "1st of the month": "monthly" };
-
 // One buy or sell against the backend: amount, how often, then processing → done, still processing, or failed.
-export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once", creatorFeeBps = 0 }: BuyOrderOptions) {
+export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once", creatorFeeBps = 0, ticker }: BuyOrderOptions) {
   const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
   const [keys] = useState(intentKeys);
   const toast = useToast();
@@ -48,8 +48,9 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
     try {
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
       const all = side === "Sell" && Math.abs(value - balance) < 0.01;
-      track("order_started", { kind: side === "Sell" ? "sell" : "buy", basketId, amount: value });
-      const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value, ...(side === "Sell" ? {} : { creatorFeeBps }) }, keys);
+      const kind = side === "Buy" ? "buy" : ticker ? "sell_stock" : "sell";
+      track("order_started", { kind, basketId, amount: value });
+      const order = await placeOrder({ kind, basketId, ticker, amount: all ? "all" : value, ...(side === "Sell" ? {} : { creatorFeeBps }) }, keys);
       setOrderId(order.id);
       track(`order_${order.status === "created" ? "submitted" : order.status}`, { kind: order.kind, basketId, amount: value });
       if (order.status === "failed") throw new Error(order.failureReason ?? "Nothing was charged. Try again in a moment.");

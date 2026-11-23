@@ -14,7 +14,7 @@ import type { AllocationItem, Stock } from "@/types/stock";
 import { getBasketStocks } from "./catalog";
 
 const PERIODS = [...ASSET_PERIODS, "ALL"] as const;
-const EMPTY: Portfolio = { value: 0, change: 0, changePct: 0, balance: 0, positions: [], activity: [], recurring: [] };
+const EMPTY: Portfolio = { value: 0, change: 0, changePct: 0, balance: 0, positions: [], activity: [], recurring: [], tradeHistory: {} };
 
 // Signed-out visitors (and expired sessions) simply have nothing yet.
 const signedInRead = async <T,>(path: string, fallback: T) => ((await sessionToken()) ? orFallback(serverApi<T>(path), fallback) : fallback);
@@ -29,14 +29,17 @@ export const listActivity = cache(async (): Promise<ActivityItem[]> => (await si
 export async function getPortfolio(): Promise<Portfolio> {
   const [dto, recurring, activity] = await Promise.all([fetchPortfolio(), listRecurring(), listActivity()]);
   if (!dto) return EMPTY;
+  const positions = dto.positions.map((p) => ({ basketId: p.basketId, value: toMoney(p.value), cost: toMoney(p.cost), returnPct: p.returnPct, weight: p.weight, driftBps: p.driftBps ?? null, trades: p.trades ?? [] }));
   return {
     value: toMoney(dto.total),
     change: toMoney(dto.change),
     changePct: dto.changePct,
     balance: toMoney(dto.cash),
-    positions: dto.positions.map((p) => ({ basketId: p.basketId, value: toMoney(p.value), returnPct: p.returnPct, weight: p.weight, driftBps: p.driftBps ?? null, trades: p.trades ?? [] })),
+    positions,
     activity,
     recurring,
+    // Older backends only send trades on what you still hold.
+    tradeHistory: dto.tradeHistory ?? Object.fromEntries(positions.map((p) => [p.basketId, p.trades])),
   };
 }
 

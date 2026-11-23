@@ -14,7 +14,9 @@ import { TradeGate } from "./TradeGate";
 import { useBuyOrder } from "./useBuyOrder";
 import { useSignedIn } from "@/hooks/useSignedIn";
 import type { Basket } from "@/types/basket";
-import { CreatorFeeLine, useCreatorFeeBps } from "./CreatorFeeLine";
+import { NextBuyLine } from "./NextBuyLine";
+import { OrderSplit } from "./OrderSplit";
+import { useCreatorFeeBps } from "./useCreatorFee";
 
 const SIDES = ["Buy", { value: "Sell", label: "Sell", tone: "down" as const }];
 
@@ -26,23 +28,25 @@ type BuyPanelProps = {
   /** What you hold of this basket: the most you can sell. */
   held: number;
   minAmount: number;
-  /** Who made it and their fee, for the creator fee line. */
-  fee: Pick<Basket, "creatorFee" | "curator">;
+  /** Its stocks, who made it and their fee, for the split under the amount. */
+  basket: Pick<Basket, "allocation" | "creatorFee" | "curator">;
 };
 
-export function BuyPanel({ basketId, basketName, stockCount, balance, held, minAmount, fee }: BuyPanelProps) {
+export function BuyPanel({ basketId, basketName, stockCount, balance, held, minAmount, basket }: BuyPanelProps) {
   const [side, setSide] = useState<"Buy" | "Sell">("Buy");
   const signedIn = useSignedIn();
   const selling = side === "Sell";
   const limit = selling ? held : balance;
-  const order = useBuyOrder({ basketId, balance: limit, minAmount: selling ? Math.min(minAmount, held) : minAmount, creatorFeeBps: useCreatorFeeBps(fee) });
+  const order = useBuyOrder({ basketId, balance: limit, minAmount: selling ? Math.min(minAmount, held) : minAmount, creatorFeeBps: useCreatorFeeBps(basket) });
 
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={(v) => setSide(v as "Buy" | "Sell")} />
       <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={minAmount} side={side} className="-mx-2" />
       <SegmentedControl label="How often" block neutral={selling} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
+      {selling ? null : <NextBuyLine frequency={order.frequency} className="mt-3" />}
       <div className="mt-5 flex flex-col gap-3">
+        <OrderSplit basket={basket} amount={order.value} sell={selling} />
         {/* Buying: the cash it comes from, red when the amount is more than you have. */}
         {selling || !signedIn ? null : (
           <PaymentMethodList
@@ -61,7 +65,6 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
             </Button>
           </TradeGate>
         )}
-        {selling ? null : <CreatorFeeLine basket={fee} amount={order.value} />}
         <p className="flex justify-center text-small">
           <GasFree />
         </p>

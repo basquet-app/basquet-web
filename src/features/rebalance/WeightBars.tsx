@@ -1,11 +1,15 @@
 import { StockIcon } from "@/components/market/StockIcon";
+import { cn } from "@/lib/cn";
+import { formatUsd } from "@/lib/format";
+import type { PreviewTrade } from "@/lib/rebalance-preview";
 import type { WeightPair } from "@/types/rebalance";
 import { pct } from "@/lib/drift";
 
-type WeightBarsProps = { rows: WeightPair[]; nowLabel?: string; targetLabel?: string };
+type WeightBarsProps = { rows: WeightPair[]; nowLabel?: string; targetLabel?: string; trades?: PreviewTrade[] };
 
-// Each stock's share now against its target: the lime bar is now, the tick is the target.
-export function WeightBars({ rows, nowLabel = "now", targetLabel = "target" }: WeightBarsProps) {
+// Each stock's share now against its target: the lime bar is now, the tick is the target. With trades, each row also says what
+// a rebalance would sell or buy of it.
+export function WeightBars({ rows, nowLabel = "now", targetLabel = "target", trades }: WeightBarsProps) {
   return (
     <ul className="flex w-full flex-col gap-3">
       {rows.map((r) => (
@@ -13,7 +17,10 @@ export function WeightBars({ rows, nowLabel = "now", targetLabel = "target" }: W
           <StockIcon ticker={r.ticker} size={28} />
           <span className="flex min-w-0 flex-1 flex-col gap-1.5">
             <span className="flex items-baseline justify-between gap-2 text-small">
-              <span className="font-semibold tracking-ticker">{r.ticker}</span>
+              <span className="flex items-baseline gap-2">
+                <span className="font-semibold tracking-ticker">{r.ticker}</span>
+                <TradeTag trade={trades?.find((t) => t.ticker === r.ticker)} />
+              </span>
               <span className="text-ink-2 tabular-nums">
                 {pct(r.actualBps)} {nowLabel} · {pct(r.targetBps)} {targetLabel}
               </span>
@@ -28,4 +35,9 @@ export function WeightBars({ rows, nowLabel = "now", targetLabel = "target" }: W
       ))}
     </ul>
   );
+}
+
+function TradeTag({ trade }: { trade?: PreviewTrade }) {
+  if (!trade) return null;
+  return <span className={cn("text-caption font-semibold tabular-nums", trade.side === "sell" ? "text-down" : "text-up")}>{`${trade.side === "sell" ? "Sell" : "Buy"} ${formatUsd(trade.amount)}`}</span>;
 }

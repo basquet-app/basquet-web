@@ -1,4 +1,4 @@
-import type { PortfolioPosition, Trade } from "@/types/portfolio";
+import type { Trade } from "@/types/portfolio";
 
 export type ChartMark = { index: number; label: string; tone: Trade["side"] };
 
@@ -45,5 +45,10 @@ export function groupMarks(marks: ChartMark[], xOf: (index: number) => number | 
   });
 }
 
-// Every basket's trades together, for the marks on the portfolio chart.
-export const allTrades = (positions: PortfolioPosition[]): Trade[] => positions.flatMap((p) => p.trades);
+type TradeHistory = Record<string, Trade[]>;
+
+// Every basket's trades together, sold-out ones included, for the marks on the portfolio chart.
+export const allTrades = (history: TradeHistory): Trade[] => Object.values(history).flat();
+
+// The trades of these baskets (e.g. every basket holding a stock), even ones you no longer hold.
+export const tradesOf = (history: TradeHistory, basketIds: string[]): Trade[] => basketIds.flatMap((id) => history[id] ?? []);

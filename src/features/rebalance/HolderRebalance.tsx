@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import { useTradingGate } from "@/features/trading/trading-gate-context";
 import type { HeldPosition } from "@/types/rebalance";
 import { pairsAgainst, SHOW_DRIFT_BPS } from "@/lib/drift";
+import { rebalancePreview } from "@/lib/rebalance-preview";
 import { DriftCard } from "./DriftCard";
 import { RebalanceDialog } from "./RebalanceDialog";
 import { WeightsUpdateCard } from "./WeightsUpdateCard";
@@ -35,12 +36,16 @@ export function HolderRebalance({ basketId, basketName, position }: HolderRebala
     setKeptNow(true);
   };
   const drift = position.driftBps ?? 0;
+  const value = Number(position.value);
+  const updateRows = position.update ? pairsAgainst(position.weights, position.update.weights) : [];
+  // Drift on a holding too small for any swap to clear the $1 minimum would trade nothing, so it isn't worth asking.
+  const worthIt = drift >= SHOW_DRIFT_BPS && rebalancePreview(position.weights, value).length > 0;
 
   return (
     <>
       {position.update && !kept ? (
-        <WeightsUpdateCard update={position.update} onAccept={() => start("update")} onKeep={keep} />
-      ) : drift >= SHOW_DRIFT_BPS ? (
+        <WeightsUpdateCard update={position.update} rows={updateRows} onAccept={() => start("update")} onKeep={keep} />
+      ) : worthIt ? (
         <DriftCard driftBps={drift} weights={position.weights} onRebalance={() => start("drift")} />
       ) : null}
       <RebalanceDialog
@@ -48,7 +53,8 @@ export function HolderRebalance({ basketId, basketName, position }: HolderRebala
         onClose={() => setOpen(null)}
         basketId={basketId}
         basketName={basketName}
-        rows={open === "update" && position.update ? pairsAgainst(position.weights, position.update.weights) : position.weights}
+        rows={open === "update" && position.update ? updateRows : position.weights}
+        value={value}
         targetVersion={open === "update" ? position.latestVersion : undefined}
         title={open === "update" ? "Move to the new weights?" : "Rebalance now?"}
         description="Sells and buys back inside this basket to match the target. No network fees. Prices can move a little while it runs."

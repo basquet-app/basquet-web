@@ -20,6 +20,8 @@ type AmountInputProps = {
   neutral?: boolean;
   /** "Sell" treats balance as what you hold, for the over-limit message. */
   side?: "Buy" | "Sell";
+  /** What a sell is out of, for the over-limit message; "this basket" when left out. */
+  holding?: string;
   /** Keep the label for screen readers only, when the big number speaks for itself. */
   hideLabel?: boolean;
   /** Adds a Max chip that fills in this amount, e.g. everything you can withdraw. */
@@ -27,10 +29,10 @@ type AmountInputProps = {
   className?: string;
 };
 
-export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, showAvailable, neutral, side, hideLabel, max, className }: AmountInputProps) {
+export function AmountInput({ label = "Amount", value, defaultValue = "", onChange, quick = [5, 25, 100], balance, min, note, showAvailable, neutral, side, holding, hideLabel, max, className }: AmountInputProps) {
   const id = useId();
   const [current, setCurrent] = useControllableState(value, defaultValue, onChange);
-  const hint = amountHint({ value: current, balance, min, note, side, showAvailable });
+  const hint = amountHint({ value: current, balance, min, note, side, holding, showAvailable });
   const n = parseFloat(current) || 0;
   return (
     <div className={cn("flex flex-col items-center gap-4 px-4 py-6", className)}>

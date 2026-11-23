@@ -30,6 +30,8 @@ export type PortfolioDto = {
   changePct: number;
   positions: { basketId: string; name: string; value: string; cost: string; returnPct: number; weight: number; driftBps?: number | null; trades?: Trade[] }[];
   exposure: { ticker: string; value: string; weight: number }[];
+  /** Every basket you ever traded (sold-out ones too), by id, for the B and S chart marks; missing on older backends. */
+  tradeHistory?: Record<string, Trade[]>;
 };
 
 // On 1H and 1D each point also has its time; stock history sends a share price instead of an index value.

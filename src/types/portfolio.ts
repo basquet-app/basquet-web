@@ -7,6 +7,8 @@ export type Trade = { day: string; side: "buy" | "sell" | "gift"; at?: string };
 export type PortfolioPosition = {
   basketId: string;
   value: number;
+  /** What you paid for what you still hold. */
+  cost: number;
   returnPct: number;
   weight: number;
   /** How far it sits from its target weights, in basis points; null when a price is missing. */
@@ -54,4 +56,6 @@ export type Portfolio = {
   positions: PortfolioPosition[];
   activity: ActivityItem[];
   recurring: RecurringBuy[];
+  /** Trades by basket id, including baskets you've since sold out of. */
+  tradeHistory: Record<string, Trade[]>;
 };

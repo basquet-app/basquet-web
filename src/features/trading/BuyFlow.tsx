@@ -12,7 +12,9 @@ import { formatUsd, formatUsdShort } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { FREQUENCIES, frequencyCta } from "./frequencies";
 import { OrderDialogs } from "./OrderDialogs";
-import { CreatorFeeLine, useCreatorFeeBps } from "./CreatorFeeLine";
+import { NextBuyLine } from "./NextBuyLine";
+import { OrderSplit } from "./OrderSplit";
+import { useCreatorFeeBps } from "./useCreatorFee";
 import { useBuyOrder } from "./useBuyOrder";
 
 type BuyFlowProps = {
@@ -46,8 +48,9 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
         <h2 className="text-status">Buy {basket.name}</h2>
         <AmountInput value={order.amount} onChange={order.setAmount} quick={[5, 25, 100, 250]} min={basket.minAmount} className="w-full px-0 pt-2 pb-1" />
         <SegmentedControl label="How often" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="w-full" />
+        <NextBuyLine frequency={order.frequency} />
+        <OrderSplit basket={basket} amount={order.value} />
         <PaymentMethodList methods={sources} value="balance" onChange={() => undefined} />
-        <CreatorFeeLine basket={basket} amount={order.value} />
         {/* Not enough to buy: the next step is adding money, so Deposit takes Buy's place, like the app. */}
         {order.value > balance ? (
           <DepositButton size="lg" block variant="primary" className="mt-2" />

@@ -38,7 +38,7 @@ export function HomeMobile({ portfolio, positions, series, trending, trades, all
           defaultRange="1Y"
           tipValue
           current={portfolio.value}
-          trades={allTrades(portfolio.positions)}
+          trades={allTrades(portfolio.tradeHistory)}
           header={<PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
           rangeAction={<DepositButton size="sm" />}
         />

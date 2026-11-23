@@ -14,14 +14,16 @@ type AmountCheck = {
   note?: string;
   /** Selling checks against what you hold, not your cash balance. */
   side?: "Buy" | "Sell";
+  /** What a sell is out of, for the over-limit message ("this basket", or one stock in it). */
+  holding?: string;
   /** Off where the balance is already shown nearby, so the hint only speaks up for problems. */
   showAvailable?: boolean;
 };
 
-export function amountHint({ value, balance, min = 1, note, side = "Buy", showAvailable = true }: AmountCheck) {
+export function amountHint({ value, balance, min = 1, note, side = "Buy", holding = "this basket", showAvailable = true }: AmountCheck) {
   const n = parseFloat(value) || 0;
   if (balance != null && n > balance) {
-    const text = side === "Sell" ? `You hold ${formatUsd(balance)} of this basket. Lower the amount.` : `That’s more than your ${formatUsd(balance)} balance. Lower the amount or deposit more.`;
+    const text = side === "Sell" ? `You hold ${formatUsd(balance)} of ${holding}. Lower the amount.` : `That’s more than your ${formatUsd(balance)} balance. Lower the amount or deposit more.`;
     return { text, error: true };
   }
   if (value !== "" && n < min) return { text: `The minimum is ${formatUsd(min)}.`, error: true };

@@ -21,6 +21,7 @@ import { friendsHolding, listHolders, listPostsFor } from "@/services/social";
 import { BasketFeed } from "./BasketFeed";
 import { BasketTabs } from "./BasketTabs";
 import { BasketHero } from "./BasketHero";
+import { HoldingSummary } from "./HoldingSummary";
 import { BasketShareMenu } from "./BasketShareMenu";
 import { BookmarkButton } from "./BookmarkButton";
 import { BasketStocksTable } from "./BasketStocksTable";
@@ -69,11 +70,12 @@ export async function BasketView({ params }: BasketViewProps) {
               friends={friends}
               action={maker ? <EditWeightsButton basketId={basket.id} allocation={basket.allocation} names={Object.fromEntries(stocks.map((s) => [s.ticker, s.name]))} /> : null}
             />
+            {mine ? <HoldingSummary position={mine} /> : null}
             {position ? <HolderRebalance basketId={basket.id} basketName={basket.name} position={position} /> : null}
-            <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced trades={mine?.trades} />
+            <PerformanceChart label={`${basket.name} value`} series={series} defaultRange="1Y" height="lg" tipValue priced trades={portfolio.tradeHistory[basket.id]} />
             <BasketTabs
               tabs={[
-                { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} owned={Boolean(held)} /> },
+                { label: "What’s inside", content: <BasketStocksTable basket={basket} stocks={stocks} held={held} /> },
                 { label: "Feed", content: <BasketFeed basketId={basket.id} basketName={basket.name} initialPosts={posts} holders={holders} holderCount={basket.holders} /> },
               ]}
             />
@@ -87,7 +89,7 @@ export async function BasketView({ params }: BasketViewProps) {
             balance={portfolio.balance}
             held={held ?? 0}
             minAmount={basket.minAmount}
-            fee={basket}
+            basket={basket}
           />
         }
       />
