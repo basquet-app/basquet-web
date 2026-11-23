@@ -20,7 +20,7 @@ export function SentGifts({ gifts }: SentGiftsProps) {
           amount={g.amount}
           value={g.status === "claimed" ? g.value : undefined}
           pendingNote={g.expiresIn ? `Waiting · ${g.expiresIn} left` : "Waiting"}
-          action={g.status === "pending" ? <PendingGiftActions id={g.id} code={g.code} amount={g.amount} /> : null}
+          action={g.status === "pending" ? <PendingGiftActions code={g.code} /> : null}
         />
       ))}
     </ul>
