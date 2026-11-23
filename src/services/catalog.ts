@@ -26,11 +26,11 @@ const listStocks = cache(async (): Promise<Record<string, Stock>> => {
   return Object.fromEntries(stocks.map((s, i) => [s.ticker, toStock(s, i)]));
 });
 
-// Most-held baskets first, skipping any the caller already owns.
+// Basket of the week first, then the most-held, skipping any the caller already owns.
 export async function listTrendingBaskets(limit: number, exclude: string[] = []): Promise<Basket[]> {
   return (await listBaskets())
     .filter((b) => !exclude.includes(b.id))
-    .sort((a, b) => b.holders - a.holders)
+    .sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || b.holders - a.holders)
     .slice(0, limit);
 }
 
