@@ -15,6 +15,7 @@ import { DetailHero } from "./DetailHero";
 import { ExplorerLink } from "./ExplorerLink";
 import { OrderLegs } from "./OrderLegs";
 import { useDateTime } from "./useDateTime";
+import { formatFee } from "@/lib/creator-fee";
 
 type OrderDetailProps = { order: OrderDto; line: string; icon?: IconName; basket?: Basket; names?: Record<string, string> };
 
@@ -36,7 +37,7 @@ export function OrderDetail({ order, line, icon = "plus", basket, names = {} }: 
     ...(failed ? [{ label: "Reason", value: order.failureReason ?? "Unknown" }] : []),
     ...(cash ? [cash] : []),
     { label: "Network fee", value: <GasFree /> },
-    ...(order.fee ? [{ label: "Creator fee", value: `${formatUsd(toMoney(order.fee.amount))} · to @${order.fee.recipient.handle ?? "the maker"}` }] : []),
+    ...(order.fee ? [{ label: "Creator fee", value: `${formatFee(toMoney(order.fee.amount))} · to @${order.fee.recipient.handle ?? "the maker"}` }] : []),
     { label: "Total", value: formatUsd(total) },
   ];
   const sides = order.kind === "rebalance" ? [["Sold", legs.filter((l) => l.side === "sell")], ["Bought", legs.filter((l) => l.side !== "sell")]] as const : [[order.kind === "buy" ? "What you got" : "What you sold", legs]] as const;

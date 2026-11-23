@@ -8,8 +8,8 @@ import type { Basket } from "@/types/basket";
 type FeeBasket = Pick<Basket, "creatorFee" | "curator">;
 
 // The maker's share of a buy of someone else's basket, which comes out of the amount; null on your own or with no fee.
-export function useCreatorFee(basket: FeeBasket, amount: number) {
-  return creatorFeeOf(basket, useContext(CurrentUserContext)?.handle, amount);
+export function useCreatorFee(basket: FeeBasket, amount: number, payerHandle?: string | null) {
+  return creatorFeeOf(basket, useContext(CurrentUserContext)?.handle, amount, payerHandle);
 }
 
 // The rate to send with the buy, so the backend never charges more than this screen showed.

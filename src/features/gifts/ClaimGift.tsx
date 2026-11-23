@@ -92,7 +92,7 @@ export function ClaimGift({ gift, items, basket }: ClaimGiftProps) {
       ) : (
         <>
           {tradingOff ? <TurnOnTrading wallet={tradingOff.wallet} /> : null}
-          {basket ? <OrderSplit basket={basket} amount={gift.amount} /> : null}
+          {basket ? <OrderSplit basket={basket} amount={gift.amount} payer={gift.from} /> : null}
           <p className="text-small text-ink-2">Real tokenized stocks, bought for you in your own wallet when you claim. Claiming sets up your wallet. It’s free.</p>
         </>
       )}
