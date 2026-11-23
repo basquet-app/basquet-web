@@ -64,10 +64,10 @@ describe("claiming a gift", () => {
     expect(await screen.findByText("It’s in your portfolio now.")).toBeInTheDocument();
   });
 
-  it("asks to turn on trading first, in place of Claim", async () => {
+  it("never asks to turn on trading: the gift is bought from the sender's wallet", async () => {
     await claimPage(false, "quorum-1");
-    expect(screen.getByRole("button", { name: "Allow trading" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Claim gift" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Claim gift" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Allow trading" })).toBeNull();
   });
 });
 

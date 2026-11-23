@@ -7,10 +7,9 @@ import { ApiError, errorMessage } from "@/api/client";
 import { Button } from "@/components/ui/Button";
 import { GiftCard } from "@/components/wallet/GiftCard";
 import { OrderSplit } from "@/features/trading/OrderSplit";
-import { TurnOnTrading } from "@/features/trading/TurnOnTrading";
 import { useAuth } from "@/hooks/useAuth";
 import { useFlow } from "@/hooks/useFlow";
-import { isNotEligible, useTradingOff } from "@/hooks/useSignedIn";
+import { isNotEligible } from "@/hooks/useSignedIn";
 import { useToast } from "@/components/toasts/useToast";
 import { formatUsdShort } from "@/lib/format";
 import { claimGift } from "@/services/client/gifts";
@@ -30,7 +29,6 @@ export function ClaimGift({ gift, items, basket }: ClaimGiftProps) {
   const flow = useFlow<"ready" | "claiming" | "claimed" | "settling">("ready");
   const toast = useToast();
   const { authenticated, logout } = useAuth();
-  const tradingOff = useTradingOff();
   // An email gift opened while signed in with another address: shown on the page, not as a passing toast.
   const [wrongEmail, setWrongEmail] = useState<string | null>(null);
   const signIn = useSignInPrompt();
@@ -71,12 +69,10 @@ export function ClaimGift({ gift, items, basket }: ClaimGiftProps) {
           message={gift.message}
           status={claimed ? "claimed" : "ready"}
           action={
-            // Claiming buys stocks from your wallet, so until the one-time approval it's asked for under the card instead.
-            tradingOff ? null : (
-              <Button variant="contrast" size="lg" icon="gift" loading={flow.is("claiming")} onClick={claim}>
-                Claim gift
-              </Button>
-            )
+            // No trading approval: the gift is bought from the sender's wallet and only delivered to yours.
+            <Button variant="contrast" size="lg" icon="gift" loading={flow.is("claiming")} onClick={claim}>
+              Claim gift
+            </Button>
           }
         />
       </div>
@@ -91,7 +87,6 @@ export function ClaimGift({ gift, items, basket }: ClaimGiftProps) {
         </div>
       ) : (
         <>
-          {tradingOff ? <TurnOnTrading wallet={tradingOff.wallet} /> : null}
           {basket ? <OrderSplit basket={basket} amount={gift.amount} payer={gift.from} /> : null}
           <p className="text-small text-ink-2">Real tokenized stocks, bought for you in your own wallet when you claim. Claiming sets up your wallet. It’s free.</p>
         </>
