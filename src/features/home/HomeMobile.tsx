@@ -12,6 +12,7 @@ import { LiveTrades } from "./LiveTrades";
 import { AllBaskets } from "./AllBaskets";
 import { GuestBlur } from "./GuestBlur";
 import { HomeBaskets } from "./HomeBaskets";
+import { StartCard } from "./StartCard";
 
 type HomeMobileProps = {
   portfolio: Portfolio;
@@ -22,10 +23,12 @@ type HomeMobileProps = {
   /** Every basket, listed while you own none. */
   all: Basket[];
   guest: boolean;
+  /** The "Start with $5" basket, while you own none. */
+  start?: Basket;
 };
 
 // Phone Home: balance and its chart like desktop, then your baskets, live trades and what's trending.
-export function HomeMobile({ portfolio, positions, series, trending, trades, all, guest }: HomeMobileProps) {
+export function HomeMobile({ portfolio, positions, series, trending, trades, all, guest, start }: HomeMobileProps) {
   return (
     <>
       {/* Outside the spaced column so it stays pinned and sits closer to the balance than sections sit to each other. */}
@@ -43,6 +46,7 @@ export function HomeMobile({ portfolio, positions, series, trending, trades, all
           rangeAction={<DepositButton size="sm" />}
         />
         </GuestBlur>
+        {start ? <StartCard basket={start} guest={guest} /> : null}
         {positions.length ? <HomeBaskets positions={positions} /> : <AllBaskets baskets={all} />}
         <LiveTrades trades={trades} size="md" />
         <TrendingBaskets baskets={trending} size="md" />

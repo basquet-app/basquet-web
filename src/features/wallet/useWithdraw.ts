@@ -55,3 +55,5 @@ export function useWithdraw(cash: number) {
 
   return { step, setStep, to, setTo, amount, setAmount, value, addressError, amountError, ready, send, reset, result, error };
 }
+
+export type WithdrawState = ReturnType<typeof useWithdraw>;

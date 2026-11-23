@@ -1,14 +1,16 @@
 import { formatUsdShort } from "@/lib/format";
-import type { SentGift } from "@/types/gift";
+import type { ReceivedGift, SentGift } from "@/types/gift";
 import { GiftButton } from "./GiftButton";
 import { GiftHeroArt } from "./GiftHeroArt";
+import { GiftTotals } from "./GiftTotals";
 
 type GiftHeroProps = {
   sent: SentGift[];
+  received: ReceivedGift[];
 };
 
-// Your gifting as a short story: the total, how many friends, and what's still waiting.
-export function GiftHero({ sent }: GiftHeroProps) {
+// Your gifting as a short story: the total, how many friends, what's still waiting, then Sent and Received side by side.
+export function GiftHero({ sent, received }: GiftHeroProps) {
   const total = sent.reduce((sum, g) => sum + g.amount, 0);
   const waiting = sent.filter((g) => g.status === "pending").length;
   const friends = new Set(sent.map((g) => g.to.handle)).size;
@@ -25,6 +27,11 @@ export function GiftHero({ sent }: GiftHeroProps) {
           <p className="text-control text-ink-2">
             {!sent.length ? "Send a friend a basket from $5. They claim it with a link." : waiting ? `${waiting} still waiting to be claimed.` : "Every gift has been claimed."}
           </p>
+          {sent.length || received.length ? (
+            <div className="mt-3">
+              <GiftTotals sent={sent} received={received} />
+            </div>
+          ) : null}
           <div className="mt-3">
             <GiftButton>New gift</GiftButton>
           </div>

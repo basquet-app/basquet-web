@@ -9,6 +9,8 @@ import { HomeGreeting } from "@/features/home/HomeGreeting";
 import { HomeBaskets } from "@/features/home/HomeBaskets";
 import { HomeMobile } from "@/features/home/HomeMobile";
 import { PortfolioOverview } from "@/features/home/PortfolioOverview";
+import { StartCard } from "@/features/home/StartCard";
+import { startBasket } from "@/lib/start-basket";
 import { getBasketsByIds, listBaskets, listTrendingBaskets } from "@/services/catalog";
 import { getPortfolio, getPortfolioSeries } from "@/services/portfolio";
 import { viewer } from "@/services/session";
@@ -26,11 +28,12 @@ export default async function HomePage() {
     const basket = baskets.find((b) => b.id === p.basketId);
     return basket ? [{ ...p, basket }] : [];
   });
+  const start = startBasket(all, positions.length);
   return (
     <>
       <RefreshEvery />
       <TopBar title={<HomeGreeting firstName={guest ? null : (me.name.split(" ")[0] ?? me.name)} />} />
-      <HomeMobile portfolio={portfolio} positions={positions} series={series} trending={trending} trades={trades} all={all} guest={guest} />
+      <HomeMobile portfolio={portfolio} positions={positions} series={series} trending={trending} trades={trades} all={all} guest={guest} start={start} />
       <TwoColumn
         airy
         className="hidden lg:grid"
@@ -39,6 +42,7 @@ export default async function HomePage() {
             <GuestBlur guest={guest}>
               <PortfolioOverview portfolio={portfolio} series={series} />
             </GuestBlur>
+            {start ? <StartCard basket={start} guest={guest} /> : null}
             {positions.length ? <HomeBaskets positions={positions} /> : <AllBaskets baskets={all} />}
           </div>
         }

@@ -204,3 +204,10 @@
     display: none;
   }
 }
+
+/* A wallet address on one line at any width: the text shrinks with its container, up to lead size. */
+@utility text-fit-address {
+  font-size: min(var(--text-lead), 3.6cqi);
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}

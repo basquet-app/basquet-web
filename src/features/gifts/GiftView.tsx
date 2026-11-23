@@ -1,12 +1,16 @@
 import type { Gift } from "@/types/gift";
 import { notFound } from "next/navigation";
 import { EmptyState } from "@/components/data-display/EmptyState";
+import { CurrentUserProvider } from "@/components/session/CurrentUserProvider";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SUPPORT_EMAIL } from "@/constants/copy";
 import { atHandle } from "@/lib/identity";
 import { getBasket } from "@/services/catalog";
 import { getGift } from "@/services/gifts";
+import { getMe } from "@/services/session";
 import { ClaimGift } from "./ClaimGift";
+import { claimState } from "./claim-state";
+import { GiftNotYours } from "./GiftNotYours";
 
 type GiftViewProps = {
   params: PageProps<"/gift/[code]">["params"];
@@ -21,29 +25,40 @@ const GONE: Record<Exclude<Gift["status"], "ready">, { title: string; why: strin
 };
 
 export async function GiftView({ params }: GiftViewProps) {
-  const gift = await getGift((await params).code);
+  const [gift, me] = await Promise.all([getGift((await params).code), getMe()]);
   if (!gift) notFound();
-  if (gift.status === "ready") {
-    const basket = await getBasket(gift.basketId);
-    return <ClaimGift gift={gift} items={basket?.allocation.slice(0, 3)} />;
+  if (gift.status !== "ready") {
+    const gone = GONE[gift.status];
+    return (
+      <EmptyState
+        size="page"
+        kind="warn"
+        icon="gift"
+        title={gone.title}
+        description={`${gone.why} Ask ${atHandle(gift.from) || "them"} to send a new one, or start your own basket from $5.`}
+        actions={
+          <>
+            <ButtonLink href="/baskets" size="lg">
+              Explore baskets
+            </ButtonLink>
+            <ButtonLink href={`mailto:${SUPPORT_EMAIL}`} size="lg" variant="ghost">
+              Get help
+            </ButtonLink>
+          </>
+        }
+      />
+    );
   }
+  const state = claimState(gift, me?.handle || null);
+  const basket = await getBasket(gift.basketId);
+  const items = basket?.allocation.slice(0, 3);
+  if (state === "yours" || state === "someone-else") return <GiftNotYours gift={gift} items={items} yours={state === "yours"} />;
+  // This page sits outside the app shell, so it brings who's looking: the claim needs trading on, and the split needs your handle.
+  const person = { name: me?.name ?? "", handle: me?.handle ?? "", avatar: me?.avatar };
+  const session = { signedIn: !!me, eligible: me?.eligible, tradingOn: me?.tradingOn, wallet: me?.walletAddress };
   return (
-    <EmptyState
-      size="page"
-      kind="warn"
-      icon="gift"
-      title={GONE[gift.status].title}
-      description={`${GONE[gift.status].why} Ask ${atHandle(gift.from) || "them"} to send a new one, or start your own basket from $5.`}
-      actions={
-        <>
-          <ButtonLink href="/baskets" size="lg">
-            Explore baskets
-          </ButtonLink>
-          <ButtonLink href={`mailto:${SUPPORT_EMAIL}`} size="lg" variant="ghost">
-            Get help
-          </ButtonLink>
-        </>
-      }
-    />
+    <CurrentUserProvider me={person} session={session}>
+      <ClaimGift gift={gift} items={items} basket={basket} />
+    </CurrentUserProvider>
   );
 }

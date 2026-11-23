@@ -22,7 +22,7 @@ export function GiftsOverview({ sent, received, popular }: GiftsOverviewProps) {
       mobileRail="hidden"
       main={
         <div className="flex flex-col gap-8 lg:gap-10">
-          <GiftHero sent={sent} />
+          <GiftHero sent={sent} received={received} />
           {/* On phones Send again sits under the banner; desktop shows it in the right column. */}
           <div className="lg:hidden">
             <SendAgain people={recipients} />

@@ -2,14 +2,11 @@
 
 import { Dialog } from "@/components/dialogs/Dialog";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
-import { TextField } from "@/components/forms/TextField";
 import { Button } from "@/components/ui/Button";
-import { AmountInput } from "@/components/forms/AmountInput";
-import { formatUsd, formatUsdShort } from "@/lib/format";
+import { formatUsd } from "@/lib/format";
 import { shortAddress } from "@/lib/identity";
-import { MIN_WITHDRAWAL, useWithdraw } from "./useWithdraw";
-
-const QUICK = [10, 25, 100];
+import { useWithdraw } from "./useWithdraw";
+import { WithdrawForm } from "./WithdrawForm";
 
 type WithdrawDialogProps = { open: boolean; onClose: () => void; cash: number };
 
@@ -76,36 +73,8 @@ export function WithdrawDialog({ open, onClose, cash }: WithdrawDialogProps) {
       </StatusDialog>
     );
   return (
-    // Laid out like Deposit: the amount big in the middle with quick picks, then where it goes, then one button.
     <Dialog open={open} onClose={close} label="Withdraw">
-      <h2 className="text-status">Withdraw</h2>
-      <AmountInput
-        value={w.amount}
-        onChange={w.setAmount}
-        quick={QUICK.filter((q) => q < cash)}
-        max={cash >= MIN_WITHDRAWAL ? cash : undefined}
-        balance={cash}
-        min={MIN_WITHDRAWAL}
-        side="Sell"
-        neutral
-        note={`${formatUsd(cash)} available · No network fees`}
-        className="w-full px-0 pt-2 pb-1"
-      />
-      <TextField
-        label="Send to"
-        placeholder="Base wallet address, 0x…"
-        autoComplete="off"
-        autoCapitalize="none"
-        spellCheck={false}
-        value={w.to}
-        error={w.addressError}
-        hint="On Base only. USDC sent on another network can’t be recovered."
-        onChange={(e) => w.setTo(e.target.value)}
-        className="w-full text-left"
-      />
-      <Button size="lg" block disabled={!w.ready} onClick={() => w.setStep("confirm")} className="mt-2">
-        {w.ready ? `Review ${formatUsdShort(w.value)}` : "Review"}
-      </Button>
+      <WithdrawForm w={w} cash={cash} open={open} />
     </Dialog>
   );
 }

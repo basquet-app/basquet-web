@@ -63,7 +63,7 @@ export function DepositFlow({ children }: DepositFlowProps) {
           <>
             {card ? null : <PrivyCardFunding wallet={wallet ?? null} beforeOpen={flow.reset} onStarted={cardStarted} />}
             <p className="text-center text-ink-2">It shows in your balance a few minutes after it arrives. We’ll let you know.</p>
-            <UsdcAddress wallet={wallet ?? null} />
+            <UsdcAddress wallet={wallet ?? null} open={flow.is("open")} />
           </>
         )}
       </Dialog>

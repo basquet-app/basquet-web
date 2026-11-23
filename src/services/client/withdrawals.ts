@@ -5,6 +5,12 @@ import type { IntentKeys } from "@/lib/intent-keys";
 export type Withdrawal = { id: string; to: string; amount: string; status: "created" | "sent" | "failed"; failureReason: string | null; txHash: string | null };
 export type PastWithdrawal = Withdrawal & { createdAt: string };
 
+export const WITHDRAWAL_STATUS = { created: "Sending", sent: "Sent", failed: "Failed" } as const;
+
+// The latest withdrawal to each address, newest first, so the same wallet isn't offered twice.
+export const latestPerAddress = (items: PastWithdrawal[], shown: number) =>
+  items.filter((w, i) => items.findIndex((v) => v.to.toLowerCase() === w.to.toLowerCase()) === i).slice(0, shown);
+
 const POLL_MS = 1500;
 // About a minute of waiting; after that the send carries on in the background and a notification says how it ended.
 const MAX_POLLS = 40;

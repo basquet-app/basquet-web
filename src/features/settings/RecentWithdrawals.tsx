@@ -1,30 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { api } from "@/api/browser";
 import { TextLink } from "@/components/ui/TextLink";
 import { txUrl } from "@/lib/explorer";
 import { formatUsd } from "@/lib/format";
 import { shortAddress } from "@/lib/identity";
 import { timeAgo } from "@/lib/time-ago";
-import type { PastWithdrawal as Past } from "@/services/client/withdrawals";
-
-const STATUS = { created: "Sending", sent: "Sent", failed: "Failed" } as const;
+import { usePastWithdrawals } from "@/hooks/usePastWithdrawals";
+import { WITHDRAWAL_STATUS as STATUS } from "@/services/client/withdrawals";
 const SHOWN = 5;
 
 // Your last few withdrawals under Payments, read after the page shows so Settings never waits for them. Nothing renders
 // until there is one; the full record, with everything else that moved your money, is Activity.
 export function RecentWithdrawals() {
-  const [items, setItems] = useState<Past[]>([]);
-  useEffect(() => {
-    let live = true;
-    api<{ withdrawals: Past[] }>("/withdrawals")
-      .then((r) => live && setItems(r.withdrawals.slice(0, SHOWN)))
-      .catch(() => undefined);
-    return () => {
-      live = false;
-    };
-  }, []);
+  const items = usePastWithdrawals(SHOWN);
   if (!items.length) return null;
   return (
     <div className="flex flex-col gap-1 pt-3">

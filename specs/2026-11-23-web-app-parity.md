@@ -179,3 +179,33 @@ Differences from the app:
 - The app opens post options by long press. The web uses a visible ⋯ on the post.
 - Settings has no Blocked people list, because the app has none either.
 - The local seed people have no uploaded photos, so search showed the name-based demo portraits. The real-photo path is covered by tests.
+
+**Batch 4 (Gifts, wallet, builder, small extras): built.**
+- **Gift claim page:** `claimState` (with tests) picks the state. The sender sees "This is your gift. It’s waiting for someone to claim it." Anyone else sees "This gift is for @x." (`GiftNotYours`). Neither gets a Claim button. A gift you can claim shows "Your $X buys" stock by stock (`OrderSplit`). If trading isn't on yet, Turn on trading shows under the card in place of Claim. After claiming, an unfilled order reads "It’s being added to your portfolio…", and a filled one reads "It’s in your portfolio now." (`GiftClaimedNext`). The page brings its own session, since it sits outside the app shell.
+- **Deposit (USDC address only):** Token and Network tiles, the full address on one line (it shrinks to fit), and Share and Copy. While the dialog is open and the address shows, `/me/wallet/refresh` runs at once and then every 30 s, and the page refreshes when money is credited (`useWalletCheckWhileOpen`). The card tab and its code are unchanged; DepositFlow only passes `open` to the address.
+- **Withdraw:** Paste (then Clear) in the address field (`AddressField`). Under it, the latest send to each of your last 3 addresses (`RecentAddresses`); tap one to fill it in. These are read only when Withdraw opens. The form moved to `WithdrawForm`.
+- **Build basket:** `basket_exists` shows "This basket already exists", with "Open {name}" and "Change weights" (back to the weights step). `ApiError` now keeps the error's extra fields as `details`. After Create, a success screen shows the basket's own share card: the OG image, served at `/baskets/:id/card.png` like the gift card route, because the OG route's path has a build hash. It also has Copy link, Share to X and Open basket.
+- **Small extras:** a master "Push notifications" switch at the top of the list, which saves `notifications.all`. A "Start with $5" card on Home (phone and desktop) while you own nothing: it uses the featured basket, opens Buy with $5, and signed out it says Sign in to start. Sent and Received totals with counts in the gifts banner (`GiftTotals`).
+
+Checked in the browser at 375 and 1280 against the local backend, signed in with the dev cookie. The browser token getter read the cookie for the check only, and that change was reverted. Checked:
+- the sender's own gift and "This gift is for @rohanbuys" (local gifts sent by @leowatches and @niabuilds)
+- a claimable gift's split
+- the deposit address panel, with the refresh at 0 s and 30 s
+- tapping a recent withdraw address (no withdrawal sent)
+- Memory Boom's MU/SNDK 50/50 offered as a duplicate, then 52/48 created as "Memory Twins" with its share card
+- the master switch saving `all: false`, then turned back on
+- the Start card as @basquet (owns nothing), opening Buy Moonshots at $5
+- the gifts totals
+
+Not checked in the browser:
+- Claiming. The claim button needs a real Privy session, so the settling and filled states and Turn on trading are covered by tests only. Trading-on also never shows locally, because there's no signer.
+- Paste. The browser pane denies clipboard access; a denied read leaves the field as it was. Paste is covered by tests.
+
+Differences from the app:
+- The success screen offers Copy link instead of Copy image. The web shows the OG card image rather than an in-app card, so it carries the basket's return line.
+- Recent addresses are deduplicated by address, where the app lists the last 3 withdrawals.
+- The address check runs only while the USDC address is showing, not on the card tab.
+- Someone else's gift reads "From @x" with "This gift is for @y", where the app's title says "sent you".
+- The sender's own gift card reads "From @you".
+
+Left in the local database: one new test basket ("Memory Twins" by @niabuilds) and three pending gifts. Calling the dev token for @priyanair once created a handle-less local user.

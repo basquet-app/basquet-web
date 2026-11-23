@@ -6,6 +6,8 @@ export class ApiError extends Error {
     message: string,
     /** Extra detail some errors carry, e.g. why an account can't be deleted yet. */
     readonly reasons: string[] = [],
+    /** Every field the error came with, e.g. basket_exists names the basket that already has this mix. */
+    readonly details: Record<string, unknown> = {},
   ) {
     super(message);
   }
@@ -34,8 +36,8 @@ export async function request<T>(path: string, { base, token, method = "GET", bo
   if (res.status === 204) return undefined as T;
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
-    const error = (data as { error?: { code?: string; message?: string; reasons?: string[] } }).error;
-    throw new ApiError(res.status, error?.code ?? "error", error?.message ?? `Request failed (${res.status})`, error?.reasons ?? []);
+    const error = (data as { error?: { code?: string; message?: string; reasons?: string[] } & Record<string, unknown> }).error;
+    throw new ApiError(res.status, error?.code ?? "error", error?.message ?? `Request failed (${res.status})`, error?.reasons ?? [], error ?? {});
   }
   return data as T;
 }

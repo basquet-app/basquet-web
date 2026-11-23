@@ -1,9 +1,8 @@
 "use client";
 
 import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
-import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { errorMessage } from "@/api/client";
+import { ApiError, errorMessage } from "@/api/client";
 import { Spheres } from "@/components/market/Spheres";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
@@ -11,6 +10,8 @@ import { useSignedIn } from "@/hooks/useSignedIn";
 import { createBasket } from "@/services/client/baskets";
 import type { Stock } from "@/types/stock";
 import type { Draft } from "./draft";
+import { BasketCreated } from "./BasketCreated";
+import { BasketExists, type ExistingBasket } from "./BasketExists";
 import { DetailsStep } from "./DetailsStep";
 import { addToDraft, MAX_STOCKS, removeFromDraft, setWeight, toWeights } from "./draft";
 import { PickStep } from "./PickStep";
@@ -29,8 +30,10 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState(initialDraft);
   const [creating, setCreating] = useState(false);
+  // After Create: the basket that went live, or the one that already has this exact mix.
+  const [made, setMade] = useState<ExistingBasket | null>(null);
+  const [exists, setExists] = useState<ExistingBasket | null>(null);
   const toast = useToast();
-  const router = useRouter();
   const signIn = useSignInPrompt();
   const signedIn = useSignedIn();
   const names = Object.fromEntries(pool.map((s) => [s.ticker, s.name]));
@@ -48,17 +51,16 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
     if (!signedIn) return signIn();
     setCreating(true);
     try {
-      const basket = await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: toWeights(draft.items) });
-      toast({ kind: "ok", title: `${basket.name} is live`, description: "Anyone can find, buy and copy it." });
-      onCreated();
-      router.push(`/baskets/${basket.id}`);
+      setMade(await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: toWeights(draft.items) }));
     } catch (error) {
+      if (error instanceof ApiError && error.code === "basket_exists") return setExists({ id: String(error.details.basketId ?? ""), name: String(error.details.basketName ?? "That basket") });
       toast({ kind: "err", title: "Couldn’t create your basket", description: errorMessage(error) });
     } finally {
       setCreating(false);
     }
   }
 
+  if (made) return <BasketCreated basket={made} stockCount={draft.items.length} onOpen={onCreated} />;
   return (
     <div className="flex w-full flex-col gap-5">
       <header className="pr-12">
@@ -68,11 +70,17 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
         <h2 className="mt-1.5 text-title">{STEPS[step]}</h2>
       </header>
       <div className="flex h-wizard flex-col">
-        {step === 0 ? <PickStep pool={pool} picked={picked} full={picked.length >= MAX_STOCKS} onToggle={toggle} /> : null}
-        {step === 1 ? <WeightStep items={draft.items} names={names} onSet={(t, pct) => setDraft({ ...draft, items: setWeight(draft.items, t, pct) })} /> : null}
-        {step === 2 ? <DetailsStep draft={draft} onChange={setDraft} /> : null}
+        {exists ? (
+          <BasketExists basket={exists} onOpen={onCreated} onChangeWeights={() => (setExists(null), setStep(1))} />
+        ) : step === 0 ? (
+          <PickStep pool={pool} picked={picked} full={picked.length >= MAX_STOCKS} onToggle={toggle} />
+        ) : step === 1 ? (
+          <WeightStep items={draft.items} names={names} onSet={(t, pct) => setDraft({ ...draft, items: setWeight(draft.items, t, pct) })} />
+        ) : (
+          <DetailsStep draft={draft} onChange={setDraft} />
+        )}
       </div>
-      <footer className="flex items-center justify-between gap-3">
+      <footer className={exists ? "hidden" : "flex items-center justify-between gap-3"}>
         {step === 0 ? (
           <span className="flex min-w-0 items-center gap-2.5 text-small text-ink-2">
             {picked.length ? <Spheres items={draft.items} size={24} /> : null}
