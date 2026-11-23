@@ -1,5 +1,5 @@
 import { DsCard } from "@/features/share/og/DsCard";
-import { pctHero } from "@/features/share/og/share-copy";
+import { pctHero, RETURN_FOOTER } from "@/features/share/og/share-copy";
 import { isCurated } from "@/lib/curated";
 import { atHandle } from "@/lib/identity";
 import { returnPeriod } from "@/lib/return-period";
@@ -15,7 +15,7 @@ export function BasketShareImage({ basket, logos, avatar }: BasketShareImageProp
       title={basket.name}
       hero={{ ...pctHero(basket.returnPct), suffix: returnPeriod(basket) }}
       stocks={basket.allocation.map((a, i) => ({ label: a.label, weight: a.weight, logo: logos[i] }))}
-      footer="Tokenized stocks on Base"
+      footer={RETURN_FOOTER}
     />
   );
 }

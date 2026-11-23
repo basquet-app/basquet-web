@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { OG, OG_SIZE } from "@/constants/og-theme";
 import { DsCard } from "@/features/share/og/DsCard";
-import { pctHero } from "@/features/share/og/share-copy";
+import { pctHero, RETURN_FOOTER, showsReturn } from "@/features/share/og/share-copy";
 import { imageData, interFonts, stockLogos } from "@/lib/og-assets";
 import { getBasket } from "@/services/catalog";
 import { avatarFor } from "@/services/media";
@@ -24,9 +24,9 @@ export default async function Image({ params }: { params: Promise<{ id: string }
     <DsCard
       pill={{ label: `@${post.author.handle} ${verb}`, image: avatar }}
       title={basket.name}
-      hero={trade ? { ...pctHero(trade.pct), suffix: sold ? "while they held it" : "since they bought" } : { value: verb === "sold" ? "Sold" : "Bought", color: OG.lime }}
+      hero={trade && showsReturn(trade.pct) ? { ...pctHero(trade.pct), suffix: sold ? "while they held it" : "since they bought" } : { value: verb === "sold" ? "Sold" : "Bought", color: OG.lime }}
       stocks={basket.allocation.map((a, i) => ({ label: a.label, weight: a.weight, logo: logos[i] }))}
-      footer="Tokenized stocks on Base"
+      footer={trade && showsReturn(trade.pct) ? RETURN_FOOTER : "Tokenized stocks on Base"}
     />,
     { ...size, fonts },
   );
