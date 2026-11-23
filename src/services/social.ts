@@ -71,6 +71,12 @@ export const listFollowing = cache(async (): Promise<Person[]> => {
   return (await orFallback(serverApi<{ people: Person[] }>("/me/following"), { people: [] })).people;
 });
 
+// Handles of people you blocked; guests have none.
+export const listBlocked = cache(async (): Promise<string[]> => {
+  if (!(await sessionToken())) return [];
+  return (await orFallback(serverApi<{ people: Person[] }>("/me/blocked"), { people: [] })).people.map((p) => p.handle);
+});
+
 // The latest basket buys and copies by other people, newest first, for Live on Home (each can be copied).
 export async function listLiveTrades(myHandle: string, limit = 4): Promise<Post[]> {
   return (await listPosts("everyone")).filter((p) => p.author.handle !== myHandle && p.subject.type === "basket" && p.action !== "Sold").slice(0, limit);

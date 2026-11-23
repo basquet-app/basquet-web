@@ -3,7 +3,7 @@ import { SkeletonWords } from "@/components/data-display/SkeletonWords";
 import { AvatarSkeleton } from "@/components/ui/AvatarSkeleton";
 import { ButtonSkeleton } from "@/components/ui/ButtonSkeleton";
 
-const STATS = 4;
+const STATS = 5;
 
 // ProfileHeader while it loads: photo, name and handle, Follow and options, then the row of numbers.
 export function ProfileHeaderSkeleton() {

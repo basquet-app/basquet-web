@@ -6,6 +6,7 @@ import { cn } from "@/lib/cn";
 import type { Post } from "@/types/social";
 import { PersonLink } from "./PersonLink";
 import { PostFollow } from "./PostFollow";
+import { PostOptions } from "./PostOptions";
 import { PostSubject } from "./PostSubject";
 import { Reactions } from "./Reactions";
 
@@ -13,8 +14,8 @@ type ThesisPostProps = {
   post: Post;
 };
 
-// A post like the app's, divided from the next by a line: who (with a badge for what they did), "Bought · @handle · 1d", Follow if you don't yet, their
-// note, the basket inset, then reactions below.
+// A post like the app's, divided from the next by a line: who (with a badge for what they did), "Bought · @handle · 1d", Follow if you don't yet, ⋯ to
+// report or block, their note, the basket inset, then reactions below.
 export function ThesisPost({ post }: ThesisPostProps) {
   const a = POST_ACTIONS[post.action] ?? POST_ACTIONS.Copied;
   return (
@@ -35,6 +36,7 @@ export function ThesisPost({ post }: ThesisPostProps) {
           </p>
         </div>
         <PostFollow author={post.author} />
+        <PostOptions post={post} />
       </header>
       {post.body ? <p className="text-lead whitespace-pre-wrap wrap-anywhere">{post.body}</p> : null}
       {post.preview ? (

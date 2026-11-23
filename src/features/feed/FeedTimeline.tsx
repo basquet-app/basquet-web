@@ -7,6 +7,7 @@ import { useState } from "react";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { ThesisPost } from "@/components/social/ThesisPost";
+import { ThesisPostSkeleton } from "@/components/social/ThesisPostSkeleton";
 import { useCurrentUser } from "@/hooks/useCurrentUser";
 import { useFollowing } from "@/hooks/useFollowing";
 import { totalReactions } from "@/lib/reactions";
@@ -15,6 +16,7 @@ import type { Post } from "@/types/social";
 import { FollowingStrip } from "./FollowingStrip";
 import { FollowSuggestions } from "./FollowSuggestions";
 import { useMyPosts } from "./my-posts-context";
+import { useFollowingFeed } from "./useFollowingFeed";
 
 type FeedTimelineProps = {
   initialPosts: Post[];
@@ -32,11 +34,11 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
   const me = useCurrentUser().handle;
   const { items: following } = useFollowing();
   const { posts: mine } = useMyPosts();
-  // Following is you plus the people you follow; a face in the strip narrows any tab to that one person.
-  const posts = [...mine, ...initialPosts].filter((p) => {
-    if (person) return p.author.handle === person;
-    return tab !== "Following" || p.author.handle === me || following.includes(p.author.handle);
-  });
+  const onFollowing = tab === "Following";
+  const feed = useFollowingFeed(onFollowing, following);
+  // Following comes from the server (people you follow, not you); a face in the strip narrows any tab to that one person.
+  const source = onFollowing ? (feed.posts ?? []) : [...mine, ...initialPosts];
+  const posts = person ? source.filter((p) => p.author.handle === person) : source;
   const visible = tab === "Top" ? [...posts].sort((a, b) => totalReactions(b.reactions) - totalReactions(a.reactions)) : posts;
   const faces = following.flatMap((h) => people.find((p) => p.handle === h) ?? []);
   // People posting lately whom you don't follow yet, for the empty Following tab.
@@ -51,11 +53,18 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
         {visible.map((post) => (
           <ThesisPost key={post.id} post={post} />
         ))}
-        {visible.length ? null : (
+        {onFollowing && feed.posts === null ? (
+          <>
+            <ThesisPostSkeleton />
+            <ThesisPostSkeleton lines={2} />
+          </>
+        ) : visible.length ? null : (
           <div className="py-10">
-            {person ? (
+            {onFollowing && feed.failed ? (
+              <EmptyState kind="err" icon="users" title="Couldn’t load Following" description="Check your connection and try again." actions={<Button variant="tertiary" size="sm" onClick={feed.retry}>Try again</Button>} />
+            ) : person ? (
               <EmptyState kind="info" icon="users" title="No posts yet" description={`Nothing from @${person} here. Click their photo again to see everyone.`} actions={<Button variant="tertiary" size="sm" onClick={() => setPerson(null)}>Show everyone</Button>} />
-            ) : tab === "Following" ? (
+            ) : onFollowing ? (
               <EmptyState kind="info" icon="users" title="Follow people to fill this up" description="Their trades and notes show up here." actions={suggested.length ? undefined : <Button variant="tertiary" size="sm" onClick={() => setTab(TABS[0])}>See everyone</Button>}>
                 {suggested.length ? <FollowSuggestions people={suggested} /> : null}
               </EmptyState>

@@ -60,7 +60,7 @@ export function BasketHero({ basket, friends, action }: BasketHeroProps) {
           {isCurated(basket) ? null : (
             <>
               <PersonLink handle={basket.curator.handle} className="flex items-center gap-2">
-                <Avatar name={basket.curator.name} size="sm" />
+                <Avatar name={basket.curator.name} src={basket.curator.avatar} size="sm" />
                 Made by {atHandle(basket.curator.handle)}
               </PersonLink>
               <span aria-hidden>·</span>

@@ -80,7 +80,7 @@ export function SearchResults({
                             i === active && "bg-glass-3",
                           )}
                         >
-                          {hit.kind === "person" ? <Avatar name={hit.title} size="sm" /> : <Spheres items={hit.items} size={24} />}
+                          {hit.kind === "person" ? <Avatar name={hit.title} src={hit.person?.avatar} size="sm" /> : <Spheres items={hit.items} size={24} />}
                           <span className="min-w-0 flex-1">
                             <span className="block truncate text-control font-medium">
                               <MatchText text={hit.title} query={query} />

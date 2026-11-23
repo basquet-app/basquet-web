@@ -158,3 +158,24 @@ Differences from the app:
 - The rebalance preview stays in the web's dialog, not a separate screen.
 
 Found, not fixed (backend): a buy is refused with "The creator fee changed" when the maker has no wallet. The basket card hides the fee, so the web sends 0, but `creatorFeeFor` checks the shown rate before it checks the maker's wallet. This hits chip-kings by @rohanbuys locally, and the app hits it too.
+
+**Batch 3 (People and safety): built.**
+- **Report and block:** a ⋯ menu on every post that isn't yours (`PostOptions`: Report post, Block @x) and on every profile (`ProfileOptions`: Share profile, Share to X, then on someone else's Report profile and Block or Unblock). The shared ⋯ menu is `OptionsMenu`. Block asks first (`BlockDialog`), then `PUT /users/:handle/block`, drops the follow on the page and reloads it, so their posts go. Blocking from a profile then opens the feed, like the app. Unblock needs no confirm. Guests are asked to sign in. Calls are in `services/client/moderation.ts`. The profile reads `/me/blocked` on the server to choose Block or Unblock.
+- **Person page:** the X handle as a pill linking to x.com in a new tab, and a Following count beside Followers.
+- **Photos:** people in search results and the maker on the basket hero use their photo, falling back to initials.
+- **Feed:** Following asks `/feed?scope=following` each time the tab opens, and again when who you follow changes (`useFollowingFeed`). It shows skeletons while loading and Try again if the request fails. It no longer includes your own posts, which matches the server and the app.
+
+Checked in the browser at 1280 and 375 against the local backend, signed in as @niabuilds with the dev cookie. The browser token getter read the cookie for the check only, and that change was reverted. Checked:
+- the X pill and the following count on @leowatches
+- reporting a profile and a post (toasts)
+- blocking @leowatches from a post: the confirm, his posts and face gone from the feed, and the follow dropped
+- Unblock on his profile at 375
+- the Following tab's request and its posts
+- search people and the basket hero maker
+
+After the check, both seed follows between @niabuilds and @leowatches were restored. The test reports stay in the local database.
+
+Differences from the app:
+- The app opens post options by long press. The web uses a visible ⋯ on the post.
+- Settings has no Blocked people list, because the app has none either.
+- The local seed people have no uploaded photos, so search showed the name-based demo portraits. The real-photo path is covered by tests.
