@@ -77,8 +77,17 @@ export type OrderDto = {
   filled: string | null;
   status: "created" | "submitted" | "filled" | "failed";
   failureReason: string | null;
+  txHash?: string | null;
+  /** The maker's cut of a buy, sent to them with the swaps. */
+  fee?: { amount: string; bps: number; recipient: { handle: string | null } } | null;
   createdAt: string;
+  /** Last status change; for a filled order, when it filled. */
+  updatedAt?: string;
+  /** One per stock and side; shares and price are set once that stock's trade has filled. */
+  legs?: OrderLeg[];
 };
+
+export type OrderLeg = { ticker: string; side?: "buy" | "sell"; amount?: string; shares?: string | null; price: string | null };
 
 export type Cadence = "weekly" | "monthly";
 export type RecurringDto = { id: string; basketId: string; amount: string; cadence: Cadence; status: "active" | "paused"; nextRunAt: string; buys: number };
@@ -89,8 +98,9 @@ export type SearchDto = { baskets: SearchHitDto[]; stocks: SearchHitDto[]; peopl
 export type LeaderDto = Person & { rank: number; rankChange?: number; basketId?: string; basketName: string; returnPct: number; items?: AllocationItem[]; holders?: number };
 export type LeaderboardDto = { leaders: LeaderDto[]; stats: { investors: number; baskets: number } };
 
-export type ActivityKind = "buy" | "sell" | "rebalance" | "deposit" | "withdrawal" | "gift_sent" | "gift_received" | "gift_claimed";
-export type ActivityDto = { id: string; kind: ActivityKind; title: string; detail: string; amount: string | null; href: string | null; txHash?: string | null; createdAt: string };
+export type ActivityKind = "buy" | "sell" | "rebalance" | "deposit" | "withdrawal" | "gift_sent" | "gift_received" | "gift_claimed" | "creator_fee";
+// source: deposits only, how the money came in.
+export type ActivityDto = { id: string; kind: ActivityKind; title: string; detail: string; amount: string | null; href: string | null; txHash?: string | null; createdAt: string; source?: "card" | "wallet" | null };
 
 export type HoldersDto = { count: number; people: Person[] };
 

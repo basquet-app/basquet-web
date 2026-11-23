@@ -17,3 +17,7 @@ export const TRADING_OFF = {
   failed: "Couldn’t turn on trading. Try again.",
   noWallet: "Your wallet is still being set up. Try again in a moment.",
 };
+
+// Activity detail: under a pending order, and under a withdrawal.
+export const PRICE_PENDING_NOTE = "Prices come from live market quotes when your order runs, so it can fill slightly above or below what you saw, within a set limit.";
+export const WITHDRAWAL_NOTE = "Transfers on Base can’t be reversed. Check the address with the wallet or exchange that owns it.";

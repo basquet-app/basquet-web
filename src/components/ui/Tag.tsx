@@ -9,6 +9,7 @@ const TONES: Record<TagTone, string> = {
   accent: "bg-lime text-on-lime",
   up: "bg-up-soft text-up",
   down: "bg-down-soft text-down",
+  pending: "bg-amber/15 text-amber",
 };
 
 type TagProps = {

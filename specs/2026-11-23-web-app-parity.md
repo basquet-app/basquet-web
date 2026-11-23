@@ -1,0 +1,129 @@
+# Web catches up with the app (everything but onramps)
+
+## Goal
+Everything the iOS app lets you do or see, the web app does too, in the web's own minimal style. Leave out the card and Apple Pay onramp.
+
+## Context
+- **How this list was made:** a code comparison on 2026-11-23 of `basquet-mobile` (main, `3812dff`) and `basquet-web` (main, `a7ad8e5`). Both are pushed.
+- **Style:** the web keeps its look. The Figma mobile frames are for the native app only. Gaps are about features, the data shown, states and flows.
+- **Backend:** every endpoint these features need already exists and is deployed or pushed:
+  - `/orders/:id` with `legs`, `fee` and `updatedAt`
+  - `/withdrawals/:id`
+  - `/activity` with `source` and `creator_fee`
+  - report and block: `/posts/:id/report`, `/users/:h/report`, `/users/:h/block`, `/me/blocked`
+  - `/feed?scope=following`
+  - `/me/wallet/refresh`
+  - Exception: the creator fee fields need the backend deploy that's still pending.
+- **Already matching** (checked, no work): live prices, chart ranges and trade marks on held baskets, the rebalance-needed card, copy and share basket, Ask saved chats, sending gifts and gift history, withdraw, recurring buys, settings, search, learn, notifications, eligibility, Turn on trading, holders, and the stock and leaderboard pages.
+- **Constraints:**
+  - Tailwind only, files under 150 lines.
+  - Dec 5 submission.
+  - Each batch ships on its own.
+
+## Scope
+**In:** batches 1–4 below.
+
+**Out:**
+- Card and Apple Pay onramps.
+- Intro slides: the web has the landing page.
+- Push delivery and haptics: native only.
+- Learn lesson id renames: links already work.
+
+## Batches
+Each batch is one commit, checked in the browser at 375 and 1280 widths.
+
+### Batch 1: Activity (L)
+The app's newest work, and where the web is furthest behind.
+
+1. **Types** (`api/types.ts`, `api/social-mappers.ts`):
+   - `OrderDto` gains `legs`, `fee`, `updatedAt` and `txHash`.
+   - `ActivityItem` gains `kind`, `createdAt`, a numeric `amount`, `incoming`, `pending`, `failed`, `source`, `txHash` and `href`.
+   - `creator_fee` gets a sparkle icon and a `+`.
+2. **New `lib/activity-groups.ts`:** a copy of mobile's `groupByDay`, `FILTERS` and `matchesFilter`, with its tests.
+3. **`/activity` page:**
+   - Filter chips (All, Buys, Sells, Gifts, Deposits, Withdrawals).
+   - Rows grouped by day (Today, Yesterday, "Nov 18").
+   - Clock times, `+` on money in, amber for pending and red for failed.
+   - "No gifts yet" when a filter is empty.
+   - Gift rows open `/gifts`. Order, withdrawal, deposit and fee rows open their detail.
+   - This applies to both `ActivityPanel` (phone) and `ActivityTable` (desktop).
+4. **New `/activity/[id]` page** (`features/activity/*`):
+   - **Order:** Placed, Filled, Reason, Paid from or to Cash, Network fee, Creator fee and who got it, and Total. Then each stock with its shares, average price and dollars. A rebalance shows Sold and Bought separately. Then a copyable Order ID, Buy again, and View on Basescan.
+   - **Withdrawal:** To (copy), status, reason, They receive, Transaction.
+   - **Deposit:** From (Card or Wallet), Received, Amount, Transaction.
+   - **Creator fee:** From (basket), Received, Amount, Transaction.
+   - **States:** a pending order or withdrawal refreshes every 1.5s for about a minute. Not found and Try again are handled.
+
+### Batch 2: Your money on the basket page and trading (M)
+5. **Holding card on the basket page:** "Your holding $X · Gain $Y (Z%)". `getPortfolio` keeps `cost`.
+6. **Buy form:** the "Your $X buys" split by stock, with the creator fee row, plus "Next buy {date}. Pause or cancel any time." for recurring buys. This replaces the one-line fee note.
+7. **Sell part of one stock:** an amount field with quick picks and Max (that stock's share of your holding), instead of all-only.
+8. **Trade marks after selling out:** basket, stock and portfolio charts read `tradeHistory`, like the app.
+9. **Rebalance:**
+   - A trade preview ("About $X moves between stocks", plus what each stock sells or buys).
+   - Hide "Rebalance needed" when no trade would clear the $1 minimum.
+   - `on_target` reads as "Already close enough, nothing traded".
+   - The maker's update names the stock that moved most, with their note.
+10. **After a buy, Share** posts the trade and shares `/p/:id`, which unfurls as the "@you bought…" card, instead of the basket link.
+
+### Batch 3: People and safety (M)
+11. **Report a post and report a profile; block and unblock with a confirm step.** Blocking hides each other's posts and unfollows both ways. This adds a ⋯ menu on posts and profiles. App Store review expects reporting and blocking wherever users post, and the web should match.
+12. **Person page:**
+    - The X handle linking to x.com.
+    - A following count.
+    - Share profile and Share to X.
+13. **Photos:** people in search results and the maker on the basket hero show their photo instead of initials.
+14. **Feed:** the Following tab asks the server (`scope=following`) instead of filtering the first page in the browser.
+
+### Batch 4: Gifts, wallet, builder, small extras (M)
+15. **Gift claim page states:**
+    - Your own gift: "Waiting for someone to claim it".
+    - "This gift is for @x".
+    - Still settling after a claim.
+    - Turn on trading first.
+    - What the gift buys, stock by stock.
+16. **Deposit (wallet address only):**
+    - Check `/me/wallet/refresh` every 30s while open, so arriving USDC shows.
+    - Show the full address on one line, Token and Network, and Share.
+17. **Withdraw:** your last 3 addresses, tap to fill; a Paste button.
+18. **Build basket:**
+    - `basket_exists` offers "Open {name}" or "Change weights".
+    - A success screen with the share card.
+19. **Small extras:**
+    - A master push switch.
+    - A "Start with $5" card on Home when you own nothing.
+    - A gifts summary with Sent and Received totals.
+
+## Edge cases
+- **Activity detail opened for an id that isn't yours:** "Couldn't find this".
+- **Offline:** Try again.
+- **Activity rows from older backends** (no `source` or `kind`): they fall back to today's row text.
+- **Blocking someone you follow:** unfollows both ways (backend rule).
+- **Creator fee rows before the backend deploy:** they don't appear. Nothing breaks.
+
+## Acceptance criteria
+- [ ] Each batch's items work in the browser at 375 and 1280 widths, in Safari.
+- [ ] Typecheck, lint, vitest and `next build` pass after each batch. No file is over 150 lines.
+- [ ] No onramp code is touched.
+
+## Test plan
+- **Vitest:** activity grouping and filters, activity mappers, the detail view states, the rebalance preview, and gift claim states.
+- **By hand:** a local backend (simulated executor) with seed users, going through each batch's flows on the web preview.
+
+## Rollout
+- Each batch is committed and pushed on its own, after the browser check.
+- The web deploys from main.
+- Creator fee display waits for the backend deploy and `CREATOR_FEE_BPS`.
+
+## Open questions
+1. Build all four batches in order before Dec 5? My estimate is about 2–3 days in total; batch 1 is about half a day.
+
+## Result
+**Batch 1 (Activity): built.** Types and mapper (`kind`, numeric `amount`, `incoming`, `pending`, `failed`, `source`, `txHash`, `href`; `creator_fee` with the sparkle and a +), `lib/activity-groups.ts` with tests, the filtered, day-grouped `/activity` list in `ActivityPanel` (phones) and `ActivityTable` (desktop), and `/activity/[id]` for orders, withdrawals, deposits and creator fees, with 1.5 s polling (40 times), not found, Try again, copy buttons, Buy again (opens the web's buy modal) and View on Basescan. Checked in the browser at 375 and 1280, signed in as a seed user (dev auth cookie) against the local backend.
+
+Differences from the app:
+- Day labels and clock times render in UTC on the server and the first browser paint, then switch to the viewer's time zone once the page hydrates, so they never mismatch.
+- Network fee reads "Gas-free" (the web's existing wording) instead of "$0.00 · paid by Basquet".
+- Portfolio's short list now uses the same rows: "Today, 2:14 PM", the amount on the right, and a link to the detail instead of Basescan. The desktop table keeps its View transaction column.
+- The detail loads on the server. Only the polling while pending runs in the browser, and it needs the Privy session.
+- The local seed data had no creator fee rows and no deposits with a source or transaction, so those parts are covered by tests only.

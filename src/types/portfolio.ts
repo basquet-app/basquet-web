@@ -1,3 +1,4 @@
+import type { ActivityKind } from "@/api/types";
 import type { IconName } from "@/constants/icons";
 
 /** A day you bought, sold or received a gift of a basket; `at` places it on the 1H and 1D charts. */
@@ -15,15 +16,24 @@ export type PortfolioPosition = {
 
 export type ActivityItem = {
   id: string;
+  kind: ActivityKind;
   icon: IconName;
   title: string;
+  /** What's worth saying under the title (a status that isn't obvious, or Card / Wallet); rows add the clock time. */
   detail: string;
-  /** The same detail in parts, for the desktop table's columns: "Nov 16", "$5.00", "Completed". */
-  date: string;
-  amount: string | null;
+  /** The backend's status line in full, for the desktop table's Status column. */
   status: string;
+  pending: boolean;
+  failed: boolean;
+  amount?: number;
+  /** Money that came to you (sells, deposits, claimed gifts, creator fees), shown with a +. */
+  incoming: boolean;
+  href?: string;
+  txHash?: string;
   /** The Base transaction that moved the money, on a block explorer; absent while nothing has been sent. */
   txUrl?: string;
+  source?: "card" | "wallet";
+  createdAt: string;
 };
 
 export type RecurringBuy = {

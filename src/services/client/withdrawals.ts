@@ -3,6 +3,7 @@ import { toAmount } from "@/api/mappers";
 import type { IntentKeys } from "@/lib/intent-keys";
 
 export type Withdrawal = { id: string; to: string; amount: string; status: "created" | "sent" | "failed"; failureReason: string | null; txHash: string | null };
+export type PastWithdrawal = Withdrawal & { createdAt: string };
 
 const POLL_MS = 1500;
 // About a minute of waiting; after that the send carries on in the background and a notification says how it ended.

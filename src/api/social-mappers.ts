@@ -1,7 +1,6 @@
 import { txUrl } from "@/lib/explorer";
 import { ICON_PATHS, type IconName } from "@/constants/icons";
-import { formatUsd } from "@/lib/format";
-import { dayLabel, isToday, timeAgo } from "@/lib/time-ago";
+import { isToday, timeAgo } from "@/lib/time-ago";
 import type { AppNotification } from "@/types/notification";
 import type { ActivityItem } from "@/types/portfolio";
 import type { Leader, Post } from "@/types/social";
@@ -29,13 +28,33 @@ const ACTIVITY_ICONS: Record<ActivityKind, IconName> = {
   gift_received: "gift",
   gift_claimed: "gift",
   withdrawal: "arrow-up",
+  creator_fee: "sparkle",
 };
 
+// A gift sent to you only becomes yours when you claim it, so the claim row carries the +, not the "sent you" row.
+const INCOMING = new Set<ActivityKind>(["sell", "deposit", "gift_claimed", "creator_fee"]);
+// Said by the row's icon and title already, so the second line keeps only what's worth noticing.
+const QUIET = new Set(["", "Completed", "Sent", "USDC"]);
+const SOURCE = { card: "Card", wallet: "Wallet" } as const;
+
 export function toActivity(dto: ActivityDto): ActivityItem {
-  const date = dayLabel(dto.createdAt);
-  const amount = dto.amount ? formatUsd(toMoney(dto.amount)) : null;
-  const detail = [date, amount, dto.detail || null].filter(Boolean).join(" · ");
-  return { id: dto.id, icon: ACTIVITY_ICONS[dto.kind] ?? "swap", title: dto.title, detail, date, amount, status: dto.detail, txUrl: dto.txHash ? txUrl(dto.txHash) : undefined };
+  return {
+    id: dto.id,
+    kind: dto.kind,
+    icon: ACTIVITY_ICONS[dto.kind] ?? "swap",
+    title: dto.title,
+    detail: dto.source ? SOURCE[dto.source] : QUIET.has(dto.detail) ? "" : dto.detail,
+    status: dto.detail,
+    pending: dto.detail === "Processing" || dto.detail === "Sending",
+    failed: dto.detail.startsWith("Failed"),
+    amount: dto.amount ? toMoney(dto.amount) : undefined,
+    incoming: INCOMING.has(dto.kind),
+    href: dto.href ? toWebHref(dto.href) : undefined,
+    txHash: dto.txHash ?? undefined,
+    txUrl: dto.txHash ? txUrl(dto.txHash) : undefined,
+    source: dto.source ?? undefined,
+    createdAt: dto.createdAt,
+  };
 }
 
 export function toLeader(dto: LeaderDto): Leader {

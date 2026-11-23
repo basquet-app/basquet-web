@@ -45,6 +45,6 @@ describe("mappers", () => {
     const plan = toRecurring({ id: "r", basketId: "b", amount: "10.00", cadence: "weekly", status: "paused", nextRunAt: "2026-11-16T09:00:00Z", buys: 3 });
     expect(plan).toMatchObject({ amount: 10, cadence: "every week", paused: true, buys: 3 });
     const row = toActivity({ id: "a", kind: "deposit", title: "Added funds", detail: "", amount: "100.00", href: null, createdAt: new Date().toISOString() });
-    expect(row).toMatchObject({ icon: "arrow-down-left", detail: "Today · $100.00" });
+    expect(row).toMatchObject({ kind: "deposit", icon: "arrow-down-left", detail: "", amount: 100, incoming: true, pending: false, failed: false });
   });
 });

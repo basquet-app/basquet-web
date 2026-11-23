@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { Icon } from "@/components/ui/Icon";
 import type { IconName } from "@/constants/icons";
@@ -17,11 +18,13 @@ type ListRowProps = {
   className?: string;
   /** An outside page this row opens in a new tab; the row becomes a link and shows a chevron. */
   externalHref?: string;
+  /** A page in the app this row opens; the row becomes a link and shows a chevron. */
+  href?: string;
   linkLabel?: string;
 };
 
-export function ListRow({ icon, leading, title, subtitle, end, chevron = false, wrap = false, compact = false, className, externalHref, linkLabel }: ListRowProps) {
-  const classes = cn("flex min-h-15 items-center gap-3 px-4 py-2.5", icon || leading ? "divider-inset-17" : "not-first:border-t not-first:border-line", externalHref && "transition-colors hover:bg-glass-2 focus-ring", className);
+export function ListRow({ icon, leading, title, subtitle, end, chevron = false, wrap = false, compact = false, className, externalHref, href, linkLabel }: ListRowProps) {
+  const classes = cn("flex min-h-15 items-center gap-3 px-4 py-2.5", icon || leading ? "divider-inset-17" : "not-first:border-t not-first:border-line", (externalHref || href) && "transition-colors hover:bg-glass-2 focus-ring", className);
   const body = (
     <>
       {icon ? (
@@ -36,9 +39,15 @@ export function ListRow({ icon, leading, title, subtitle, end, chevron = false, 
         {subtitle ? <div className={cn("text-small text-ink-2", !wrap && "truncate")}>{subtitle}</div> : null}
       </div>
       {end}
-      {chevron || externalHref ? <Icon name="chevron-right" size={18} className="text-ink-3" /> : null}
+      {chevron || externalHref || href ? <Icon name="chevron-right" size={18} className="text-ink-3" /> : null}
     </>
   );
+  if (href)
+    return (
+      <Link href={href} aria-label={linkLabel} className={classes}>
+        {body}
+      </Link>
+    );
   return externalHref ? (
     <a href={externalHref} target="_blank" rel="noreferrer" aria-label={linkLabel} className={classes}>
       {body}

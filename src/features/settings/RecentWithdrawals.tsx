@@ -7,9 +7,8 @@ import { txUrl } from "@/lib/explorer";
 import { formatUsd } from "@/lib/format";
 import { shortAddress } from "@/lib/identity";
 import { timeAgo } from "@/lib/time-ago";
-import type { Withdrawal } from "@/services/client/withdrawals";
+import type { PastWithdrawal as Past } from "@/services/client/withdrawals";
 
-type Past = Withdrawal & { createdAt: string };
 const STATUS = { created: "Sending", sent: "Sent", failed: "Failed" } as const;
 const SHOWN = 5;
 

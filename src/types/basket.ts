@@ -3,7 +3,7 @@ import type { AllocationItem } from "./stock";
 
 export type Period = "1M" | "6M" | "1Y" | "ALL";
 
-export type TagTone = "neutral" | "accent" | "up" | "down";
+export type TagTone = "neutral" | "accent" | "up" | "down" | "pending";
 
 export type BasketTag = {
   label: string;
