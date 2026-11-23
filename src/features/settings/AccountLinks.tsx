@@ -45,7 +45,7 @@ export function AccountLinks({ xHandle, wallet }: AccountLinksProps) {
         <SettingsRow
           icon="x-logo"
           title="X"
-          detail={xHandle ? atHandle(xHandle) : "Show your X handle and photo on Basquet"}
+          detail={xHandle ? atHandle(xHandle) : "Show your X username and photo on Basquet"}
           end={
             xHandle ? (
               <span className="flex items-center gap-2">

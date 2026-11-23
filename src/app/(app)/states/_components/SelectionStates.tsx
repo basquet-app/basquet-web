@@ -33,7 +33,7 @@ export function SelectionStates() {
             <Switch label="Disabled" checked={false} onChange={() => undefined} disabled />
           </div>
         </StateCell>
-        <TextField label="Default" placeholder="Email or X handle" />
+        <TextField label="Default" placeholder="Email or X username" />
         <TextField label="Error" defaultValue="@leo" error="No Basquet or X account with that name." />
         <TextField label="With hint" defaultValue="@leowatches" hint="New to Basquet? The gift invites them." />
         <TextField label="Disabled" defaultValue="@niabuilds" disabled />

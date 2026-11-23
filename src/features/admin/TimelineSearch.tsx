@@ -8,7 +8,7 @@ export function TimelineSearch({ handle }: { handle?: string }) {
     <Form action="/admin/timeline" className="flex max-w-xl items-end gap-3">
       <TextField
         name="handle"
-        label="Handle"
+        label="Username"
         placeholder="handle"
         prefix="@"
         defaultValue={handle}

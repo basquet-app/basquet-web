@@ -25,7 +25,7 @@ export function useSendGift(onSent: (summary: SentSummary) => void) {
   const router = useRouter();
   const allowed = useTradingGate();
 
-  const toError = (to: string) => (to.trim() && !HANDLE.test(to.trim()) && !EMAIL.test(to.trim()) ? "Use an @handle or an email, or leave it empty to get a link." : undefined);
+  const toError = (to: string) => (to.trim() && !HANDLE.test(to.trim()) && !EMAIL.test(to.trim()) ? "Use a @username or an email, or leave it empty to get a link." : undefined);
 
   async function send({ basketId, basketName, amount, to, message }: { basketId: string; basketName: string; amount: number; to: string; message: string }) {
     const email = EMAIL.test(to.trim()) ? to.trim() : "";
@@ -39,7 +39,7 @@ export function useSendGift(onSent: (summary: SentSummary) => void) {
       router.refresh();
     } catch (error) {
       if (isNotEligible(error)) toast({ kind: "err", ...NOT_ELIGIBLE });
-      else if (isStatus(error, 404)) toast({ kind: "err", title: `No one goes by @${handle}`, description: "Check the handle, or leave it empty to get a link." });
+      else if (isStatus(error, 404)) toast({ kind: "err", title: `No one goes by @${handle}`, description: "Check the username, or leave it empty to get a link." });
       else toast({ kind: "err", title: "Couldn’t send the gift", description: errorMessage(error) });
     } finally {
       setSending(false);

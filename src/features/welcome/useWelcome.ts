@@ -42,7 +42,7 @@ export function useWelcome({ name: initialName, needsProfile }: WelcomeOptions) 
       if (result === "not_eligible") return setBlocked(true);
       enter();
     } catch (error) {
-      if (error instanceof ApiError && error.code === "handle_taken") setErrors({ handle: "That handle is taken. Try another." });
+      if (error instanceof ApiError && error.code === "handle_taken") setErrors({ handle: "That username is taken. Try another." });
       else setErrors({ form: errorMessage(error) });
     } finally {
       setSaving(false);

@@ -28,7 +28,7 @@ export function WelcomeForm({ name, needsProfile }: WelcomeFormProps) {
       {needsProfile ? (
         <>
           <TextField label="Name" autoComplete="name" value={welcome.name} onChange={(e) => welcome.setName(e.target.value)} />
-          <TextField label="Handle" prefix="@" autoCapitalize="none" value={welcome.handle} error={welcome.errors.handle} hint="3 to 20 letters, numbers or underscores" onChange={(e) => welcome.setHandle(e.target.value)} />
+          <TextField label="Username" prefix="@" autoCapitalize="none" value={welcome.handle} error={welcome.errors.handle} hint="3 to 20 letters, numbers or underscores" onChange={(e) => welcome.setHandle(e.target.value)} />
         </>
       ) : null}
       <SelectField label="Country you live in" placeholder="Choose a country" options={COUNTRIES} value={welcome.country} onChange={welcome.setCountry} />

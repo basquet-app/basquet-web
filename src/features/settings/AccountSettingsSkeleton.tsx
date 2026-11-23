@@ -38,7 +38,7 @@ export function AccountSettingsSkeleton() {
       </SettingsSection>
       <SettingsSection title="Connected" description="Your X account and the wallet that holds your stocks.">
         <ul className="flex flex-col">
-          <SettingsRowSkeleton title="X" detail="Show your X handle and photo on Basquet" end={<ButtonSkeleton size="sm" className={ROW_BUTTON}>Connect</ButtonSkeleton>} />
+          <SettingsRowSkeleton title="X" detail="Show your X username and photo on Basquet" end={<ButtonSkeleton size="sm" className={ROW_BUTTON}>Connect</ButtonSkeleton>} />
           <SettingsRowSkeleton title="Base wallet" end={<ButtonSkeleton size="sm" icon className={ROW_BUTTON}>Copy</ButtonSkeleton>} />
         </ul>
       </SettingsSection>

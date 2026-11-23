@@ -78,7 +78,7 @@ export const LESSONS: Lesson[] = [
     icon: "gift",
     title: "Gifting",
     body: [
-      "Send any basket as a gift from $5, to someone’s @handle or as a link anyone can claim. The money is set aside from your balance when you send it.",
+      "Send any basket as a gift from $5, to someone’s @username or as a link anyone can claim. The money is set aside from your balance when you send it.",
       "When they claim it, the basket is bought for them. If nobody claims it in 30 days, the money comes back to you.",
     ],
   },
