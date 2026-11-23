@@ -17,8 +17,8 @@ const sending = (w: PastWithdrawal) => w.status === "created";
 // One line of Activity in full, refreshed while an order or withdrawal is still settling; or why it can't be shown.
 export function ActivityDetail({ data }: { data: ActivityDetailData }) {
   const router = useRouter();
-  const order = useLiveRecord<OrderDto>(data.order, data.order ? `/orders/${data.order.id}` : null, "order", isPending);
-  const withdrawal = useLiveRecord(data.withdrawal, data.withdrawal ? `/withdrawals/${data.withdrawal.id}` : null, "withdrawal", sending);
+  const order = useLiveRecord<OrderDto>(data.order, data.order ? `/orders/${encodeURIComponent(data.order.id)}` : null, "order", isPending);
+  const withdrawal = useLiveRecord(data.withdrawal, data.withdrawal ? `/withdrawals/${encodeURIComponent(data.withdrawal.id)}` : null, "withdrawal", sending);
   const { item } = data;
 
   if (order) return <OrderDetail order={order} line={item?.title ?? orderLine(order, data.basket)} icon={item?.icon} basket={data.basket} names={data.names} />;

@@ -7,7 +7,7 @@ import type { SearchHit } from "@/types/search";
 // The backend sends a stock to a basket holding it (the app's choice); the web has a page for each stock.
 const hrefOf = (h: SearchHitDto) => (h.kind === "stock" && h.id.startsWith("stock:") ? `/stocks/${encodeURIComponent(h.id.slice(6))}` : toWebHref(h.href));
 const toHit = (h: SearchHitDto): SearchHit => ({ ...h, href: hrefOf(h), items: withColors(h.items ?? []) });
-const personHit = (p: Person): SearchHit => ({ id: `person:${p.handle}`, kind: "person", title: p.name, caption: `@${p.handle}`, href: `/people/${p.handle}`, items: [], person: p });
+const personHit = (p: Person): SearchHit => ({ id: `person:${p.handle}`, kind: "person", title: p.name, caption: `@${p.handle}`, href: `/people/${encodeURIComponent(p.handle)}`, items: [], person: p });
 
 // Basquet people matching a name or handle, e.g. while typing who a gift is for.
 export async function searchPeople(query: string): Promise<Person[]> {

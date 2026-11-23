@@ -1,6 +1,6 @@
-import { scrubGiftCode } from "@/lib/scrub-gift-code";
-import posthog from "posthog-js";
+import posthog, { type CaptureResult } from "posthog-js";
 import { POSTHOG_HOST, POSTHOG_KEY } from "@/constants/env";
+import { scrubDeep } from "@/lib/scrub";
 
 // The same names the mobile app and backend send, so funnels line up across platforms.
 export type AnalyticsEvent =
@@ -26,8 +26,11 @@ export type AnalyticsEvent =
   | "basket_created"
   | "basket_copied";
 
-
 let started = false;
+
+// Gift codes, emails and addresses out of every property ($current_url, $pathname, $referrer and our own) before sending.
+export const scrubCapture = (event: CaptureResult | null) =>
+  event && { ...event, properties: scrubDeep(event.properties), $set: scrubDeep(event.$set), $set_once: scrubDeep(event.$set_once) };
 
 // Browser only; without a key every call below is a no-op.
 export function initAnalytics() {
@@ -38,14 +41,7 @@ export function initAnalytics() {
     capture_pageview: "history_change",
     // Named events only: autocapture would send clicked text (handles, amounts).
     autocapture: false,
-    before_send: (event) => {
-      if (!event) return event;
-      for (const key of ["$current_url", "$pathname", "$referrer", "$prev_pageview_pathname"]) {
-        const value = event.properties[key];
-        if (typeof value === "string") event.properties[key] = scrubGiftCode(value);
-      }
-      return event;
-    },
+    before_send: scrubCapture,
     person_profiles: "identified_only",
     disable_session_recording: true,
     session_recording: { maskAllInputs: true },

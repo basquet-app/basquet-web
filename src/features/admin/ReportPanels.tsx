@@ -21,8 +21,8 @@ export function ReportPanels({ reports }: { reports: AdminOverview["reports"] })
             value: r.handle ? (
               <ModerationActions
                 actions={[
-                  { label: "Dismiss", path: `/admin/users/${r.handle}/reports`, done: "Reports dismissed" },
-                  ...(r.hasPhoto ? [{ label: "Remove photo", path: `/admin/users/${r.handle}/avatar`, done: "Photo removed", danger: true }] : []),
+                  { label: "Dismiss", path: `/admin/users/${encodeURIComponent(r.handle)}/reports`, done: "Reports dismissed" },
+                  ...(r.hasPhoto ? [{ label: "Remove photo", path: `/admin/users/${encodeURIComponent(r.handle)}/avatar`, done: "Photo removed", danger: true }] : []),
                 ]}
               />
             ) : (
@@ -44,8 +44,8 @@ export function ReportPanels({ reports }: { reports: AdminOverview["reports"] })
             value: (
               <ModerationActions
                 actions={[
-                  { label: "Dismiss", path: `/admin/posts/${r.postId}/reports`, done: "Reports dismissed" },
-                  { label: "Remove post", path: `/admin/posts/${r.postId}`, done: "Post removed", danger: true },
+                  { label: "Dismiss", path: `/admin/posts/${encodeURIComponent(r.postId)}/reports`, done: "Reports dismissed" },
+                  { label: "Remove post", path: `/admin/posts/${encodeURIComponent(r.postId)}`, done: "Post removed", danger: true },
                 ]}
               />
             ),

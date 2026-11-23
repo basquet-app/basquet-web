@@ -12,3 +12,6 @@ export function safeNextPath(raw: string | null, origin: string) {
     return "/";
   }
 }
+
+// The page's own ?next=, checked the same way; browser only.
+export const nextFromLocation = () => safeNextPath(new URLSearchParams(window.location.search).get("next"), window.location.origin);

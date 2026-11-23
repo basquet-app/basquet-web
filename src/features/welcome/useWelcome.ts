@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ApiError, errorMessage } from "@/api/client";
 import { track } from "@/lib/observability/analytics";
+import { nextFromLocation } from "@/lib/safe-next";
 import { confirmEligibility, saveProfile } from "@/services/client/account";
 
 const HANDLE = /^[a-zA-Z0-9_]{3,20}$/;
@@ -25,8 +26,7 @@ export function useWelcome({ name: initialName, needsProfile }: WelcomeOptions) 
 
   // Back to where they came from (a gift link, say), but only to a page on this site.
   function enter() {
-    const next = new URLSearchParams(window.location.search).get("next");
-    router.replace(next?.startsWith("/") && !next.startsWith("//") ? next : "/");
+    router.replace(nextFromLocation());
     router.refresh();
   }
 

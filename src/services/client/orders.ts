@@ -22,7 +22,7 @@ export async function placeOrder({ kind, basketId, amount, ticker, targetVersion
   keys.settled();
   for (let i = 0; i < MAX_POLLS && isPending(order); i++) {
     await wait(pollMs);
-    order = (await api<{ order: OrderDto }>(`/orders/${order.id}`).catch(() => ({ order }))).order;
+    order = (await api<{ order: OrderDto }>(`/orders/${encodeURIComponent(order.id)}`).catch(() => ({ order }))).order;
   }
   return order;
 }
@@ -33,7 +33,7 @@ export async function startRecurring(basketId: string, amount: number, cadence: 
 }
 
 export function setRecurringPaused(id: string, paused: boolean) {
-  return api(`/recurring/${id}`, { method: "PATCH", body: { status: paused ? "paused" : "active" } });
+  return api(`/recurring/${encodeURIComponent(id)}`, { method: "PATCH", body: { status: paused ? "paused" : "active" } });
 }
 
 // Rebalance every basket you hold back to its target weights; each runs as its own order in the background.

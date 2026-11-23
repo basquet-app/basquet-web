@@ -25,7 +25,7 @@ export async function withdraw({ to, amount }: { to: string; amount: number | "a
   keys.settled();
   for (let i = 0; i < MAX_POLLS && withdrawal.status === "created"; i++) {
     await wait(pollMs);
-    withdrawal = (await api<{ withdrawal: Withdrawal }>(`/withdrawals/${withdrawal.id}`).catch(() => ({ withdrawal }))).withdrawal;
+    withdrawal = (await api<{ withdrawal: Withdrawal }>(`/withdrawals/${encodeURIComponent(withdrawal.id)}`).catch(() => ({ withdrawal }))).withdrawal;
   }
   return withdrawal;
 }

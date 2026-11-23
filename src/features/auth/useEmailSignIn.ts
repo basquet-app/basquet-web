@@ -6,13 +6,10 @@ import { useEffect, useState } from "react";
 import { useFlow } from "@/hooks/useFlow";
 import { useAuth } from "@/hooks/useAuth";
 import { track } from "@/lib/observability/analytics";
-import { safeNextPath } from "@/lib/safe-next";
+import { nextFromLocation, safeNextPath } from "@/lib/safe-next";
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CODE = /^\d{6}$/;
-
-// Where to go after signing in: a same-site path from ?next=, never another origin.
-const nextPath = () => safeNextPath(new URLSearchParams(window.location.search).get("next"), window.location.origin);
 
 export type SignInOptions = {
   /** Where to go once signed in; the page's ?next= (or Home) when omitted. */
@@ -33,7 +30,7 @@ export function useEmailSignIn({ next, onDone }: SignInOptions = {}) {
   useEffect(() => {
     if (!ready || !authenticated) return;
     refreshSession().finally(() => {
-      router.replace(next ? safeNextPath(next, window.location.origin) : nextPath());
+      router.replace(next ? safeNextPath(next, window.location.origin) : nextFromLocation());
       router.refresh();
       onDone?.();
     });

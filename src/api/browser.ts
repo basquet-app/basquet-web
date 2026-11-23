@@ -1,5 +1,6 @@
 import { BROWSER_API_BASE } from "@/constants/env";
 import { report } from "@/lib/observability/report";
+import { scrubText } from "@/lib/scrub";
 import { ApiError, request, type RequestOptions } from "./client";
 
 type TokenGetter = () => Promise<string | null>;
@@ -20,8 +21,8 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
   try {
     return await request<T>(path, { ...options, base: BROWSER_API_BASE, token });
   } catch (error) {
-    // Screens turn failures into toasts, so this is the one place they get recorded. Gift codes are secrets: keep them out.
-    report(error, { api: `${options.method ?? "GET"} ${path.replace(/^\/gifts\/[^/]+/, "/gifts/[code]").split("?")[0]}` });
+    // Screens turn failures into toasts, so this is the one place they get recorded. Gift codes are secrets: scrubbed out.
+    report(error, { api: `${options.method ?? "GET"} ${scrubText(path).split("?")[0]}` });
     throw error;
   }
 }
