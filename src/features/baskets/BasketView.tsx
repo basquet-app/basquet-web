@@ -87,6 +87,7 @@ export async function BasketView({ params }: BasketViewProps) {
             balance={portfolio.balance}
             held={held ?? 0}
             minAmount={basket.minAmount}
+            fee={basket}
           />
         }
       />

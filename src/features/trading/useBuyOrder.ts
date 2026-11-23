@@ -20,12 +20,14 @@ type BuyOrderOptions = {
   minAmount: number;
   initialAmount?: number;
   initialFrequency?: string;
+  /** The creator fee this screen shows, sent with buys. */
+  creatorFeeBps?: number;
 };
 
 const CADENCE: Record<string, Cadence> = { Monday: "weekly", "1st of the month": "monthly" };
 
 // One buy or sell against the backend: amount, how often, then processing → done, still processing, or failed.
-export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once" }: BuyOrderOptions) {
+export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once", creatorFeeBps = 0 }: BuyOrderOptions) {
   const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
   const [keys] = useState(intentKeys);
   const toast = useToast();
@@ -47,7 +49,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
       const all = side === "Sell" && Math.abs(value - balance) < 0.01;
       track("order_started", { kind: side === "Sell" ? "sell" : "buy", basketId, amount: value });
-      const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value }, keys);
+      const order = await placeOrder({ kind: side === "Sell" ? "sell" : "buy", basketId, amount: all ? "all" : value, ...(side === "Sell" ? {} : { creatorFeeBps }) }, keys);
       setOrderId(order.id);
       track(`order_${order.status === "created" ? "submitted" : order.status}`, { kind: order.kind, basketId, amount: value });
       if (order.status === "failed") throw new Error(order.failureReason ?? "Nothing was charged. Try again in a moment.");

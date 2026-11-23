@@ -13,6 +13,8 @@ import { OrderDialogs } from "./OrderDialogs";
 import { TradeGate } from "./TradeGate";
 import { useBuyOrder } from "./useBuyOrder";
 import { useSignedIn } from "@/hooks/useSignedIn";
+import type { Basket } from "@/types/basket";
+import { CreatorFeeLine, useCreatorFeeBps } from "./CreatorFeeLine";
 
 const SIDES = ["Buy", { value: "Sell", label: "Sell", tone: "down" as const }];
 
@@ -24,14 +26,16 @@ type BuyPanelProps = {
   /** What you hold of this basket: the most you can sell. */
   held: number;
   minAmount: number;
+  /** Who made it and their fee, for the creator fee line. */
+  fee: Pick<Basket, "creatorFee" | "curator">;
 };
 
-export function BuyPanel({ basketId, basketName, stockCount, balance, held, minAmount }: BuyPanelProps) {
+export function BuyPanel({ basketId, basketName, stockCount, balance, held, minAmount, fee }: BuyPanelProps) {
   const [side, setSide] = useState<"Buy" | "Sell">("Buy");
   const signedIn = useSignedIn();
   const selling = side === "Sell";
   const limit = selling ? held : balance;
-  const order = useBuyOrder({ basketId, balance: limit, minAmount: selling ? Math.min(minAmount, held) : minAmount });
+  const order = useBuyOrder({ basketId, balance: limit, minAmount: selling ? Math.min(minAmount, held) : minAmount, creatorFeeBps: useCreatorFeeBps(fee) });
 
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
@@ -57,6 +61,7 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
             </Button>
           </TradeGate>
         )}
+        {selling ? null : <CreatorFeeLine basket={fee} amount={order.value} />}
         <p className="flex justify-center text-small">
           <GasFree />
         </p>
