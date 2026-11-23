@@ -11,6 +11,7 @@ import { TRADING_OFF } from "@/constants/copy";
 import { track } from "@/lib/observability/analytics";
 import { report } from "@/lib/observability/report";
 import { basquetSigner } from "./basquet-signer";
+import { TradingScope } from "./TradingScope";
 
 // One-time approval: adds Basquet's key to the person's wallet as a signer, so the backend can place the trades they ask for
 // (and their recurring buys) while the app is closed. Then the backend re-reads the wallet from Privy.
@@ -42,11 +43,11 @@ export function TurnOnTrading({ wallet }: { wallet: string | null }) {
   }
 
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-3">
+      <TradingScope />
       <Button size="lg" block icon="zap" onClick={turnOn} loading={busy}>
         {TRADING_OFF.action}
       </Button>
-      <p className="text-center text-small text-ink-2">{TRADING_OFF.detail}</p>
     </div>
   );
 }

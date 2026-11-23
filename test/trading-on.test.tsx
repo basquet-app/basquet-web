@@ -24,8 +24,13 @@ async function gate(signer: string, session: object) {
 describe("turn on trading", () => {
   it("asks for the one-time approval before the first real trade", async () => {
     await gate("quorum-1", { tradingOn: false });
-    expect(screen.getByRole("button", { name: "Turn on trading" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Allow trading" })).toBeInTheDocument();
     expect(screen.queryByText("Buy for $25")).toBeNull();
+    // Before approving, the person sees exactly what Basquet's key can and can never do.
+    expect(screen.getByText("Basquet can")).toBeInTheDocument();
+    expect(screen.getByText("Basquet can never")).toBeInTheDocument();
+    expect(screen.getByText("Move your ETH")).toBeInTheDocument();
+    expect(screen.getByText(/up to \$10,000 at a time/)).toBeInTheDocument();
   });
 
   it("shows the buy button once trading is on, and never asks while trades are simulated", async () => {

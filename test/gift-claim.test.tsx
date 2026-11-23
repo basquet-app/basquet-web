@@ -66,7 +66,7 @@ describe("claiming a gift", () => {
 
   it("asks to turn on trading first, in place of Claim", async () => {
     await claimPage(false, "quorum-1");
-    expect(screen.getByRole("button", { name: "Turn on trading" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Allow trading" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Claim gift" })).toBeNull();
   });
 });

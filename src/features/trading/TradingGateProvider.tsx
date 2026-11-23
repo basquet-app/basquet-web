@@ -22,7 +22,7 @@ export function TradingGateProvider({ children }: { children: ReactNode }) {
     <TradingGateContext value={allowed}>
       {children}
       <Dialog open={open && !!tradingOff} onClose={() => setOpen(false)} label={TRADING_OFF.action}>
-        <h2 className="text-status">{TRADING_OFF.action}</h2>
+        <h2 className="text-status">{TRADING_OFF.title}</h2>
         <TurnOnTrading wallet={tradingOff?.wallet ?? null} />
       </Dialog>
     </TradingGateContext>
