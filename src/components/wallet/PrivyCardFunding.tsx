@@ -28,11 +28,8 @@ function CardFundingButton({ wallet, beforeOpen, onStarted }: PrivyCardFundingPr
       .catch(() => undefined);
   };
   return (
-    <div className="flex w-full flex-col gap-2">
-      <Button size="lg" block icon="card" onClick={open}>
-        Buy with card or Apple Pay
-      </Button>
-      <p className="text-center text-small text-ink-3">From about $20, paid through MoonPay or Stripe, who may ask to verify you. Not in every country yet.</p>
-    </div>
+    <Button size="lg" block variant="tertiary" icon="card" onClick={open}>
+      Buy with card or Apple Pay
+    </Button>
   );
 }

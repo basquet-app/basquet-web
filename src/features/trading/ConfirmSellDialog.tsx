@@ -2,6 +2,7 @@
 
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
+import { NO_NETWORK_FEE, PRICE_LIMIT_NOTE } from "@/constants/order-copy";
 import { formatSignedUsd, formatUsd } from "@/lib/format";
 
 type ConfirmSellDialogProps = {
@@ -28,6 +29,7 @@ export function ConfirmSellDialog({ open, onClose, onConfirm, loading, basketNam
       details={[
         { label: "You’ll get about", value: formatUsd(proceeds) },
         { label: "Gain since you bought", value: formatSignedUsd(gain), emphasis: gain >= 0 ? "up" : "down" },
+        { label: "Network fee", value: NO_NETWORK_FEE },
       ]}
       actions={
         <>
@@ -39,6 +41,8 @@ export function ConfirmSellDialog({ open, onClose, onConfirm, loading, basketNam
           </Button>
         </>
       }
-    />
+    >
+      <p className="px-2 text-center text-caption text-ink-3">{PRICE_LIMIT_NOTE}</p>
+    </StatusDialog>
   );
 }

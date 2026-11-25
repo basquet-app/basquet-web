@@ -31,6 +31,7 @@ export function OrderDialogs({ order, basketId, basketName, stockCount, side, on
         side={side}
         basketId={basketId}
         orderId={order.orderId}
+        legs={order.legs}
       />
       <OrderPendingDialog
         open={order.flow.is("pending")}

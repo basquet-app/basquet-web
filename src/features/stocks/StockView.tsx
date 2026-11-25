@@ -44,7 +44,7 @@ export async function StockView({ params }: StockViewProps) {
                 <LiveChange ticker={stock.ticker} price={stock.price} change={stock.change} period="Today" />
               </div>
             </header>
-            <PerformanceChart label={`${stock.name} share price`} series={series} defaultRange="1M" height="lg" tipValue trades={trades} />
+            <PerformanceChart label={`${stock.name} share price`} series={series} defaultRange="1M" height="lg" tipValue trades={trades} last={{ price: stock.price, ticker: stock.ticker }} />
             <StockStats series={series} baskets={holding.length} />
           </div>
         }

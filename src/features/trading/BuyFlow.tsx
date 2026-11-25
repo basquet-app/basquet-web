@@ -13,6 +13,7 @@ import type { Basket } from "@/types/basket";
 import { FREQUENCIES, frequencyCta } from "./frequencies";
 import { OrderDialogs } from "./OrderDialogs";
 import { NextBuyLine } from "./NextBuyLine";
+import { OrderCosts } from "./OrderCosts";
 import { OrderSplit } from "./OrderSplit";
 import { useCreatorFeeBps } from "./useCreatorFee";
 import { useBuyOrder } from "./useBuyOrder";
@@ -51,6 +52,7 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
         <NextBuyLine frequency={order.frequency} />
         <OrderSplit basket={basket} amount={order.value} />
         <PaymentMethodList methods={sources} value="balance" onChange={() => undefined} />
+        <OrderCosts amount={order.value} />
         {/* Not enough to buy: the next step is adding money, so Deposit takes Buy's place, like the app. */}
         {order.value > balance ? (
           <DepositButton size="lg" block variant="primary" className="mt-2" />

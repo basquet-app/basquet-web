@@ -2,6 +2,8 @@ import { api } from "@/api/browser";
 import { toAmount } from "@/api/mappers";
 import type { Cadence, OrderDto, OrderKind, RecurringDto } from "@/api/types";
 import type { IntentKeys } from "@/lib/intent-keys";
+import { track } from "@/lib/observability/analytics";
+import { report } from "@/lib/observability/report";
 
 const POLL_MS = 1200;
 // Stop waiting after about a minute; the order keeps settling in the background and shows up in Portfolio.
@@ -13,18 +15,37 @@ export const isPending = (order: OrderDto) => order.status === "created" || orde
 // creatorFeeBps: the fee the buy screen showed (0 for none); the backend refuses the buy if it would charge more.
 export type NewOrder = { kind: OrderKind; basketId: string; amount?: number | "all"; ticker?: string; targetVersion?: number; creatorFeeBps?: number };
 
-// Places the order, then polls until it fills or fails. The key belongs to the request, not the call: if placing throws
-// (a dropped connection), trying the same order again reuses it and can't buy twice. A failed status check is not a failed
-// order, so it just waits for the next one; an order still pending at the end is returned as pending.
-export async function placeOrder({ kind, basketId, amount, ticker, targetVersion, creatorFeeBps }: NewOrder, keys: IntentKeys, pollMs = POLL_MS): Promise<OrderDto> {
-  const body = { kind, basketId, ...(ticker ? { ticker } : {}), ...(targetVersion ? { targetVersion } : {}), ...(creatorFeeBps !== undefined ? { creatorFeeBps } : {}), ...(amount !== undefined ? { amount: amount === "all" ? "all" : toAmount(amount) } : {}) };
-  let { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
-  keys.settled();
+export type SignTrade = (order: OrderDto) => Promise<void>;
+type Wait = { sign?: SignTrade; pollMs?: number };
+
+// Polls until the order fills or fails; a failed status check is not a failed order, so it just waits for the next one, and an
+// order still pending at the end is returned as pending. With sign, each trade waiting for this person's signature (a
+// rebalance has two) is signed once as it appears; one that can't be signed is reported and expires on the server.
+export async function waitForOrder(first: OrderDto, { sign, pollMs = POLL_MS }: Wait = {}): Promise<OrderDto> {
+  let order = first;
+  const signed = new Set<string>();
   for (let i = 0; i < MAX_POLLS && isPending(order); i++) {
+    const waiting = order.toSign?.executionId;
+    if (sign && waiting && !signed.has(waiting)) {
+      signed.add(waiting);
+      await sign(order).catch((error: unknown) => {
+        track("trade_sign_failed", { kind: order.kind });
+        report(error, { where: "sign-trade" });
+      });
+    }
     await wait(pollMs);
     order = (await api<{ order: OrderDto }>(`/orders/${encodeURIComponent(order.id)}`).catch(() => ({ order }))).order;
   }
   return order;
+}
+
+// Places the order, then waits for it as above. The key belongs to the request, not the call: if placing throws (a dropped
+// connection), trying the same order again reuses it and can't buy twice.
+export async function placeOrder({ kind, basketId, amount, ticker, targetVersion, creatorFeeBps }: NewOrder, keys: IntentKeys, options: Wait = {}): Promise<OrderDto> {
+  const body = { kind, basketId, ...(ticker ? { ticker } : {}), ...(targetVersion ? { targetVersion } : {}), ...(creatorFeeBps !== undefined ? { creatorFeeBps } : {}), ...(amount !== undefined ? { amount: amount === "all" ? "all" : toAmount(amount) } : {}) };
+  const { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
+  keys.settled();
+  return waitForOrder(order, options);
 }
 
 // A weekly or monthly buy of this basket, run by the backend's scheduler.
@@ -36,13 +57,13 @@ export function setRecurringPaused(id: string, paused: boolean) {
   return api(`/recurring/${encodeURIComponent(id)}`, { method: "PATCH", body: { status: paused ? "paused" : "active" } });
 }
 
-// Rebalance every basket you hold back to its target weights; each runs as its own order in the background.
-// Every basket is tried; if some fail, trying again reuses the keys, so the ones already queued aren't queued twice.
-export async function rebalanceAll(basketIds: string[], keys: IntentKeys) {
+// Every held basket back to target, one order each; a retry reuses the keys, and with sign each order is followed until signed.
+export async function rebalanceAll(basketIds: string[], keys: IntentKeys, sign?: SignTrade) {
   const results = await Promise.allSettled(
-    basketIds.map((basketId) => api("/orders", { method: "POST", body: { kind: "rebalance", basketId }, idempotencyKey: keys.for(`rebalance:${basketId}`) })),
+    basketIds.map((basketId) => api<{ order: OrderDto }>("/orders", { method: "POST", body: { kind: "rebalance", basketId }, idempotencyKey: keys.for(`rebalance:${basketId}`) })),
   );
   const failed = results.find((r) => r.status === "rejected");
   if (failed) throw failed.reason;
   keys.settled();
+  if (sign) await Promise.all(results.map((r) => (r.status === "fulfilled" ? waitForOrder(r.value.order, { sign }) : null)));
 }

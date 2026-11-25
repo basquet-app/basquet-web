@@ -56,6 +56,11 @@ export function LivePricesProvider({ children }: { children: ReactNode }) {
   return <LivePrices.Provider value={quotes}>{children}</LivePrices.Provider>;
 }
 
+// Every live quote the stream has sent so far, by ticker; empty until the first one arrives.
+export function useQuotes(): Quotes {
+  return useContext(LivePrices);
+}
+
 // The latest price and today's move for a stock: live once the stream has sent one, the page's own until then.
 export function useQuote(ticker: string, initial: Quote): Quote {
   return useContext(LivePrices)[ticker] ?? initial;

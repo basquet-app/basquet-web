@@ -3,11 +3,13 @@
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
 import { useWalletCheckWhileOpen } from "@/hooks/useWalletCheck";
+import { shortAddress } from "@/lib/identity";
 import { QrCode } from "./QrCode";
-import { TokenNetwork } from "./TokenNetwork";
 
-// Paying in USDC means sending it here from any wallet or exchange: the token and network, the QR code, the full address on one
-// line to check against what the exchange shows, then Share and Copy. While it's open, arriving USDC is looked for.
+const TAGS = ["USDC", "Base network"];
+
+// Your address to send USDC to: what to send and on which network, the QR, the address's start and end, and Copy as the one
+// main action with Share beside it. While it's open, arriving USDC is looked for.
 export function UsdcAddress({ wallet, open = false }: { wallet: string | null; open?: boolean }) {
   const toast = useToast();
   useWalletCheckWhileOpen(open);
@@ -16,7 +18,7 @@ export function UsdcAddress({ wallet, open = false }: { wallet: string | null; o
 
   function copy() {
     navigator.clipboard?.writeText(address).catch(() => undefined);
-    toast({ kind: "ok", title: "Wallet address copied" });
+    toast({ kind: "ok", title: "Address copied" });
   }
 
   // The share sheet where there is one (phones); elsewhere it copies, which is what sharing an address comes to.
@@ -26,25 +28,28 @@ export function UsdcAddress({ wallet, open = false }: { wallet: string | null; o
   }
 
   return (
-    <div className="flex w-full flex-col gap-3">
-      <TokenNetwork />
-      <div className="flex flex-col gap-3 rounded-md bg-glass-2 p-4 shadow-hairline">
-        <div className="flex justify-center py-1">
-          <QrCode value={address} label="Your Basquet wallet address as a QR code" />
-        </div>
-        <div className="@container">
-          <p className="text-center font-semibold text-fit-address tabular-nums select-all">{address}</p>
-        </div>
-        <div className="flex gap-2.5 [&>*]:flex-1">
-          <Button variant="tertiary" size="lg" icon="share" onClick={share}>
-            Share
-          </Button>
-          <Button variant="secondary" size="lg" icon="copy" aria-label="Copy address" onClick={copy}>
-            Copy
-          </Button>
-        </div>
+    <div className="flex w-full flex-col items-center gap-4 rounded-md bg-glass-2 p-5 shadow-hairline">
+      <div className="flex w-full items-center justify-between gap-2">
+        <span className="text-small font-medium text-ink-2">Your address</span>
+        <span className="flex gap-1.5">
+          {TAGS.map((tag) => (
+            <span key={tag} className="rounded-full bg-glass-3 px-2.5 py-1 text-caption font-medium">
+              {tag}
+            </span>
+          ))}
+        </span>
       </div>
-      <p className="text-small text-ink-2">Send only USDC on Base to this address. Other tokens, or USDC on other networks, can be lost.</p>
+      <QrCode value={address} label="Your Basquet wallet address as a QR code" />
+      {/* Short on screen (0x1234…abcd); Copy and Share always give the full address. */}
+      <button type="button" onClick={copy} className="text-heading tabular-nums hover:opacity-80">
+        {shortAddress(address)}
+      </button>
+      <div className="flex w-full gap-2.5">
+        <Button size="lg" icon="copy" onClick={copy} className="flex-1">
+          Copy address
+        </Button>
+        <Button size="lg" variant="tertiary" icon="share" aria-label="Share address" onClick={share} />
+      </div>
     </div>
   );
 }

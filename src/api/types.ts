@@ -87,6 +87,8 @@ export type OrderDto = {
   updatedAt?: string;
   /** One per stock and side; shares and price are set once that stock's trade has filled. */
   legs?: OrderLeg[];
+  /** The Privy request this person's wallet still has to sign, for a wallet without Basquet's key; null otherwise. */
+  toSign?: { executionId: string; url: string; body: Record<string, unknown>; expiry: string; idempotencyKey: string } | null;
 };
 
 export type OrderLeg = { ticker: string; side?: "buy" | "sell"; amount?: string; shares?: string | null; price: string | null };

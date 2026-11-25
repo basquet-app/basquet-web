@@ -60,13 +60,16 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
           {short ? (
             <span className="text-down">More than your {formatUsdShort(balance ?? 0)} balance</span>
           ) : (
-            <>Paid from your balance. <span className="font-semibold text-ink">No network fees.</span></>
+            <>
+              Paid from your {balance === null ? "" : `${formatUsdShort(balance)} `}balance. <span className="font-semibold text-ink">No network fees.</span>
+            </>
           )}
         </span>
         <Button icon="gift" disabled={!ready} loading={sending} onClick={() => send({ basketId: basket.id, basketName: basket.name, amount, to, message })}>
           Send {formatUsdShort(amount)}
         </Button>
       </footer>
+      <p className="-mt-2 text-caption text-ink-3">Not claimed in 30 days? It comes back to you.</p>
     </div>
   );
 }

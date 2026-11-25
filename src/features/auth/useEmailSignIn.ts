@@ -49,6 +49,18 @@ export function useEmailSignIn({ next, onDone }: SignInOptions = {}) {
     }
   }
 
+  // Another code to the same address, staying on the code step; true when it went out.
+  async function resend() {
+    setError(undefined);
+    try {
+      await sendCode({ email });
+      return true;
+    } catch {
+      setError("We couldn’t send a new code. Try again in a moment.");
+      return false;
+    }
+  }
+
   async function verify() {
     setError(undefined);
     if (!CODE.test(code.trim())) return setError("Enter the 6-digit code from the email.");
@@ -68,5 +80,5 @@ export function useEmailSignIn({ next, onDone }: SignInOptions = {}) {
     flow.reset();
   }
 
-  return { flow, email, setEmail, code, setCode, error, send, verify, restart };
+  return { flow, email, setEmail, code, setCode, error, send, resend, verify, restart };
 }

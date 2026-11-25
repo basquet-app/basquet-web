@@ -33,7 +33,7 @@ export function PortfolioMobile({ portfolio, positions, exposure, movers, named,
         <p className="text-display-xl">
           <PrivateMoney value={portfolio.value} />
         </p>
-        <BalanceChange value={portfolio.changePct} amount={portfolio.change} />
+        <BalanceChange value={portfolio.changePct} amount={portfolio.change} period="all time" />
       </div>
       <TodayMovers stocks={movers} />
       {positions.length ? null : <EmptyPortfolio suggestions={suggestions} />}

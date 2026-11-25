@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import type { OrderDto } from "@/api/types";
 
 export type SignInMethod = "email" | "google" | "apple";
 type OAuthProvider = Exclude<SignInMethod, "email">;
@@ -24,6 +25,8 @@ export type AuthState = {
   linkX: () => void;
   /** Unlinks X in Privy, then clears the handle (and X's photo) here, so a later sync can't bring it back. */
   unlinkX: () => Promise<void>;
+  /** Signs the trade this order is waiting on with the person's own wallet key; throws when it isn't theirs or a trade. */
+  signTrade: (order: OrderDto) => Promise<void>;
 };
 
 export const SIGNED_OUT: AuthState = {
@@ -38,6 +41,7 @@ export const SIGNED_OUT: AuthState = {
   logout: async () => undefined,
   linkX: () => undefined,
   unlinkX: async () => undefined,
+  signTrade: async () => undefined,
 };
 
 export const AuthContext = createContext<AuthState>(SIGNED_OUT);

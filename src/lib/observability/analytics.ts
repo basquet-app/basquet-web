@@ -19,6 +19,7 @@ export type AnalyticsEvent =
   | "order_submitted"
   | "order_filled"
   | "order_failed"
+  | "trade_sign_failed"
   | "recurring_started"
   | "gift_sent"
   | "gift_claimed"

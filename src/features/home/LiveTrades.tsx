@@ -3,6 +3,7 @@ import { PersonLink } from "@/components/social/PersonLink";
 import { Spheres } from "@/components/market/Spheres";
 import { Avatar } from "@/components/ui/Avatar";
 import { Delta } from "@/components/ui/Delta";
+import { LiveDot } from "@/components/ui/LiveDot";
 import { BuyButton } from "@/features/trading/BuyButton";
 import type { Post } from "@/types/social";
 
@@ -10,10 +11,7 @@ export function LiveTitle() {
   return (
     <span className="flex items-center gap-2">
       Live
-      <span aria-hidden className="relative flex size-2">
-        <span className="absolute inset-0 animate-ping rounded-full bg-lime opacity-60 motion-reduce:animate-none" />
-        <span className="relative size-2 rounded-full bg-lime" />
-      </span>
+      <LiveDot />
     </span>
   );
 }

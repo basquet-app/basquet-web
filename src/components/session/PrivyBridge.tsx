@@ -9,6 +9,7 @@ import { forgetX, syncX } from "@/services/client/account";
 import { AuthContext, type AuthState } from "@/hooks/useAuth";
 import { useEnsureWallet } from "./useEnsureWallet";
 import { useOAuthLogin } from "./useOAuthLogin";
+import { useSignTrade } from "./useSignTrade";
 import { signInEmail, signInMethod } from "./sign-in-method";
 
 // Connects Privy to the app: API calls carry a fresh token, the wallet is synced once it exists, and a linked X account is read by the backend.
@@ -28,6 +29,7 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
   });
   const { unlink: unlinkOAuth } = useUnlinkOAuth();
   const { loginWith, oauthLoading, oauthError } = useOAuthLogin(getAccessToken);
+  const signTrade = useSignTrade(user);
   const xSubject = user?.twitter?.subject;
   const wallet = user?.wallet?.address;
   const userId = authenticated ? (user?.id ?? null) : null;
@@ -69,8 +71,9 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
         await forgetX();
         router.refresh();
       },
+      signTrade,
     }),
-    [ready, authenticated, user, loginWith, oauthLoading, oauthError, getAccessToken, logout, linkTwitter, unlinkOAuth, xSubject, router],
+    [ready, authenticated, user, loginWith, oauthLoading, oauthError, getAccessToken, logout, linkTwitter, unlinkOAuth, xSubject, router, signTrade],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

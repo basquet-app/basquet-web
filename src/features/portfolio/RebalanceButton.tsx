@@ -6,7 +6,7 @@ import { errorMessage } from "@/api/client";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { Button, type ButtonProps } from "@/components/ui/Button";
 import { useToast } from "@/components/toasts/useToast";
-import { useTradingGate } from "@/features/trading/trading-gate-context";
+import { useAuth } from "@/hooks/useAuth";
 import { intentKeys } from "@/lib/intent-keys";
 import { rebalanceAll } from "@/services/client/orders";
 
@@ -19,14 +19,14 @@ export function RebalanceButton({ basketIds, ...button }: RebalanceButtonProps) 
   const [keys] = useState(intentKeys);
   const toast = useToast();
   const router = useRouter();
-  const allowed = useTradingGate();
+  const { signTrade } = useAuth();
   const count = basketIds.length === 1 ? "your basket" : `your ${basketIds.length} baskets`;
 
   async function rebalance() {
     setAsking(false);
     setBusy(true);
     try {
-      await rebalanceAll(basketIds, keys);
+      await rebalanceAll(basketIds, keys, signTrade);
       toast({ kind: "ok", title: "Rebalance queued", description: "Each basket goes back to its target weights. No network fees." });
       router.refresh();
     } catch (error) {
@@ -38,7 +38,7 @@ export function RebalanceButton({ basketIds, ...button }: RebalanceButtonProps) 
 
   return (
     <>
-      <Button {...button} disabled={!basketIds.length || button.disabled} loading={busy} onClick={() => allowed() && setAsking(true)} />
+      <Button {...button} disabled={!basketIds.length || button.disabled} loading={busy} onClick={() => setAsking(true)} />
       <StatusDialog
         open={asking}
         onClose={() => setAsking(false)}

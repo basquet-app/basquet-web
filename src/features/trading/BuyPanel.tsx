@@ -8,13 +8,13 @@ import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { formatUsd, formatUsdShort } from "@/lib/format";
 import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
 import { FREQUENCIES } from "./frequencies";
-import { GasFree } from "./GasFree";
 import { OrderDialogs } from "./OrderDialogs";
 import { TradeGate } from "./TradeGate";
 import { useBuyOrder } from "./useBuyOrder";
 import { useSignedIn } from "@/hooks/useSignedIn";
 import type { Basket } from "@/types/basket";
 import { NextBuyLine } from "./NextBuyLine";
+import { OrderCosts } from "./OrderCosts";
 import { OrderSplit } from "./OrderSplit";
 import { useCreatorFeeBps } from "./useCreatorFee";
 
@@ -55,19 +55,17 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
             onChange={() => undefined}
           />
         )}
+        <OrderCosts amount={order.value} sell={selling} />
         {/* Not enough to buy: Deposit takes Buy's place, like the app. */}
         {!selling && signedIn && order.value > balance ? (
           <DepositButton size="lg" block variant="primary" />
         ) : (
-          <TradeGate>
+          <TradeGate needsKey={!selling && !!order.repeats}>
             <Button size="lg" block variant={selling ? "danger" : "primary"} disabled={order.invalid} onClick={() => order.submit(side)} loading={order.flow.is("processing")}>
               {side} for {formatUsdShort(order.value)}
             </Button>
           </TradeGate>
         )}
-        <p className="flex justify-center text-small">
-          <GasFree />
-        </p>
       </div>
       <OrderDialogs order={order} basketId={basketId} basketName={basketName} stockCount={stockCount} side={side} />
     </section>

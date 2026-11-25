@@ -4,9 +4,11 @@ import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { errorMessage } from "@/api/client";
+import type { OrderDto } from "@/api/types";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useToast } from "@/components/toasts/useToast";
 import { useFlow } from "@/hooks/useFlow";
+import { useAuth } from "@/hooks/useAuth";
 import { isNotEligible, useSignedIn } from "@/hooks/useSignedIn";
 import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
@@ -32,9 +34,10 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
   const [keys] = useState(intentKeys);
   const toast = useToast();
   const allowed = useTradingGate();
+  const { signTrade } = useAuth();
   const [amount, setAmount] = useState(String(initialAmount));
   const [frequency, setFrequency] = useState(initialFrequency);
-  const [orderId, setOrderId] = useState<string>();
+  const [placed, setPlaced] = useState<OrderDto>();
   const [error, setError] = useState<string>();
   const signedIn = useSignedIn();
   const router = useRouter();
@@ -43,15 +46,16 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
 
   async function submit(side: "Buy" | "Sell" = "Buy") {
     if (!signedIn) return signIn();
-    if (!allowed()) return;
+    // Only a recurring buy needs Basquet's key (it runs while you're away); a one-off trade is signed here.
+    if (side === "Buy" && CADENCE[frequency] && !allowed()) return;
     flow.setStep("processing");
     try {
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
       const all = side === "Sell" && Math.abs(value - balance) < 0.01;
       const kind = side === "Buy" ? "buy" : ticker ? "sell_stock" : "sell";
       track("order_started", { kind, basketId, amount: value });
-      const order = await placeOrder({ kind, basketId, ticker, amount: all ? "all" : value, ...(side === "Sell" ? {} : { creatorFeeBps }) }, keys);
-      setOrderId(order.id);
+      const order = await placeOrder({ kind, basketId, ticker, amount: all ? "all" : value, ...(side === "Sell" ? {} : { creatorFeeBps }) }, keys, { sign: signTrade });
+      setPlaced(order);
       track(`order_${order.status === "created" ? "submitted" : order.status}`, { kind: order.kind, basketId, amount: value });
       if (order.status === "failed") throw new Error(order.failureReason ?? "Nothing was charged. Try again in a moment.");
       // The buy is done either way: a repeat that couldn't be set up is its own message, never "your order failed".
@@ -76,7 +80,9 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
     frequency,
     setFrequency,
     value,
-    orderId,
+    orderId: placed?.id,
+    /** What filled, stock by stock, once the order is done. */
+    legs: placed?.legs,
     error,
     invalid: value < minAmount || value > balance,
     repeats: frequency === "once" ? undefined : frequency,

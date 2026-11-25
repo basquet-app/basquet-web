@@ -4,7 +4,8 @@ import type { FormEvent } from "react";
 import { SelectField } from "@/components/forms/SelectField";
 import { TextField } from "@/components/forms/TextField";
 import { Button } from "@/components/ui/Button";
-import { Switch } from "@/components/ui/Switch";
+import { CheckboxRow } from "@/components/forms/CheckboxRow";
+import { TextLink } from "@/components/ui/TextLink";
 import { COUNTRIES } from "@/constants/countries";
 import { AUTH_CARD } from "@/features/auth/auth-card";
 import { NotEligible } from "./NotEligible";
@@ -32,12 +33,10 @@ export function WelcomeForm({ name, needsProfile }: WelcomeFormProps) {
         </>
       ) : null}
       <SelectField label="Country you live in" placeholder="Choose a country" options={COUNTRIES} value={welcome.country} onChange={welcome.setCountry} />
-      <div className="flex items-center justify-between gap-3 pt-1">
-        <span>
-          <span className="block text-control font-semibold">I’m not a US person</span>
-          <span className="block text-small text-ink-2">Not a US citizen, resident or taxpayer</span>
-        </span>
-        <Switch label="I’m not a US person" checked={welcome.notUs} onChange={welcome.setNotUs} />
+      {/* A statement you confirm, so a checkbox, with the reason one click away. */}
+      <div className="flex flex-col gap-2 pt-1">
+        <CheckboxRow title="I’m not a US person" detail="Not a US citizen, resident or taxpayer" checked={welcome.notUs} onChange={welcome.setNotUs} />
+        <TextLink href="/learn#tokens" className="self-start text-small">Why we ask</TextLink>
       </div>
       {welcome.errors.form ? <p className="text-caption text-down">{welcome.errors.form}</p> : null}
       <Button type="submit" size="lg" block disabled={!welcome.ready} loading={welcome.saving}>Continue</Button>

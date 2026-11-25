@@ -7,14 +7,14 @@ vi.mock("@/components/toasts/useToast", () => ({ useToast: () => vi.fn() }));
 
 afterEach(() => vi.unstubAllEnvs());
 
-async function gate(signer: string, session: object) {
+async function gate(signer: string, session: object, needsKey = true) {
   vi.resetModules();
   vi.stubEnv("NEXT_PUBLIC_PRIVY_SIGNER_ID", signer);
   const { SessionContext } = await import("@/hooks/useSignedIn");
   const { TradeGate } = await import("@/features/trading/TradeGate");
   render(
     <SessionContext.Provider value={{ signedIn: true, eligible: true, wallet: "0xabc", ...session }}>
-      <TradeGate>
+      <TradeGate needsKey={needsKey}>
         <button>Buy for $25</button>
       </TradeGate>
     </SessionContext.Provider>,
@@ -22,7 +22,7 @@ async function gate(signer: string, session: object) {
 }
 
 describe("turn on trading", () => {
-  it("asks for the one-time approval before the first real trade", async () => {
+  it("asks for the one-time approval before a recurring buy", async () => {
     await gate("quorum-1", { tradingOn: false });
     expect(screen.getByRole("button", { name: "Allow trading" })).toBeInTheDocument();
     expect(screen.queryByText("Buy for $25")).toBeNull();
@@ -31,6 +31,12 @@ describe("turn on trading", () => {
     expect(screen.getByText("Basquet can never")).toBeInTheDocument();
     expect(screen.getByText("Move your ETH")).toBeInTheDocument();
     expect(screen.getByText(/up to \$10,000 at a time/)).toBeInTheDocument();
+  });
+
+  it("lets a one-off trade go ahead without it, since the browser signs that trade", async () => {
+    await gate("quorum-1", { tradingOn: false }, false);
+    expect(screen.getByText("Buy for $25")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Allow trading" })).toBeNull();
   });
 
   it("shows the buy button once trading is on, and never asks while trades are simulated", async () => {

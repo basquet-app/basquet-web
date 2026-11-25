@@ -38,8 +38,9 @@ export async function GiftView({ params }: GiftViewProps) {
         description={`${gone.why} Ask ${atHandle(gift.from) || "them"} to send a new one, or start your own basket from $5.`}
         actions={
           <>
-            <ButtonLink href="/baskets" size="lg">
-              Explore baskets
+            {/* A dead link still leads somewhere: the gift's own basket when we know it, otherwise all baskets. */}
+            <ButtonLink href={gift.basketId ? `/baskets/${gift.basketId}` : "/baskets"} size="lg">
+              {gift.basketId && gift.basketName ? `See ${gift.basketName}` : "Explore baskets"}
             </ButtonLink>
             <ButtonLink href={`mailto:${SUPPORT_EMAIL}`} size="lg" variant="ghost">
               Get help

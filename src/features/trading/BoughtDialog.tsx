@@ -1,6 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import type { OrderLeg } from "@/api/types";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { OrderLegs } from "@/features/activity/OrderLegs";
 import { ShareToXButton } from "@/components/social/ShareToXButton";
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
@@ -22,14 +25,17 @@ type BoughtDialogProps = {
   /** When set with the order, closing shares the trade (and any note) to Feed. */
   basketId?: string;
   orderId?: string;
+  /** The filled order's stocks, listed so the result is the order and not the basket's history. */
+  legs?: OrderLeg[];
 };
 
 // Success screen for a buy or sell, with an optional note that goes out with the trade.
-export function BoughtDialog({ open, onClose, basketName, amount, stockCount, repeats, side = "Buy", basketId, orderId }: BoughtDialogProps) {
+export function BoughtDialog({ open, onClose, basketName, amount, stockCount, repeats, side = "Buy", basketId, orderId, legs = [] }: BoughtDialogProps) {
   const [note, setNote] = useState("");
   const { share } = useMyPosts();
   const sold = side === "Sell";
   const shareText = basketShareText(basketName, stockCount, sold ? "sold" : "own");
+  const filled = legs.filter((l) => l.shares && l.price);
 
   function close() {
     if (basketId && orderId) share({ basketId, orderId, action: sold ? "Sold" : "Bought", body: note.trim() });
@@ -65,6 +71,14 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
         </>
       }
     >
+      {filled.length && orderId ? (
+        <div className="flex w-full flex-col gap-2 text-left">
+          <OrderLegs title={sold ? "What you sold" : "What you got"} legs={filled} names={{}} />
+          <ButtonLink href={`/activity/${encodeURIComponent(`order:${orderId}`)}`} variant="ghost" onClick={close}>
+            View order details
+          </ButtonLink>
+        </div>
+      ) : null}
       {basketId && orderId ? <TradeNoteField value={note} onChange={setNote} side={side} /> : null}
     </StatusDialog>
   );

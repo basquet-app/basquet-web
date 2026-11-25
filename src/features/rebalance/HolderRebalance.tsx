@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { useTradingGate } from "@/features/trading/trading-gate-context";
 import type { HeldPosition } from "@/types/rebalance";
 import { pairsAgainst, SHOW_DRIFT_BPS } from "@/lib/drift";
 import { rebalancePreview } from "@/lib/rebalance-preview";
@@ -23,12 +22,11 @@ const readKept = (key: string) => {
 
 // For holders on the basket page: a waiting weights update first, else how far the basket has drifted, with Rebalance. On target shows nothing.
 export function HolderRebalance({ basketId, basketName, position }: HolderRebalanceProps) {
-  const allowed = useTradingGate();
   const [open, setOpen] = useState<"drift" | "update" | null>(null);
   const key = keptKey(basketId, position.latestVersion);
   const [keptNow, setKeptNow] = useState(false);
   const kept = useSyncExternalStore(() => () => {}, () => readKept(key), () => false) || keptNow;
-  const start = (which: "drift" | "update") => allowed() && setOpen(which);
+  const start = (which: "drift" | "update") => setOpen(which);
   const keep = () => {
     try {
       localStorage.setItem(key, "1");

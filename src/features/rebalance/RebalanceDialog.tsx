@@ -1,5 +1,6 @@
 "use client";
 
+import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ApiError, errorMessage } from "@/api/client";
@@ -32,6 +33,7 @@ type RebalanceDialogProps = {
 export function RebalanceDialog({ open, onClose, basketId, basketName, rows, value, title, description, targetVersion }: RebalanceDialogProps) {
   const [busy, setBusy] = useState(false);
   const [keys] = useState(intentKeys);
+  const { signTrade } = useAuth();
   const toast = useToast();
   const router = useRouter();
   const trades = rebalancePreview(rows, value);
@@ -41,7 +43,7 @@ export function RebalanceDialog({ open, onClose, basketId, basketName, rows, val
   async function confirm() {
     setBusy(true);
     try {
-      const order = await placeOrder({ kind: "rebalance", basketId, targetVersion }, keys);
+      const order = await placeOrder({ kind: "rebalance", basketId, targetVersion }, keys, { sign: signTrade });
       const filled = order.status === "filled";
       toast(
         order.status === "failed"
