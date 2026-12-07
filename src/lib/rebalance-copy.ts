@@ -15,7 +15,7 @@ export function driftBody(rows: WeightPair[]) {
 // The maker's note (or a plain line), then the stock that moved most against your mix now.
 export function updateBody(update: Update, rows: WeightPair[]) {
   const top = furthest(rows);
-  const why = update.note ? `The maker says: “${update.note}”` : "The maker changed the weights.";
-  const moved = top ? ` ${top.ticker} is now ${pct(top.targetBps)} of the basket; yours is ${pct(top.actualBps)}.` : "";
+  const why = update.note ? `The maker says: “${update.note.trim().replace(/[.!?]+$/, "")}”.` : "The maker changed the weights.";
+  const moved = top ? ` ${top.ticker} is now ${pct(top.targetBps)} of the basket. Yours is ${pct(top.actualBps)}.` : "";
   return `${why}${moved} Your basket keeps its mix until you rebalance.`;
 }

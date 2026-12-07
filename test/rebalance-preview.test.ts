@@ -48,7 +48,7 @@ describe("rebalance copy", () => {
       { ticker: "NVDA", actualBps: 6000, targetBps: 5000 },
       { ticker: "MU", actualBps: 4000, targetBps: 5000 },
     ];
-    expect(updateBody(update, next)).toBe("The maker says: “More memory” NVDA is now 50% of the basket; yours is 60%. Your basket keeps its mix until you rebalance.");
+    expect(updateBody(update, next)).toBe("The maker says: “More memory”. NVDA is now 50% of the basket. Yours is 60%. Your basket keeps its mix until you rebalance.");
     expect(updateBody({ ...update, note: null }, next)).toMatch(/^The maker changed the weights\. /);
   });
 });

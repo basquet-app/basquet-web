@@ -5,21 +5,22 @@ How Basquet sounds on the web app, the iPhone app and basquet.trade. The full li
 ## Rules
 
 1. **Say what it is, then what to do.** One idea per sentence. Most lines fit in 12 words.
-2. **Use everyday words.** "No network fees", not "gas". "Add funds", not "deposit". "Stocks" in the app, "tokenized stocks" only in Learn, the landing page and legal pages.
+2. **Use everyday words.** "No network fees", not "gas". "Deposit", not "top up" or "add funds". "Stocks" in the app, "tokenized stocks" only in Learn, the landing page and legal pages.
 3. **Talk to one person.** "You" and "your" for them, "we" for Basquet. Don't write "Basquet does X" inside the app.
-4. **Buttons are short verbs.** One to three words, sentence case: "Buy", "Send gift", "Add funds". The button says what happens, not "OK" or "Continue" when something more specific fits.
+4. **Buttons are short verbs.** One to three words, sentence case: "Buy", "Send gift", "Deposit". The button says what happens, not "OK" or "Continue" when something more specific fits.
 5. **Errors say what happened to the money.** "Couldn't buy Chip Kings. Nothing was charged." Then the next step. Never blame the person, never just "Something went wrong".
 6. **Empty states say what will show up, plus one action.** "Your gifts show up here." with a "Send a gift" button.
 7. **Warm, not cute.** Friendly and plain. No jokes in errors, no "the good stuff", no exclamation marks.
 8. **No AI tells.** No em dashes, no semicolons, no "not X but Y", no three-beat slogans ("Pick it. Buy it. Share it."), no "seamless", "effortless", "unlock", "dive in".
-9. **Only promise what's true.** No free baskets, no cards or Apple Pay, no "you own the shares". Tokens track shares, and we pay network fees.
+9. **Only promise what's true.** No free baskets, no "you own the shares", and card or Apple Pay only where the app really offers it. Tokens track shares, and we pay network fees.
 10. **Same feature, same words.** Web and iPhone use the exact same headings, buttons and messages for the same thing.
 
 ## Words we use
 
 | Use | Instead of |
 | --- | --- |
-| Add funds | Deposit, top up |
+| Deposit | Add funds, top up |
+| Username | Handle |
 | No network fees | Gas-free, zero gas (the small "Gas-free" badge stays) |
 | Recurring buy | Plan, repeat, DCA |
 | Return a gift (the person who got it) | Decline, reject |

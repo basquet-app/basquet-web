@@ -57,6 +57,10 @@ export function setRecurringPaused(id: string, paused: boolean) {
   return api(`/recurring/${encodeURIComponent(id)}`, { method: "PATCH", body: { status: paused ? "paused" : "active" } });
 }
 
+export function cancelRecurring(id: string) {
+  return api(`/recurring/${encodeURIComponent(id)}`, { method: "DELETE" });
+}
+
 // Every held basket back to target, one order each; a retry reuses the keys, and with sign each order is followed until signed.
 export async function rebalanceAll(basketIds: string[], keys: IntentKeys, sign?: SignTrade) {
   const results = await Promise.allSettled(
