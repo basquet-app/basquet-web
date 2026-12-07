@@ -62,7 +62,7 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
       logout: async (leaveTo?: string) => {
         await logout();
         if (leaveTo) return window.location.replace(leaveTo);
-        router.replace("/sign-in");
+        router.replace("/");
         router.refresh();
       },
       linkX: linkTwitter,

@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useState, type ReactNode } from "react";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { Icon } from "@/components/ui/Icon";
 import type { IconName } from "@/constants/icons";
+import { useAuth } from "@/hooks/useAuth";
 import { cn } from "@/lib/cn";
 
 export type SettingsSectionTab = {
@@ -27,6 +27,7 @@ const TAB = "flex h-10 items-center gap-3 rounded-sm px-3 text-left text-control
 // Vertical tabs with sign-out pinned to the bottom on desktop, a scrolling tab row on phones; one section shows at a time.
 export function SettingsTabs({ sections, initial, phoneTabs = true }: SettingsTabsProps) {
   const [active, setActive] = useState(initial ?? sections[0]?.key ?? "");
+  const { logout } = useAuth();
   const current = sections.find((s) => s.key === active) ?? sections[0];
   return (
     <div className="grid items-start gap-6 lg:grid-cols-settings lg:gap-x-14">
@@ -40,10 +41,10 @@ export function SettingsTabs({ sections, initial, phoneTabs = true }: SettingsTa
             </button>
           );
         })}
-        <Link href="/sign-in" className={cn(TAB, "mt-auto font-medium text-down hover:opacity-80")}>
+        <button type="button" onClick={() => logout()} className={cn(TAB, "mt-auto font-medium text-down hover:opacity-80")}>
           <Icon name="log-out" size={18} />
           Sign out
-        </Link>
+        </button>
       </nav>
       <SegmentedControl
         label="Settings sections"

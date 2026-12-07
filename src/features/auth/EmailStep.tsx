@@ -19,7 +19,7 @@ type EmailStepProps = {
   note?: ReactNode;
   /** No card of its own: for the sign-in modal. */
   bare?: boolean;
-  /** Where Apple or Google sign-in lands, when not this page's ?next=. */
+  /** Where Apple or Google sign-in lands. */
   next?: string;
 };
 

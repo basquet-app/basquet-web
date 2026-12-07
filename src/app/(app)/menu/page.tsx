@@ -4,6 +4,7 @@ import { TopBar } from "@/components/navigation/TopBar";
 import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { SETTINGS_SECTIONS } from "@/constants/settings";
+import { SignInRow } from "@/features/auth/SignInRow";
 import { SettingsRow } from "@/features/settings/SettingsRow";
 import { SettingsSection } from "@/features/settings/SettingsSection";
 import { atHandle } from "@/lib/identity";
@@ -52,7 +53,7 @@ export default async function MenuPage() {
             {HELP.map((s) => (
               <SettingsRow key={s.key} icon={s.icon} title={s.label} detail={s.detail} href={`/settings/${s.key}`} />
             ))}
-            {me.handle ? <SignOutRow /> : <SettingsRow icon="log-out" title="Sign in" detail="Buy, gift and follow" href="/sign-in" />}
+            {me.handle ? <SignOutRow /> : <SignInRow />}
           </ul>
         </SettingsSection>
       </div>

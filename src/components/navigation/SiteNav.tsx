@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Logo } from "@/components/brand/Logo";
 import { SITE_LINKS } from "@/constants/nav";
+import { SignInButton } from "@/features/auth/SignInButton";
 
 export function SiteNav() {
   return (
@@ -17,9 +18,7 @@ export function SiteNav() {
         ))}
       </nav>
       <div className="flex gap-2.5">
-        <ButtonLink href="/sign-in" variant="tertiary" className="hidden sm:inline-flex">
-          Sign in
-        </ButtonLink>
+        <SignInButton variant="tertiary" className="hidden sm:inline-flex" />
         <ButtonLink href="/">Open app</ButtonLink>
       </div>
     </header>

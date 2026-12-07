@@ -23,6 +23,10 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },
+  // There's no sign-in page: signing in is a dialog over any page, so old links land on Home.
+  async redirects() {
+    return [{ source: "/sign-in", destination: "/", permanent: false }];
+  },
   // The browser calls the backend through /api on this origin, so the backend needs no CORS setup.
   // PostHog goes through /ingest too, so ad blockers don't drop events.
   async rewrites() {

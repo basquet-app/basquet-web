@@ -20,7 +20,7 @@ export type AuthState = {
   oauthError?: string;
   /** A fresh access token; also refreshes the cookie Server Components read. */
   refreshSession: () => Promise<string | null>;
-  /** Signs out of Privy, then goes to sign-in, or to `leaveTo` (another site) with every cache dropped. */
+  /** Signs out of Privy, then goes Home, or to `leaveTo` (another site) with every cache dropped. */
   logout: (leaveTo?: string) => Promise<void>;
   linkX: () => void;
   /** Unlinks X in Privy, then clears the handle (and X's photo) here, so a later sync can't bring it back. */

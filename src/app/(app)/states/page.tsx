@@ -20,7 +20,6 @@ const PAGES = [
   { href: "/not-a-real-page", label: "404" },
   { href: "/maintenance", label: "Maintenance" },
   { href: "/unavailable", label: "Region block" },
-  { href: "/sign-in", label: "Sign in" },
   { href: "/portfolio/empty", label: "Empty portfolio" },
   { href: "/gift/nia-25", label: "Claim a gift" },
   { href: "/gift/used-gift", label: "Gift already claimed" },

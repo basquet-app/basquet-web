@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { SIGN_IN_EVENT } from "@/constants/sign-in";
 import { api, setTokenGetter } from "@/api/browser";
 import { ApiError, orFallback, request } from "@/api/client";
 
@@ -65,13 +66,13 @@ describe("account deletion", () => {
 });
 
 describe("guests", () => {
-  it("never send a write: it goes to sign-in instead of the backend", async () => {
-    const assign = vi.fn();
-    vi.stubGlobal("window", { location: { assign, pathname: "/baskets/moonshots", search: "" } });
+  it("never send a write: it opens the sign-in dialog instead of reaching the backend", async () => {
+    const dispatchEvent = vi.fn();
+    vi.stubGlobal("window", { dispatchEvent });
     setTokenGetter(async () => null);
     await expect(api("/orders", { method: "POST", body: {} })).rejects.toMatchObject({ code: "sign_in_required" });
     expect(fetchMock).not.toHaveBeenCalled();
-    expect(assign).toHaveBeenCalledWith("/sign-in?next=%2Fbaskets%2Fmoonshots");
+    expect(dispatchEvent).toHaveBeenCalledWith(expect.objectContaining({ type: SIGN_IN_EVENT }));
     vi.unstubAllGlobals();
   });
 });
