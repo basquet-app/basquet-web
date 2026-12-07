@@ -22,7 +22,7 @@ export const instant = false;
 export default async function HomePage() {
   const [me, portfolio, series] = await Promise.all([viewer(), getPortfolio(), getPortfolioSeries()]);
   const ownedIds = portfolio.positions.map((p) => p.basketId);
-  const [baskets, trending, trades, all] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds), listLiveTrades(me.handle), listBaskets()]);
+  const [baskets, trending, trades, all] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds), listLiveTrades(), listBaskets()]);
   const guest = !me.handle;
   const positions = portfolio.positions.flatMap((p) => {
     const basket = baskets.find((b) => b.id === p.basketId);
