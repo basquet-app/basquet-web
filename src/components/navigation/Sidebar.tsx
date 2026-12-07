@@ -5,6 +5,7 @@ import { ProfileMenu } from "@/components/menus/ProfileMenu";
 import { SignInButton } from "@/features/auth/SignInButton";
 import { SIDEBAR_ITEMS } from "@/constants/nav";
 import type { Person } from "@/types/person";
+import { GiftPromo } from "./GiftPromo";
 import { NavUnread } from "./NavUnread";
 import { SidebarLink } from "./SidebarLink";
 
@@ -31,7 +32,8 @@ export function Sidebar({ me, signedIn }: SidebarProps) {
           </SidebarLink>
         ))}
       </nav>
-      <div className="mt-auto">
+      <div className="mt-auto flex flex-col gap-3">
+        {signedIn ? <GiftPromo /> : null}
         {signedIn ? <ProfileMenu me={me} /> : <SignInButton block />}
       </div>
     </aside>

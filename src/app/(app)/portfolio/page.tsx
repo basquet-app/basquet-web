@@ -12,20 +12,20 @@ import { EmptyPortfolio } from "@/features/portfolio/EmptyPortfolio";
 import { ExposurePanel } from "@/features/portfolio/ExposurePanel";
 import { PortfolioBasketsTable } from "@/features/portfolio/PortfolioBasketsTable";
 import { PortfolioMobile } from "@/features/portfolio/PortfolioMobile";
-import { PortfolioSummary } from "@/features/portfolio/PortfolioSummary";
+import { PortfolioChart } from "@/features/portfolio/PortfolioChart";
 import { RebalanceButton } from "@/features/portfolio/RebalanceButton";
 import { RecurringBuys } from "@/features/portfolio/RecurringBuys";
 import { TodayMovers } from "@/features/portfolio/TodayMovers";
 import { countStocks } from "@/lib/holdings";
 import { getBasketsByIds, listTrendingBaskets } from "@/services/catalog";
-import { getExposure, getPortfolio, todaysMovers } from "@/services/portfolio";
+import { getExposure, getPortfolio, getPortfolioSeries, todaysMovers } from "@/services/portfolio";
 import { viewer } from "@/services/session";
 
 export const metadata: Metadata = { title: "Portfolio" };
 
 export default async function PortfolioPage() {
   await viewer();
-  const [portfolio, exposure] = await Promise.all([getPortfolio(), getExposure()]);
+  const [portfolio, exposure, series] = await Promise.all([getPortfolio(), getExposure(), getPortfolioSeries()]);
   const heldIds = portfolio.positions.map((p) => p.basketId);
   const baskets = await getBasketsByIds(heldIds);
   // Recurring buys can be for baskets you don't hold right now, so their names come from the catalog too.
@@ -46,19 +46,16 @@ export default async function PortfolioPage() {
         title="Portfolio"
         right={empty ? undefined : <RebalanceButton basketIds={heldIds} variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" />}
       />
-      <PortfolioMobile portfolio={portfolio} positions={positions} exposure={exposure} movers={movers} named={named} suggestions={suggestions} />
+      <PortfolioMobile portfolio={portfolio} series={series} positions={positions} exposure={exposure} movers={movers} named={named} suggestions={suggestions} />
       <TwoColumn
         className="hidden lg:grid"
         airy
         main={
           <div className="flex flex-col gap-10">
-            <PortfolioSummary
-              value={portfolio.value}
-              change={portfolio.change}
-              changePct={portfolio.changePct}
-              below={empty ? null : <TodayMovers stocks={movers} />}
-              actions={empty ? null : <RebalanceButton basketIds={heldIds} variant="tertiary" icon="swap">Rebalance</RebalanceButton>}
-            />
+            <section className="flex flex-col gap-5">
+              <PortfolioChart portfolio={portfolio} series={series} action={empty ? undefined : <RebalanceButton basketIds={heldIds} variant="tertiary" size="sm" icon="swap">Rebalance</RebalanceButton>} />
+              {empty ? null : <TodayMovers stocks={movers} />}
+            </section>
             {/* With nothing held yet, a proper start instead of an empty table: popular baskets and a way in. */}
             {empty ? <EmptyPortfolio suggestions={suggestions} /> : <PortfolioBasketsTable positions={positions} />}
             <RecurringBuys items={portfolio.recurring} baskets={named} />

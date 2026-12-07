@@ -4,18 +4,20 @@ import { ListRow } from "@/components/data-display/ListRow";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { Spheres } from "@/components/market/Spheres";
 import { Delta } from "@/components/ui/Delta";
-import { BalanceChange } from "@/components/wallet/BalanceChange";
 import { PrivateMoney } from "@/components/wallet/PrivateMoney";
 import { countStocks } from "@/lib/holdings";
 import type { Basket } from "@/types/basket";
 import type { Portfolio, PortfolioPosition } from "@/types/portfolio";
+import type { Series } from "@/types/chart";
 import type { AllocationItem, Stock } from "@/types/stock";
 import { ExposurePanel } from "./ExposurePanel";
+import { PortfolioChart } from "./PortfolioChart";
 import { RecurringBuys } from "./RecurringBuys";
 import { TodayMovers } from "./TodayMovers";
 
 type PortfolioMobileProps = {
   portfolio: Portfolio;
+  series: Series;
   positions: (PortfolioPosition & { basket: Basket })[];
   exposure: AllocationItem[];
   movers: Stock[];
@@ -25,16 +27,10 @@ type PortfolioMobileProps = {
   suggestions: Basket[];
 };
 
-export function PortfolioMobile({ portfolio, positions, exposure, movers, named, suggestions }: PortfolioMobileProps) {
+export function PortfolioMobile({ portfolio, series, positions, exposure, movers, named, suggestions }: PortfolioMobileProps) {
   return (
     <div className="flex flex-col gap-6 lg:hidden">
-      <div className="flex flex-col gap-2">
-        <span className="text-small text-ink-2">Total value</span>
-        <p className="text-display-xl">
-          <PrivateMoney value={portfolio.value} />
-        </p>
-        <BalanceChange value={portfolio.changePct} amount={portfolio.change} period="all time" />
-      </div>
+      <PortfolioChart portfolio={portfolio} series={series} />
       <TodayMovers stocks={movers} />
       {positions.length ? null : <EmptyPortfolio suggestions={suggestions} />}
       <section className={positions.length ? "flex flex-col gap-3" : "hidden"}>

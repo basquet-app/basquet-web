@@ -12,7 +12,7 @@ export type NavItem = {
   mobile?: boolean;
 };
 
-// The same tabs as the app, in its order, plus Ask and Gifts in the desktop sidebar. Notifications is a phone tab only:
+// The same tabs as the app, in its order, plus Ask in the desktop sidebar (Gifts has a card above your name there). Notifications is a phone tab only:
 // on desktop the bell in the top bar opens it.
 // Leaderboard is hidden for now (its page stays at /leaderboard).
 export const NAV_ITEMS: NavItem[] = [
@@ -21,7 +21,6 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/portfolio", label: "Portfolio", icon: "pie", signedIn: true },
   { href: "/feed", label: "Feed", icon: "users" },
   { href: "/ask", label: "Ask", icon: "sparkle", signedIn: true, desktop: true },
-  { href: "/gifts", label: "Gifts", icon: "gift", signedIn: true, desktop: true },
   { href: "/notifications", label: "Notifications", icon: "bell", signedIn: true, mobile: true },
 ];
 
