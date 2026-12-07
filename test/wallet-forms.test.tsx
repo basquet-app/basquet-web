@@ -50,15 +50,13 @@ describe("the address field", () => {
 });
 
 describe("the deposit address", () => {
-  it("shows the address's start and end with token and network, copies the full one, and checks for USDC every 30 seconds only while open", async () => {
+  it("shows the address's start and end, copies the full one, and checks for USDC every 30 seconds only while open", async () => {
     vi.useFakeTimers();
     api.mockResolvedValue({ credited: "0" });
     const writeText = vi.fn(() => Promise.resolve());
     Object.assign(navigator, { clipboard: { writeText } });
     const { rerender } = render(<UsdcAddress wallet={A} />);
     expect(screen.getByText(`${A.slice(0, 6)}…${A.slice(-4)}`)).toBeInTheDocument();
-    expect(screen.getByText("USDC")).toBeInTheDocument();
-    expect(screen.getByText("Base network")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Share address" })).toBeInTheDocument();
     fireEvent.click(screen.getByText("Copy address"));
     expect(writeText).toHaveBeenCalledWith(A);

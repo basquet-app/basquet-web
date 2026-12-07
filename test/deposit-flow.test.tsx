@@ -21,9 +21,8 @@ describe("Deposit", () => {
       </SessionContext.Provider>,
     );
     fireEvent.click(screen.getByRole("button", { name: "Deposit" }));
-    expect(screen.getByText("Watching for your USDC")).toBeInTheDocument();
-    expect(screen.getByText("Only USDC on Base. Other tokens or networks can be lost.")).toBeInTheDocument();
-    expect(screen.getByText("No USDC yet?")).toBeInTheDocument();
+    expect(screen.getByText("Send USDC on Base to this address. It arrives in about a minute.")).toBeInTheDocument();
+    expect(screen.getByText("Other tokens or networks can be lost.")).toBeInTheDocument();
     fireEvent.click(await screen.findByText("Buy with card or Apple Pay"));
     expect(addFunds).toHaveBeenCalledWith({ destination: { address: WALLET, chain: "eip155:8453", asset: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913" }, fiat: { defaultAmount: "20" } });
     expect(api.mock.calls.some(([path]) => String(path).startsWith("/onramp"))).toBe(false);

@@ -4,10 +4,9 @@ import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useContext, type ReactNode } from "react";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { useToast } from "@/components/toasts/useToast";
+import { Icon } from "@/components/ui/Icon";
 import { useFlow } from "@/hooks/useFlow";
 import { SessionContext, useSignedIn } from "@/hooks/useSignedIn";
-import { DepositBalance } from "./DepositBalance";
-import { DepositSteps } from "./DepositSteps";
 import { PrivyCardFunding } from "./PrivyCardFunding";
 import { UsdcAddress } from "./UsdcAddress";
 
@@ -15,8 +14,8 @@ type DepositFlowProps = {
   children: (open: () => void) => ReactNode;
 };
 
-// Deposit, like the app: your balance (watched while open), your address and how a transfer works, then card or Apple Pay
-// through Privy's onramps for people with no USDC yet.
+// Deposit kept to one job: send USDC on Base to your address (watched while open), or buy it with a card or Apple Pay
+// through Privy's onramps.
 export function DepositFlow({ children }: DepositFlowProps) {
   const flow = useFlow<"idle" | "open">("idle");
   const signedIn = useSignedIn();
@@ -30,14 +29,21 @@ export function DepositFlow({ children }: DepositFlowProps) {
     <>
       {children(start)}
       <Dialog open={flow.is("open")} onClose={flow.reset} label="Deposit">
-        <h2 className="text-status">Deposit</h2>
-        <DepositBalance open={flow.is("open")} />
-        <UsdcAddress wallet={wallet ?? null} open={flow.is("open")} />
-        <DepositSteps />
-        <div className="flex w-full flex-col gap-2.5 border-t border-line pt-5 text-left">
-          <p className="text-small text-ink-2">No USDC yet?</p>
-          <PrivyCardFunding wallet={wallet ?? null} beforeOpen={flow.reset} onStarted={cardStarted} />
+        <div className="flex flex-col gap-1.5">
+          <h2 className="text-status">Deposit</h2>
+          <p className="text-small text-ink-2">Send USDC on Base to this address. It arrives in about a minute.</p>
         </div>
+        <UsdcAddress wallet={wallet ?? null} open={flow.is("open")} />
+        <p className="flex items-center gap-1.5 text-caption text-ink-3">
+          <Icon name="alert" size={14} className="text-down" />
+          Other tokens or networks can be lost.
+        </p>
+        <div className="flex w-full items-center gap-3 text-caption text-ink-3">
+          <span className="h-px flex-1 bg-line" />
+          or
+          <span className="h-px flex-1 bg-line" />
+        </div>
+        <PrivyCardFunding wallet={wallet ?? null} beforeOpen={flow.reset} onStarted={cardStarted} />
       </Dialog>
     </>
   );
