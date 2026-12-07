@@ -3,7 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { Logo } from "@/components/brand/Logo";
 import { ProfileMenu } from "@/components/menus/ProfileMenu";
 import { SignInButton } from "@/features/auth/SignInButton";
-import { NAV_ITEMS } from "@/constants/nav";
+import { SIDEBAR_ITEMS } from "@/constants/nav";
 import type { Person } from "@/types/person";
 import { NavUnread } from "./NavUnread";
 import { SidebarLink } from "./SidebarLink";
@@ -23,7 +23,7 @@ export function Sidebar({ me, signedIn }: SidebarProps) {
         <Logo size="md" />
       </Link>
       <nav aria-label="Main" className="flex flex-col gap-1">
-        {NAV_ITEMS.filter((item) => signedIn || !item.signedIn).map((item) => (
+        {SIDEBAR_ITEMS.filter((item) => signedIn || !item.signedIn).map((item) => (
           <SidebarLink key={item.href} href={item.href}>
             <Icon name={item.icon} />
             {item.label}
