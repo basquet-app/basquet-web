@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/ui/Button";
+import { CopyButton } from "@/features/trading/CopyButton";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { useState } from "react";
@@ -51,7 +52,7 @@ export function FeedTimeline({ initialPosts, people }: FeedTimelineProps) {
       <SegmentedControl label="Feed" options={TABS} value={tab} onChange={setTab} />
       <section aria-label="Posts" className="flex flex-col">
         {visible.map((post) => (
-          <ThesisPost key={post.id} post={post} />
+          <ThesisPost key={post.id} post={post} action={<CopyButton subject={post.subject} authorHandle={post.author.handle} />} />
         ))}
         {onFollowing && feed.posts === null ? (
           <>

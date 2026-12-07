@@ -8,6 +8,8 @@ import { renderAs } from "./render";
 vi.mock("@/components/toasts/useToast", () => ({ useToast: () => vi.fn() }));
 const listFollowingFeed = vi.hoisted(() => vi.fn());
 vi.mock("@/services/client/posts", () => ({ listFollowingFeed }));
+const openBuy = vi.hoisted(() => vi.fn());
+vi.mock("@/features/trading/buy-modal-context", () => ({ useBuyModal: () => ({ open: openBuy }) }));
 
 // The server's Following page: only people you follow (Leo), never your own posts.
 beforeEach(() => listFollowingFeed.mockReset().mockResolvedValue(POSTS.filter((p) => p.author.handle === "leowatches")));
@@ -59,5 +61,12 @@ describe("Feed", () => {
     expect(new Set(authors())).toEqual(new Set(["Leo Park"]));
     await userEvent.click(within(strip).getByRole("button", { name: /Leo/ }));
     expect(authors()).toContain("Nia Okafor");
+  });
+
+  it("copies someone else's basket in one tap, but not your own", async () => {
+    await renderFeed();
+    expect(screen.queryByRole("button", { name: "Copy Chip Kings" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Copy Big Tech Seven" }));
+    expect(openBuy).toHaveBeenCalledWith("big-tech-seven", { basket: undefined, amount: undefined });
   });
 });

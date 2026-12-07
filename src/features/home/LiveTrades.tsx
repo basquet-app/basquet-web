@@ -4,7 +4,7 @@ import { Spheres } from "@/components/market/Spheres";
 import { Avatar } from "@/components/ui/Avatar";
 import { Delta } from "@/components/ui/Delta";
 import { LiveDot } from "@/components/ui/LiveDot";
-import { BuyButton } from "@/features/trading/BuyButton";
+import { CopyButton } from "@/features/trading/CopyButton";
 import type { Post } from "@/types/social";
 
 export function LiveTitle() {
@@ -38,9 +38,7 @@ export function LiveTrades({ trades, size = "sm" }: { trades: Post[]; size?: "sm
                 {t.preview ? <Delta value={t.preview.returnPct} size="sm" /> : null}· {t.time}
               </span>
             </span>
-            <BuyButton basketId={t.subject.id} variant="tertiary" size="sm" icon="copy-trade" aria-label={`Copy ${t.subject.name}`}>
-              Copy
-            </BuyButton>
+            <CopyButton subject={{ ...t.subject, type: "basket" }} />
           </li>
         ))}
       </ul>

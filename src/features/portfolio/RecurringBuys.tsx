@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/data-display/SectionHead";
 import { useToast } from "@/components/toasts/useToast";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { formatUsdShort } from "@/lib/format";
-import { setRecurringPaused } from "@/services/client/orders";
+import { cancelRecurring, setRecurringPaused } from "@/services/client/orders";
 import type { Basket } from "@/types/basket";
 import type { RecurringBuy } from "@/types/portfolio";
 import { RecurringBuyCard } from "./RecurringBuyCard";
@@ -18,7 +18,9 @@ type RecurringBuysProps = {
 
 export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
   const [paused, setPaused] = useState(() => items.filter((p) => p.paused).map((p) => p.id));
+  const [stopped, setStopped] = useState<string[]>([]);
   const toast = useToast();
+  const shown = items.filter((p) => !stopped.includes(p.id));
 
   function toggle(plan: RecurringBuy, name: string) {
     const isPaused = paused.includes(plan.id);
@@ -28,6 +30,16 @@ export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
       .catch(() => {
         setPaused(paused);
         toast({ kind: "err", title: "Couldn’t change this recurring buy", description: "Try again in a moment." });
+      });
+  }
+
+  function stop(plan: RecurringBuy, name: string) {
+    setStopped((ids) => [...ids, plan.id]);
+    cancelRecurring(plan.id)
+      .then(() => toast({ kind: "ok", title: "Recurring buy stopped", description: `${formatUsdShort(plan.amount)} ${plan.cadence} · ${name}` }))
+      .catch(() => {
+        setStopped((ids) => ids.filter((id) => id !== plan.id));
+        toast({ kind: "err", title: "Couldn’t stop this recurring buy", description: "Try again in a moment." });
       });
   }
 
@@ -41,18 +53,18 @@ export function RecurringBuys({ items, baskets }: RecurringBuysProps) {
           </ButtonLink>
         }
       />
-      {items.length ? null : (
+      {shown.length ? null : (
         <EmptyNote
           icon="repeat"
           title="No recurring buys"
-          description="Buy a basket every week or month, from $5. Pause or stop any time."
+          description="Buy a basket every week or month, from $5. Pause or cancel any time."
           action={<ButtonLink href="/baskets" variant="tertiary" size="sm">Pick a basket</ButtonLink>}
         />
       )}
       <div className="flex flex-col">
-        {items.map((plan) => {
+        {shown.map((plan) => {
           const basket = baskets.find((b) => b.id === plan.basketId);
-          return <RecurringBuyCard key={plan.id} plan={plan} basket={basket} paused={paused.includes(plan.id)} onToggle={() => toggle(plan, basket?.name ?? plan.basketId)} />;
+          return <RecurringBuyCard key={plan.id} plan={plan} basket={basket} paused={paused.includes(plan.id)} onToggle={() => toggle(plan, basket?.name ?? plan.basketId)} onStop={() => stop(plan, basket?.name ?? plan.basketId)} />;
         })}
       </div>
     </section>

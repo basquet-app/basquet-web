@@ -3,6 +3,7 @@ import { Icon } from "@/components/ui/Icon";
 import { POST_ACTIONS } from "@/constants/post-actions";
 import { atHandle } from "@/lib/identity";
 import { cn } from "@/lib/cn";
+import type { ReactNode } from "react";
 import type { Post } from "@/types/social";
 import { PersonLink } from "./PersonLink";
 import { PostFollow } from "./PostFollow";
@@ -12,11 +13,13 @@ import { Reactions } from "./Reactions";
 
 type ThesisPostProps = {
   post: Post;
+  /** Sits beside the reactions, e.g. Copy. */
+  action?: ReactNode;
 };
 
 // A post like the app's, divided from the next by a line: who (with a badge for what they did), "Bought · @handle · 1d", Follow if you don't yet, ⋯ to
 // report or block, their note, the basket inset, then reactions below.
-export function ThesisPost({ post }: ThesisPostProps) {
+export function ThesisPost({ post, action }: ThesisPostProps) {
   const a = POST_ACTIONS[post.action] ?? POST_ACTIONS.Copied;
   return (
     <article className="flex flex-col gap-3.5 py-5 first:pt-1 not-first:border-t not-first:border-line">
@@ -47,7 +50,14 @@ export function ThesisPost({ post }: ThesisPostProps) {
           <span className="font-semibold text-ink">{post.subject.name}</span>
         </span>
       )}
-      <Reactions postId={post.id} initial={post.reactions} />
+      {action ? (
+        <div className="flex items-center justify-between gap-3">
+          <Reactions postId={post.id} initial={post.reactions} />
+          {action}
+        </div>
+      ) : (
+        <Reactions postId={post.id} initial={post.reactions} />
+      )}
     </article>
   );
 }

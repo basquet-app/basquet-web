@@ -37,12 +37,13 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
   const signedIn = useSignedIn();
   const selling = side === "Sell";
   const limit = selling ? held : balance;
-  const order = useBuyOrder({ basketId, balance: limit, minAmount: selling ? Math.min(minAmount, held) : minAmount, creatorFeeBps: useCreatorFeeBps(basket) });
+  const orderMin = selling ? Math.min(minAmount, held) : minAmount;
+  const order = useBuyOrder({ basketId, balance: limit, minAmount: orderMin, creatorFeeBps: useCreatorFeeBps(basket) });
 
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={(v) => setSide(v as "Buy" | "Sell")} />
-      <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={minAmount} side={side} className="-mx-2" />
+      <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={orderMin} side={side} className="-mx-2" />
       <SegmentedControl label="How often" block neutral={selling} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
       {selling ? null : <NextBuyLine frequency={order.frequency} className="mt-3" />}
       <div className="mt-5 flex flex-col gap-3">

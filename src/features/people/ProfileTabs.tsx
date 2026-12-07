@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CopyButton } from "@/features/trading/CopyButton";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { ThesisPost } from "@/components/social/ThesisPost";
@@ -36,7 +37,7 @@ export function ProfileTabs({ posts, created, held, mine, first }: ProfileTabsPr
       ) : tab === "Posts" ? (
         <section aria-label="Posts" className="flex flex-col">
           {posts.map((p) => (
-            <ThesisPost key={p.id} post={p} />
+            <ThesisPost key={p.id} post={p} action={<CopyButton subject={p.subject} authorHandle={p.author.handle} />} />
           ))}
         </section>
       ) : (
