@@ -29,7 +29,7 @@ export function UsdcAddress({ wallet, open = false }: { wallet: string | null; o
     <div className="flex w-full flex-col items-center gap-4">
       <QrCode value={address} label="Your Basquet wallet address as a QR code" />
       {/* Short on screen (0x1234…abcd); Copy and Share always give the full address. */}
-      <button type="button" onClick={copy} className="text-heading tabular-nums hover:opacity-80">
+      <button type="button" onClick={copy} className="text-lead font-medium tabular-nums hover:opacity-80">
         {shortAddress(address)}
       </button>
       <div className="flex w-full gap-2.5">
