@@ -1,6 +1,6 @@
 "use client";
 
-import { DetailRows, type DetailRow } from "@/components/dialogs/DetailRows";
+import type { DetailRow } from "@/components/dialogs/DetailRows";
 import { toMoney } from "@/api/mappers";
 import { WITHDRAWAL_NOTE } from "@/constants/copy";
 import { GasFree } from "@/features/trading/GasFree";
@@ -8,6 +8,7 @@ import type { PastWithdrawal } from "@/services/client/withdrawals";
 import type { ActivityItem } from "@/types/portfolio";
 import { CopyValue } from "./CopyValue";
 import { DetailHero } from "./DetailHero";
+import { DetailLayout } from "./DetailLayout";
 import { ExplorerLink } from "./ExplorerLink";
 import type { StatusTone } from "./StatusPill";
 import { useDateTime } from "./useDateTime";
@@ -30,12 +31,12 @@ export function WithdrawalDetail({ withdrawal: w }: { withdrawal: PastWithdrawal
     ...transaction(w.txHash),
   ];
   return (
-    <div className="flex flex-col gap-5.5">
-      <DetailHero icon="withdraw" line="Withdrew USDC" amount={toMoney(w.amount)} tone={tone} status={status} />
-      <DetailRows rows={rows} />
-      <p className="px-2 text-center text-caption text-ink-3">{WITHDRAWAL_NOTE}</p>
-      <ExplorerLink hash={w.txHash} />
-    </div>
+    <DetailLayout
+      hero={<DetailHero icon="withdraw" line="Withdrew USDC" amount={toMoney(w.amount)} tone={tone} status={status} />}
+      rows={rows}
+      note={WITHDRAWAL_NOTE}
+      actions={<ExplorerLink hash={w.txHash} />}
+    />
   );
 }
 
@@ -52,11 +53,11 @@ export function ReceivedDetail({ item, icon, line, from, note }: ReceivedProps) 
     ...transaction(item.txHash),
   ];
   return (
-    <div className="flex flex-col gap-5.5">
-      <DetailHero icon={icon} line={line} amount={item.amount ?? 0} tone="done" status="Received" />
-      <DetailRows rows={rows} />
-      {note ? <p className="px-2 text-center text-caption text-ink-3">{note}</p> : null}
-      <ExplorerLink hash={item.txHash} />
-    </div>
+    <DetailLayout
+      hero={<DetailHero icon={icon} line={line} amount={item.amount ?? 0} tone="done" status="Received" />}
+      rows={rows}
+      note={note}
+      actions={<ExplorerLink hash={item.txHash} />}
+    />
   );
 }

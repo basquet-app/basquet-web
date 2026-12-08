@@ -1,7 +1,6 @@
 "use client";
 
-import { DetailRows, type DetailRow } from "@/components/dialogs/DetailRows";
-import { TwoColumn } from "@/components/layout/TwoColumn";
+import type { DetailRow } from "@/components/dialogs/DetailRows";
 import { toMoney } from "@/api/mappers";
 import type { OrderDto } from "@/api/types";
 import { PRICE_PENDING_NOTE } from "@/constants/copy";
@@ -13,6 +12,7 @@ import { isPending } from "@/services/client/orders";
 import type { Basket } from "@/types/basket";
 import { CopyValue } from "./CopyValue";
 import { DetailHero } from "./DetailHero";
+import { DetailLayout } from "./DetailLayout";
 import { ExplorerLink } from "./ExplorerLink";
 import { OrderLegs } from "./OrderLegs";
 import { useDateTime } from "./useDateTime";
@@ -45,26 +45,22 @@ export function OrderDetail({ order, line, icon = "plus", basket, names = {} }: 
   const sides = order.kind === "rebalance" ? [["Sold", legs.filter((l) => l.side === "sell")], ["Bought", legs.filter((l) => l.side !== "sell")]] as const : [[order.kind === "buy" ? "What you got" : "What you sold", legs]] as const;
 
   return (
-    <TwoColumn
-      className="max-w-130 xl:max-w-none"
-      main={
+    <DetailLayout
+      hero={<DetailHero icon={icon} line={line} amount={total} tone={pending ? "pending" : failed ? "failed" : "done"} status={pending ? "Processing" : failed ? "Failed" : "Completed"} />}
+      rows={rows}
+      note={pending ? PRICE_PENDING_NOTE : undefined}
+      actions={
         <>
-          <DetailHero wide icon={icon} line={line} amount={total} tone={pending ? "pending" : failed ? "failed" : "done"} status={pending ? "Processing" : failed ? "Failed" : "Completed"} />
-          {sides.map(([title, list]) => (list.length ? <OrderLegs key={title} title={title} legs={list} names={names} /> : null))}
-          {pending ? <p className="px-2 text-center text-caption text-ink-3 xl:text-left">{PRICE_PENDING_NOTE}</p> : null}
-        </>
-      }
-      rail={
-        <div className="flex flex-col gap-3">
-          <DetailRows rows={rows} />
           {order.kind === "buy" && !pending ? (
             <BuyButton basketId={order.basketId} basket={basket} size="lg" block>
               Buy again
             </BuyButton>
           ) : null}
           <ExplorerLink hash={order.txHash} />
-        </div>
+        </>
       }
-    />
+    >
+      {sides.map(([title, list]) => (list.length ? <OrderLegs key={title} title={title} legs={list} names={names} /> : null))}
+    </DetailLayout>
   );
 }

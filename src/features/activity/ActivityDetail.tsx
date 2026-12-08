@@ -24,9 +24,9 @@ export function ActivityDetail({ data }: { data: ActivityDetailData }) {
 
   if (order) return <OrderDetail order={order} line={item?.title ?? orderLine(order, data.basket)} icon={item?.icon} basket={data.basket} names={data.names} />;
   const single = (detail: ReactNode) => <div className="w-full max-w-130">{detail}</div>;
-  if (withdrawal) return single(<WithdrawalDetail withdrawal={withdrawal} />);
-  if (item && data.type === "deposit") return single(<DepositDetail item={item} />);
-  if (item && data.type === "fee") return single(<EarningDetail item={item} />);
+  if (withdrawal) return <WithdrawalDetail withdrawal={withdrawal} />;
+  if (item && data.type === "deposit") return <DepositDetail item={item} />;
+  if (item && data.type === "fee") return <EarningDetail item={item} />;
   if (data.state === "failed")
     return single(
       <EmptyState
