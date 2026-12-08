@@ -38,7 +38,8 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
   const signedIn = useSignedIn();
   const selling = side === "Sell";
   const limit = selling ? held : balance;
-  const orderMin = selling ? Math.min(minAmount, held) : minAmount;
+  // Selling has no minimum: any amount from a cent up to what you hold.
+  const orderMin = selling ? 0.01 : minAmount;
   const order = useBuyOrder({ basketId, balance: limit, minAmount: orderMin, creatorFeeBps: useCreatorFeeBps(basket) });
 
   return (

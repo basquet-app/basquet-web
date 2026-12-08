@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useRouter } from "next/navigation";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { Button } from "@/components/ui/Button";
@@ -22,18 +23,19 @@ export function ActivityDetail({ data }: { data: ActivityDetailData }) {
   const { item } = data;
 
   if (order) return <OrderDetail order={order} line={item?.title ?? orderLine(order, data.basket)} icon={item?.icon} basket={data.basket} names={data.names} />;
-  if (withdrawal) return <WithdrawalDetail withdrawal={withdrawal} />;
-  if (item && data.type === "deposit") return <DepositDetail item={item} />;
-  if (item && data.type === "fee") return <EarningDetail item={item} />;
+  const single = (detail: ReactNode) => <div className="w-full max-w-130">{detail}</div>;
+  if (withdrawal) return single(<WithdrawalDetail withdrawal={withdrawal} />);
+  if (item && data.type === "deposit") return single(<DepositDetail item={item} />);
+  if (item && data.type === "fee") return single(<EarningDetail item={item} />);
   if (data.state === "failed")
-    return (
+    return single(
       <EmptyState
         kind="err"
         icon="alert"
         title="Couldn’t load this"
         description="Check your connection and try again. Your money is safe."
         actions={<Button onClick={() => router.refresh()}>Try again</Button>}
-      />
+      />,
     );
-  return <EmptyState kind="info" icon="search" title="Couldn’t find this" description="It may have been removed, or it belongs to another account." />;
+  return single(<EmptyState kind="info" icon="search" title="Couldn’t find this" description="It may have been removed, or it belongs to another account." />);
 }

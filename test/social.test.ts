@@ -16,10 +16,10 @@ beforeEach(() => {
 });
 
 describe("social services", () => {
-  it("Live shows everyone's basket buys and copies, yours included, never sells or single stocks", async () => {
+  it("Live shows everyone's basket buys, sells and copies, yours included, never single stocks", async () => {
     serverApi.mockResolvedValue({ posts: [post("1", "me", "Bought"), post("2", "leo", "Sold"), post("3", "leo", "Bought", "stock"), post("4", "ama", "Copied"), post("5", "leo", "Bought")], next: null });
     const trades = await listLiveTrades(4);
-    expect(trades.map((t) => t.id)).toEqual(["1", "4", "5"]);
+    expect(trades.map((t) => t.id)).toEqual(["1", "2", "4", "5"]);
     expect(serverApi).toHaveBeenCalledWith("/feed?scope=everyone");
   });
 

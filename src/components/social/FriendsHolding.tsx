@@ -14,7 +14,7 @@ export function FriendsHolding({ friends, className }: { friends: Person[]; clas
     <span className={cn("inline-flex h-8 items-center gap-2 self-start rounded-full bg-glass-2 pr-3 pl-1 text-small text-ink-2", className)}>
       <span className="flex">
         {friends.slice(0, SHOWN).map((f, i) => (
-          <Avatar key={f.handle} name={f.name} size="sm" className={cn("ring-2 ring-surface-2", i > 0 && "-ml-2")} />
+          <Avatar key={f.handle} name={f.name} src={f.avatar} size="sm" className={cn("ring-2 ring-surface-2", i > 0 && "-ml-2")} />
         ))}
       </span>
       {label}

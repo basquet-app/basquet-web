@@ -30,3 +30,11 @@ it("Max rounds a fractional holding down to the cent", () => {
   fireEvent.click(screen.getByRole("button", { name: "Max" }));
   expect((screen.getByRole("textbox") as HTMLInputElement).value).toBe("5.45");
 });
+
+it("sells any amount, with no basket minimum", () => {
+  renderAs(<BuyPanel basketId={basket.id} basketName={basket.name} stockCount={basket.allocation.length} balance={50} held={4.3349} minAmount={5} basket={basket} />);
+  fireEvent.click(screen.getByRole("radio", { name: "Sell" }));
+  fireEvent.change(screen.getByRole("textbox"), { target: { value: "1.5" } });
+  expect(screen.queryByText(/minimum/i)).toBeNull();
+  expect(screen.getByRole("button", { name: /^Sell \$1\.5/ })).toBeEnabled();
+});

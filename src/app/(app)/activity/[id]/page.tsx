@@ -19,7 +19,7 @@ export default async function ActivityDetailPage({ params }: PageProps<"/activit
     <>
       <TopBar title={<BackLink href="/activity">Activity</BackLink>} />
       <AppBar left={<BackButton href="/activity" label="Back to activity" />} title={TITLES[data.type] ?? "Activity"} />
-      <div className="w-full max-w-130 pb-8">
+      <div className="w-full pb-8">
         <ActivityDetail data={data} />
       </div>
     </>

@@ -40,9 +40,12 @@ describe("buy form split", () => {
 });
 
 describe("holding card", () => {
-  it("shows a loss without a minus sign", () => {
+  it("shows what it's worth, what went in, and a loss without a minus sign", () => {
     renderAs(<HoldingSummary position={{ value: 23, cost: 25, returnPct: -8 }} />);
+    expect(screen.getByText("$23.00")).toBeInTheDocument();
+    expect(screen.getByText("Invested").nextElementSibling).toHaveTextContent("$25.00");
     expect(screen.getByText("Your loss")).toBeInTheDocument();
-    expect(screen.getByText("$2.00 (8.00%)")).toBeInTheDocument();
+    expect(screen.getByText("$2.00")).toBeInTheDocument();
+    expect(screen.getByText("8.00%")).toBeInTheDocument();
   });
 });

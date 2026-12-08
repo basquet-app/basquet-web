@@ -77,7 +77,7 @@ export const listBlocked = cache(async (): Promise<string[]> => {
   return (await orFallback(serverApi<{ people: Person[] }>("/me/blocked"), { people: [] })).people.map((p) => p.handle);
 });
 
-// The latest basket buys and copies by anyone, yours included, newest first, for Live on Home (each can be copied).
+// The latest basket buys, sells and copies by anyone, yours included, newest first, for Live on Home (each can be copied).
 export async function listLiveTrades(limit = 4): Promise<Post[]> {
-  return (await listPosts("everyone")).filter((p) => p.subject.type === "basket" && p.action !== "Sold").slice(0, limit);
+  return (await listPosts("everyone")).filter((p) => p.subject.type === "basket").slice(0, limit);
 }

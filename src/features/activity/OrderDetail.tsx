@@ -1,6 +1,7 @@
 "use client";
 
 import { DetailRows, type DetailRow } from "@/components/dialogs/DetailRows";
+import { TwoColumn } from "@/components/layout/TwoColumn";
 import { toMoney } from "@/api/mappers";
 import type { OrderDto } from "@/api/types";
 import { PRICE_PENDING_NOTE } from "@/constants/copy";
@@ -39,24 +40,31 @@ export function OrderDetail({ order, line, icon = "plus", basket, names = {} }: 
     { label: "Network fee", value: <GasFree /> },
     ...(order.fee ? [{ label: "Creator fee", value: `${formatFee(toMoney(order.fee.amount))} · to @${order.fee.recipient.handle ?? "the maker"}` }] : []),
     { label: "Total", value: formatUsd(total) },
+    { label: "Order ID", value: <CopyValue value={order.id} what="Order ID" /> },
   ];
   const sides = order.kind === "rebalance" ? [["Sold", legs.filter((l) => l.side === "sell")], ["Bought", legs.filter((l) => l.side !== "sell")]] as const : [[order.kind === "buy" ? "What you got" : "What you sold", legs]] as const;
 
   return (
-    <div className="flex flex-col gap-5.5">
-      <DetailHero icon={icon} line={line} amount={total} tone={pending ? "pending" : failed ? "failed" : "done"} status={pending ? "Processing" : failed ? "Failed" : "Completed"} />
-      <DetailRows rows={rows} />
-      {sides.map(([title, list]) => (list.length ? <OrderLegs key={title} title={title} legs={list} names={names} /> : null))}
-      {pending ? <p className="px-2 text-center text-caption text-ink-3">{PRICE_PENDING_NOTE}</p> : null}
-      <DetailRows rows={[{ label: "Order ID", value: <CopyValue value={order.id} what="Order ID" /> }]} />
-      <div className="flex flex-col gap-2.5">
-        {order.kind === "buy" && !pending ? (
-          <BuyButton basketId={order.basketId} basket={basket} size="lg" block>
-            Buy again
-          </BuyButton>
-        ) : null}
-        <ExplorerLink hash={order.txHash} />
-      </div>
-    </div>
+    <TwoColumn
+      className="max-w-130 xl:max-w-none"
+      main={
+        <>
+          <DetailHero wide icon={icon} line={line} amount={total} tone={pending ? "pending" : failed ? "failed" : "done"} status={pending ? "Processing" : failed ? "Failed" : "Completed"} />
+          {sides.map(([title, list]) => (list.length ? <OrderLegs key={title} title={title} legs={list} names={names} /> : null))}
+          {pending ? <p className="px-2 text-center text-caption text-ink-3 xl:text-left">{PRICE_PENDING_NOTE}</p> : null}
+        </>
+      }
+      rail={
+        <div className="flex flex-col gap-3">
+          <DetailRows rows={rows} />
+          {order.kind === "buy" && !pending ? (
+            <BuyButton basketId={order.basketId} basket={basket} size="lg" block>
+              Buy again
+            </BuyButton>
+          ) : null}
+          <ExplorerLink hash={order.txHash} />
+        </div>
+      }
+    />
   );
 }
