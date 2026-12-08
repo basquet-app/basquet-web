@@ -6,7 +6,7 @@ import { DepositButton } from "@/components/wallet/DepositButton";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { formatUsdShort } from "@/lib/format";
-import { ORDER_LIMIT, buyShortfall, maxBuyAmount } from "@/lib/amount";
+import { ORDER_LIMIT, buyShortfall, maxBuyAmount, spendableCash } from "@/lib/amount";
 import { BuySummary } from "./BuySummary";
 import { FREQUENCIES, frequencyCta } from "./frequencies";
 import { OrderDialogs } from "./OrderDialogs";
@@ -44,9 +44,13 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={(v) => setSide(v as "Buy" | "Sell")} />
-      <AmountInput hideLabel max={!selling && signedIn ? maxBuyAmount(balance) : undefined} neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={orderMin} side={side} className="-mx-2" />
-      <SegmentedControl label="How often" block neutral={selling} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
-      {selling ? null : <NextBuyLine frequency={order.frequency} className="mt-3" />}
+      <AmountInput hideLabel max={!signedIn ? undefined : selling ? spendableCash(held) : maxBuyAmount(balance)} neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={orderMin} side={side} className="-mx-2" />
+      {selling ? null : (
+        <>
+          <SegmentedControl label="How often" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
+          <NextBuyLine frequency={order.frequency} className="mt-3" />
+        </>
+      )}
       <div className="mt-5 flex flex-col gap-3">
         {selling ? (
           <>
