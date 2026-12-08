@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { holdingGain } from "@/lib/holdings";
-import { sellPicks, stockShare } from "@/lib/sell-stock";
 import { allTrades, tradeMarks, tradesOf } from "@/lib/trade-marks";
 
 // Chip Kings is sold out: it's only in the history, not the positions.
@@ -21,19 +20,6 @@ describe("trade marks from the trade history", () => {
 
   it("collects the trades of the baskets holding a stock, skipping ones never traded", () => {
     expect(tradesOf(history, ["chip-kings", "big-tech-seven"])).toEqual(history["chip-kings"]);
-  });
-});
-
-describe("selling one stock", () => {
-  it("allows up to that stock's share of the holding, rounded down to the cent", () => {
-    expect(stockShare(40, 60)).toBe(24);
-    expect(stockShare(10.01, 33)).toBe(3.3);
-    expect(stockShare(0, 50)).toBe(0);
-  });
-
-  it("only offers quick amounts below what you hold", () => {
-    expect(sellPicks(30)).toEqual([5, 25]);
-    expect(sellPicks(4)).toEqual([]);
   });
 });
 

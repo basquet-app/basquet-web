@@ -6,7 +6,7 @@ import { DepositButton } from "@/components/wallet/DepositButton";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { formatUsdShort } from "@/lib/format";
-import { maxBuyAmount } from "@/lib/amount";
+import { ORDER_LIMIT, buyShortfall, maxBuyAmount } from "@/lib/amount";
 import { BuySummary } from "./BuySummary";
 import { FREQUENCIES, frequencyCta } from "./frequencies";
 import { OrderDialogs } from "./OrderDialogs";
@@ -57,11 +57,11 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
           <BuySummary basket={basket} amount={order.value} minAmount={minAmount} balance={signedIn ? balance : undefined} />
         )}
         {/* Not enough to buy: Deposit takes Buy's place, like the app. */}
-        {!selling && signedIn && Math.max(order.value, minAmount) > balance ? (
+        {!selling && signedIn && buyShortfall(order.value, minAmount, balance) > 0 ? (
           <DepositButton size="lg" block variant="primary" />
         ) : (
           <TradeGate needsKey={!selling && !!order.repeats}>
-            <Button size="lg" block variant={selling ? "danger" : "primary"} disabled={order.invalid} onClick={() => order.submit(side)} loading={order.flow.is("processing")}>
+            <Button size="lg" block variant={selling ? "danger" : "primary"} disabled={order.invalid || (!selling && order.value > ORDER_LIMIT)} onClick={() => order.submit(side)} loading={order.flow.is("processing")}>
               {[side, formatUsdShort(order.value), !selling && frequencyCta(order.frequency)].filter(Boolean).join(" ")}
             </Button>
           </TradeGate>

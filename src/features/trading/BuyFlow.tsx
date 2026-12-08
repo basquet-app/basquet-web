@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { AmountInput } from "@/components/forms/AmountInput";
-import { maxBuyAmount } from "@/lib/amount";
+import { ORDER_LIMIT, buyShortfall, maxBuyAmount } from "@/lib/amount";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { Button } from "@/components/ui/Button";
 import { DepositButton } from "@/components/wallet/DepositButton";
@@ -47,10 +47,10 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
         <NextBuyLine frequency={order.frequency} />
         <BuySummary basket={basket} amount={order.value} minAmount={basket.minAmount} balance={balance} />
         {/* Not enough to buy: the next step is adding money, so Deposit takes Buy's place, like the app. */}
-        {Math.max(order.value, basket.minAmount) > balance ? (
+        {buyShortfall(order.value, basket.minAmount, balance) > 0 ? (
           <DepositButton size="lg" block variant="primary" className="mt-2" />
         ) : (
-          <Button size="lg" block disabled={order.invalid} onClick={submit} className="mt-2">
+          <Button size="lg" block disabled={order.invalid || order.value > ORDER_LIMIT} onClick={submit} className="mt-2">
             {`Buy ${formatUsdShort(order.value)} ${frequencyCta(order.frequency)}`.trim()}
           </Button>
         )}

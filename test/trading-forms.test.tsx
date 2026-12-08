@@ -1,9 +1,8 @@
-import { fireEvent, screen, waitFor } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { HoldingSummary } from "@/features/baskets/HoldingSummary";
 import { NextBuyLine } from "@/features/trading/NextBuyLine";
 import { OrderSplit } from "@/features/trading/OrderSplit";
-import { SellStockButton } from "@/features/trading/SellStockButton";
 import { BASKETS, LEO, ME } from "./fixtures";
 import { renderAs } from "./render";
 
@@ -45,20 +44,5 @@ describe("holding card", () => {
     renderAs(<HoldingSummary position={{ value: 23, cost: 25, returnPct: -8 }} />);
     expect(screen.getByText("Your loss")).toBeInTheDocument();
     expect(screen.getByText("$2.00 (8.00%)")).toBeInTheDocument();
-  });
-});
-
-describe("sell part of one stock", () => {
-  it("places a sell_stock order for the amount, and 'all' with Max", async () => {
-    api.mockResolvedValue({ order: { id: "o1", status: "filled", kind: "sell_stock" } });
-    renderAs(<SellStockButton basketId="chip-kings" basketName="Chip Kings" ticker="NVDA" stockName="NVIDIA" held={24} />);
-    fireEvent.click(screen.getByRole("button", { name: "Sell NVDA" }));
-    expect(screen.getByText(/You hold \$24\.00 of NVDA in Chip Kings/)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Sell $5 of NVDA" }));
-    await waitFor(() => expect(api).toHaveBeenCalledWith("/orders", expect.objectContaining({ body: { kind: "sell_stock", basketId: "chip-kings", ticker: "NVDA", amount: "5.00" } })));
-    fireEvent.click(screen.getByRole("button", { name: "Sell NVDA" }));
-    fireEvent.click(screen.getByRole("button", { name: "Max" }));
-    fireEvent.click(screen.getByRole("button", { name: "Sell $24 of NVDA" }));
-    await waitFor(() => expect(api).toHaveBeenLastCalledWith("/orders", expect.objectContaining({ body: { kind: "sell_stock", basketId: "chip-kings", ticker: "NVDA", amount: "all" } })));
   });
 });

@@ -1,6 +1,7 @@
 import { Icon } from "@/components/ui/Icon";
 import { PRICE_LIMIT_NOTE } from "@/constants/order-copy";
 import { feePercent, formatFee } from "@/lib/creator-fee";
+import { ORDER_LIMIT, buyShortfall, maxBuyAmount } from "@/lib/amount";
 import { formatUsd } from "@/lib/format";
 import type { Basket } from "@/types/basket";
 import { OrderSplit } from "./OrderSplit";
@@ -11,7 +12,7 @@ type Props = { basket: Pick<Basket, "allocation" | "creatorFee" | "curator">; am
 export function BuySummary({ basket, amount, minAmount, balance }: Props) {
   const fee = useCreatorFee(basket, amount);
   const count = basket.allocation.length;
-  const shortfall = balance === undefined ? 0 : Math.ceil(Math.round((Math.max(amount, minAmount) - balance) * 1_000_000) / 10_000) / 100;
+  const shortfall = balance === undefined ? 0 : buyShortfall(amount, minAmount, balance);
   return (
     <div className="w-full text-left text-small">
       <details className="group border-y border-line">
@@ -26,7 +27,9 @@ export function BuySummary({ basket, amount, minAmount, balance }: Props) {
         </div>
       </details>
       <div className="mt-3 flex flex-col gap-1">
-        {balance !== undefined && <p className="flex justify-between gap-3"><span className="text-ink-2">Basquet balance</span><span className="font-medium tabular-nums">{formatUsd(balance)}</span></p>}
+        {/* The same figure Max fills: cash rounded down to the cent, up to the per-order limit. Over the limit, the total cash is shown apart. */}
+        {balance !== undefined && <p className="flex justify-between gap-3"><span className="text-ink-2">Available to spend</span><span className="font-medium tabular-nums">{formatUsd(maxBuyAmount(balance))}</span></p>}
+        {balance !== undefined && balance > ORDER_LIMIT && <p className="text-caption text-ink-2">{formatUsd(balance)} in your balance. Up to {formatUsd(ORDER_LIMIT)} per order.</p>}
         <p className="flex justify-between gap-3"><span className="text-ink-2">Network fee</span><span>$0.00</span></p>
         {fee && <p className="flex justify-between gap-3"><span className="text-ink-2">Creator fee included ({feePercent(fee.bps)})</span><span>{formatFee(fee.amount)}</span></p>}
         {shortfall > 0 && <p className="mt-1 text-ink">Add {formatUsd(shortfall)} more to buy.</p>}

@@ -2,17 +2,14 @@ import Link from "next/link";
 import { WeightRing } from "@/components/charts/WeightRing";
 import { StockIcon } from "@/components/market/StockIcon";
 import { LiveChange, LivePrice } from "@/components/market/LiveQuote";
-import type { ReactNode } from "react";
 import type { Stock } from "@/types/stock";
 
 type BasketStockRowProps = {
   stock: Stock;
   weight: number;
-  /** Sell for this one stock, on baskets you own. */
-  action?: ReactNode;
 };
 
-export function BasketStockRow({ stock, weight, action }: BasketStockRowProps) {
+export function BasketStockRow({ stock, weight }: BasketStockRowProps) {
   return (
     <li className="divider-inset-13 grid grid-cols-fill-auto items-center gap-4 py-3.5 lg:grid-cols-holdings lg:gap-6">
       <span className="flex min-w-0 items-center gap-3">
@@ -31,12 +28,9 @@ export function BasketStockRow({ stock, weight, action }: BasketStockRowProps) {
         <WeightRing value={weight} />
         <span className="font-semibold tabular-nums">{weight}%</span>
       </span>
-      <span className="flex items-center gap-3">
-        <span className="flex flex-col items-end">
-          <LivePrice ticker={stock.ticker} price={stock.price} change={stock.change} className="font-semibold tabular-nums" />
-          <LiveChange ticker={stock.ticker} price={stock.price} change={stock.change} size="sm" />
-        </span>
-        {action}
+      <span className="flex flex-col items-end">
+        <LivePrice ticker={stock.ticker} price={stock.price} change={stock.change} className="font-semibold tabular-nums" />
+        <LiveChange ticker={stock.ticker} price={stock.price} change={stock.change} size="sm" />
       </span>
     </li>
   );
