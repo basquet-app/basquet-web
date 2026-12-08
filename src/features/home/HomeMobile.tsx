@@ -10,7 +10,6 @@ import type { Post } from "@/types/social";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
 import { LiveTrades } from "./LiveTrades";
 import { AllBaskets } from "./AllBaskets";
-import { GuestBlur } from "./GuestBlur";
 import { HomeBaskets } from "./HomeBaskets";
 import { StartCard } from "./StartCard";
 
@@ -34,7 +33,8 @@ export function HomeMobile({ portfolio, positions, series, trending, trades, all
       {/* Outside the spaced column so it stays pinned and sits closer to the balance than sections sit to each other. */}
       <MainAppBar />
       <div className="flex flex-col gap-8 pt-2 lg:hidden">
-        <GuestBlur guest={guest}>
+        {/* A guest's balance is always $0, so guests start at the Start card instead. */}
+        {guest ? null : (
         <PerformanceChart
           label="Portfolio value"
           series={series}
@@ -45,7 +45,7 @@ export function HomeMobile({ portfolio, positions, series, trending, trades, all
           header={<PortfolioHeader value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
           rangeAction={<DepositButton size="sm" />}
         />
-        </GuestBlur>
+        )}
         {start ? <StartCard basket={start} guest={guest} /> : null}
         {positions.length ? <HomeBaskets positions={positions} /> : <AllBaskets baskets={all} />}
         <LiveTrades trades={trades} size="md" />

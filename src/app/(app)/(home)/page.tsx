@@ -4,7 +4,6 @@ import { TwoColumn } from "@/components/layout/TwoColumn";
 import { TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { LiveTrades } from "@/features/home/LiveTrades";
 import { AllBaskets } from "@/features/home/AllBaskets";
-import { GuestBlur } from "@/features/home/GuestBlur";
 import { HomeGreeting } from "@/features/home/HomeGreeting";
 import { HomeBaskets } from "@/features/home/HomeBaskets";
 import { HomeMobile } from "@/features/home/HomeMobile";
@@ -39,9 +38,7 @@ export default async function HomePage() {
         className="hidden lg:grid"
         main={
           <div className="flex flex-col gap-10">
-            <GuestBlur guest={guest}>
-              <PortfolioOverview portfolio={portfolio} series={series} />
-            </GuestBlur>
+            {guest ? null : <PortfolioOverview portfolio={portfolio} series={series} />}
             {start ? <StartCard basket={start} guest={guest} /> : null}
             {positions.length ? <HomeBaskets positions={positions} /> : <AllBaskets baskets={all} />}
           </div>
