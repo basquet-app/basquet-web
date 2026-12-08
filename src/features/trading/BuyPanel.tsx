@@ -5,9 +5,10 @@ import { Button } from "@/components/ui/Button";
 import { DepositButton } from "@/components/wallet/DepositButton";
 import { AmountInput } from "@/components/forms/AmountInput";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { formatUsd, formatUsdShort } from "@/lib/format";
-import { PaymentMethodList } from "@/components/forms/PaymentMethodList";
-import { FREQUENCIES } from "./frequencies";
+import { formatUsdShort } from "@/lib/format";
+import { maxBuyAmount } from "@/lib/amount";
+import { BuySummary } from "./BuySummary";
+import { FREQUENCIES, frequencyCta } from "./frequencies";
 import { OrderDialogs } from "./OrderDialogs";
 import { TradeGate } from "./TradeGate";
 import { useBuyOrder } from "./useBuyOrder";
@@ -43,27 +44,25 @@ export function BuyPanel({ basketId, basketName, stockCount, balance, held, minA
   return (
     <section className="glass glass-rim flex flex-col gap-1 rounded-lg p-5 sm:p-6">
       <SegmentedControl label="Order type" block options={SIDES} value={side} onChange={(v) => setSide(v as "Buy" | "Sell")} />
-      <AmountInput hideLabel neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={orderMin} side={side} className="-mx-2" />
+      <AmountInput hideLabel max={!selling && signedIn ? maxBuyAmount(balance) : undefined} neutral={selling} value={order.amount} onChange={order.setAmount} balance={selling ? limit : undefined} min={orderMin} side={side} className="-mx-2" />
       <SegmentedControl label="How often" block neutral={selling} options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} />
       {selling ? null : <NextBuyLine frequency={order.frequency} className="mt-3" />}
       <div className="mt-5 flex flex-col gap-3">
-        <OrderSplit basket={basket} amount={order.value} sell={selling} />
-        {/* Buying: the cash it comes from, red when the amount is more than you have. */}
-        {selling || !signedIn ? null : (
-          <PaymentMethodList
-            methods={[{ id: "balance", title: "Basquet balance", detail: `${formatUsd(balance)} available`, icon: "wallet", cta: "", tone: order.value > balance ? "down" : undefined }]}
-            value="balance"
-            onChange={() => undefined}
-          />
+        {selling ? (
+          <>
+            <OrderSplit basket={basket} amount={order.value} sell />
+            <OrderCosts amount={order.value} sell />
+          </>
+        ) : (
+          <BuySummary basket={basket} amount={order.value} minAmount={minAmount} balance={signedIn ? balance : undefined} />
         )}
-        <OrderCosts amount={order.value} sell={selling} />
         {/* Not enough to buy: Deposit takes Buy's place, like the app. */}
-        {!selling && signedIn && order.value > balance ? (
+        {!selling && signedIn && Math.max(order.value, minAmount) > balance ? (
           <DepositButton size="lg" block variant="primary" />
         ) : (
           <TradeGate needsKey={!selling && !!order.repeats}>
             <Button size="lg" block variant={selling ? "danger" : "primary"} disabled={order.invalid} onClick={() => order.submit(side)} loading={order.flow.is("processing")}>
-              {side} for {formatUsdShort(order.value)}
+              {[side, formatUsdShort(order.value), !selling && frequencyCta(order.frequency)].filter(Boolean).join(" ")}
             </Button>
           </TradeGate>
         )}

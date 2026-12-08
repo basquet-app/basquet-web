@@ -63,8 +63,8 @@ export function AmountInput({ label = "Amount", value, defaultValue = "", onChan
             ${q}
           </Chip>
         ))}
-        {max ? (
-          <Chip pressed={n > 0 && n === max} neutral={neutral} onClick={() => setCurrent(max.toFixed(2))}>
+        {max != null ? (
+          <Chip disabled={max <= 0} pressed={n > 0 && n === max} neutral={neutral} onClick={() => setCurrent(max.toFixed(2))}>
             Max
           </Chip>
         ) : null}

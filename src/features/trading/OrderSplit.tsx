@@ -13,25 +13,25 @@ import { useCreatorFee } from "./useCreatorFee";
 // About how many shares a dollar amount buys at the live price; empty until the price arrives.
 const estShares = (dollars: number, price?: number) => (price && dollars > 0 ? ` · ≈${(dollars / price).toFixed(4)} sh` : "");
 
-type OrderSplitProps = { basket: Pick<Basket, "allocation" | "creatorFee" | "curator">; amount: number; sell?: boolean; payer?: string | null };
+type OrderSplitProps = { basket: Pick<Basket, "allocation" | "creatorFee" | "curator">; amount: number; sell?: boolean; payer?: string | null; stocksOnly?: boolean };
 
 // What the amount turns into, stock by stock, so the order reads as this basket and not just a number. A buy of someone
 // else's basket ends with the maker's fee, which comes out of the same amount.
-export function OrderSplit({ basket, amount, sell, payer }: OrderSplitProps) {
+export function OrderSplit({ basket, amount, sell, payer, stocksOnly }: OrderSplitProps) {
   const buyFee = useCreatorFee(basket, amount, payer);
   const fee = sell ? null : buyFee;
   const invested = amount - (fee?.amount ?? 0);
   const quotes = useQuotes();
   return (
     <div className="flex w-full flex-col gap-2 text-left">
-      <p className="text-small font-medium text-ink-2">
+      {!stocksOnly && <p className="text-small font-medium text-ink-2">
         {sell ? "You sell" : "Your"} {formatUsdShort(amount)} {sell ? "across" : "buys"}
-      </p>
+      </p>}
       <ul className="flex flex-col rounded-md bg-glass-2 px-4 shadow-hairline">
         {basket.allocation.map((a) => (
           <SplitRow key={a.label} icon={<StockIcon ticker={a.label} color={a.color} size={28} />} title={a.label} detail={`${Math.round(a.weight)}%${estShares((invested * a.weight) / 100, quotes[a.label]?.price)}`} value={(invested * a.weight) / 100} />
         ))}
-        {fee ? <SplitRow title="Creator fee" detail={`${feePercent(fee.bps)} to @${fee.handle}`} value={fee.amount} format={formatFee} /> : null}
+        {fee && !stocksOnly ? <SplitRow title="Creator fee" detail={`${feePercent(fee.bps)} to @${fee.handle}`} value={fee.amount} format={formatFee} /> : null}
       </ul>
     </div>
   );
