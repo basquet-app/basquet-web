@@ -46,12 +46,13 @@ describe("Feed", () => {
     await vi.waitFor(() => expect(authors()).toContain("Leo Park"));
   });
 
-  it("Everyone adds strangers, with Follow only on their posts", async () => {
+  it("Everyone adds strangers, with Follow in their post's ⋯ menu", async () => {
     await renderFeed();
     expect(authors()).toContain("Priya Nair");
-    const follows = screen.getAllByRole("button", { name: "Follow" });
-    expect(follows).toHaveLength(1);
-    expect(follows[0]!.closest("article")).toHaveTextContent("Priya Nair");
+    expect(screen.queryByRole("button", { name: "Follow" })).toBeNull();
+    const post = screen.getAllByRole("article").find((a) => a.textContent?.includes("Priya Nair"))!;
+    await userEvent.click(within(post).getByRole("button", { name: "Post options" }));
+    expect(within(post).getByRole("menuitem", { name: /^Follow @/ })).toBeInTheDocument();
   });
 
   it("narrows to one person from the faces strip, and back on a second tap", async () => {

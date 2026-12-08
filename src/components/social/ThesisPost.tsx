@@ -6,19 +6,18 @@ import { cn } from "@/lib/cn";
 import type { ReactNode } from "react";
 import type { Post } from "@/types/social";
 import { PersonLink } from "./PersonLink";
-import { PostFollow } from "./PostFollow";
 import { PostOptions } from "./PostOptions";
 import { PostSubject } from "./PostSubject";
 import { Reactions } from "./Reactions";
 
 type ThesisPostProps = {
   post: Post;
-  /** Sits beside the reactions, e.g. Copy. */
+  /** Sits at the right of the basket row, e.g. Copy. */
   action?: ReactNode;
 };
 
-// A post like the app's, divided from the next by a line: who (with a badge for what they did), "Bought · @handle · 1d", Follow if you don't yet, ⋯ to
-// report or block, their note, the basket inset, then reactions below.
+// A post like the app's, divided from the next by a line: who (with a badge for what they did), "Bought · @handle · 1d", ⋯ to follow,
+// report or block, their note and the basket row with Copy, then reactions, indented to the name.
 export function ThesisPost({ post, action }: ThesisPostProps) {
   const a = POST_ACTIONS[post.action] ?? POST_ACTIONS.Copied;
   return (
@@ -38,26 +37,24 @@ export function ThesisPost({ post, action }: ThesisPostProps) {
             <span className={cn("font-semibold", a.ink)}>{post.action}</span> · {atHandle(post.author.handle)} · {post.time}
           </p>
         </div>
-        <PostFollow author={post.author} />
         <PostOptions post={post} />
       </header>
-      {post.body ? <p className="text-lead whitespace-pre-wrap wrap-anywhere">{post.body}</p> : null}
-      {post.preview ? (
-        <PostSubject subject={post.subject} preview={post.preview} />
-      ) : (
-        <span className="flex items-center gap-2 self-start text-small text-ink-2">
-          <Icon name={post.subject.type === "stock" ? "trend-up" : "basket"} size={16} />
-          <span className="font-semibold text-ink">{post.subject.name}</span>
-        </span>
-      )}
-      {action ? (
-        <div className="flex items-center justify-between gap-3">
-          <Reactions postId={post.id} initial={post.reactions} />
-          {action}
-        </div>
-      ) : (
+      {/* Everything under the header lines up with the name, past the avatar. */}
+      <div className="flex flex-col gap-3 pl-13">
+        {post.body ? <p className="text-lead whitespace-pre-wrap wrap-anywhere">{post.body}</p> : null}
+        {post.preview ? (
+          <PostSubject subject={post.subject} preview={post.preview} action={action} />
+        ) : (
+          <div className="flex items-center justify-between gap-3">
+            <span className="flex items-center gap-2 text-small text-ink-2">
+              <Icon name={post.subject.type === "stock" ? "trend-up" : "basket"} size={16} />
+              <span className="font-semibold text-ink">{post.subject.name}</span>
+            </span>
+            {action}
+          </div>
+        )}
         <Reactions postId={post.id} initial={post.reactions} />
-      )}
+      </div>
     </article>
   );
 }
