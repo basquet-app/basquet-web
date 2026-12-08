@@ -1,6 +1,6 @@
 "use client";
 
-import { useLinkAccount, usePrivy, useUnlinkOAuth } from "@privy-io/react-auth";
+import { useLinkAccount, usePrivy, useSignMessage, useUnlinkOAuth } from "@privy-io/react-auth";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, type ReactNode } from "react";
 import { api, setTokenGetter } from "@/api/browser";
@@ -29,6 +29,7 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
   });
   const { unlink: unlinkOAuth } = useUnlinkOAuth();
   const { loginWith, oauthLoading, oauthError } = useOAuthLogin(getAccessToken);
+  const { signMessage } = useSignMessage();
   const signTrade = useSignTrade(user);
   const xSubject = user?.twitter?.subject;
   const wallet = user?.wallet?.address;
@@ -71,9 +72,10 @@ export function PrivyBridge({ children }: { children: ReactNode }) {
         await forgetX();
         router.refresh();
       },
+      signWithdrawal: (message, address) => signMessage({ message }, { address, uiOptions: { showWalletUIs: true } }),
       signTrade,
     }),
-    [ready, authenticated, user, loginWith, oauthLoading, oauthError, getAccessToken, logout, linkTwitter, unlinkOAuth, xSubject, router, signTrade],
+    [ready, authenticated, user, loginWith, oauthLoading, oauthError, getAccessToken, logout, linkTwitter, unlinkOAuth, xSubject, router, signTrade, signMessage],
   );
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

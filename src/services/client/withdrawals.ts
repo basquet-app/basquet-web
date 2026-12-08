@@ -1,5 +1,6 @@
 import { api } from "@/api/browser";
 import { toAmount } from "@/api/mappers";
+import { approveWithdrawal, type SignWithdrawal } from "@/lib/withdrawal-approval";
 import type { IntentKeys } from "@/lib/intent-keys";
 
 export type Withdrawal = { id: string; to: string; amount: string; status: "created" | "sent" | "failed"; failureReason: string | null; txHash: string | null };
@@ -19,9 +20,11 @@ const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 // Asks for USDC to be sent to an address, then waits until it is sent or refused. The key belongs to the request: if asking
 // throws (a dropped connection), trying the same withdrawal again reuses it and can't send twice. A failed status check is not
 // a failed withdrawal, so it just waits for the next one; one still in progress at the end is returned as "created".
-export async function withdraw({ to, amount }: { to: string; amount: number | "all" }, keys: IntentKeys, pollMs = POLL_MS): Promise<Withdrawal> {
+export async function withdraw({ to, amount }: { to: string; amount: number | "all" }, keys: IntentKeys, sign: SignWithdrawal, pollMs = POLL_MS): Promise<Withdrawal> {
   const body = { to: to.trim(), amount: amount === "all" ? "all" : toAmount(amount) };
-  let { withdrawal } = await api<{ withdrawal: Withdrawal }>("/withdrawals", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
+  const idempotencyKey = keys.for(JSON.stringify(body));
+  const approval = await approveWithdrawal(body.to, body.amount, idempotencyKey, sign);
+  let { withdrawal } = await api<{ withdrawal: Withdrawal }>("/withdrawals", { method: "POST", body: { ...body, approval }, idempotencyKey });
   keys.settled();
   for (let i = 0; i < MAX_POLLS && withdrawal.status === "created"; i++) {
     await wait(pollMs);

@@ -15,7 +15,7 @@ export const isPending = (order: OrderDto) => order.status === "created" || orde
 // creatorFeeBps: the fee the buy screen showed (0 for none); the backend refuses the buy if it would charge more.
 export type NewOrder = { kind: OrderKind; basketId: string; amount?: number | "all"; ticker?: string; targetVersion?: number; creatorFeeBps?: number };
 
-export type SignTrade = (order: OrderDto) => Promise<void>;
+export type SignTrade = (order: OrderDto, intent?: import("@/lib/trade-batch").TradeIntent) => Promise<void>;
 type Wait = { sign?: SignTrade; pollMs?: number };
 
 // Polls until the order fills or fails; a failed status check is not a failed order, so it just waits for the next one, and an
@@ -26,6 +26,7 @@ export async function waitForOrder(first: OrderDto, { sign, pollMs = POLL_MS }: 
   const signed = new Set<string>();
   for (let i = 0; i < MAX_POLLS && isPending(order); i++) {
     const waiting = order.toSign?.executionId;
+    if (order.id !== first.id) throw new Error("Unexpected order while waiting for confirmation");
     if (sign && waiting && !signed.has(waiting)) {
       signed.add(waiting);
       await sign(order).catch((error: unknown) => {
@@ -45,7 +46,7 @@ export async function placeOrder({ kind, basketId, amount, ticker, targetVersion
   const body = { kind, basketId, ...(ticker ? { ticker } : {}), ...(targetVersion ? { targetVersion } : {}), ...(creatorFeeBps !== undefined ? { creatorFeeBps } : {}), ...(amount !== undefined ? { amount: amount === "all" ? "all" : toAmount(amount) } : {}) };
   const { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
   keys.settled();
-  return waitForOrder(order, options);
+  return waitForOrder(order, { ...options, sign: options.sign && ((current) => options.sign!(current, body)) });
 }
 
 // A weekly or monthly buy of this basket, run by the backend's scheduler.
@@ -69,5 +70,5 @@ export async function rebalanceAll(basketIds: string[], keys: IntentKeys, sign?:
   const failed = results.find((r) => r.status === "rejected");
   if (failed) throw failed.reason;
   keys.settled();
-  if (sign) await Promise.all(results.map((r) => (r.status === "fulfilled" ? waitForOrder(r.value.order, { sign }) : null)));
+  if (sign) await Promise.all(results.map((r, i) => (r.status === "fulfilled" ? waitForOrder(r.value.order, { sign: (order) => sign(order, { kind: "rebalance", basketId: basketIds[i] }) }) : null)));
 }
