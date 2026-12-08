@@ -25,6 +25,7 @@ export function WithdrawDialog({ open, onClose, cash }: WithdrawDialogProps) {
     { label: "Fee", value: "$0.00" },
   ];
 
+  if (w.step === "signing") return null;
   if (w.step === "sent" || w.step === "pending")
     return (
       <StatusDialog

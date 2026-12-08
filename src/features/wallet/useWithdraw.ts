@@ -3,6 +3,7 @@
 import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { errorMessage } from "@/api/client";
 import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
@@ -16,7 +17,7 @@ export function useWithdraw(cash: number) {
   const { signWithdrawal } = useAuth();
   const router = useRouter();
   const [keys] = useState(intentKeys);
-  const [step, setStep] = useState<"form" | "confirm" | "sending" | "sent" | "pending" | "failed">("form");
+  const [step, setStep] = useState<"form" | "confirm" | "signing" | "sending" | "sent" | "pending" | "failed">("form");
   const [to, setTo] = useState("");
   const [amount, setAmount] = useState("");
   const [result, setResult] = useState<Withdrawal>();
@@ -34,7 +35,13 @@ export function useWithdraw(cash: number) {
     try {
       track("withdrawal_started", { amount: value });
       // Sending everything says "all", so rounding never leaves dust behind.
-      const done = await withdraw({ to, amount: all ? "all" : value }, keys, signWithdrawal);
+      const done = await withdraw({ to, amount: all ? "all" : value }, keys, async (message, address) => {
+        // Release the native modal top layer before Privy opens its wallet prompt.
+        flushSync(() => setStep("signing"));
+        const signed = await signWithdrawal(message, address);
+        setStep("sending");
+        return signed;
+      });
       setResult(done);
       if (done.status === "failed") setError(done.failureReason ?? undefined);
       track(done.status === "failed" ? "withdrawal_failed" : "withdrawal_sent", { amount: value });
