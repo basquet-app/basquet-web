@@ -32,7 +32,7 @@ export function PortfolioHeader({ label = "Total balance", value, change, change
         <PrivateMoney value={value} />
       </p>
       {changePct != null ? (
-        // Your baskets against what you paid for them, so it covers all time, not today.
+        // All time: the gain on baskets you hold plus what your sales made, against everything you have bought.
         <BalanceChange value={changePct} amount={change ?? 0} period="all time" />
       ) : null}
     </div>
