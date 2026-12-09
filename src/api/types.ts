@@ -7,7 +7,7 @@ import type { Reaction, SubjectPreview } from "@/types/social";
 // What the backend sends. Money arrives as decimal strings ("25.00"); mappers turn these into the app's types.
 
 export type BasketDto = Omit<Basket, "minAmount" | "curator" | "tags"> & { minAmount: string; curator: Person | null; tags?: BasketTag[] };
-export type StockDto = { ticker: string; name: string; price: string; change: number; tradable?: boolean };
+export type StockDto = { ticker: string; name: string; price: string; change: number; tradable?: boolean; token?: string | null };
 
 export type MeDto = Person & {
   id: string;

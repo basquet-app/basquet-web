@@ -6,7 +6,7 @@ import { WITHDRAWAL_NOTE } from "@/constants/copy";
 import { GasFree } from "@/features/trading/GasFree";
 import type { PastWithdrawal } from "@/services/client/withdrawals";
 import type { ActivityItem } from "@/types/portfolio";
-import { CopyValue } from "./CopyValue";
+import { CopyValue } from "@/components/ui/CopyValue";
 import { DetailHero } from "./DetailHero";
 import { DetailLayout } from "./DetailLayout";
 import { ExplorerLink } from "./ExplorerLink";

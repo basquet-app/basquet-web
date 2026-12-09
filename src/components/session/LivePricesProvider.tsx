@@ -4,14 +4,14 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 import type { StockDto } from "@/api/types";
 import { toMoney } from "@/api/mappers";
 
-export type Quote = { price: number; change: number };
+export type Quote = { price: number; change: number; name?: string };
 type Quotes = Record<string, Quote>;
 
 const LivePrices = createContext<Quotes>({});
 // The backend reads pool prices every 15 seconds; this only asks while the stream is down.
 const POLL_MS = 15_000;
 
-export const toQuotes = (stocks: StockDto[]): Quotes => Object.fromEntries(stocks.map((s) => [s.ticker, { price: toMoney(s.price), change: s.change }]));
+export const toQuotes = (stocks: StockDto[]): Quotes => Object.fromEntries(stocks.map((s) => [s.ticker, { price: toMoney(s.price), change: s.change, name: s.name }]));
 
 // One live connection to /stream/prices while the tab is in front (through our own /api, which proxies to the backend), so every
 // price on the page updates in place. Closed in the background; polling covers the time the stream is down.

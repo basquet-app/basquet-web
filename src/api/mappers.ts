@@ -27,7 +27,7 @@ export function toBasket(dto: BasketDto): Basket {
 }
 
 export function toStock(dto: StockDto, index = 0): Stock {
-  return { ticker: dto.ticker, name: dto.name, price: toMoney(dto.price), change: dto.change, color: colorAt(index), tradable: dto.tradable ?? true };
+  return { ticker: dto.ticker, name: dto.name, price: toMoney(dto.price), change: dto.change, color: colorAt(index), tradable: dto.tradable ?? true, token: dto.token ?? undefined };
 }
 
 const CADENCE_LABEL = { weekly: "every week", monthly: "every month" } as const;

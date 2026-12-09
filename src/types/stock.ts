@@ -14,4 +14,6 @@ export type Stock = {
   change: number;
   // False when it can't be bought on Base right now; the backend still lists it because a basket holds it.
   tradable?: boolean;
+  /** Its token contract on Base. */
+  token?: string;
 };

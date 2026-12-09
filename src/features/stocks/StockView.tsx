@@ -12,6 +12,7 @@ import { getPortfolio } from "@/services/portfolio";
 import { tradesOf } from "@/lib/trade-marks";
 import { StockBaskets } from "./StockBaskets";
 import { StockStats } from "./StockStats";
+import { StockToken } from "./StockToken";
 
 type StockViewProps = { params: PageProps<"/stocks/[ticker]">["params"] };
 
@@ -36,7 +37,7 @@ export async function StockView({ params }: StockViewProps) {
                 <StockIcon ticker={stock.ticker} color={stock.color} size={44} />
                 <div className="min-w-0">
                   <h1 className="truncate text-title">{stock.name}</h1>
-                  <p className="text-small font-semibold tracking-ticker text-ink-3">{stock.ticker}</p>
+                  <StockToken ticker={stock.ticker} token={stock.token} />
                 </div>
               </div>
               <div className="flex items-baseline gap-3">

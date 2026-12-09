@@ -10,7 +10,7 @@ import { GasFree } from "@/features/trading/GasFree";
 import { formatUsd } from "@/lib/format";
 import { isPending } from "@/services/client/orders";
 import type { Basket } from "@/types/basket";
-import { CopyValue } from "./CopyValue";
+import { CopyValue } from "@/components/ui/CopyValue";
 import { DetailHero } from "./DetailHero";
 import { DetailLayout } from "./DetailLayout";
 import { ExplorerLink } from "./ExplorerLink";
@@ -42,7 +42,7 @@ export function OrderDetail({ order, line, icon = "plus", basket, names = {} }: 
     { label: "Total", value: formatUsd(total) },
     { label: "Order ID", value: <CopyValue value={order.id} what="Order ID" /> },
   ];
-  const sides = order.kind === "rebalance" ? [["Sold", legs.filter((l) => l.side === "sell")], ["Bought", legs.filter((l) => l.side !== "sell")]] as const : [[order.kind === "buy" ? "What you got" : "What you sold", legs]] as const;
+  const sides = order.kind === "rebalance" ? [["Sold", legs.filter((l) => l.side === "sell")], ["Bought", legs.filter((l) => l.side !== "sell")]] as const : [[order.kind === "buy" ? (failed ? "What you tried to buy" : "What you got") : failed ? "What you tried to sell" : "What you sold", legs]] as const;
 
   return (
     <DetailLayout
@@ -60,7 +60,7 @@ export function OrderDetail({ order, line, icon = "plus", basket, names = {} }: 
         </>
       }
     >
-      {sides.map(([title, list]) => (list.length ? <OrderLegs key={title} title={title} legs={list} names={names} /> : null))}
+      {sides.map(([title, list]) => (list.length ? <OrderLegs key={title} title={title} legs={list} names={names} failed={failed} /> : null))}
     </DetailLayout>
   );
 }

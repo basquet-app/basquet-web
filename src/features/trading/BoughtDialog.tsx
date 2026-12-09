@@ -8,10 +8,12 @@ import { ShareToXButton } from "@/components/social/ShareToXButton";
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useMyPosts } from "@/features/feed/my-posts-context";
+import { useQuotes } from "@/components/session/LivePricesProvider";
 import { formatUsd } from "@/lib/format";
 import { basketShareText } from "@/lib/share";
 import { GasFree } from "./GasFree";
 import { ShareTradeButton } from "./ShareTradeButton";
+import { TradeDoneVisual } from "./TradeDoneVisual";
 import { TradeNoteField } from "./TradeNoteField";
 
 type BoughtDialogProps = {
@@ -36,6 +38,8 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
   const sold = side === "Sell";
   const shareText = basketShareText(basketName, stockCount, sold ? "sold" : "own");
   const filled = legs.filter((l) => l.shares && l.price);
+  const quotes = useQuotes();
+  const names = Object.fromEntries(filled.flatMap((l) => (quotes[l.ticker]?.name ? [[l.ticker, quotes[l.ticker].name as string]] : [])));
 
   function close() {
     if (basketId && orderId) share({ basketId, orderId, action: sold ? "Sold" : "Bought", body: note.trim() });
@@ -49,12 +53,13 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
       onClose={close}
       kind="ok"
       icon="check"
+      visual={filled.length ? <TradeDoneVisual tickers={filled.map((l) => l.ticker)} /> : undefined}
       title={sold ? `Sold ${formatUsd(amount)} of ${basketName}` : `You own ${basketName}`}
       description={
-        sold ? "The cash is back in your balance." : `Your ${formatUsd(amount)} is spread across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in ${repeats}.` : ""}`
+        sold ? "The cash is back in your balance." : `${formatUsd(amount)} spread across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in on ${repeats}.` : ""}`
       }
+      // The amount is already in the line above and in the stocks below, so the rows only add what those don't say.
       details={[
-        { label: "Amount", value: formatUsd(amount) },
         ...(sold ? [] : [{ label: "Repeats", value: repeats ? `Every ${repeats}` : "One time" }]),
         { label: "Network fee", value: <GasFree /> },
       ]}
@@ -73,7 +78,7 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
     >
       {filled.length && orderId ? (
         <div className="flex w-full flex-col gap-2 text-left">
-          <OrderLegs title={sold ? "What you sold" : "What you got"} legs={filled} names={{}} />
+          <OrderLegs title={sold ? "What you sold" : "What you got"} legs={filled} names={names} />
           <ButtonLink href={`/activity/${encodeURIComponent(`order:${orderId}`)}`} variant="ghost" onClick={close}>
             View order details
           </ButtonLink>

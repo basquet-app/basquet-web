@@ -66,6 +66,13 @@ describe("activity detail", () => {
     expect(open).toHaveBeenCalledWith("everyday-tech", expect.anything());
   });
 
+  it("says a failed order bought nothing, stock by stock", () => {
+    show(<OrderDetail order={{ ...ORDER, status: "failed", failureReason: "The trade didn't go through on chain" }} line="Bought Everyday Tech" names={{ NVDA: "Nvidia" }} />);
+    expect(screen.getByText("What you tried to buy")).toBeInTheDocument();
+    expect(screen.getByText("AAPL · Not bought")).toBeInTheDocument();
+    expect(screen.queryByText(/Waiting to fill/)).toBeNull();
+  });
+
   it("shows the maker's fee and who got it", () => {
     show(<OrderDetail order={{ ...ORDER, fee: { amount: "0.13", bps: 50, recipient: { handle: "leo" } } }} line="Bought Everyday Tech" />);
     expect(screen.getByText("Creator fee")).toBeInTheDocument();
