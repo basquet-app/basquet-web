@@ -82,7 +82,7 @@
 }
 
 @utility max-h-dialog {
-  max-height: calc(100dvh - 2rem);
+  max-height: calc(100dvh - 4rem);
 }
 
 @utility min-h-chat {

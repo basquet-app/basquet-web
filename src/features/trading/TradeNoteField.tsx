@@ -10,9 +10,8 @@ type TradeNoteFieldProps = {
 export function TradeNoteField({ value, onChange, side }: TradeNoteFieldProps) {
   return (
     <TextField
-      label="Add a note"
+      label="Add a note · shows on Feed"
       placeholder={side === "Sell" ? "Why did you sell?" : "Why did you buy?"}
-      hint="Optional. Shows on Feed and the basket page."
       value={value}
       onChange={(e) => onChange(e.target.value)}
       maxLength={280}

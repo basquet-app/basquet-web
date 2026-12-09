@@ -1,4 +1,5 @@
 import type { Cadence } from "@/api/types";
+import { shortDay } from "./time-ago";
 
 // Same rule as the backend's scheduler: 14:30 UTC on the coming Monday (weekly) or the 1st (monthly), strictly after `from`.
 export function nextRun(cadence: Cadence, from = new Date()): Date {
@@ -13,3 +14,6 @@ export function nextRun(cadence: Cadence, from = new Date()): Date {
   const candidate = at(y, m, day);
   return candidate > from ? candidate : at(y, m, day + 7);
 }
+
+// "Mon, Dec 14": the next run as people read it.
+export const nextRunDay = (cadence: Cadence, from = new Date()) => shortDay(nextRun(cadence, from).toISOString());

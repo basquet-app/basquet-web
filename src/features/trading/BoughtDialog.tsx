@@ -10,8 +10,9 @@ import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useMyPosts } from "@/features/feed/my-posts-context";
 import { useQuotes } from "@/components/session/LivePricesProvider";
 import { formatUsd } from "@/lib/format";
+import { nextRunDay } from "@/lib/next-run";
 import { basketShareText } from "@/lib/share";
-import { GasFree } from "./GasFree";
+import { CADENCE } from "./frequencies";
 import { ShareTradeButton } from "./ShareTradeButton";
 import { TradeDoneVisual } from "./TradeDoneVisual";
 import { TradeNoteField } from "./TradeNoteField";
@@ -39,6 +40,7 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
   const shareText = basketShareText(basketName, stockCount, sold ? "sold" : "own");
   const filled = legs.filter((l) => l.shares && l.price);
   const quotes = useQuotes();
+  const cadence = repeats ? CADENCE[repeats] : undefined;
   const names = Object.fromEntries(filled.flatMap((l) => (quotes[l.ticker]?.name ? [[l.ticker, quotes[l.ticker].name as string]] : [])));
 
   function close() {
@@ -55,14 +57,8 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
       icon="check"
       visual={filled.length ? <TradeDoneVisual tickers={filled.map((l) => l.ticker)} /> : undefined}
       title={sold ? `Sold ${formatUsd(amount)} of ${basketName}` : `You own ${basketName}`}
-      description={
-        sold ? "The cash is back in your balance." : `${formatUsd(amount)} spread across ${stockCount} stocks.${repeats ? ` Your next ${formatUsd(amount)} goes in on ${repeats}.` : ""}`
-      }
-      // The amount is already in the line above and in the stocks below, so the rows only add what those don't say.
-      details={[
-        ...(sold ? [] : [{ label: "Repeats", value: repeats ? `Every ${repeats}` : "One time" }]),
-        { label: "Network fee", value: <GasFree /> },
-      ]}
+      // No detail rows: the fee and the repeat fit in this line, so the screen fits a laptop window without scrolling.
+      description={sold ? "The cash is back in your balance." : `${formatUsd(amount)} spread across ${stockCount} stocks, gas\u2011free.${cadence ? ` Next ${formatUsd(amount)} goes in ${nextRunDay(cadence)}.` : ""}`}
       actions={
         <>
           {basketId && orderId ? (
@@ -79,7 +75,7 @@ export function BoughtDialog({ open, onClose, basketName, amount, stockCount, re
       {filled.length && orderId ? (
         <div className="flex w-full flex-col gap-2 text-left">
           <OrderLegs title={sold ? "What you sold" : "What you got"} legs={filled} names={names} />
-          <ButtonLink href={`/activity/${encodeURIComponent(`order:${orderId}`)}`} variant="ghost" onClick={close}>
+          <ButtonLink href={`/activity/${encodeURIComponent(`order:${orderId}`)}`} variant="ghost" size="sm" onClick={close}>
             View order details
           </ButtonLink>
         </div>

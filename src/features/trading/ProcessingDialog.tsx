@@ -1,11 +1,11 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { ProgressSteps } from "@/components/dialogs/ProgressSteps";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { formatUsd } from "@/lib/format";
+import { useProgressStage } from "./useProgressStage";
 
 type ProcessingDialogProps = {
   open: boolean;
@@ -14,29 +14,15 @@ type ProcessingDialogProps = {
   amount: number;
   stockCount: number;
   side?: "Buy" | "Sell";
+  /** The order is through: tick the remaining steps. */
+  settled?: boolean;
 };
 
-// The order call only answers once it's finished, so the steps move on a clock: the swaps take a few seconds, then Base confirms.
-const SWAPS_MS = 5_000;
-
-function useSwapsDone(open: boolean) {
-  const [done, setDone] = useState(false);
-  useEffect(() => {
-    if (!open) return;
-    const timer = setTimeout(() => setDone(true), SWAPS_MS);
-    return () => {
-      clearTimeout(timer);
-      setDone(false);
-    };
-  }, [open]);
-  return done;
-}
-
 // Live progress for an order; selling runs the same three steps in reverse, ending with cash in your balance.
-export function ProcessingDialog({ open, onClose, basketName, amount, stockCount, side = "Buy" }: ProcessingDialogProps) {
-  const swapped = useSwapsDone(open);
-  const trading = swapped ? "done" : "now";
-  const confirming = swapped ? "now" : "todo";
+export function ProcessingDialog({ open, onClose, basketName, amount, stockCount, side = "Buy", settled = false }: ProcessingDialogProps) {
+  const stage = useProgressStage(open, settled);
+  const trading = stage >= 1 ? "done" : "now";
+  const confirming = stage >= 2 ? "done" : stage === 1 ? "now" : "todo";
   return (
     <StatusDialog
       open={open}
@@ -54,7 +40,7 @@ export function ProcessingDialog({ open, onClose, basketName, amount, stockCount
             ? [
                 { label: `Selling ${stockCount} stocks`, state: trading },
                 { label: "Confirming on Base", state: confirming },
-                { label: `Back in your balance · ${formatUsd(amount)}`, state: "todo" },
+                { label: `Back in your balance · ${formatUsd(amount)}`, state: stage >= 2 ? "done" : "todo" },
               ]
             : [
                 { label: `Paid ${formatUsd(amount)}`, state: "done" },

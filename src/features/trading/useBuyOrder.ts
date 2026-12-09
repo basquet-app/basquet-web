@@ -28,6 +28,9 @@ type BuyOrderOptions = {
   ticker?: string;
 };
 
+// Long enough for the last progress steps to tick, one after the other, before the success screen replaces them.
+const SETTLE_MS = 900;
+
 // One buy or sell against the backend: amount, how often, then processing → done, still processing, or failed.
 export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once", creatorFeeBps = 0, ticker }: BuyOrderOptions) {
   const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
@@ -39,6 +42,8 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
   const [frequency, setFrequency] = useState(initialFrequency);
   const [placed, setPlaced] = useState<OrderDto>();
   const [error, setError] = useState<string>();
+  // True once the order is through, while the progress steps tick to the end before the success screen opens.
+  const [settled, setSettled] = useState(false);
   const signedIn = useSignedIn();
   const router = useRouter();
   const signIn = useSignInPrompt();
@@ -48,6 +53,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
     if (!signedIn) return signIn();
     // Only a recurring buy needs Basquet's key (it runs while you're away); a one-off trade is signed here.
     if (side === "Buy" && CADENCE[frequency] && !allowed()) return;
+    setSettled(false);
     flow.setStep("processing");
     try {
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
@@ -63,6 +69,10 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
         await startRecurring(basketId, value, CADENCE[frequency])
           .then(() => track("recurring_started", { basketId, amount: value, cadence: CADENCE[frequency] }))
           .catch(() => toast({ kind: "err", title: "Couldn’t set up the recurring buy", description: "Your buy went through. Set up the recurring buy again from the basket." }));
+      }
+      if (!isPending(order)) {
+        setSettled(true);
+        await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
       }
       flow.setStep(isPending(order) ? "pending" : "bought");
     } catch (e) {
@@ -80,6 +90,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
     frequency,
     setFrequency,
     value,
+    settled,
     orderId: placed?.id,
     /** What filled, stock by stock, once the order is done. */
     legs: placed?.legs,

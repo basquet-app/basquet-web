@@ -52,7 +52,7 @@ export function BasketHero({ basket, friends, action }: BasketHeroProps) {
         <h1 className="text-page sm:text-page-lg">{basket.name}</h1>
         <BasketTags basket={basket} className="-translate-y-1.5 max-lg:hidden" />
       </div>
-      <p className="max-w-140 text-lead text-ink-2">{basket.description}</p>
+      <p className="max-w-140 text-lead text-balance text-ink-2">{basket.description}</p>
       <div className="flex items-center justify-between gap-3">
         {/* One line, wrapping only when the maker, holders and update date don't fit. */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-small text-ink-2">
@@ -67,9 +67,10 @@ export function BasketHero({ basket, friends, action }: BasketHeroProps) {
             </>
           )}
           {/* Holders, then when the maker last changed the weights (nothing rebalances baskets on a schedule). */}
+          {/* A 0 reads as nobody trusts it, so the count only shows once someone holds the basket. */}
           <span className="flex items-center gap-2">
-            <HolderCount count={basket.holders} />
-            {updated ? <span aria-hidden>·</span> : null}
+            {basket.holders > 0 ? <HolderCount count={basket.holders} /> : null}
+            {basket.holders > 0 && updated ? <span aria-hidden>·</span> : null}
             {updated ? `Weights updated ${updated}` : null}
           </span>
         </div>
