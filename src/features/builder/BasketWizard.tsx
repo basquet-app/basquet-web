@@ -1,6 +1,7 @@
 "use client";
 
 import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ApiError, errorMessage } from "@/api/client";
 import { Spheres } from "@/components/market/Spheres";
@@ -10,7 +11,6 @@ import { useSignedIn } from "@/hooks/useSignedIn";
 import { createBasket } from "@/services/client/baskets";
 import type { Stock } from "@/types/stock";
 import type { Draft } from "./draft";
-import { BasketCreated } from "./BasketCreated";
 import { BasketExists, type ExistingBasket } from "./BasketExists";
 import { DetailsStep } from "./DetailsStep";
 import { addToDraft, MAX_STOCKS, removeFromDraft, setWeight, toWeights } from "./draft";
@@ -30,10 +30,10 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
   const [step, setStep] = useState(0);
   const [draft, setDraft] = useState(initialDraft);
   const [creating, setCreating] = useState(false);
-  // After Create: the basket that went live, or the one that already has this exact mix.
-  const [made, setMade] = useState<ExistingBasket | null>(null);
+  // After Create: the basket that already has this exact mix, if any.
   const [exists, setExists] = useState<ExistingBasket | null>(null);
   const toast = useToast();
+  const router = useRouter();
   const signIn = useSignInPrompt();
   const signedIn = useSignedIn();
   const names = Object.fromEntries(pool.map((s) => [s.ticker, s.name]));
@@ -51,7 +51,10 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
     if (!signedIn) return signIn();
     setCreating(true);
     try {
-      setMade(await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: toWeights(draft.items) }));
+      const made = await createBasket({ name: draft.name.trim(), description: draft.description.trim(), weights: toWeights(draft.items) });
+      toast({ kind: "ok", title: `${made.name} is live`, description: "Make the first buy, or share it from the ⋯ menu." });
+      router.push(`/baskets/${made.id}`);
+      onCreated();
     } catch (error) {
       if (error instanceof ApiError && error.code === "basket_exists") return setExists({ id: String(error.details.basketId ?? ""), name: String(error.details.basketName ?? "That basket") });
       toast({ kind: "err", title: "Couldn’t create your basket", description: errorMessage(error) });
@@ -60,7 +63,6 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
     }
   }
 
-  if (made) return <BasketCreated basket={made} stockCount={draft.items.length} onOpen={onCreated} />;
   return (
     <div className="flex w-full flex-col gap-5">
       <header className="pr-12">

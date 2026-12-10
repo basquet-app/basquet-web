@@ -7,7 +7,9 @@ import { renderAs } from "./render";
 const api = vi.fn();
 const toast = vi.fn();
 vi.mock("@/api/browser", () => ({ api: (...args: unknown[]) => api(...args) }));
+const push = vi.fn();
 vi.mock("@/components/toasts/useToast", () => ({ useToast: () => toast }));
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push, refresh: vi.fn() }), usePathname: () => "/" }));
 
 const DRAFT = { name: "My Chips", description: "", items: [{ label: "NVDA", weight: 60 }, { label: "MU", weight: 40 }] };
 
@@ -24,6 +26,7 @@ function create() {
 beforeEach(() => {
   api.mockReset();
   toast.mockReset();
+  push.mockReset();
 });
 
 describe("building a basket", () => {
@@ -37,13 +40,11 @@ describe("building a basket", () => {
     expect(toast).not.toHaveBeenCalled();
   });
 
-  it("shows the live basket with its share card, then opens it", async () => {
+  it("opens the new basket's page so the first buy is one tap away", async () => {
     api.mockResolvedValue({ basket: { id: "my-chips", name: "My Chips" } });
     const onCreated = create();
-    expect(await screen.findByText("My Chips is live")).toBeInTheDocument();
-    expect(screen.getByRole("img", { name: "The My Chips share card" }).getAttribute("src")).toContain("/baskets/my-chips/card.png");
-    expect(screen.getByRole("button", { name: "Share to X" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("link", { name: "Open basket" }));
+    await vi.waitFor(() => expect(push).toHaveBeenCalledWith("/baskets/my-chips"));
     expect(onCreated).toHaveBeenCalled();
+    expect(toast).toHaveBeenCalledWith(expect.objectContaining({ kind: "ok", title: "My Chips is live" }));
   });
 });
