@@ -30,7 +30,7 @@ export function BasketsSkeleton() {
               <span>Basket</span>
               <span className="text-right">Holders</span>
               <span />
-              <span className="text-right">1Y return</span>
+              <span className="text-right">Return</span>
             </div>
             <ul className="flex flex-col">
               {Array.from({ length: ROWS }, (_, i) => (

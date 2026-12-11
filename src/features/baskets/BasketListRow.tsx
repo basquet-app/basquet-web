@@ -5,6 +5,7 @@ import { Spheres } from "@/components/market/Spheres";
 import { BuyButton } from "@/features/trading/BuyButton";
 import { Delta } from "@/components/ui/Delta";
 import { makerHandle } from "@/lib/curated";
+import { pastPeriod } from "@/lib/return-period";
 import type { Basket } from "@/types/basket";
 
 type BasketListRowProps = {
@@ -37,8 +38,10 @@ export function BasketListRow({ basket }: BasketListRowProps) {
           <HolderCount count={basket.holders} />
         </span>
         <Sparkline values={basket.spark} tone={basket.returnPct >= 0 ? "up" : "down"} className="h-9 max-sm:hidden" />
-        <span className="text-right">
+        {/* Each basket's history starts on a different day, so the window sits under its return. */}
+        <span className="flex flex-col items-end">
           <Delta value={basket.returnPct} size="sm" />
+          <span className="text-caption text-ink-3">{pastPeriod(basket)}</span>
         </span>
         <span className="reveal-on-hover relative z-10 flex justify-end max-sm:hidden">
           <BuyButton basketId={basket.id} size="sm">

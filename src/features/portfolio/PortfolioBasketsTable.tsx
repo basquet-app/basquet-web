@@ -22,7 +22,7 @@ export function PortfolioBasketsTable({ positions }: PortfolioBasketsTableProps)
       <div className="grid grid-cols-positions items-baseline gap-4">
         <h2 className="text-title">Baskets</h2>
         <span className="text-right text-small text-ink-3">Value</span>
-        <span className="text-right text-small text-ink-3">1Y return</span>
+        <span className="text-right text-small text-ink-3">Your return</span>
         <span className="text-right text-small text-ink-3">Weight</span>
       </div>
       {/* Hover fills sit inset between the dividers rather than touching them. */}

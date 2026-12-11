@@ -9,7 +9,7 @@ export function BasketList({ baskets }: { baskets: Basket[] }) {
         <span>Basket</span>
         <span className="text-right">Holders</span>
         <span />
-        <span className="text-right">1Y return</span>
+        <span className="text-right">Return</span>
       </div>
       <ul className="flex flex-col">
         {baskets.map((b) => (
