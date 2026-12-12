@@ -18,6 +18,7 @@ import { track } from "@/lib/observability/analytics";
 import { isPending, placeOrder, startRecurring } from "@/services/client/orders";
 import { CADENCE } from "./frequencies";
 import { useTradingGate } from "./trading-gate-context";
+import { settlePause } from "./progress/useSettleSteps";
 
 type BuyOrderOptions = {
   basketId: string;
@@ -35,6 +36,7 @@ type BuyOrderOptions = {
 export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once", creatorFeeBps = 0, ticker }: BuyOrderOptions) {
   const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
   const [keys] = useState(intentKeys);
+  const [settled, setSettled] = useState(false);
   const toast = useToast();
   const allowed = useTradingGate();
   const { signTrade } = useAuth();
@@ -86,6 +88,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
     setBusy(true);
     setPlan(undefined);
     setScheduleFailed(false);
+    setSettled(false);
     flow.setStep("processing");
     try {
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
@@ -97,6 +100,11 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
       track(`order_${order.status === "created" ? "submitted" : order.status}`, { kind: order.kind, basketId, amount: value });
       if (order.status === "failed") throw new Error(order.failureReason ?? "Nothing was charged. Try again in a moment.");
       if (side === "Buy" && CADENCE[frequency]) await schedule(false);
+      // Let the progress steps tick off for real before the receipt replaces them.
+      if (!isPending(order) && !dismissed.current) {
+        setSettled(true);
+        await settlePause();
+      }
       if (!dismissed.current) flow.setStep(isPending(order) ? "pending" : "bought");
     } catch (e) {
       setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "Nothing was charged. Try again in a moment."));
@@ -115,6 +123,7 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
     setFrequency,
     value,
     busy,
+    settled,
     dismissProcessing: () => { dismissed.current = true; flow.reset(); },
     plan,
     scheduleFailed,

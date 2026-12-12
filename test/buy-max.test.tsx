@@ -81,7 +81,7 @@ it("opens the filled buy on Basescan in a new tab and leaves the receipt open", 
   });
   open(50);
   fireEvent.click(screen.getByRole("button", { name: /^Buy \$5/ }));
-  const link = await screen.findByRole("link", { name: "View on Basescan" });
+  const link = await screen.findByRole("link", { name: "View on Basescan" }, { timeout: 3000 });
   expect(link).toHaveAttribute("href", `https://basescan.org/tx/${txHash}`);
   expect(link).toHaveAttribute("target", "_blank");
   expect(link).toHaveAttribute("rel", "noopener noreferrer");
@@ -99,7 +99,7 @@ it("keeps a successful purchase when scheduling fails and retries only the sched
   open(50);
   fireEvent.click(screen.getByRole("radio", { name: "Weekly" }));
   fireEvent.click(screen.getByRole("button", { name: /^Buy .*every week/ }));
-  const retry = await screen.findByRole("button", { name: "Retry schedule only" });
+  const retry = await screen.findByRole("button", { name: "Retry schedule only" }, { timeout: 3000 });
   expect(screen.queryByText(/goes in/)).toBeNull();
   expect(api.mock.calls[0][1].idempotencyKey).toMatch(/^manual-feed:/);
   fireEvent.click(retry);

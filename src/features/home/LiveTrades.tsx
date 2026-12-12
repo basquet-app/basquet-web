@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { PersonLink } from "@/components/social/PersonLink";
+import { Spheres } from "@/components/market/Spheres";
 import { Avatar } from "@/components/ui/Avatar";
+import { cn } from "@/lib/cn";
 import { Delta } from "@/components/ui/Delta";
 import { TextLink } from "@/components/ui/TextLink";
 import { LiveDot } from "@/components/ui/LiveDot";
@@ -36,22 +38,19 @@ export function LiveTrades({ trades, size = "sm" }: { trades: Post[]; size?: "sm
             <PersonLink handle={t.author.handle} className="flex shrink-0 rounded-full focus-ring">
               <Avatar name={t.author.name} src={t.author.avatar} size="md" />
             </PersonLink>
-            <div className="min-w-0 flex-1">
-              <p className="text-control text-ink-2 wrap-anywhere">
-                <PersonLink handle={t.author.handle} className="font-medium text-ink focus-ring">{t.author.name.split(" ")[0]}</PersonLink>{" "}
-                {t.action.toLowerCase()}{" "}
-                {t.preview?.href ? (
-                  <Link href={t.preview.href} className="font-semibold text-ink transition-colors hover:text-accent focus-ring">{t.subject.name}</Link>
-                ) : <span className="font-semibold text-ink">{t.subject.name}</span>}
+            <div className="flex min-w-0 flex-1 flex-col gap-1">
+              <p className="flex min-w-0 items-baseline gap-1.5 text-small text-ink-2">
+                <PersonLink handle={t.author.handle} className="truncate font-medium text-ink focus-ring">{t.author.name.split(" ")[0]}</PersonLink>
+                <span className={cn("shrink-0", t.action === "Sold" ? "text-down" : "text-up")}>{t.action.toLowerCase()}</span>
+                <span aria-hidden className="shrink-0">·</span>
+                <span className="shrink-0 tabular-nums">{t.time}{/^\d+[mhd]$/.test(t.time) ? " ago" : ""}</span>
               </p>
-              <div className="mt-1 flex flex-wrap items-center gap-x-2 text-caption text-ink-2 tabular-nums">
-                <span>{t.time}{/^\d+[mhd]$/.test(t.time) ? " ago" : ""}</span>
-                {t.preview ? (
-                  <>
-                    <span aria-hidden>·</span>
-                    <Delta value={t.preview.returnPct} size="sm" className="text-caption font-medium" />
-                  </>
-                ) : null}
+              <div className="flex min-w-0 items-center gap-2">
+                {t.preview?.items.length ? <Spheres items={t.preview.items.slice(0, 3)} size={20} /> : null}
+                {t.preview?.href ? (
+                  <Link href={t.preview.href} className="truncate text-control font-semibold text-ink transition-colors hover:text-accent focus-ring">{t.subject.name}</Link>
+                ) : <span className="truncate text-control font-semibold text-ink">{t.subject.name}</span>}
+                {t.preview ? <Delta value={t.preview.returnPct} size="sm" className="shrink-0 text-caption font-medium tabular-nums" /> : null}
               </div>
             </div>
             <CopyButton compact subject={t.subject} />

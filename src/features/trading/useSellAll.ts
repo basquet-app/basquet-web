@@ -11,6 +11,7 @@ import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 import { isPending, placeOrder, type NewOrder } from "@/services/client/orders";
 import { useAuth } from "@/hooks/useAuth";
+import { settlePause } from "./progress/useSettleSteps";
 
 // Confirm → selling → sold, still processing, or failed for selling everything of a basket, or of one stock in it.
 export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void) {
@@ -18,10 +19,12 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
   const [keys] = useState(intentKeys);
   const [error, setError] = useState<string>();
   const [result, setResult] = useState<OrderDto>();
+  const [settled, setSettled] = useState(false);
   const router = useRouter();
   const { signTrade } = useAuth();
 
   async function confirm() {
+    setSettled(false);
     flow.setStep("selling");
     try {
       track("order_started", { kind: order.kind, basketId: order.basketId });
@@ -29,6 +32,11 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
       setResult(placed);
       track(`order_${placed.status === "created" ? "submitted" : placed.status}`, { kind: placed.kind, basketId: order.basketId });
       if (placed.status === "failed") throw new Error(placed.failureReason ?? "Nothing was sold. Try again in a moment.");
+      if (!isPending(placed) && !onSold) {
+        // Let the progress steps tick off for real before the receipt replaces them.
+        setSettled(true);
+        await settlePause();
+      }
       if (isPending(placed)) flow.setStep("pending");
       else if (onSold) {
         flow.reset();
@@ -42,5 +50,5 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
     }
   }
 
-  return { flow, error, orderId: result?.id, txHash: result?.txHash, confirm };
+  return { flow, error, orderId: result?.id, txHash: result?.txHash, settled, confirm };
 }

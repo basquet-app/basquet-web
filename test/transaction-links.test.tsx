@@ -33,7 +33,7 @@ describe("transaction links", () => {
     renderAs(<SellButton basketName="Chips" basketId="chips" stockCount={2} proceeds={10} gain={1} />);
     fireEvent.click(screen.getByRole("button", { name: "Sell" }));
     fireEvent.click(screen.getByRole("button", { name: "Sell all" }));
-    check(await screen.findByRole("link", { name: "View on Basescan" }));
+    check(await screen.findByRole("link", { name: "View on Basescan" }, { timeout: 3000 }));
     expect(screen.queryByText(/View order/)).toBeNull();
   });
 

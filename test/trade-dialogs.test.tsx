@@ -40,6 +40,22 @@ describe("order feedback", () => {
     expect(screen.queryByText(/Confirming on Base/)).toBeNull();
   });
 
+  it("ticks the later steps only once the order is through", () => {
+    vi.useFakeTimers();
+    const props = { onClose: vi.fn(), basketName: "Play & Stream", amount: 5, stockCount: 3 };
+    const { rerender } = renderAs(<ProcessingDialog open {...props} />);
+    const current = () => document.querySelector('[aria-current="step"]')?.textContent;
+    act(() => vi.advanceTimersByTime(60_000));
+    expect(current()).toMatch(/^Buying 3 stocks/);
+    rerender(<ProcessingDialog open settled {...props} />);
+    act(() => vi.advanceTimersByTime(450));
+    expect(current()).toMatch(/^Settled on Base/);
+    act(() => vi.advanceTimersByTime(450));
+    expect(current()).toMatch(/^In your portfolio/);
+    act(() => vi.advanceTimersByTime(450));
+    expect(current()).toBeUndefined();
+  });
+
   it("keeps Done private even with a note", () => {
     const share = vi.fn();
     const close = vi.fn();

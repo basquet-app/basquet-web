@@ -62,3 +62,30 @@
     linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
     conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
 }
+
+@keyframes check-pop {
+  0% { transform: scale(0.3); }
+  60% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+@utility check-pop {
+  animation: check-pop 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+@keyframes step-in {
+  from { transform: translateY(6px); opacity: 0; }
+}
+
+/* Steps arrive one after another when the screen opens. */
+@utility step-in {
+  animation: step-in 0.4s ease-out both;
+  &:nth-child(2) { animation-delay: 80ms; }
+  &:nth-child(3) { animation-delay: 160ms; }
+  &:nth-child(4) { animation-delay: 240ms; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .check-pop, .step-in { animation: none; }
+}
+

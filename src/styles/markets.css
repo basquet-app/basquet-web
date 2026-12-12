@@ -126,6 +126,8 @@ a:hover .basket-mark > span:first-child,
   place-items: center;
   width: 146px;
   height: 132px;
+  /* The raised middle card and the hover lift poke above the box; keep them clear of the sticky header. */
+  margin-top: 24px;
   flex: none;
   isolation: isolate;
 }
