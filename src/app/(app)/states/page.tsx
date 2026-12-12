@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TopBar } from "@/components/navigation/TopBar";
 import { AppBar } from "@/components/navigation/AppBar";
@@ -27,6 +28,8 @@ const PAGES = [
 ];
 
 export default function StatesPage() {
+  // A design showcase with made-up orders and people: local only, never on the live site.
+  if (process.env.NODE_ENV === "production") notFound();
   return <Suspense fallback={<p role="status">Loading previews…</p>}><StateExamples /></Suspense>;
 }
 
