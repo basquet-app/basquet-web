@@ -18,10 +18,10 @@ export function WithdrawForm({ w, cash, open }: { w: WithdrawState; cash: number
         value={w.amount}
         onChange={w.setAmount}
         quick={QUICK.filter((q) => q < cash)}
-        max={cash >= MIN_WITHDRAWAL ? cash : undefined}
-        balance={cash}
+        max={w.max >= MIN_WITHDRAWAL ? w.max : undefined}
+        balance={w.max}
         min={MIN_WITHDRAWAL}
-        side="Sell"
+        side="Withdraw"
         neutral
         note={`${formatUsd(cash)} available · No network fees`}
         className="w-full px-0 pt-2 pb-1"

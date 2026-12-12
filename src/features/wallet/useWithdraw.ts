@@ -24,10 +24,12 @@ export function useWithdraw(cash: number) {
   const [error, setError] = useState<string>();
 
   const value = Number(amount) || 0;
+  // Cash to the cent can round up past the raw USDC balance; within half a cent of it sends "all".
+  const max = Math.round(cash * 100) / 100;
   const all = value > 0 && Math.abs(value - cash) < 0.005;
   const addressError = to && !ADDRESS.test(to.trim()) ? "Enter a Base address: 0x followed by 40 letters and numbers" : undefined;
-  const amountError = value > cash ? `You have $${cash.toFixed(2)} available` : amount && value < MIN_WITHDRAWAL ? `Minimum is $${MIN_WITHDRAWAL}` : undefined;
-  const ready = ADDRESS.test(to.trim()) && value >= MIN_WITHDRAWAL && value <= cash;
+  const amountError = value > max ? `You have $${max.toFixed(2)} available` : amount && value < MIN_WITHDRAWAL ? `Minimum is $${MIN_WITHDRAWAL}` : undefined;
+  const ready = ADDRESS.test(to.trim()) && value >= MIN_WITHDRAWAL && value <= max;
 
   async function send() {
     setStep("sending");
@@ -62,7 +64,7 @@ export function useWithdraw(cash: number) {
     setError(undefined);
   }
 
-  return { step, setStep, to, setTo, amount, setAmount, value, addressError, amountError, ready, send, reset, result, error };
+  return { step, setStep, to, setTo, amount, setAmount, value, max, addressError, amountError, ready, send, reset, result, error };
 }
 
 export type WithdrawState = ReturnType<typeof useWithdraw>;

@@ -29,8 +29,8 @@ type AmountCheck = {
   balance?: number;
   min?: number;
   note?: string;
-  /** Selling checks against what you hold, not your cash balance. */
-  side?: "Buy" | "Sell";
+  /** Selling checks against what you hold, withdrawing against cash you can send out. */
+  side?: "Buy" | "Sell" | "Withdraw";
   /** What a sell is out of, for the over-limit message ("this basket", or one stock in it). */
   holding?: string;
   /** Off where the balance is already shown nearby, so the hint only speaks up for problems. */
@@ -41,7 +41,10 @@ export function amountHint({ value, balance, min = 1, note, side = "Buy", holdin
   const n = parseFloat(value) || 0;
   if (side === "Buy" && n > ORDER_LIMIT) return { text: `The most per order is ${formatUsd(ORDER_LIMIT)}.`, error: true };
   if (balance != null && n > balance) {
-    const text = side === "Sell" ? `You hold ${formatUsd(balance)} of ${holding}. Lower the amount.` : `That’s more than your ${formatUsd(balance)} balance. Lower the amount or deposit more.`;
+    const text =
+      side === "Sell" ? `You hold ${formatUsd(balance)} of ${holding}. Lower the amount.`
+      : side === "Withdraw" ? `You can withdraw up to ${formatUsd(balance)}. Lower the amount.`
+      : `That’s more than your ${formatUsd(balance)} balance. Lower the amount or deposit more.`;
     return { text, error: true };
   }
   if (value !== "" && n < min) return { text: `The minimum is ${formatUsd(min)}.`, error: true };

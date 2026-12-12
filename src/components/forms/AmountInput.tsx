@@ -19,7 +19,7 @@ type AmountInputProps = {
   /** White instead of lime for the picked quick amount. */
   neutral?: boolean;
   /** "Sell" treats balance as what you hold, for the over-limit message. */
-  side?: "Buy" | "Sell";
+  side?: "Buy" | "Sell" | "Withdraw";
   /** What a sell is out of, for the over-limit message; "this basket" when left out. */
   holding?: string;
   /** Keep the label for screen readers only, when the big number speaks for itself. */
