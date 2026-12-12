@@ -2,6 +2,7 @@
 
 import { useId, useState, type PointerEvent } from "react";
 import { useElementWidth } from "@/hooks/useElementWidth";
+import { useMorphPoints } from "@/hooks/useMorphPoints";
 import { areaPath, scalePoints, smoothPath } from "@/lib/chart";
 import { cn } from "@/lib/cn";
 import type { ChartMark } from "@/lib/trade-marks";
@@ -38,7 +39,8 @@ export function LineChart({ values, height = "md", tip, label, labels, formatVal
   const [hover, setHover] = useState<number | null>(null);
   const uid = useId().replace(/:/g, "");
   const h = HEIGHTS[height].px;
-  const points = scalePoints(values, width, h, PAD);
+  const target = scalePoints(values, width, h, PAD);
+  const points = useMorphPoints(target, values);
   const line = smoothPath(points);
   const active = hover ?? points.length - 1;
   const point = points[active];
@@ -49,9 +51,9 @@ export function LineChart({ values, height = "md", tip, label, labels, formatVal
   const ticks = labels && labels.length > 1 ? Array.from({ length: TICKS }, (_, i) => labels[Math.round((i / (TICKS - 1)) * (labels.length - 1))]) : [];
 
   function track(event: PointerEvent<SVGSVGElement>) {
-    if (!formatValue || points.length < 2) return;
+    if (!formatValue || target.length < 2) return;
     const x = event.clientX - event.currentTarget.getBoundingClientRect().left;
-    setHover(points.reduce((best, p, i) => (Math.abs(p[0] - x) < Math.abs(points[best][0] - x) ? i : best), 0));
+    setHover(target.reduce((best, p, i) => (Math.abs(p[0] - x) < Math.abs(target[best][0] - x) ? i : best), 0));
   }
 
   return (
