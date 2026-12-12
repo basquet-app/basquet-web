@@ -40,7 +40,7 @@ describe("Start with $5", () => {
         <StartCard basket={BASKETS[0]!} guest={false} />
       </BuyModalContext.Provider>,
     );
-    expect(screen.getByText("Start with $5")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /^Own \d+ stocks for \$5$/ })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Buy $5 of Chip Kings" }));
     expect(open).toHaveBeenCalledWith("chip-kings", { basket: undefined, amount: 5 });
   });
