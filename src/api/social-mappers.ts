@@ -44,7 +44,7 @@ export function toActivity(dto: ActivityDto): ActivityItem {
     icon: ACTIVITY_ICONS[dto.kind] ?? "swap",
     title: dto.title,
     detail: dto.source ? SOURCE[dto.source] : QUIET.has(dto.detail) ? "" : dto.detail,
-    status: dto.detail,
+    status: dto.kind === "deposit" && dto.detail === "USDC" ? "Completed" : dto.detail,
     pending: dto.detail === "Processing" || dto.detail === "Sending",
     failed: dto.detail.startsWith("Failed"),
     amount: dto.amount ? toMoney(dto.amount) : undefined,

@@ -64,7 +64,7 @@ export async function BasketView({ params }: BasketViewProps) {
       <TwoColumn
         mobileRail="hidden"
         main={
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-5 lg:gap-6">
             <BasketHero
               basket={basket}
               friends={friends}

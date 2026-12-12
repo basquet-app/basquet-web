@@ -23,9 +23,9 @@ export function BalanceChange({ value, amount, period }: BalanceChangeProps) {
   const pct = `${Math.abs(value).toFixed(2)}%`;
   if (hidden) return <span className="text-control font-medium text-ink-2">{HIDDEN_AMOUNT}</span>;
   return (
-    <span className="inline-flex items-center gap-2 text-control tabular-nums whitespace-nowrap">
+    <span className="inline-flex items-center flex-wrap gap-2 text-small tabular-nums">
       <span className="sr-only">{`${WORDS[dir]} ${pct}, ${formatSignedUsd(amount)}${period ? `, ${period}` : ""}`}</span>
-      <span aria-hidden className={cn("inline-flex items-center gap-1 font-semibold", TONES[dir])}>
+      <span aria-hidden className={cn("inline-flex items-center gap-1 rounded-[7px] px-2 py-1 font-semibold", dir === "down" ? "bg-down-soft" : dir === "up" ? "bg-up-soft" : "bg-glass", TONES[dir])}>
         <Icon name={dir === "down" ? "trend-down" : "trend-up"} size={16} />
         {pct}
       </span>

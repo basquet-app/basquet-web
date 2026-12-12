@@ -17,7 +17,7 @@ type BasketFeedProps = {
 // Posts about this basket, including any trade you just shared; the Feed tab on the basket page.
 export function BasketFeed({ basketId, basketName, initialPosts, holders, holderCount }: BasketFeedProps) {
   const { posts: mine } = useMyPosts();
-  const posts = [...mine.filter((p) => p.subject.id === basketId), ...initialPosts];
+  const posts = [...mine.filter((p) => p.subject.id === basketId && !initialPosts.some((item) => item.id === p.id)), ...initialPosts];
   return (
     <div className="flex flex-col">
       {posts.length ? (

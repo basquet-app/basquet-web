@@ -12,10 +12,10 @@ export type TradePost = {
 
 type MyPostsValue = {
   posts: Post[];
-  share: (trade: TradePost) => void;
+  share: (trade: TradePost) => Promise<string>;
 };
 
-export const MyPostsContext = createContext<MyPostsValue>({ posts: [], share: () => {} });
+export const MyPostsContext = createContext<MyPostsValue>({ posts: [], share: async () => { throw new Error("Feed unavailable"); } });
 
 export function useMyPosts() {
   return useContext(MyPostsContext);

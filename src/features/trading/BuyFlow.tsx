@@ -40,14 +40,14 @@ export function BuyFlow({ basket, balance, initialAmount, onClose }: BuyFlowProp
 
   return (
     <>
-      <Dialog open={!submitted} onClose={onClose} label={`Buy ${basket.name}`}>
-        <h2 className="text-status">Buy {basket.name}</h2>
-        <AmountInput value={order.amount} onChange={order.setAmount} max={maxBuyAmount(balance)} min={basket.minAmount} className="w-full px-0 pt-2 pb-1" />
-        <SegmentedControl label="How often" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="w-full" />
+      <Dialog phoneClose open={!submitted} onClose={onClose} label={`Buy ${basket.name}`}>
+        <h2 className="px-7 text-status wrap-anywhere">Buy {basket.name}</h2>
+        <AmountInput value={order.amount} onChange={order.setAmount} max={maxBuyAmount(balance)} min={basket.minAmount} className="trade-amount w-full px-0 pt-2 pb-1" />
+        <SegmentedControl label="How often" block options={FREQUENCIES} value={order.frequency} onChange={order.setFrequency} className="trade-frequency w-full" />
         <NextBuyLine frequency={order.frequency} />
         <BuySummary basket={basket} amount={order.value} minAmount={basket.minAmount} balance={balance} />
         {/* Not enough to buy: the next step is adding money, so Deposit takes Buy's place, like the app. */}
-        {buyShortfall(order.value, basket.minAmount, balance) > 0 ? (
+        {order.value <= ORDER_LIMIT && buyShortfall(order.value, basket.minAmount, balance) > 0 ? (
           <DepositButton size="lg" block variant="primary" className="mt-2" />
         ) : (
           <Button size="lg" block disabled={order.invalid || order.value > ORDER_LIMIT} onClick={submit} className="mt-2">

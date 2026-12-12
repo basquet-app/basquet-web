@@ -22,7 +22,7 @@ export function PortfolioChart({ portfolio, series, action }: PortfolioChartProp
       tipValue
       current={portfolio.value}
       trades={allTrades(portfolio.tradeHistory)}
-      header={<PortfolioHeader label="Total value" value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
+      header={<PortfolioHeader key="portfolio-total" label="Total value" value={portfolio.value} change={portfolio.change} changePct={portfolio.changePct} />}
       rangeAction={action}
     />
   );

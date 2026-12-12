@@ -55,7 +55,7 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
       <TextField label="To" placeholder="@username or email" value={to} error={error} onChange={(e) => setTo(e.target.value)} hint="Leave it empty to get a link. Anyone who has the link can claim it." />
       <PeopleSuggest query={to} onPick={(p) => setTo(`@${p.handle}`)} />
       <TextField label="Message (optional)" placeholder="A note for them" value={message} onChange={(e) => setMessage(e.target.value)} />
-      <footer className="flex items-center justify-between gap-3">
+      <footer className="flex flex-col gap-3">
         <span className="text-small text-ink-2">
           {short ? (
             <span className="text-down">More than your {formatUsdShort(balance ?? 0)} balance</span>
@@ -65,8 +65,8 @@ export function GiftForm({ baskets, initialBasketId, initialTo = "", initialMess
             </>
           )}
         </span>
-        <Button icon="gift" disabled={!ready} loading={sending} onClick={() => send({ basketId: basket.id, basketName: basket.name, amount, to, message })}>
-          Send {formatUsdShort(amount)}
+        <Button block className="h-auto min-h-12 py-2 whitespace-normal wrap-anywhere" icon="gift" disabled={!ready} loading={sending} onClick={() => send({ basketId: basket.id, basketName: basket.name, amount, to, message })}>
+          {to.trim() ? `Send ${formatUsdShort(amount)} to ${to.trim()}` : `Create ${formatUsdShort(amount)} link`}
         </Button>
       </footer>
       <p className="-mt-2 text-caption text-ink-3">Not claimed in 30 days? It comes back to you.</p>

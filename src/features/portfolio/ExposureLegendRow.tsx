@@ -23,11 +23,11 @@ export function ExposureLegendRow({ label, weight, color, rest, active, muted, o
         type="button"
         aria-pressed={active}
         onClick={onClick}
-        className={cn("flex w-full items-center gap-2.5 rounded-sm px-2 py-1.5 text-left transition-[background-color,opacity] hover:bg-glass-2 focus-ring", active && "bg-glass-2", muted && "opacity-40")}
+        className={cn("flex w-full items-center gap-1.5 rounded-sm px-1 py-1.5 text-left transition-[background-color,opacity] hover:bg-glass-2 focus-ring", active && "bg-glass-2", muted && "opacity-40")}
       >
-        <span className={cn("size-2 flex-none rounded-full", STOCK_FILL[color])} />
+        <span className={cn("hidden size-2 flex-none @min-[365px]:block rounded-full", STOCK_FILL[color])} />
         {rest == null ? <StockIcon ticker={label} color={color} size={24} /> : <MoreBadge count={rest} size="sm" />}
-        <span className="min-w-0 flex-1 truncate text-control font-semibold tracking-ticker">{name}</span>
+        <span className="min-w-0 flex-1 text-small wrap-anywhere font-semibold tracking-ticker">{name}</span>
         <span className="text-control font-medium tabular-nums">{weight}%</span>
       </button>
     </li>

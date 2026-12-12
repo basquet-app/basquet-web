@@ -17,6 +17,7 @@ export function SentGifts({ gifts }: SentGiftsProps) {
           basketName={g.basketName}
           items={g.items}
           when={g.when}
+          txHash={g.txHash}
           amount={g.amount}
           value={g.status === "claimed" ? g.value : undefined}
           pendingNote={g.expiresIn ? `Waiting · ${g.expiresIn} left` : "Waiting"}

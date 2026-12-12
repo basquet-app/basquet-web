@@ -10,7 +10,6 @@ type PortfolioOverviewProps = {
 };
 
 export function PortfolioOverview({ portfolio, series }: PortfolioOverviewProps) {
-  // Open on the page like Portfolio; Deposit lives in the top bar.
   return (
     <section>
       <PerformanceChart

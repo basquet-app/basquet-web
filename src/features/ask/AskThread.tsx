@@ -1,5 +1,6 @@
 "use client";
 
+import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
 import { MainAppBar } from "@/components/navigation/MainAppBar";
@@ -17,7 +18,7 @@ import { PlanCard } from "./PlanCard";
 import { useScrollToEnd } from "./useScrollToEnd";
 
 type AskThreadProps = {
-  chat: { messages: AskMessage[]; thinking: boolean; opening?: boolean; ask: (question: string) => void };
+  chat: { retry?: () => void; retryQuestion?: string; messages: AskMessage[]; thinking: boolean; opening?: boolean; ask: (question: string) => void };
   /** Baskets that reply cards (plans, comparisons) can show. */
   baskets: Basket[];
   onNewChat: () => void;
@@ -26,6 +27,8 @@ type AskThreadProps = {
 export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
   const { messages, thinking, opening, ask } = chat;
   const end = useScrollToEnd<HTMLDivElement>(`${messages.length}-${thinking}`);
+  const question = chat.retryQuestion ?? "";
+  const lesson = /gift/i.test(question) ? "gifts" : /recurring|weekly|monthly/i.test(question) ? "recurring" : /token/i.test(question) ? "tokens" : /fee/i.test(question) ? "fees" : "";
   const empty = messages.length === 0 && !opening;
   const find = (id: string) => baskets.find((b) => b.id === id);
   return (
@@ -65,9 +68,15 @@ export function AskThread({ chat, baskets, onNewChat }: AskThreadProps) {
               </AskBubble>
             );
           })}
+          {chat.retry && (
+            <div className="ml-10 flex flex-wrap items-center gap-2">
+              <Button size="sm" variant="tertiary" onClick={chat.retry}>Try again</Button>
+              <ButtonLink size="sm" variant="ghost" href={lesson ? `/learn#${lesson}` : "/learn"}>Open Learn</ButtonLink>
+            </div>
+          )}
           {thinking ? (
             <AskBubble role="assistant">
-              <p className="text-ink-2">Thinking…</p>
+              <p className="text-ink-2 motion-safe:animate-pulse">Thinking…</p>
             </AskBubble>
           ) : null}
         </div>

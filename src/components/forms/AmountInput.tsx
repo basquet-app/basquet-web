@@ -39,9 +39,9 @@ export function AmountInput({ label = "Amount", value, defaultValue = "", onChan
       <label htmlFor={id} className={hideLabel ? "sr-only" : "text-small font-medium text-ink-2"}>
         {label}
       </label>
-      <div className="flex items-baseline justify-center rounded-md px-3 text-amount text-ink tabular-nums focus-within-ring">
+      <div className={cn("flex max-w-full items-baseline justify-center rounded-md px-3 text-amount text-ink tabular-nums focus-within-ring", current.length > 8 && "text-display", current.length > 11 && "text-title")}>
         <span aria-hidden className="text-ink-2">$</span>
-        <span className="inline-grid">
+        <span className="inline-grid min-w-0">
           <span aria-hidden className="invisible col-start-1 row-start-1 pr-1 whitespace-pre">{current || "0"}</span>
           <input
             id={id}

@@ -1,0 +1,64 @@
+/* Trade done: the receipt feeds out of a slot in short printer pulls, settles,. */
+@keyframes receipt-print {
+  0% {
+    translate: 0 -100%;
+  }
+  18% {
+    translate: 0 -74%;
+  }
+  26% {
+    translate: 0 -74%;
+  }
+  44% {
+    translate: 0 -46%;
+  }
+  52% {
+    translate: 0 -46%;
+  }
+  72% {
+    translate: 0 -14%;
+  }
+  80% {
+    translate: 0 -14%;
+  }
+  92% {
+    translate: 0 2%;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@utility receipt-print {
+  animation: receipt-print 0.72s cubic-bezier(0.3, 0, 0.2, 1) both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The slot glows while it prints, then fades back. */
+@keyframes receipt-slot {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+  20%,
+  80% {
+    box-shadow: 0 0 14px 1px color-mix(in oklab, var(--lime) 45%, transparent);
+  }
+}
+
+@utility receipt-slot {
+  animation: receipt-slot 0.72s ease-in-out both;
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+/* The torn bottom edge, cut as a row of small teeth. */
+@utility receipt-edge {
+  --tooth: 10px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(var(--tooth) * 2) var(--tooth) repeat-x;
+}

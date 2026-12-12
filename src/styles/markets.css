@@ -1,0 +1,243 @@
+/* A paper parcel in the rail. Leave the link and its focus outline intact. */
+.gift-promo {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  padding: 18px 15px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 100% 0%, var(--up-soft), transparent 84%), var(--surface);
+}
+.gift-parcel {
+  position: absolute;
+  right: -5px;
+  top: -37px;
+  width: min(44%, 94px);
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 7px 6px #0003);
+}
+.parcel-lid { transition: transform .32s cubic-bezier(.2,1.8,.45,1); transform-origin: center }
+.gift-promo:is(:hover,:focus-visible) .parcel-lid { transform: translateY(-6px) rotate(-7deg) }
+
+/* Value and performance share a single, uninterrupted plotting surface. */
+.balance-figure {
+  isolation: isolate;
+  position: relative;
+  padding: clamp(16px, 2vw, 27px);
+  border-radius: 22px;
+  background: radial-gradient(ellipse at 95% 0%, var(--up-soft), transparent 55%), var(--surface);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+.balance-number {
+  font-size: clamp(36px, 4vw, 56px);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.balance-number .text-ink-2 { font-size: .81em; letter-spacing: -.045em }
+.chart-ranges {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.chart-range { padding: 3px; border-radius: 12px; background: color-mix(in srgb, var(--ink) 4%, transparent) }
+.chart-range button { height: 32px; border-radius: 9px; padding-inline: clamp(10px,1vw,16px) }
+.chart-range [aria-checked="true"] { color: var(--accent); background: var(--up-soft) }
+.balance-figure .chart-ranges:has(> :only-child) {justify-content: center}
+@media(max-width: 639px) {
+  .balance-figure { padding: 16px; border-radius: 18px }
+  .chart-range button { padding-inline: 7px }
+  .chart-ranges .chart-range button { min-width: 27px }
+  .chart-ranges > .chart-range { flex: 1 }
+  .chart-ranges > .chart-range button { flex: 1; padding-inline: 4px }
+}
+
+/* Use the stock marks from the basket itself as its identity at every size. */
+.basket-mark {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.basket-mark > span {
+  position: absolute;
+  box-shadow: 0 0 0 1.5px var(--canvas), inset 0 0 0 1px var(--line);
+  transition: translate .22s ease-out;
+}
+.basket-mark[data-count="3"] > span:first-child { top: 0 }
+.basket-mark[data-count="3"] > span:nth-child(2) { bottom: 1px; left: 0 }
+.basket-mark[data-count="3"] > span:nth-child(3) { bottom: 1px; right: 0 }
+.basket-mark[data-count="2"] > span:first-child { left: 1px; top: 4px; width: 31px; height: 31px }
+.basket-mark[data-count="2"] > span + span { right: 1px; bottom: 4px; width: 31px; height: 31px }
+.basket-mark[data-count="1"] > span { width: 40px; height: 40px }
+a:hover .basket-mark > span:first-child,
+.group:hover .basket-mark > span:first-child { translate: 0 -3px }
+
+.market-tabs { gap: clamp(16px, 2vw, 32px) }
+.market-tabs button {
+  position: relative;
+  padding-inline: 0;
+  height: 44px;
+  font-size: 14px;
+  border-radius: 4px;
+}
+.market-tabs [aria-checked=true] {
+  color: var(--accent);
+  background: transparent;
+}
+@media (min-width: 80rem) {
+  .market-rail {
+    padding: 19px 20px 10px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: color-mix(in srgb, var(--surface) 65%, var(--canvas));
+  }
+  .market-rail > :first-child { padding-bottom: 5px }
+}
+
+/* Size the trend line to the rail, including when it stacks below the page. */
+.trending-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) clamp(46px, 16cqi, 104px) 76px;
+  align-items: center;
+  gap: 8px;
+  margin-inline: -10px;
+  padding: 16px 10px;
+}
+.trending-row .basket-mark { scale: .83 }
+.trending-chart path[stroke-linecap] { stroke-width: 1.5 }
+@container (width < 305px) {
+  .trending-row { grid-template-columns: 40px minmax(0, 1fr) 76px }
+  .trending-chart { display: none }
+}
+
+.basket-hero { display: flex; align-items: center; position: relative; gap: 22px }
+@media(max-width: 63.999rem) { .basket-hero { flex-direction: column; align-items: stretch; gap: 8px } }
+.basket-fan {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 146px;
+  height: 132px;
+  flex: none;
+  isolation: isolate;
+}
+.basket-ticket {
+  display: flex;
+  position: absolute;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: start;
+  width: 80px;
+  height: 107px;
+  padding: 10px;
+  border-radius: 13px;
+  color: #1b210e;
+  font-weight: 700;
+  font-size: 13px;
+  letter-spacing: -.02em;
+  background: linear-gradient(135deg,#effead,#c6ea52);
+  box-shadow: inset 0 1px 1px #fff7, 0 5px 16px #0004;
+  transform: rotate(-12deg) translateX(-18px);
+  transition: transform .35s cubic-bezier(.2,1.5,.45,1);
+}
+.basket-ticket > span:last-child { max-width: 100% }
+.basket-ticket::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: repeating-radial-gradient(ellipse at 114% 90%, transparent 0 4px, #141b0f22 4px 5px);
+  mask-image: linear-gradient(45deg, transparent 30%, black);
+}
+.basket-ticket:nth-child(2) {
+  background: linear-gradient(135deg,#fff,#c9cdc4);
+  transform: rotate(12deg) translateX(19px);
+  z-index: -1;
+}
+.basket-ticket:nth-child(2) > span:first-child { align-self: end }
+.basket-ticket:nth-child(3) {
+  background: linear-gradient(135deg,#66695f,#282b22);
+  transform: rotate(18deg) translateX(35px);
+  z-index: -2;
+}
+.basket-fan[data-count="3"] > :first-child { transform: rotate(-16deg) translateX(-35px) }
+.basket-fan[data-count="3"] > :nth-child(2) { transform: translateY(-14px) }
+.basket-fan[data-count="3"] > :nth-child(2) > span:first-child { align-self: center }
+.basket-fan[data-count="3"] .basket-ticket > span:first-child { width: 28px; height: 28px }
+.basket-fan[data-count="3"] > :nth-child(3) > span:first-child { align-self: end }
+.basket-fan[data-count="1"] > :first-child { transform: rotate(-8deg) }
+.basket-fan:hover > .basket-ticket:first-child:not(:only-child) { transform: rotate(-20deg) translate(-41px,-5px) }
+.basket-fan:hover > .basket-ticket:last-child:not(:only-child) { transform: rotate(22deg) translate(41px,-4px) }
+@media(max-width: 63.999rem) {
+  .basket-fan { display: none }
+  .basket-hero .basket-fan {
+    display: grid;
+    position: absolute;
+    left: 3px;
+    top: 0;
+    transform-origin: top left;
+    transform: scale(.51);
+    pointer-events: none;
+  }
+}
+
+
+/* Reserve the solid colour for submitting the trade. */
+.trade-panel { --side-ink: var(--accent); --side-fill: var(--up-soft) }
+.trade-panel[data-side="Sell"] { --side-ink: var(--down); --side-fill: var(--down-soft) }
+.trade-panel > div:first-child { border-bottom: 1px solid var(--line); margin-top: -8px }
+.order-tabs button { height: 48px; font-size: 17px; font-weight: 600; min-width: 48px }
+.order-tabs [aria-checked=true] { color: var(--side-ink) }
+.trade-amount { container-type: inline-size }
+.trade-amount > div:first-of-type { font-size: min(14cqi, 52px); line-height: 1.2 }
+.trade-amount > div:first-of-type.text-display { font-size: min(10cqi, 34px) }
+.trade-amount > div:first-of-type.text-title { font-size: min(7cqi, 26px) }
+.trade-amount > div:nth-of-type(2) { width: 100%; gap: 6px }
+.trade-amount button { font-size: 13px; flex: 1; padding-inline: 7px; border-radius: 10px }
+.trade-amount button[aria-pressed=true] {
+  background: var(--side-fill, var(--up-soft));
+  color: var(--side-ink, var(--accent));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 32%, transparent);
+}
+.trade-frequency { background: var(--canvas); border-radius: 13px }
+.trade-frequency .seg-thumb { background: var(--surface-3); border-radius: 10px }
+.trade-frequency button { padding-inline: 4px }
+.trade-frequency button[aria-checked=true] { color: var(--ink) }
+.trade-panel[data-side="Sell"] :is(progress, input[type="range"]) { --lime: var(--down) }
+.trade-panel summary svg { transition: rotate .2s ease-out }
+
+/* Mirror the purchase slip when revisiting a completed or pending order. */
+.activity-receipt {
+  --gutter: clamp(16px, 3vw, 32px);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 20px var(--gutter);
+  background: var(--surface);
+  border-radius: 22px;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+.receipt-perforation {
+  margin-inline: calc(-1 * var(--gutter));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: repeating-linear-gradient(to right, var(--ink-3) 0 4px, transparent 4px 9px) center / auto 1px repeat-x;
+}
+.receipt-perforation::before, .receipt-perforation::after {
+  content: "";
+  width: 11px;
+  height: 22px;
+  border-radius: 0 22px 22px 0;
+  background: var(--canvas);
+}
+.receipt-perforation::after { transform: rotate(180deg) }
+.exposure-panel { border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line) }

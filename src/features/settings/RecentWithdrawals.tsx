@@ -1,7 +1,6 @@
 "use client";
 
-import { TextLink } from "@/components/ui/TextLink";
-import { txUrl } from "@/lib/explorer";
+import { ExplorerLink } from "@/features/activity/ExplorerLink";
 import { formatUsd } from "@/lib/format";
 import { shortAddress } from "@/lib/identity";
 import { timeAgo } from "@/lib/time-ago";
@@ -28,7 +27,7 @@ export function RecentWithdrawals() {
                 {w.txHash ? (
                   <>
                     {" · "}
-                    <TextLink href={txUrl(w.txHash)}>View on Basescan</TextLink>
+                    <ExplorerLink hash={w.txHash} size="inline" />
                   </>
                 ) : null}
               </span>

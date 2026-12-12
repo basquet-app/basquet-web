@@ -46,7 +46,7 @@
 }
 
 @utility grid-cols-positions {
-  grid-template-columns: minmax(0, 1fr) 120px 140px 88px 64px;
+  grid-template-columns: minmax(0, 1fr) minmax(86px, 16%) minmax(86px, 17%) 88px 64px;
 }
 
 @utility w-dialog {
@@ -91,7 +91,7 @@
 
 
 @utility grid-cols-basket-list {
-  grid-template-columns: minmax(0, 1fr) 96px 128px 104px 64px;
+  grid-template-columns: minmax(0, 1fr) clamp(54px, 9cqi, 96px) clamp(72px, 14cqi, 128px) clamp(82px, 13cqi, 104px) 64px;
 }
 
 @utility h-search {

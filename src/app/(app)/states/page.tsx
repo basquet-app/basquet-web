@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { TopBar } from "@/components/navigation/TopBar";
@@ -25,7 +26,11 @@ const PAGES = [
   { href: "/gift/used-gift", label: "Gift already claimed" },
 ];
 
-export default async function StatesPage() {
+export default function StatesPage() {
+  return <Suspense fallback={<p role="status">Loading previews…</p>}><StateExamples /></Suspense>;
+}
+
+async function StateExamples() {
   // The seeded community baskets exist locally; production only has curated ones, so those fill in.
   const baskets = (await getBasketsByIds(["ai-picks-and-shovels", "chip-kings", "coffee-and-code", "ai-chips", "big-tech", "moonshots"])).slice(0, 3);
   const sample = baskets[1] ?? baskets[0];

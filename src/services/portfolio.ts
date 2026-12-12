@@ -7,7 +7,7 @@ import { toActivity } from "@/api/social-mappers";
 import type { ActivityDto, HistoryDto, PortfolioDto, RecurringDto } from "@/api/types";
 import { toExposure } from "@/lib/exposure";
 import { pickMovers } from "@/lib/movers";
-import { ASSET_PERIODS, toSeries } from "@/lib/series";
+import { ASSET_PERIODS, portfolioSeries } from "@/lib/series";
 import type { Basket } from "@/types/basket";
 import type { ActivityItem, Portfolio, RecurringBuy } from "@/types/portfolio";
 import type { AllocationItem, Stock } from "@/types/stock";
@@ -51,7 +51,7 @@ export async function getExposure(): Promise<AllocationItem[]> {
 export async function getPortfolioSeries(): Promise<Series> {
   const empty: HistoryDto = { period: "", points: [] };
   const histories = await Promise.all(PERIODS.map((period) => signedInRead(`/portfolio/history?period=${period}`, empty)));
-  return toSeries(PERIODS, histories, (p) => Number(p.value));
+  return portfolioSeries(PERIODS, histories);
 }
 
 // The stocks inside your baskets that moved most today, biggest swing first.

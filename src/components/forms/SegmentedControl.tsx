@@ -2,6 +2,7 @@
 
 import type { KeyboardEvent } from "react";
 import { useControllableState } from "@/hooks/useControllableState";
+import { useTabIndicator } from "@/hooks/useTabIndicator";
 import { Icon } from "@/components/ui/Icon";
 import type { IconName } from "@/constants/icons";
 import { cn } from "@/lib/cn";
@@ -20,10 +21,12 @@ type SegmentedControlProps = {
   iconOnly?: boolean;
   /** White instead of lime for the selected option. */
   neutral?: boolean;
+  /** Text tabs with a lime underline that slides to the selected one. */
+  underline?: boolean;
   className?: string;
 };
 
-export function SegmentedControl({ label, options, value, defaultValue, onChange, block, iconOnly, neutral, className }: SegmentedControlProps) {
+export function SegmentedControl({ label, options, value, defaultValue, onChange, block, iconOnly, neutral, underline, className }: SegmentedControlProps) {
   const opts = options.map((o) => (typeof o === "string" ? { value: o, label: o, tone: undefined, icon: undefined } : o));
   const [current, setCurrent] = useControllableState(value, defaultValue ?? opts[0]?.value ?? "", onChange);
 
@@ -32,14 +35,18 @@ export function SegmentedControl({ label, options, value, defaultValue, onChange
     const step = event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : event.key === "ArrowLeft" || event.key === "ArrowUp" ? -1 : 0;
     if (!step) return;
     event.preventDefault();
-    setCurrent(opts[(i + step + opts.length) % opts.length].value);
+    const next = (i + step + opts.length) % opts.length;
+    event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')[next]?.focus();
+    setCurrent(opts[next].value);
   }
 
   const index = Math.max(0, opts.findIndex((o) => o.value === current));
   const down = opts[index]?.tone === "down";
+  const [tabsRef, slide] = useTabIndicator<HTMLDivElement>(current, Boolean(underline));
 
   return (
-    <div role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={cn(block ? "relative isolate flex gap-1 rounded-full bg-glass-2 p-1 shadow-hairline" : "inline-flex flex-wrap gap-0.5", className)}>
+    <div ref={tabsRef} role="radiogroup" aria-label={label} onKeyDown={onKeyDown} className={cn(block ? "relative isolate flex gap-1 rounded-full bg-glass-2 p-1 shadow-hairline" : "inline-flex flex-wrap gap-0.5", underline && "relative", className)}>
+      {underline ? <span aria-hidden className={cn("pointer-events-none absolute bottom-0 left-0 h-0.5 w-(--tab-w) translate-x-(--tab-x) rounded-full bg-lime", slide && "transition-[translate,width] duration-300 ease-out motion-reduce:transition-none")} /> : null}
       {block ? <span aria-hidden className={cn("seg-thumb -z-10 rounded-full motion-reduce:transition-none", `seg-count-${opts.length}`, `seg-index-${index}`, down ? "bg-down" : neutral ? "bg-paper" : "bg-lime")} /> : null}
       {opts.map((o) => {
         const on = o.value === current;
@@ -60,7 +67,9 @@ export function SegmentedControl({ label, options, value, defaultValue, onChange
               iconOnly && "w-10 px-0",
               block
                 ? "flex-1 transition-colors"
-                : on && (o.tone === "down" ? "bg-down" : neutral ? "bg-paper" : "bg-lime"),
+                : underline
+                  ? "transition-colors"
+                  : on && (o.tone === "down" ? "bg-down" : neutral ? "bg-paper" : "bg-lime"),
             )}
           >
             {o.icon ? <Icon name={o.icon} size={16} /> : null}

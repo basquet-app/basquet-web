@@ -4,6 +4,8 @@ export const API_URL = (process.env.NEXT_PUBLIC_API_URL || "http://localhost:300
 // back), the public address otherwise. Server-side only; browsers go through /api below.
 export const SERVER_API_URL = (process.env.API_INTERNAL_URL || API_URL).replace(/\/$/, "");
 export const PRIVY_APP_ID = process.env.NEXT_PUBLIC_PRIVY_APP_ID ?? "";
+// Local design work only: signs in as this seeded demo person (e.g. niabuilds) against a backend with ENABLE_DEV_AUTH; never in a production build.
+export const DEV_ACCOUNT = process.env.NODE_ENV === "production" ? "" : (process.env.NEXT_PUBLIC_DEV_ACCOUNT ?? "");
 export const PRIVY_CLIENT_ID = process.env.NEXT_PUBLIC_PRIVY_CLIENT_ID ?? "";
 // The key quorum people add to their wallet so Basquet can place their trades (Privy dashboard, Authorization keys).
 // Empty while trades are simulated: then nobody is asked to turn trading on.

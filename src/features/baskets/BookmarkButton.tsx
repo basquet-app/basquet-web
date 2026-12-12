@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { NO_HOVER_FILL } from "@/components/ui/button-styles";
 import { useToast } from "@/components/toasts/useToast";
@@ -18,6 +19,7 @@ type BookmarkButtonProps = {
 export function BookmarkButton({ basketId, basketName, variant = "ghost", className }: BookmarkButtonProps) {
   const { items, toggle } = useBookmarks();
   const toast = useToast();
+  const [animate, setAnimate] = useState(false);
   const saved = items.includes(basketId);
   return (
     <Button
@@ -28,9 +30,10 @@ export function BookmarkButton({ basketId, basketName, variant = "ghost", classN
       onClick={() => {
         const now = toggle(basketId);
         if (now === null) return;
+        setAnimate(now);
         toast({ kind: "ok", title: now ? "Saved" : "Removed from saved", description: now ? `${basketName} is in your Saved baskets.` : undefined });
       }}
-      className={cn(variant === "ghost" && NO_HOVER_FILL, saved && "text-lime [&_path]:fill-current", className)}
+      className={cn(variant === "ghost" && NO_HOVER_FILL, animate && saved && "bookmark-saved", saved && "text-lime [&_path]:fill-current", className)}
     />
   );
 }

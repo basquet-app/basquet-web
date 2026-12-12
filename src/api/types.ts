@@ -68,6 +68,7 @@ export type GiftDto = {
   expiresAt: string;
   createdAt: string;
   orderId: string | null;
+  txHash?: string | null;
 };
 
 export type OrderKind = "buy" | "sell" | "rebalance" | "sell_stock";

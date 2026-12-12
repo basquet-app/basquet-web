@@ -1,5 +1,6 @@
 "use client";
 
+import { ExplorerLink } from "@/features/activity/ExplorerLink";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { Button } from "@/components/ui/Button";
@@ -37,7 +38,9 @@ export function WithdrawDialog({ open, onClose, cash }: WithdrawDialogProps) {
         description={w.step === "sent" ? "Your USDC has left your Basquet wallet." : "It’s taking longer than usual. We’ll notify you when it’s sent."}
         details={details}
         actions={<Button size="lg" onClick={close}>Done</Button>}
-      />
+      >
+        {w.step === "sent" && w.result?.txHash ? <ExplorerLink hash={w.result.txHash} size="sm" /> : null}
+      </StatusDialog>
     );
   if (w.step === "failed")
     return (

@@ -47,7 +47,7 @@ export function GlobalRankingRow({ leader, you }: GlobalRankingRowProps) {
             <span className="truncate">{leader.basketName}</span>
           </Link>
         </span>
-        <span className="flex-none text-control font-semibold text-up tabular-nums">
+        <span className={cn("flex-none text-control font-semibold tabular-nums", leader.returnPct < 0 ? "text-down" : "text-up")}>
           {formatPct(leader.returnPct)}
         </span>
       </div>

@@ -14,9 +14,13 @@ export function UsdcAddress({ wallet, open = false }: { wallet: string | null; o
   if (!wallet) return <p className="text-small text-ink-2">Your wallet is still being set up. Try again in a moment.</p>;
   const address = wallet;
 
-  function copy() {
-    navigator.clipboard?.writeText(address).catch(() => undefined);
-    toast({ kind: "ok", title: "Address copied" });
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(address);
+      toast({ kind: "ok", title: "Address copied" });
+    } catch {
+      toast({ kind: "err", title: "Couldn’t copy address", description: "Use the share button or scan the QR code." });
+    }
   }
 
   // The share sheet where there is one (phones); elsewhere it copies, which is what sharing an address comes to.

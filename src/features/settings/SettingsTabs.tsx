@@ -31,7 +31,7 @@ export function SettingsTabs({ sections, initial, phoneTabs = true }: SettingsTa
   const current = sections.find((s) => s.key === active) ?? sections[0];
   return (
     <div className="grid items-start gap-6 lg:grid-cols-settings lg:gap-x-14">
-      <nav aria-label="Settings sections" className="hidden flex-col gap-1 lg:sticky lg:top-24 lg:flex lg:h-settings-nav">
+      <nav aria-label="Settings sections" className="hidden flex-col gap-1 lg:sticky lg:top-34 lg:flex lg:h-settings-nav">
         {sections.map((s) => {
           const on = s.key === current?.key;
           return (

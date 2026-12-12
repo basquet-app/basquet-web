@@ -23,7 +23,7 @@ type ListRowProps = {
   linkLabel?: string;
 };
 
-export function ListRow({ icon, leading, title, subtitle, end, chevron = false, wrap = false, compact = false, className, externalHref, href, linkLabel }: ListRowProps) {
+export function ListRow({ icon, leading, title, subtitle, end, chevron, wrap = false, compact = false, className, externalHref, href, linkLabel }: ListRowProps) {
   const classes = cn("flex min-h-15 items-center gap-3 px-4 py-2.5", icon || leading ? "divider-inset-17" : "not-first:border-t not-first:border-line", (externalHref || href) && "transition-colors hover:bg-glass-2 focus-ring", className);
   const body = (
     <>
@@ -39,7 +39,7 @@ export function ListRow({ icon, leading, title, subtitle, end, chevron = false, 
         {subtitle ? <div className={cn("text-small text-ink-2", !wrap && "truncate")}>{subtitle}</div> : null}
       </div>
       {end}
-      {chevron || externalHref || href ? <Icon name="chevron-right" size={18} className="text-ink-3" /> : null}
+      {(chevron ?? Boolean(externalHref || href)) && <Icon name="chevron-right" size={18} className="text-ink-3" />}
     </>
   );
   if (href)

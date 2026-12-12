@@ -1,7 +1,9 @@
 import { ListRowSkeleton } from "@/components/data-display/ListRowSkeleton";
 import { SectionHead } from "@/components/data-display/SectionHead";
 import { SkeletonText } from "@/components/data-display/SkeletonText";
-import { SpheresSkeleton } from "@/components/market/SpheresSkeleton";
+import { Skeleton } from "@/components/data-display/Skeleton";
+import { PerformanceChartSkeleton } from "@/components/charts/PerformanceChartSkeleton";
+import { PortfolioHeaderSkeleton } from "@/components/wallet/PortfolioHeaderSkeleton";
 import { ExposurePanelSkeleton } from "./ExposurePanelSkeleton";
 import { RecurringBuysSkeleton } from "./RecurringBuysSkeleton";
 import { TodayMoversSkeleton } from "./TodayMoversSkeleton";
@@ -12,11 +14,7 @@ const ROWS = 3;
 export function PortfolioMobileSkeleton() {
   return (
     <div className="flex flex-col gap-6 lg:hidden">
-      <div className="flex flex-col gap-2">
-        <span className="text-small text-ink-2">Total value</span>
-        <SkeletonText className="w-52 text-display-xl" />
-        <SkeletonText className="w-40 text-control" />
-      </div>
+      <PerformanceChartSkeleton ranges={["1H", "1D", "1M", "1Y", "ALL"]} header={<PortfolioHeaderSkeleton />} />
       <TodayMoversSkeleton />
       <section className="flex flex-col gap-3">
         <SectionHead title="Baskets" />
@@ -25,7 +23,7 @@ export function PortfolioMobileSkeleton() {
             <ListRowSkeleton
               key={i}
               className="px-2"
-              leading={<SpheresSkeleton size={32} />}
+              leading={<Skeleton className="size-12 flex-none rounded-sm" />}
               end={
                 <div className="flex flex-col items-end">
                   <SkeletonText className="w-16" />

@@ -15,12 +15,20 @@ vi.mock("@/features/trading/buy-modal-context", () => ({ useBuyModal: () => ({ o
 beforeEach(() => listFollowingFeed.mockReset().mockResolvedValue(POSTS.filter((p) => p.author.handle === "leowatches")));
 
 async function renderFeed() {
-  renderAs(<FeedTimeline initialPosts={POSTS} people={POSTS.map((p) => p.author)} />);
+  renderAs(<FeedTimeline initialPosts={POSTS} />);
 }
 
 const authors = () => within(screen.getByRole("region", { name: "Posts" })).getAllByRole("article").map((a) => a.querySelector("a.font-semibold")?.textContent);
 
 describe("Feed", () => {
+  it("shows timestamps on posts without separate day headings", async () => {
+    await renderFeed();
+    const posts = within(screen.getByRole("region", { name: "Posts" }));
+    expect(posts.queryByRole("heading")).toBeNull();
+    expect(posts.getByText("2h")).toBeVisible();
+    expect(posts.getByText("3d")).toBeVisible();
+  });
+
   it("opens on Everyone; Following shows what the server sends for scope=following", async () => {
     await renderFeed();
     expect(authors()).toContain("Priya Nair");
@@ -53,15 +61,6 @@ describe("Feed", () => {
     const post = screen.getAllByRole("article").find((a) => a.textContent?.includes("Priya Nair"))!;
     await userEvent.click(within(post).getByRole("button", { name: "Post options" }));
     expect(within(post).getByRole("menuitem", { name: /^Follow @/ })).toBeInTheDocument();
-  });
-
-  it("narrows to one person from the faces strip, and back on a second tap", async () => {
-    await renderFeed();
-    const strip = screen.getByRole("group", { name: "People you follow" });
-    await userEvent.click(within(strip).getByRole("button", { name: /Leo/ }));
-    expect(new Set(authors())).toEqual(new Set(["Leo Park"]));
-    await userEvent.click(within(strip).getByRole("button", { name: /Leo/ }));
-    expect(authors()).toContain("Nia Okafor");
   });
 
   it("copies someone else's basket in one tap, but not your own", async () => {

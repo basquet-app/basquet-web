@@ -6,6 +6,7 @@ import type { Person } from "@/types/person";
 import { SessionSync } from "@/components/session/SessionSync";
 import { MobileTabBar } from "@/components/navigation/MobileTabBar";
 import { Sidebar } from "@/components/navigation/Sidebar";
+import { StockTicker } from "@/components/market/StockTicker";
 import { AppFrame } from "./AppFrame";
 
 type AppShellProps = {
@@ -21,7 +22,7 @@ export function AppShell({ me, signedIn, notifications, children }: AppShellProp
       <SessionSync signedIn={signedIn} />
       <BalanceVisibilityProvider>
         <NotificationsProvider initial={notifications}>
-          <AppFrame sidebar={<Sidebar me={me} signedIn={signedIn} />} tabBar={<MobileTabBar />}>
+          <AppFrame sidebar={<Sidebar me={me} signedIn={signedIn} />} tabBar={<MobileTabBar />} topBar={<StockTicker />}>
             {children}
           </AppFrame>
         </NotificationsProvider>

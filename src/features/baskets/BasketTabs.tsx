@@ -14,7 +14,7 @@ export function BasketTabs({ tabs }: { tabs: BasketTab[] }) {
   const tab = tabs.find((t) => t.label === active) ?? tabs[0];
   return (
     <section className="flex flex-col gap-3">
-      <SegmentedControl label="Basket details" options={tabs.map((t) => t.label)} value={active} onChange={setActive} className="self-start" />
+      <SegmentedControl label="Basket details" options={tabs.map((t) => t.label)} value={active} onChange={setActive} className="market-tabs self-start" />
       <div role="tabpanel" aria-label={tab?.label}>
         {tab?.content}
       </div>

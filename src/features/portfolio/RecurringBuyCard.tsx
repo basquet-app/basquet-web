@@ -1,5 +1,7 @@
 "use client";
 
+import { useBalanceVisibility } from "@/hooks/useBalanceVisibility";
+import { HIDDEN_AMOUNT } from "@/constants/copy";
 import Link from "next/link";
 import { useState } from "react";
 import { Spheres } from "@/components/market/Spheres";
@@ -17,15 +19,16 @@ type RecurringBuyCardProps = {
 };
 
 export function RecurringBuyCard({ plan, basket, paused, onToggle, onStop }: RecurringBuyCardProps) {
+  const { hidden } = useBalanceVisibility();
   const [confirming, setConfirming] = useState(false);
-  const details = [basket?.name ?? plan.basketId, paused ? "Paused" : `Next ${plan.nextBuy}`, `${formatUsd(plan.amount * plan.buys)} invested`];
+  const details = [basket?.name ?? plan.basketId, paused ? "Paused" : `Next ${plan.nextBuy}`, hidden ? HIDDEN_AMOUNT : `${formatUsd(plan.amount * plan.buys)} invested`];
   return (
     <div className="group relative -mx-3 flex items-center gap-3 rounded-md px-3 py-2.5 transition-colors hover:bg-glass">
       {basket ? <Spheres items={basket.allocation.slice(0, 3)} size={32} /> : null}
       <div className="min-w-0 flex-1">
         {/* The whole card opens the basket; Pause and Stop stay their own buttons above the link. */}
         <Link href={`/baskets/${plan.basketId}`} className="block font-semibold after:absolute after:inset-0 after:rounded-md focus-ring">
-          {formatUsdShort(plan.amount)} {plan.cadence}
+          {hidden ? HIDDEN_AMOUNT : formatUsdShort(plan.amount)} {plan.cadence}
         </Link>
         <div className="truncate text-small text-ink-2">{details.join(" · ")}</div>
       </div>

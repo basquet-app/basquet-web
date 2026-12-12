@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 import { Button } from "@/components/ui/Button";
 import { SheetHandle } from "@/components/dialogs/SheetHandle";
 import { useSheetDrag } from "@/hooks/useSheetDrag";
@@ -17,21 +17,32 @@ type DialogProps = {
   size?: "sm" | "md" | "lg";
   /** Still closes on Esc and backdrop click, just without the X (e.g. the search window). */
   hideClose?: boolean;
+  /** Also show a close button alongside the drag handle. */
+  phoneClose?: boolean;
   /** Focus the first field on open even on phones, where that pops the keyboard (e.g. search). */
   focusField?: boolean;
+  footer?: ReactNode;
   children: ReactNode;
 };
 
 const SIZES = { sm: "w-dialog", md: "w-dialog-md", lg: "w-dialog-lg" };
 
 /** Centred on tablet and desktop; on phones it is a bottom sheet you can drag down to close. */
-export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, focusField = false, children }: DialogProps) {
+export function Dialog({ open, onClose, label, dismissible = true, size = "sm", hideClose = false, phoneClose = false, focusField = false, footer, children }: DialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const sheet = useRef<HTMLDivElement>(null);
   const exit = useSheetExit(ref, sheet);
   // Every way the user closes it (drag, backdrop, Esc, X) slides the sheet down first on phones.
   const dismiss = () => exit(onClose);
   const { reset, ...drag } = useSheetDrag(sheet, dismiss);
+
+  // Next can hide a route without removing its DOM. A hidden modal still makes the next page inert.
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    return () => {
+      if (dialog?.open) dialog.close();
+    };
+  }, []);
 
   useEffect(() => {
     const el = ref.current;
@@ -73,22 +84,24 @@ export function Dialog({ open, onClose, label, dismissible = true, size = "sm", 
       <div
         ref={sheet}
         tabIndex={-1}
-        className="outline-none max-h-dialog translate-y-sheet-drag overflow-hidden rounded-xl glass-strong glass-rim transition-transform duration-200 ease-snappy data-dragging:transition-none max-sm:max-h-sheet max-sm:animate-sheet-up max-sm:rounded-b-none max-sm:data-closing:animate-sheet-down"
+        className="flex flex-col outline-none max-h-dialog translate-y-sheet-drag overflow-hidden rounded-xl glass-strong glass-rim transition-transform duration-200 ease-snappy data-dragging:transition-none max-sm:max-h-sheet max-sm:animate-sheet-up max-sm:rounded-b-none max-sm:data-closing:animate-sheet-down"
       >
         {dismissible ? <SheetHandle {...drag} /> : null}
         {dismissible && !hideClose ? (
-          <span className={cn("absolute z-10 max-sm:hidden", size === "sm" ? "top-4 right-4" : "top-5 right-5 sm:top-6 sm:right-6")}>
+          <span className={cn("absolute z-10", !phoneClose && "max-sm:hidden", size === "sm" ? "top-4 right-4" : "top-5 right-5 sm:top-6 sm:right-6")}>
             <Button variant="tertiary" size="sm" icon="x" aria-label="Close" onClick={dismiss} />
           </span>
         ) : null}
         <div
           className={cn(
             "flex max-h-dialog flex-col overflow-y-auto overscroll-contain max-sm:max-h-sheet max-sm:pb-safe-sheet",
+            footer && "pb-4 max-sm:pb-4",
             size === "sm" ? "items-center gap-3.5 px-6 pt-9 pb-7 text-center sm:px-8" : "gap-5 p-5 text-left max-sm:pt-8 sm:p-6",
           )}
         >
           {children}
         </div>
+        {footer && <div className="shrink-0 border-t border-line px-6 pt-3 pb-4 max-sm:pb-safe-sheet">{footer}</div>}
       </div>
     </dialog>
   );

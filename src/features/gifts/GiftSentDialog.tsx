@@ -1,5 +1,6 @@
 "use client";
 
+import { GiftMotion } from "./GiftMotion";
 import { Button } from "@/components/ui/Button";
 import { StatusDialog } from "@/components/dialogs/StatusDialog";
 import { useShareLink } from "@/hooks/useShareLink";
@@ -24,7 +25,9 @@ export function GiftSentDialog({ open, onClose, to, amount, basketName, code }: 
       open={open}
       onClose={onClose}
       kind="ok"
+      pinActions
       icon="gift"
+      visual={open ? <GiftMotion /> : undefined}
       title={to.startsWith("@") || byEmail ? `Gift sent to ${to}` : "Your gift link is ready"}
       description={byEmail ? "We emailed them a link. Only that email can claim it, within 30 days." : `${!to.startsWith("@") ? "Anyone with this link can claim it, so send it to one person, not in a public post. " : "We’ll let you know when they claim it. "}If it isn’t claimed in 30 days, the ${formatUsd(amount)} comes back to you.`}
       details={[{ label: "Gift", value: `${formatUsd(amount)} of ${basketName}` }, { label: "Expires", value: "In 30 days" }]}
@@ -33,6 +36,7 @@ export function GiftSentDialog({ open, onClose, to, amount, basketName, code }: 
           <Button size="lg" variant="tertiary" onClick={onClose}>Done</Button>
           <Button
             size="lg"
+            className="max-sm:px-3 max-sm:text-small"
             icon="share"
             onClick={() => shareUrl({ url: giftLink(code), title: "A gift on Basquet", text: giftShareText(to, formatUsdShort(amount), basketName), copied: "Gift link copied" })}
           >

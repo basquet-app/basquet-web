@@ -62,3 +62,47 @@ describe("Max and Available to spend agree", () => {
     expect(amountBox().value).toBe("42.50");
   });
 });
+
+it("prioritizes the order limit over funding when both constraints fail", () => {
+  open(50);
+  fireEvent.change(amountBox(), { target: { value: "10001" } });
+  expect(screen.queryByRole("button", { name: "Deposit" })).toBeNull();
+  expect(screen.getByText("The most per order is $10,000.00.")).toBeInTheDocument();
+  expect(screen.queryByText(/more to buy/)).toBeNull();
+});
+
+it("opens the filled buy on Basescan in a new tab and leaves the receipt open", async () => {
+  const txHash = "0x" + "ab".repeat(32);
+  api.mockReset().mockResolvedValueOnce({
+    order: {
+      id: "o1", kind: "buy", status: "filled", filled: "5.00", txHash,
+      legs: [{ ticker: "NVDA", amount: "5.00", shares: "0.05", price: "100.00" }],
+    },
+  });
+  open(50);
+  fireEvent.click(screen.getByRole("button", { name: /^Buy \$5/ }));
+  const link = await screen.findByRole("link", { name: "View on Basescan" });
+  expect(link).toHaveAttribute("href", `https://basescan.org/tx/${txHash}`);
+  expect(link).toHaveAttribute("target", "_blank");
+  expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  expect(screen.queryByText(/View order/)).toBeNull();
+  fireEvent.click(link);
+  expect(screen.getByRole("button", { name: "Done" })).toBeInTheDocument();
+});
+
+it("keeps a successful purchase when scheduling fails and retries only the schedule", async () => {
+  api.mockReset()
+    .mockResolvedValueOnce({ order: { id: "o1", kind: "buy", status: "filled", filled: "5.00" } })
+    .mockRejectedValueOnce(new Error("schedule unavailable"))
+    .mockResolvedValueOnce({ recurring: [] })
+    .mockResolvedValueOnce({ recurring: { id: "r1", status: "active", nextRunAt: "2026-12-21T14:30:00Z" } });
+  open(50);
+  fireEvent.click(screen.getByRole("radio", { name: "Weekly" }));
+  fireEvent.click(screen.getByRole("button", { name: /^Buy .*every week/ }));
+  const retry = await screen.findByRole("button", { name: "Retry schedule only" });
+  expect(screen.queryByText(/goes in/)).toBeNull();
+  expect(api.mock.calls[0][1].idempotencyKey).toMatch(/^manual-feed:/);
+  fireEvent.click(retry);
+  expect(await screen.findByText(/goes in Mon, Dec 21/)).toBeInTheDocument();
+  expect(api.mock.calls.map(([path]) => path)).toEqual(["/orders", "/recurring", "/recurring", "/recurring"]);
+});

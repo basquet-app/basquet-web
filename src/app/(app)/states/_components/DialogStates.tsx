@@ -23,7 +23,7 @@ const TRIGGERS: { key: DialogKey; label: string }[] = [
   { key: "gift", label: "Gift sent" },
 ];
 
-const ORDER = { basketName: "Chip Kings", amount: 25, stockCount: 6 };
+const ORDER = { basketName: "Chip Kings", amount: 25, stockCount: 2 };
 const PREVIEW_SESSION = { signedIn: true, wallet: "0x8a3f1c2b9d4e5f60718293a4b5c6d7e8f9012345" };
 
 export function DialogStates() {
@@ -42,7 +42,10 @@ export function DialogStates() {
           <DepositButton />
         </SessionContext.Provider>
       </div>
-      <BoughtDialog open={open === "bought"} onClose={close} {...ORDER} repeats="Monday" />
+      <BoughtDialog open={open === "bought"} onClose={close} {...ORDER} repeats="Monday" preview legs={[
+        { ticker: "NVDA", amount: "15.00", price: "127.97", shares: "0.1172" },
+        { ticker: "MU", amount: "10.00", price: "765.19", shares: "0.0131" },
+      ]} />
       <OrderFailedDialog open={open === "failed"} onClose={close} onRetry={close} basketName={ORDER.basketName} amount={ORDER.amount} />
       <ProcessingDialog open={open === "processing"} onClose={close} {...ORDER} />
       <ConfirmSellDialog open={open === "sell"} onClose={close} onConfirm={close} basketName="Chip Kings" stockCount={6} proceeds={312.4} gain={37.4} />

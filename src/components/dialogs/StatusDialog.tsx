@@ -21,19 +21,21 @@ type StatusDialogProps = {
   visual?: ReactNode;
   children?: ReactNode;
   actions: ReactNode;
+  pinActions?: boolean;
 };
 
-export function StatusDialog({ open, onClose, kind, icon, kicker, title, description, details, dismissible, visual, children, actions }: StatusDialogProps) {
+export function StatusDialog({ open, onClose, kind, icon, kicker, title, description, details, dismissible, visual, children, actions, pinActions }: StatusDialogProps) {
+  const buttons = <div className={cn("flex w-full gap-2.5 [&>*]:flex-1", !pinActions && "mt-2.5 max-sm:flex-col-reverse max-sm:[&>*]:flex-none")}>{actions}</div>;
   const error = kind === "err";
   return (
-    <Dialog open={open} onClose={onClose} label={title} dismissible={dismissible}>
+    <Dialog open={open} onClose={onClose} label={title} dismissible={dismissible} footer={pinActions ? buttons : undefined}>
       {visual ?? <StatusIcon kind={kind} icon={icon} />}
       {kicker ? <Kicker tone={error ? "error" : "muted"}>{kicker}</Kicker> : null}
-      <h2 className={error ? "text-heading" : "text-status"}>{title}</h2>
+      <h2 className={cn("max-w-full wrap-anywhere text-balance", error ? "text-heading" : "text-status")}>{title}</h2>
       <p className="max-w-85 text-body text-balance text-ink-2">{description}</p>
       {details ? <DetailRows rows={details} /> : null}
       {children}
-      <div className={cn("mt-2.5 flex w-full flex-col-reverse gap-2.5 sm:flex-row", "[&>*]:sm:flex-1")}>{actions}</div>
+      {!pinActions && buttons}
     </Dialog>
   );
 }

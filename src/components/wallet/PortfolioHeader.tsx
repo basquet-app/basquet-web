@@ -15,7 +15,7 @@ type PortfolioHeaderProps = {
 export function PortfolioHeader({ label = "Total balance", value, change, changePct }: PortfolioHeaderProps) {
   const { hidden, toggle } = useBalanceVisibility();
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex min-w-0 flex-col gap-2">
       <div className="flex items-center gap-2 text-control font-medium text-ink-2">
         {label}
         <button
@@ -28,7 +28,7 @@ export function PortfolioHeader({ label = "Total balance", value, change, change
           <EyeIcon closed={hidden} />
         </button>
       </div>
-      <p className="text-display-xl tabular-nums">
+      <p className="balance-number tabular-nums">
         <PrivateMoney value={value} />
       </p>
       {changePct != null ? (

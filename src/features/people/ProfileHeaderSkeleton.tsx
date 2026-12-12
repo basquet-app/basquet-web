@@ -1,33 +1,26 @@
 import { SkeletonText } from "@/components/data-display/SkeletonText";
-import { SkeletonWords } from "@/components/data-display/SkeletonWords";
 import { AvatarSkeleton } from "@/components/ui/AvatarSkeleton";
 import { ButtonSkeleton } from "@/components/ui/ButtonSkeleton";
 
-const STATS = 5;
-
-// ProfileHeader while it loads: photo, name and handle, Follow and options, then the row of numbers.
 export function ProfileHeaderSkeleton() {
   return (
-    <section className="flex flex-col gap-5 border-b border-line pb-8">
-      <div className="flex items-center gap-4">
-        <AvatarSkeleton size="xl" />
+    <section className="profile-cover flex flex-col gap-5 rounded-lg p-4 sm:gap-6 sm:p-6">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <AvatarSkeleton size="2xl" className="size-14 sm:size-18" />
         <div className="min-w-0 flex-1">
-          <p className="text-heading">
-            <SkeletonWords>Jordan Hayes</SkeletonWords>
-          </p>
-          <SkeletonText className="w-28" />
+          <SkeletonText className="w-36 max-w-full text-title sm:text-heading" />
+          <SkeletonText className="mt-0.5 w-24 text-control" />
         </div>
-        <ButtonSkeleton className="min-w-32 max-sm:hidden">Follow</ButtonSkeleton>
-        <ButtonSkeleton size="sm" ghost className="-mr-2" />
+        <ButtonSkeleton size="sm" ghost />
       </div>
-      <div className="flex flex-wrap gap-x-6 gap-y-2">
-        {Array.from({ length: STATS }, (_, i) => (
-          <SkeletonText key={i} className="w-24" />
+      <div className="flex justify-between sm:justify-start sm:gap-8">
+        {Array.from({ length: 4 }, (_, i) => (
+          <div key={i} className="flex flex-col gap-0.5">
+            <SkeletonText className="w-6 text-section" />
+            <SkeletonText className="w-12 text-caption sm:text-small" />
+          </div>
         ))}
       </div>
-      <ButtonSkeleton block className="sm:hidden">
-        Follow
-      </ButtonSkeleton>
     </section>
   );
 }

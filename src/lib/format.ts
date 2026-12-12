@@ -39,3 +39,6 @@ export function changePct(values: number[]) {
   if (values.length < 2) return 0;
   return (values[values.length - 1] / values[0] - 1) * 100;
 }
+
+// Shares to four places with trailing zeros dropped: 0.2836, 1.5, 3.
+export const formatShares = (value: string | number) => Number(value).toFixed(4).replace(/\.?0+$/, "");

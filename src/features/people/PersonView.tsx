@@ -4,7 +4,7 @@ import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { BackLink } from "@/components/navigation/BackLink";
 import { TopBar } from "@/components/navigation/TopBar";
-import { TrendingBaskets } from "@/components/market/TrendingBaskets";
+import { TRENDING_ROWS, TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { ProfileHeader } from "./ProfileHeader";
 import { ProfileTabs } from "./ProfileTabs";
 import { listBasketsBy, listTrendingBaskets } from "@/services/catalog";
@@ -25,7 +25,7 @@ export async function PersonView({ params }: PersonViewProps) {
     listPostsBy(handle),
     listBasketsBy(handle),
     listBasketsHeldBy(handle),
-    listTrendingBaskets(3),
+    listTrendingBaskets(TRENDING_ROWS),
     listBlocked(),
   ]);
   return (

@@ -1,0 +1,49 @@
+/* The app chrome: the stock ticker and the order slider. */
+
+@keyframes ticker-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-ticker {
+  animation: ticker-scroll 120s linear infinite;
+}
+
+@utility range-thumb {
+  appearance: none;
+  background: transparent;
+
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 9999px;
+    background: var(--ink);
+    border: 3px solid var(--lime);
+    box-shadow: 0 0 0 4px color-mix(in oklab, var(--lime) 25%, transparent);
+    cursor: grab;
+  }
+
+  &::-moz-range-thumb {
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--ink);
+    border: 3px solid var(--lime);
+    cursor: grab;
+  }
+}
+
+@utility profile-cover {
+  background: radial-gradient(ellipse at 90% 0%, var(--up-soft), transparent 60%), var(--surface);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+}
+
+@utility sidebar-selected {
+  background:
+    radial-gradient(ellipse 58% 125% at 78% 0%, var(--glass-2), transparent 80%),
+    var(--glass);
+  box-shadow: inset 0 0 0 1px var(--glass-line);
+  & > svg { color: var(--accent); }
+}

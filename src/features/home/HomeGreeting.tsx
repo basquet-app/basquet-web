@@ -9,16 +9,8 @@ const noop = () => () => {};
 export function HomeGreeting({ firstName }: { firstName: string | null }) {
   const hello = useSyncExternalStore(noop, () => greetingFor(new Date().getHours()), () => "Hi");
   return (
-    <h1 className="text-title font-medium text-ink-2">
-      {firstName ? (
-        <>
-          {hello}, <span className="text-ink">{firstName}</span>
-        </>
-      ) : (
-        <>
-          Welcome to <span className="text-ink">Basquet</span>
-        </>
-      )}
+    <h1 className="text-heading text-ink">
+      {firstName ? `${hello}, ${firstName}` : "Welcome to Basquet"}
     </h1>
   );
 }

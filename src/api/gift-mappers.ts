@@ -30,6 +30,7 @@ export function toSentGifts(gifts: GiftDto[], baskets: Basket[], now = Date.now(
     basketName: g.basketName,
     status: g.status === "claimed" ? "claimed" : "pending",
     when: dayLabel(g.createdAt),
+    txHash: g.txHash ?? undefined,
     expiresIn: g.status === "pending" ? `${daysLeft(g.expiresAt, now)} days` : undefined,
     items: itemsOf(baskets, g.basketId),
   }));
@@ -44,6 +45,7 @@ export function toReceivedGifts(gifts: GiftDto[], baskets: Basket[]): ReceivedGi
     basketName: g.basketName,
     status: g.status === "pending" ? "ready" : "claimed",
     when: dayLabel(g.createdAt),
+    txHash: g.txHash ?? undefined,
     message: g.message ?? undefined,
     items: itemsOf(baskets, g.basketId),
   }));

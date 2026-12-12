@@ -8,7 +8,7 @@
   --blur-glass: 24px;
   --blur-lg: 40px;
   --blur-glow: 90px;
-  --container-side: 272px;
+  --container-side: clamp(222px, 17vw, 252px);
   --container-rail: 360px;
   --radius-oval: 50%;
   --tracking-ticker: 0.02em;

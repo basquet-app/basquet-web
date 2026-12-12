@@ -15,11 +15,11 @@ type PerformanceChartSkeletonProps = {
 const HEIGHTS = { md: "h-42.5", lg: "h-55" };
 const TICKS = 4;
 
-// PerformanceChart's frame while it loads: header, range pills, the plot area and its date axis.
+// PerformanceChart's frame while it loads: header, range controls, the plot area and its date axis.
 export function PerformanceChartSkeleton({ ranges, header, height = "md", priced, rangeAction }: PerformanceChartSkeletonProps) {
-  const range = <SegmentedControlSkeleton options={ranges} />;
+  const rangePicker = <SegmentedControlSkeleton options={ranges} />;
   return (
-    <div className="flex flex-col gap-4">
+    <div className={header ? "balance-figure flex flex-col gap-4" : "flex flex-col gap-4"}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         {header ?? (
           <div className="flex flex-col gap-1">
@@ -27,14 +27,7 @@ export function PerformanceChartSkeleton({ ranges, header, height = "md", priced
             <SkeletonText className={cn("w-44", priced ? "text-body" : "text-section")} />
           </div>
         )}
-        {rangeAction ? (
-          <div className="flex w-full items-center justify-between gap-3">
-            {range}
-            {rangeAction}
-          </div>
-        ) : (
-          range
-        )}
+        {!header && !rangeAction && rangePicker}
       </div>
       <div className="flex flex-col gap-2">
         <Skeleton className={cn("w-full rounded-md", HEIGHTS[height])} />
@@ -44,6 +37,7 @@ export function PerformanceChartSkeleton({ ranges, header, height = "md", priced
           ))}
         </div>
       </div>
+      {(header || rangeAction) && <div className="chart-ranges">{rangePicker}{rangeAction}</div>}
     </div>
   );
 }

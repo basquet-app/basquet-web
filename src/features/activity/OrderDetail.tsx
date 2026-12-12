@@ -11,6 +11,7 @@ import { formatUsd } from "@/lib/format";
 import { isPending } from "@/services/client/orders";
 import type { Basket } from "@/types/basket";
 import { CopyValue } from "@/components/ui/CopyValue";
+import { StockIcon } from "@/components/market/StockIcon";
 import { DetailHero } from "./DetailHero";
 import { DetailLayout } from "./DetailLayout";
 import { ExplorerLink } from "./ExplorerLink";
@@ -44,15 +45,24 @@ export function OrderDetail({ order, line, icon = "plus", basket, names = {} }: 
   ];
   const sides = order.kind === "rebalance" ? [["Sold", legs.filter((l) => l.side === "sell")], ["Bought", legs.filter((l) => l.side !== "sell")]] as const : [[order.kind === "buy" ? (failed ? "What you tried to buy" : "What you got") : failed ? "What you tried to sell" : "What you sold", legs]] as const;
 
+  const tickers = [...new Set(legs.map((l) => l.ticker))].slice(0, 4);
+  const logos = tickers.length ? (
+    <span className="flex">
+      {tickers.map((t) => (
+        <StockIcon key={t} ticker={t} size={44} className="size-16 ring-4 ring-canvas not-first:-ml-3" />
+      ))}
+    </span>
+  ) : undefined;
+
   return (
     <DetailLayout
-      hero={<DetailHero icon={icon} line={line} amount={total} tone={pending ? "pending" : failed ? "failed" : "done"} status={pending ? "Processing" : failed ? "Failed" : "Completed"} />}
+      hero={<DetailHero icon={icon} visual={logos} line={line} amount={total} tone={pending ? "pending" : failed ? "failed" : "done"} status={pending ? "Processing" : failed ? "Failed" : "Completed"} />}
       rows={rows}
       note={pending ? PRICE_PENDING_NOTE : undefined}
       actions={
         <>
           {order.kind === "buy" && !pending ? (
-            <BuyButton basketId={order.basketId} basket={basket} size="lg" block>
+            <BuyButton basketId={order.basketId} basket={basket} size="lg" className="w-full sm:w-64">
               Buy again
             </BuyButton>
           ) : null}
@@ -60,7 +70,7 @@ export function OrderDetail({ order, line, icon = "plus", basket, names = {} }: 
         </>
       }
     >
-      {sides.map(([title, list]) => (list.length ? <OrderLegs key={title} title={title} legs={list} names={names} failed={failed} /> : null))}
+      {sides.map(([title, list]) => (list.length ? <OrderLegs plain key={title} title={title} legs={list} names={names} failed={failed} /> : null))}
     </DetailLayout>
   );
 }

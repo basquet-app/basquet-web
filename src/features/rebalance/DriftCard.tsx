@@ -9,9 +9,9 @@ type DriftCardProps = { driftBps: number; weights: WeightPair[]; onRebalance: ()
 // The basket has drifted: how far, the one stock that moved most (so it's concrete), and Rebalance.
 export function DriftCard({ driftBps, weights, onRebalance }: DriftCardProps) {
   return (
-    <section className="glass glass-rim flex flex-col gap-4 rounded-lg p-4 sm:flex-row sm:p-5 sm:items-center" aria-label="Off target">
+    <section className="flex items-center gap-3 rounded-sm bg-surface px-4 py-3 sm:gap-4" aria-label="Off target">
       <div className="flex min-w-0 flex-1 items-start gap-3">
-        <span className="flex size-10 flex-none items-center justify-center rounded-full bg-glass-2 text-lime">
+        <span className="hidden size-9 sm:flex flex-none items-center justify-center rounded-full bg-glass-2 text-accent">
           <Icon name="swap" size={18} />
         </span>
         <div className="flex min-w-0 flex-1 flex-col gap-1">
@@ -19,7 +19,7 @@ export function DriftCard({ driftBps, weights, onRebalance }: DriftCardProps) {
           <p className="text-small text-ink-2">{driftBody(weights)}</p>
         </div>
       </div>
-      <Button size="sm" variant="secondary" icon="swap" onClick={onRebalance} className="max-sm:w-full">
+      <Button size="sm" variant="tertiary" onClick={onRebalance} className="max-sm:px-3">
         Rebalance
       </Button>
     </section>

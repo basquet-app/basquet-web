@@ -1,6 +1,8 @@
 import { fireEvent, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { ApiError } from "@/api/client";
+import { MyPostsProvider } from "@/features/feed/MyPostsProvider";
+import { ME } from "./fixtures";
 import { RebalanceDialog } from "@/features/rebalance/RebalanceDialog";
 import { BoughtDialog } from "@/features/trading/BoughtDialog";
 import { renderAs } from "./render";
@@ -16,15 +18,22 @@ beforeEach(() => {
 });
 
 describe("share after a buy", () => {
-  it("posts the trade and shares its /p/:id page instead of the basket", async () => {
-    const tab = { opener: {}, location: { href: "" } };
-    vi.spyOn(window, "open").mockReturnValue(tab as unknown as Window);
+  it("opens X without publishing, then uses the post URL after an explicit Feed share", async () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
     api.mockResolvedValue({ post: { id: "post-1" } });
-    renderAs(<BoughtDialog open onClose={vi.fn()} basketName="Chip Kings" amount={25} stockCount={2} basketId="chip-kings" orderId="o1" />);
+    renderAs(<MyPostsProvider me={ME} baskets={[]}>
+      <BoughtDialog open onClose={vi.fn()} basketName="Chip Kings" amount={25} stockCount={2} basketId="chip-kings" orderId="o1" />
+    </MyPostsProvider>);
+    fireEvent.click(screen.getByRole("button", { name: "Share" }));
     fireEvent.click(screen.getByRole("button", { name: "Share to X" }));
-    await waitFor(() => expect(tab.location.href).toContain(encodeURIComponent("/p/post-1")));
+    expect(open.mock.calls[0][0]).toContain(encodeURIComponent("/baskets/chip-kings"));
+    expect(api).not.toHaveBeenCalledWith("/posts", expect.anything());
+    fireEvent.click(screen.getByRole("button", { name: "Post to Feed" }));
+    await screen.findByText("Posted to Feed");
     expect(api).toHaveBeenCalledWith("/posts", expect.objectContaining({ body: { action: "Bought", subject: { type: "basket", id: "chip-kings" }, body: "", orderId: "o1" } }));
-    expect(tab.opener).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Share to X" }));
+    expect(open.mock.calls[1][0]).toContain(encodeURIComponent("/p/post-1"));
+    open.mockRestore();
   });
 });
 

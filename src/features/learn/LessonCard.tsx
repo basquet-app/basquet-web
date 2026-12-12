@@ -11,7 +11,7 @@ const delayAt = (i: number) => DELAYS[Math.min(i, DELAYS.length - 1)];
 // One lesson as an accordion row: tinted icon and title, sliding open to a couple of short paragraphs.
 export function LessonCard({ lesson, open, index = 0 }: { lesson: Lesson; open?: boolean; index?: number }) {
   return (
-    <details id={lesson.id} open={open} className={cn("group lesson-accordion scroll-mt-24 divider-inset-14 animate-lesson-in", delayAt(index))}>
+    <details id={lesson.id} open={open} className={cn("group lesson-accordion scroll-mt-34 divider-inset-14 animate-lesson-in", delayAt(index))}>
       <summary className="flex cursor-pointer list-none items-center gap-4 rounded-sm py-4 focus-ring [&::-webkit-details-marker]:hidden">
         <span className={cn("grid size-10 flex-none place-items-center rounded-full", ICON_TONES[lesson.icon] ?? NEUTRAL_TONE)}>
           <Glyph icon={lesson.icon} />

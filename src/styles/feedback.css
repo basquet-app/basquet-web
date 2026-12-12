@@ -1,0 +1,60 @@
+/* State changes stay local to the control or illustration the user acted on. */
+.cash-return {
+  display: grid;
+  position: relative;
+  place-items: end center;
+  height: 54px;
+  color: var(--lime);
+}
+.cash-return span {
+  position: absolute;
+  top: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  color: var(--on-lime);
+  background: var(--lime);
+  font-size: 14px;
+  font-weight: 650;
+  opacity: 0;
+}
+.plan-check { color: var(--lime); }
+.parcel-open { transform: translate(0, -28px) rotate(-9deg); transform-origin: center; }
+.reaction-pop { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .cash-return span { animation: coin-in 550ms ease-in both; }
+  .cash-return svg { animation: settle 240ms 440ms ease-out both; }
+  .plan-check g { transform-box: fill-box; transform-origin: top; animation: flip-date 350ms ease-out both; }
+  .plan-check g path { stroke-dasharray: 36; animation: draw-tick 280ms 210ms ease-out both; }
+  .bookmark-saved svg { transform-origin: top; animation: fold-mark 280ms ease-out; }
+  .reaction-pop { animation: tap-pop 250ms ease-out; }
+  .stock-catch { animation: catch-stock 260ms ease-out; }
+  .basket-drop { animation: catch-stock 340ms ease-out both; }
+  .basket-drop:nth-child(2) { animation-delay: 90ms; }
+  .basket-drop:nth-child(3) { animation-delay: 175ms; }
+  .parcel-close { transform-origin: center; animation: close-box 460ms ease-out both; }
+  .parcel-open { animation: lift-box 460ms ease-out both; }
+  .gift-stars { animation: stars-in 300ms 170ms ease-out both; }
+  .weight-fill { transition: width 400ms cubic-bezier(.2,.7,.3,1); }
+}
+@keyframes coin-in {
+  0% { transform: translateY(-8px) rotate(-15deg); opacity: 0; }
+  25%, 68% { opacity: 1; }
+  100% { transform: translateY(22px) scale(.65); opacity: 0; }
+}
+@keyframes settle { 50% { transform: translateY(3px); } }
+@keyframes flip-date { from { transform: perspective(100px) rotateX(-90deg); } }
+@keyframes draw-tick { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+@keyframes fold-mark { 45% { transform: scaleY(.62); } 80% { transform: scaleY(1.08); } }
+@keyframes tap-pop { 40% { transform: translateY(-3px) scale(1.23) rotate(-8deg); } }
+@keyframes catch-stock { from { transform: translateY(-9px) scale(.75); opacity: 0; } 72% { transform: translateY(2px); } }
+@keyframes close-box { from { transform: translateY(-20px) rotate(-7deg); } 75% { transform: translateY(3px); } }
+@keyframes lift-box { from { transform: none; } }
+@keyframes stars-in { from { transform: translateY(16px); opacity: 0; } }
+
+/* Pause surrounding motion while someone is editing or reviewing a modal. */
+body:has(dialog[open], input:focus, textarea:focus) .animate-ticker {
+  animation-play-state: paused;
+}

@@ -25,12 +25,11 @@ export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps)
   const builder = useBuilder();
   const { items: saved } = useBookmarks();
   const visible = filterBaskets(baskets, tab, sort, myHandle, saved);
-  // Featured first, then the rest, all as open rows like Home and Portfolio; its tag marks it out.
-  const rows = [...visible].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+  // Keep the featured tag in the list without overriding the selected sort.
   return (
     <div className="flex flex-col gap-2">
-      <div className="sticky-fade sticky top-18 z-15 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-21.5 lg:-mx-8 lg:px-8">
-        <SegmentedControl label="Basket type" options={[...BASKET_TABS]} value={tab} onChange={(v) => setTab(v as BasketTab)} className="max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4" />
+      <div className="sticky-fade sticky top-28 z-15 -mx-4 flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:-mx-6 sm:px-6 lg:top-31.5 lg:-mx-8 lg:px-8">
+        <SegmentedControl underline label="Basket type" options={[...BASKET_TABS]} value={tab} onChange={(v) => setTab(v as BasketTab)} className="market-tabs max-sm:-mx-4 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:px-4" />
         <div className="hidden flex-wrap gap-2.5 lg:flex">
           <BasketSortMenu value={sort} onChange={setSort} />
           <Button icon="plus" onClick={builder.start}>
@@ -40,7 +39,7 @@ export function BasketExplorer({ baskets, myHandle, pool }: BasketExplorerProps)
       </div>
       {visible.length ? (
         <div className="flex flex-col gap-6">
-          <BasketList baskets={rows} />
+          <BasketList baskets={visible} />
         </div>
       ) : (
         <div className="py-20">

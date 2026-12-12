@@ -28,6 +28,7 @@ export default async function PortfolioPage() {
   const [portfolio, exposure, series] = await Promise.all([getPortfolio(), getExposure(), getPortfolioSeries()]);
   const heldIds = portfolio.positions.map((p) => p.basketId);
   const baskets = await getBasketsByIds(heldIds);
+  const basketNames = Object.fromEntries(baskets.map((b) => [b.id, b.name]));
   // Recurring buys can be for baskets you don't hold right now, so their names come from the catalog too.
   const named = await getBasketsByIds([...new Set([...heldIds, ...portfolio.recurring.map((r) => r.basketId)])]);
   const empty = portfolio.positions.length === 0;
@@ -44,7 +45,7 @@ export default async function PortfolioPage() {
       <AppBar
         left={<BackButton href="/menu" label="Back to menu" />}
         title="Portfolio"
-        right={empty ? undefined : <RebalanceButton basketIds={heldIds} variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" />}
+        right={empty ? undefined : <RebalanceButton basketIds={heldIds} basketNames={basketNames} variant="ghost" icon="sliders" className={cn("-mr-3.5", NO_HOVER_FILL)} aria-label="Rebalance" />}
       />
       <PortfolioMobile portfolio={portfolio} series={series} positions={positions} exposure={exposure} movers={movers} named={named} suggestions={suggestions} />
       <TwoColumn
@@ -53,7 +54,7 @@ export default async function PortfolioPage() {
         main={
           <div className="flex flex-col gap-10">
             <section className="flex flex-col gap-5">
-              <PortfolioChart portfolio={portfolio} series={series} action={empty ? undefined : <RebalanceButton basketIds={heldIds} variant="tertiary" size="sm" icon="swap">Rebalance</RebalanceButton>} />
+              <PortfolioChart portfolio={portfolio} series={series} action={empty ? undefined : <RebalanceButton basketIds={heldIds} basketNames={basketNames} variant="tertiary" size="sm" icon="swap">Rebalance</RebalanceButton>} />
               {empty ? null : <TodayMovers stocks={movers} />}
             </section>
             {/* With nothing held yet, a proper start instead of an empty table: popular baskets and a way in. */}

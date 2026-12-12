@@ -4,6 +4,7 @@ import { AppBar } from "@/components/navigation/AppBar";
 import { BackButton } from "@/components/navigation/BackButton";
 import { TopBarSkeleton } from "@/components/navigation/TopBarSkeleton";
 import { ButtonSkeleton } from "@/components/ui/ButtonSkeleton";
+import { PerformanceChartSkeleton } from "@/components/charts/PerformanceChartSkeleton";
 import { PortfolioHeaderSkeleton } from "@/components/wallet/PortfolioHeaderSkeleton";
 import { ActivityPanelSkeleton } from "./ActivityPanelSkeleton";
 import { ExposurePanelSkeleton } from "./ExposurePanelSkeleton";
@@ -24,12 +25,11 @@ export function PortfolioSkeleton() {
         main={
           <div className="flex flex-col gap-10">
             <section className="flex flex-col gap-5 pt-2 pb-1">
-              <div className="flex items-end justify-between gap-4">
-                <PortfolioHeaderSkeleton label="Total value" />
-                <ButtonSkeleton icon className="flex-none">
-                  Rebalance
-                </ButtonSkeleton>
-              </div>
+              <PerformanceChartSkeleton
+                ranges={["1H", "1D", "1M", "1Y", "ALL"]}
+                header={<PortfolioHeaderSkeleton label="Total value" />}
+                rangeAction={<ButtonSkeleton icon size="sm">Rebalance</ButtonSkeleton>}
+              />
               <TodayMoversSkeleton />
             </section>
             <PortfolioBasketsTableSkeleton />

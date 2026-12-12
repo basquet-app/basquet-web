@@ -7,7 +7,7 @@ import { SegmentedControl } from "@/components/forms/SegmentedControl";
 import { HIDDEN_AMOUNT } from "@/constants/copy";
 import { useBalanceVisibility } from "@/hooks/useBalanceVisibility";
 import { changePct, formatUsd } from "@/lib/format";
-import { dayLabels, periodLabel, rangeStart } from "@/lib/range-dates";
+import { dayLabels, periodLabel, rangeStart, seriesSpan } from "@/lib/range-dates";
 import { tradeMarks } from "@/lib/trade-marks";
 import type { Series } from "@/types/chart";
 import type { Trade } from "@/types/portfolio";
@@ -25,7 +25,7 @@ type PerformanceChartProps = {
   priced?: boolean;
   /** An action at the right end of the range row (e.g. Deposit on phone Home); the row then takes the full width. */
   rangeAction?: ReactNode;
-  /** What it is worth right now: drawn as a level line while there is too little history to plot. */
+  /** Live balance for the final sample and the fallback line on new accounts. */
   current?: number;
   /** Your trades, shown as B, S and G badges on the line. */
   trades?: Trade[];
@@ -39,13 +39,15 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
   const history = series.values[range] ?? [];
   // One point (or none) is not a chart: a new account shows a level line at today's value instead of a lone dot.
   const young = history.length < 2 && current != null;
-  const values = young ? [current, current] : history;
+  // The cached series can trail the balance shown in the header.
+  const values = current == null ? history : young ? [current, current] : [...history.slice(0, -1), current];
   const days = young ? [] : (series.days[range] ?? []);
   const period = periodLabel(range, days);
   const quotes = useQuotes();
   const end = last ? (quotes[last.ticker]?.price ?? last.price) : (values[values.length - 1] ?? 0);
+  const rangePicker = <SegmentedControl className="chart-range" label="Time range" options={Object.keys(series.values)} value={range} onChange={setRange} />;
   return (
-    <div className="flex flex-col gap-4">
+    <div className={header ? "balance-figure flex flex-col gap-4" : "flex flex-col gap-4"}>
       <div className="flex flex-wrap items-start justify-between gap-3">
         {header ?? (
           <div className="flex flex-col gap-1">
@@ -53,16 +55,10 @@ export function PerformanceChart({ series, defaultRange, header, tipValue, heigh
             <Delta value={changePct(values)} size={priced ? "md" : "lg"} period={period} />
           </div>
         )}
-        {rangeAction ? (
-          <div className="flex w-full items-center justify-between gap-3">
-            <SegmentedControl label="Time range" options={Object.keys(series.values)} value={range} onChange={setRange} />
-            {rangeAction}
-          </div>
-        ) : (
-          <SegmentedControl label="Time range" options={Object.keys(series.values)} value={range} onChange={setRange} />
-        )}
+        {!header && !rangeAction && rangePicker}
       </div>
-      <LineChart values={values} height={height} labels={young ? undefined : dayLabels(days)} marks={young ? [] : tradeMarks(days, trades, rangeStart(range))} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(end)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} />
+      <LineChart values={values} height={height} labels={young ? undefined : dayLabels(days)} marks={young ? [] : tradeMarks(days, trades, rangeStart(range))} formatValue={(v) => (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(v))} tip={tipValue ? (hidden ? "$" + HIDDEN_AMOUNT : formatUsd(end)) : "Today"} label={`${label}, ${period}`} down={changePct(values) < 0} span={seriesSpan(range, days)} />
+      {(header || rangeAction) && <div className="chart-ranges">{rangePicker}{rangeAction}</div>}
     </div>
   );
 }

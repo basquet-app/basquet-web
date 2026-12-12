@@ -33,6 +33,14 @@ describe("Profile header", () => {
     expect(stat("Holding")).toBe("3");
   });
 
+  it("attributes the leaderboard return to the basket that earned it", () => {
+    const rank = { ...LEO, rank: 3, rankChange: 0, basketId: "chip-kings", basketName: "Chip Kings", returnPct: -13.1 };
+    renderAs(<ProfileHeader person={LEO} rank={rank} followers={4} following={2} created={1} held={4} mine={false} blocked={false} />);
+    expect(screen.getByText("Top basket")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Chip Kings" })).toHaveAttribute("href", "/baskets/chip-kings");
+    expect(screen.getByText("Down 13.10%")).toBeInTheDocument();
+  });
+
   it("has the profile's ⋯ menu", () => {
     header(null);
     expect(screen.getByRole("button", { name: "Profile options" })).toBeInTheDocument();

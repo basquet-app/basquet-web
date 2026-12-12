@@ -12,7 +12,7 @@ type TopBarProps = {
 };
 
 /** The desktop top bar's frame, shared with its loading skeleton. */
-export const TOP_BAR = "sticky top-0 z-20 -mx-8 hidden flex-wrap items-center gap-3 px-8 py-5 lg:flex";
+export const TOP_BAR = "sticky top-10 z-20 -mx-8 hidden flex-wrap items-center gap-3 px-8 py-5 lg:flex";
 
 export function TopBar({ title, action, flush }: TopBarProps) {
   return (

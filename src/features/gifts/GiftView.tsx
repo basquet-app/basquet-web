@@ -1,5 +1,5 @@
 import type { Gift } from "@/types/gift";
-import { notFound } from "next/navigation";
+import { DEV_ACCOUNT } from "@/constants/env";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { CurrentUserProvider } from "@/components/session/CurrentUserProvider";
 import { ButtonLink } from "@/components/ui/ButtonLink";
@@ -25,8 +25,19 @@ const GONE: Record<Exclude<Gift["status"], "ready">, { title: string; why: strin
 };
 
 export async function GiftView({ params }: GiftViewProps) {
-  const [gift, me] = await Promise.all([getGift((await params).code), getMe()]);
-  if (!gift) notFound();
+  const { code } = await params;
+  const [actual, me] = await Promise.all([getGift(code), getMe()]);
+  // The states gallery can preview both outcomes offline. A real code always takes precedence.
+  const sample = !actual && !!DEV_ACCOUNT && (code === "nia-25" || code === "used-gift");
+  const gift: Gift | undefined = sample ? {
+    code, amount: 25, basketId: "chip-kings", basketName: "Chip Kings", from: "basquet",
+    message: "A little something to get you started.", status: code === "used-gift" ? "claimed" : "ready",
+  } : actual ?? undefined;
+  if (!gift) return (
+    <EmptyState size="page" kind="warn" icon="gift" title="We couldn’t open this gift"
+      description="Check the full link with the sender or try again later."
+      actions={<><ButtonLink href="/baskets">Explore baskets</ButtonLink><ButtonLink href={`mailto:${SUPPORT_EMAIL}`} variant="ghost">Get help</ButtonLink></>} />
+  );
   if (gift.status !== "ready") {
     const gone = GONE[gift.status];
     return (
@@ -59,7 +70,7 @@ export async function GiftView({ params }: GiftViewProps) {
   const session = { signedIn: !!me, eligible: me?.eligible, tradingOn: me?.tradingOn, wallet: me?.walletAddress };
   return (
     <CurrentUserProvider me={person} session={session}>
-      <ClaimGift gift={gift} items={items} basket={basket} />
+      <ClaimGift preview={sample} gift={gift} items={items} basket={basket} />
     </CurrentUserProvider>
   );
 }

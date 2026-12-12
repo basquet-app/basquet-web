@@ -1,27 +1,20 @@
 import type { ReactNode } from "react";
 import { DetailRows, type DetailRow } from "@/components/dialogs/DetailRows";
-import { TwoColumn } from "@/components/layout/TwoColumn";
 
 type DetailLayoutProps = { hero: ReactNode; rows: DetailRow[]; note?: string; actions?: ReactNode; children?: ReactNode };
 
-// Every Activity detail: what happened (and what it traded) on the left, the facts and actions on the right; one column on phones.
+// Every Activity detail as one centred column: what happened, what it traded, the facts, then the actions side by side.
 export function DetailLayout({ hero, rows, note, actions, children }: DetailLayoutProps) {
   return (
-    <TwoColumn
-      className="max-w-130 xl:max-w-none"
-      main={
-        <>
-          {hero}
-          {children}
-          {note ? <p className="px-2 text-center text-caption text-ink-3 xl:px-0 xl:text-left">{note}</p> : null}
-        </>
-      }
-      rail={
-        <div className="flex flex-col gap-3">
-          <DetailRows rows={rows} />
-          {actions}
-        </div>
-      }
-    />
+    <div className="mx-auto flex w-full max-w-150 flex-col gap-5 sm:gap-6">
+      <div className="activity-receipt">
+        {hero}
+        <div aria-hidden className="receipt-perforation" />
+        {children}
+        <DetailRows plain rows={rows} />
+      </div>
+      {note ? <p className="text-center text-small text-ink-2">{note}</p> : null}
+      {actions ? <div className="flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">{actions}</div> : null}
+    </div>
   );
 }

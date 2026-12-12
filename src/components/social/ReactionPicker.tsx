@@ -10,11 +10,13 @@ import { cn } from "@/lib/cn";
 type ReactionPickerProps = {
   mine: string[];
   onPick: (emoji: string, label: string) => void;
+  /** A bare icon that opens leftward, for the end of a feed row. */
+  plain?: boolean;
 };
 
 const EMOJI_BUTTON = cn("grid size-9 place-items-center rounded-full text-lead hover:bg-glass-3 focus-ring", PRESSABLE);
 
-export function ReactionPicker({ mine, onPick }: ReactionPickerProps) {
+export function ReactionPicker({ mine, onPick, plain }: ReactionPickerProps) {
   const { open, setOpen, ref } = useDismissable<HTMLDivElement>();
   const [more, setMore] = useState(false);
 
@@ -42,12 +44,12 @@ export function ReactionPicker({ mine, onPick }: ReactionPickerProps) {
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => toggle(!open)}
-        className={cn("grid h-8 w-10 place-items-center rounded-full bg-glass-2 text-ink-2 shadow-hairline hover:bg-glass-3 hover:text-ink focus-ring", PRESSABLE)}
+        className={cn("grid place-items-center rounded-full text-ink-2 hover:text-ink focus-ring", plain ? "size-8 hover:bg-glass-2" : "h-8 w-10 bg-glass-2 shadow-hairline hover:bg-glass-3", PRESSABLE)}
       >
-        <Icon name="smile-plus" size={18} />
+        <Icon name="smile-plus" size={plain ? 20 : 18} />
       </button>
       {open ? (
-        <div role="menu" aria-label="Reactions" className={cn("surface-popover glass-rim absolute bottom-10 left-0 z-30 flex flex-col p-1.5", more ? "rounded-lg" : "rounded-full")}>
+        <div role="menu" aria-label="Reactions" className={cn("surface-popover glass-rim absolute bottom-10 z-30 flex flex-col p-1.5", "left-0 max-w-[calc(100vw-5.5rem)] overflow-x-auto", more ? "rounded-lg" : "rounded-full")}>
           <div className="flex gap-0.5">
             {REACTION_OPTIONS.map(emoji)}
             <button

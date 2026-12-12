@@ -1,25 +1,28 @@
 import { SectionHead } from "@/components/data-display/SectionHead";
+import { Skeleton } from "@/components/data-display/Skeleton";
 import { SkeletonText } from "@/components/data-display/SkeletonText";
 import { TextLink } from "@/components/ui/TextLink";
-import { SpheresSkeleton } from "./SpheresSkeleton";
+import { TRENDING_ROWS } from "./TrendingBaskets";
 
-const ROWS = 3;
-
-// TrendingBaskets while it loads: the heading for real, three rows of placeholders.
 export function TrendingBasketsSkeleton({ size = "sm" }: { size?: "sm" | "md" }) {
   return (
-    <section className="flex flex-col gap-2">
+    <section className="market-rail flex flex-col gap-2">
       <SectionHead size={size} title="Trending baskets" action={<TextLink href="/baskets">See all</TextLink>} />
-      <div className="-mx-4 flex flex-col">
-        {Array.from({ length: ROWS }, (_, i) => (
-          <div key={i} className="flex items-center gap-3 px-4 py-2">
-            <SpheresSkeleton size={24} />
-            <div className="min-w-0 flex-1">
-              <SkeletonText className="w-32 text-control" />
-              {/* HolderCount is an inline box, so its line keeps the row's taller body line height. */}
-              <SkeletonText className="h-5.5 w-10 text-small" />
+      <div className="@container">
+        {Array.from({ length: TRENDING_ROWS }, (_, i) => (
+          <div key={i} className="divider-inset-12">
+            <div className="trending-row">
+              <Skeleton className="size-10 rounded-full" />
+              <div className="min-w-0">
+                <SkeletonText className="w-28 text-control" />
+                <SkeletonText className="mt-1 w-20 text-caption" />
+              </div>
+              <Skeleton className="trending-chart h-7 rounded-sm" />
+              <div className="flex flex-col items-end gap-1">
+                <SkeletonText className="w-14 text-small" />
+                <SkeletonText className="w-8 text-caption" />
+              </div>
             </div>
-            <SkeletonText className="w-14 text-small" />
           </div>
         ))}
       </div>

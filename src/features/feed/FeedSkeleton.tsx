@@ -5,7 +5,6 @@ import { TrendingBasketsSkeleton } from "@/components/market/TrendingBasketsSkel
 import { MainAppBarSkeleton } from "@/components/navigation/MainAppBarSkeleton";
 import { TopBarSkeleton } from "@/components/navigation/TopBarSkeleton";
 import { ThesisPostSkeleton } from "@/components/social/ThesisPostSkeleton";
-import { FollowingStripSkeleton } from "./FollowingStripSkeleton";
 
 // One- and two-line notes mixed, as a real feed reads.
 const POSTS = [1, 2, 1, 1] as const;
@@ -20,7 +19,6 @@ export function FeedSkeleton() {
         main={
           <div className="flex flex-col gap-4">
             <MainAppBarSkeleton title="Feed" />
-            <FollowingStripSkeleton />
             <SegmentedControlSkeleton options={["Everyone", "Following", "Top"]} className="self-start" />
             <section className="-mt-1 flex flex-col">
               {POSTS.map((lines, i) => (

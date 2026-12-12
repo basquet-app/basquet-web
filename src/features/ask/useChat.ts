@@ -8,20 +8,20 @@ import { askBasquet, deleteAskChat, getAskChat } from "@/services/client/ask";
 import { toAskContent, type AskMessage, type RecentChat } from "./ask-replies";
 import { chatTitle, fromSaved } from "./ask-saved";
 
-type Thread = { chatId?: string; messages: AskMessage[] };
+type Thread = { chatId?: string; messages: AskMessage[]; retryQuestion?: string };
 
 const newId = (prefix: string) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 const note = (text: string): AskMessage => ({ id: newId("a"), role: "assistant", paragraphs: [text] });
 
-async function reply(history: AskMessage[], chatId?: string): Promise<{ answer: AskMessage; chatId?: string }> {
+async function reply(history: AskMessage[], chatId?: string): Promise<{ answer: AskMessage; chatId?: string; failed?: boolean }> {
   try {
     const res = await askBasquet(history.map((m) => ({ role: m.role, content: toAskContent(m) })), chatId);
     return { answer: { id: newId("a"), role: "assistant", ...res.reply }, chatId: res.chatId ?? chatId };
   } catch (error) {
     if (isStatus(error, 404)) return { answer: note("This chat was deleted. Start a new chat to keep asking.") };
-    if (isStatus(error, 503)) return { answer: note("Ask isn’t available right now. Try again later.") };
-    if (isStatus(error, 429)) return { answer: note("That’s a lot of questions at once. Wait a minute and ask again.") };
-    return { answer: note("Something went wrong on our side. Try asking again.") };
+    if (isStatus(error, 503)) return { failed: true, chatId, answer: note("Ask isn’t available right now. Try again later.") };
+    if (isStatus(error, 429)) return { failed: true, chatId, answer: note("That’s a lot of questions at once. Wait a minute and ask again.") };
+    return { failed: true, chatId, answer: note("Something went wrong on our side. Try asking again.") };
   }
 }
 
@@ -33,10 +33,17 @@ export function useChat(initial: AskChatSummaryDto[]) {
 
   async function ask(question: string) {
     if (busy) return;
-    const history = [...thread.messages, { id: newId("u"), role: "user" as const, paragraphs: [question] }];
+    // The error is local UI, never part of the next model prompt.
+    const previous = thread.retryQuestion ? thread.messages.slice(0, -2) : thread.messages;
+    const history = [...previous, { id: newId("u"), role: "user" as const, paragraphs: [question] }];
     setThread({ chatId: thread.chatId, messages: history });
     setBusy("thinking");
-    const { answer, chatId } = await reply(history, thread.chatId);
+    const { answer, chatId, failed } = await reply(history, thread.chatId);
+    if (failed) {
+      setThread({ chatId, messages: [...history, answer], retryQuestion: question });
+      setBusy(null);
+      return;
+    }
     setThread({ chatId, messages: [...history, answer] });
     if (chatId) {
       const updatedAt = new Date().toISOString();
@@ -72,5 +79,7 @@ export function useChat(initial: AskChatSummaryDto[]) {
   };
   const recent: RecentChat[] = chats.map((c) => ({ id: c.id, title: c.title, when: timeAgo(c.updatedAt) }));
 
-  return { messages: thread.messages, thinking: busy === "thinking", opening: busy === "opening", ask, activeId: thread.chatId, recent, open, remove, reset };
+  const { retryQuestion } = thread;
+  const retry = retryQuestion ? () => ask(retryQuestion) : undefined;
+  return { retry, retryQuestion, messages: thread.messages, thinking: busy === "thinking", opening: busy === "opening", ask, activeId: thread.chatId, recent, open, remove, reset };
 }

@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { EmptyNote } from "@/components/data-display/EmptyNote";
 import Link from "next/link";
 import { WeightRing } from "@/components/charts/WeightRing";
-import { Spheres } from "@/components/market/Spheres";
+import { BasketMark } from "@/components/market/BasketMark";
 import { Delta } from "@/components/ui/Delta";
 import { PrivateMoney } from "@/components/wallet/PrivateMoney";
 import { SellButton } from "@/features/trading/SellButton";
@@ -29,10 +29,10 @@ export function PortfolioBasketsTable({ positions }: PortfolioBasketsTableProps)
       {positions.length ? null : <EmptyNote icon="basket" title="No baskets yet" description="Buy a basket from $5 and it shows up here with its value and return." action={<ButtonLink href="/baskets" variant="tertiary" size="sm">Explore baskets</ButtonLink>} />}
       <ul className="-mx-3 flex flex-col">
         {positions.map((p) => (
-          <li key={p.basketId} className="group relative divider-inset-26">
-            <div className="my-1 grid grid-cols-positions items-center gap-4 rounded-md px-3 py-2.5 transition-colors group-hover:bg-glass">
+          <li key={p.basketId} className="group relative divider-inset-18">
+            <div className="my-1 grid grid-cols-positions items-center gap-4 rounded-sm px-3 py-2.5 transition-colors group-hover:bg-glass">
               <span className="flex min-w-0 items-center gap-3">
-                <Spheres items={p.basket.allocation.slice(0, 3)} size={32} />
+                <BasketMark items={p.basket.allocation} />
                 <span className="min-w-0">
                   <Link href={`/baskets/${p.basketId}`} className="block truncate font-semibold after:absolute after:inset-0 after:rounded-md focus-ring">
                     {p.basket.name}

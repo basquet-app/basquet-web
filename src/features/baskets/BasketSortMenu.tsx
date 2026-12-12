@@ -16,7 +16,7 @@ export function BasketSortMenu({ value, onChange }: BasketSortMenuProps) {
   const { open, setOpen, ref } = useDismissable<HTMLDivElement>();
   return (
     <div ref={ref} className="relative">
-      <Button variant="tertiary" icon="sort" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <Button variant="ghost" icon="sort" className="px-3 text-control text-ink-2" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
         Sort: {BASKET_SORTS[value]}
       </Button>
       {open ? (

@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+import type { OrderDto } from "@/api/types";
 import { errorMessage } from "@/api/client";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useFlow } from "@/hooks/useFlow";
@@ -16,7 +17,7 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
   const flow = useFlow<"idle" | "confirm" | "selling" | "sold" | "pending" | "failed">("idle");
   const [keys] = useState(intentKeys);
   const [error, setError] = useState<string>();
-  const [orderId, setOrderId] = useState<string>();
+  const [result, setResult] = useState<OrderDto>();
   const router = useRouter();
   const { signTrade } = useAuth();
 
@@ -25,7 +26,7 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
     try {
       track("order_started", { kind: order.kind, basketId: order.basketId });
       const placed = await placeOrder({ ...order, amount: "all" }, keys, { sign: signTrade });
-      setOrderId(placed.id);
+      setResult(placed);
       track(`order_${placed.status === "created" ? "submitted" : placed.status}`, { kind: placed.kind, basketId: order.basketId });
       if (placed.status === "failed") throw new Error(placed.failureReason ?? "Nothing was sold. Try again in a moment.");
       if (isPending(placed)) flow.setStep("pending");
@@ -41,5 +42,5 @@ export function useSellAll(order: Omit<NewOrder, "amount">, onSold?: () => void)
     }
   }
 
-  return { flow, error, orderId, confirm };
+  return { flow, error, orderId: result?.id, txHash: result?.txHash, confirm };
 }

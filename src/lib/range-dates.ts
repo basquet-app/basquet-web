@@ -7,8 +7,8 @@ const SHORT = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric",
 const LONG = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 const TIME = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit" });
 
-const parse = (day: string) => Date.parse(`${day}T00:00:00Z`);
-// 1H and 1D points carry a full time ("2026-11-18T14:05:00Z"); the rest a day ("2026-11-18").
+const parse = (day: string) => Date.parse(day.length > 10 ? day : `${day}T00:00:00Z`);
+// Intraday points include timestamps, including the first day of an account.
 const isTime = (point: string) => point.length > 10;
 
 // One label per point, from the point's real date or time; the newest reads "Today", or "Now" on 1H and 1D.
@@ -33,3 +33,9 @@ export function periodLabel(range: string, days: string[], now = Date.now()): st
 
 // When a short range starts (now minus an hour or a day), as an ISO time; trade marks use it, longer ranges don't need it.
 export const rangeStart = (range: string, now = Date.now()) => (RANGE_MS[range] ? new Date(now - RANGE_MS[range]).toISOString() : undefined);
+
+// How much time a series covers, from its first to last point; a range's nominal length when it has under two.
+export function seriesSpan(range: string, days: string[]) {
+  if (days.length > 1) return parse(days.at(-1)!) - parse(days[0]!);
+  return RANGE_MS[range] ?? (RANGE_DAYS[range] ?? 365) * DAY;
+}

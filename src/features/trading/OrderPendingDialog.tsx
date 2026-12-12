@@ -16,7 +16,7 @@ export function OrderPendingDialog({ open, onClose, basketName, side = "Buy" }: 
     <StatusDialog
       open={open}
       onClose={onClose}
-      kind="ok"
+      kind="info"
       icon="repeat"
       kicker="Order placed"
       title={side === "Sell" ? `Still selling ${basketName}` : `Still buying ${basketName}`}

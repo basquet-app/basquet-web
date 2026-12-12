@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { CopyButton } from "@/features/trading/CopyButton";
 import { EmptyState } from "@/components/data-display/EmptyState";
 import { SegmentedControl } from "@/components/forms/SegmentedControl";
-import { ThesisPost } from "@/components/social/ThesisPost";
+import { ProfilePost } from "./ProfilePost";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { BasketListRow } from "@/features/baskets/BasketListRow";
 import type { Basket } from "@/types/basket";
@@ -15,15 +14,15 @@ const TABS: ProfileTab[] = ["Posts", "Created", "Holding"];
 
 type ProfileTabsProps = { posts: Post[]; created: Basket[]; held: Basket[]; mine: boolean; first: string };
 
-// Posts as on the Feed, or the baskets they built or hold, or an empty state that fits.
+// Activity and baskets share the same tab bar and personalized empty states.
 export function ProfileTabs({ posts, created, held, mine, first }: ProfileTabsProps) {
   const [tab, setTab] = useState<ProfileTab>("Posts");
   const baskets = tab === "Created" ? created : held;
   const count = tab === "Posts" ? posts.length : baskets.length;
   const empty = profileEmpty(tab, mine, first);
   return (
-    <section className="flex flex-col gap-3">
-      <SegmentedControl label="Profile" options={TABS} value={tab} onChange={(v) => setTab(v as ProfileTab)} className="self-start" />
+    <section className="flex flex-col">
+      <SegmentedControl underline label="Profile" options={TABS} value={tab} onChange={(v) => setTab(v as ProfileTab)} className="market-tabs border-b border-line" />
       {count === 0 ? (
         <div className="py-12">
           <EmptyState
@@ -35,9 +34,9 @@ export function ProfileTabs({ posts, created, held, mine, first }: ProfileTabsPr
           />
         </div>
       ) : tab === "Posts" ? (
-        <section aria-label="Posts" className="flex flex-col">
+        <section aria-label="Posts" className="divide-y divide-line">
           {posts.map((p) => (
-            <ThesisPost key={p.id} post={p} action={<CopyButton subject={p.subject} authorHandle={p.author.handle} />} />
+            <ProfilePost key={p.id} post={p} />
           ))}
         </section>
       ) : (

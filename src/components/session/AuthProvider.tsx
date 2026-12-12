@@ -3,8 +3,9 @@
 import { PrivyProvider } from "@privy-io/react-auth";
 import type { ReactNode } from "react";
 import { base } from "viem/chains";
-import { PRIVY_APP_ID, PRIVY_CLIENT_ID } from "@/constants/env";
+import { DEV_ACCOUNT, PRIVY_APP_ID, PRIVY_CLIENT_ID } from "@/constants/env";
 import { AuthContext, SIGNED_OUT } from "@/hooks/useAuth";
+import { DevBridge } from "./DevBridge";
 import { PrivyBridge } from "./PrivyBridge";
 
 // Email, Apple or Google sign-in with an Ethereum embedded wallet on Base, made for anyone who doesn't have one.
@@ -22,7 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         supportedChains: [base],
       }}
     >
-      <PrivyBridge>{children}</PrivyBridge>
+      {DEV_ACCOUNT ? <DevBridge handle={DEV_ACCOUNT}>{children}</DevBridge> : <PrivyBridge>{children}</PrivyBridge>}
     </PrivyProvider>
   );
 }

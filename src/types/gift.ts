@@ -24,6 +24,7 @@ export type SentGift = {
   basketName: string;
   status: Exclude<GiftStatus, "ready">;
   when: string;
+  txHash?: string;
   /** Time left to claim, for gifts still waiting. */
   expiresIn?: string;
   /** What the gift is worth today, once claimed. */
@@ -39,6 +40,7 @@ export type ReceivedGift = {
   basketName: string;
   status: "ready" | "claimed";
   when: string;
+  txHash?: string;
   message?: string;
   /** What the gift is worth today, once claimed. */
   value?: number;

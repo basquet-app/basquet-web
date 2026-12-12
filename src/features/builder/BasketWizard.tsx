@@ -4,7 +4,7 @@ import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ApiError, errorMessage } from "@/api/client";
-import { Spheres } from "@/components/market/Spheres";
+import { StockIcon } from "@/components/market/StockIcon";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
 import { useSignedIn } from "@/hooks/useSignedIn";
@@ -84,8 +84,12 @@ export function BasketWizard({ initialDraft, pool, onCreated }: BasketWizardProp
       </div>
       <footer className={exists ? "hidden" : "flex items-center justify-between gap-3"}>
         {step === 0 ? (
-          <span className="flex min-w-0 items-center gap-2.5 text-small text-ink-2">
-            {picked.length ? <Spheres items={draft.items} size={24} /> : null}
+          <span aria-live="polite" className="flex min-w-0 flex-wrap items-center gap-2.5 text-small text-ink-2">
+            {picked.length > 0 && <span className="flex flex-wrap">
+              {draft.items.map((item) => (
+                <StockIcon key={item.label} ticker={item.label} color={item.color} size={24} className="stock-catch ring-bg not-first:-ml-2" />
+              ))}
+            </span>}
             {picked.length < 2 ? "Pick at least 2" : `${picked.length} selected`}
           </span>
         ) : (

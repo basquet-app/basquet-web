@@ -20,9 +20,9 @@ const MOBILE_RAIL = {
 
 export function TwoColumn({ main, rail, mobileRail = "last", stickyRail = true, airy = true, className }: TwoColumnProps) {
   return (
-    <div className={cn("grid items-start gap-5 lg:gap-6", airy && "xl:gap-x-12", "xl:grid-cols-rail", className)}>
+    <div className={cn("grid items-start gap-5 lg:gap-6", airy && "xl:gap-x-8 2xl:gap-x-10", "xl:grid-cols-rail", className)}>
       <div className="flex min-w-0 flex-col gap-5 lg:gap-6">{main}</div>
-      <div className={cn("flex min-w-0 flex-col gap-5 lg:gap-6", airy && "lg:gap-10", MOBILE_RAIL[mobileRail], stickyRail && "xl:sticky xl:top-22")}>{rail}</div>
+      <div className={cn("flex min-w-0 flex-col gap-5 lg:gap-6", airy && "lg:gap-8", MOBILE_RAIL[mobileRail], stickyRail && "xl:sticky xl:top-32")}>{rail}</div>
     </div>
   );
 }

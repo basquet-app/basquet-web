@@ -19,18 +19,24 @@ export function OrderDialogs({ order, basketId, basketName, stockCount, side, on
   const shared = { onClose: order.flow.reset, basketName, amount: order.value, stockCount };
   return (
     <>
-      <ProcessingDialog open={order.flow.is("processing")} {...shared} side={side} settled={order.settled} />
+      <ProcessingDialog open={order.flow.is("processing")} {...shared} side={side} onClose={order.dismissProcessing} />
       <BoughtDialog
         open={order.flow.is("bought")}
         {...shared}
+        amount={order.filledAmount}
         onClose={() => {
           order.flow.reset();
           onDone?.();
         }}
-        repeats={side === "Sell" ? undefined : order.repeats}
+        repeats={side === "Sell" || !order.plan ? undefined : order.repeats}
+        nextRunAt={order.plan?.nextRunAt}
+        scheduleFailed={order.scheduleFailed}
+        retrySchedule={order.retrySchedule}
+        retrying={order.retrying}
         side={side}
         basketId={basketId}
         orderId={order.orderId}
+        txHash={order.txHash}
         legs={order.legs}
       />
       <OrderPendingDialog

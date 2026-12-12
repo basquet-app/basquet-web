@@ -37,8 +37,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
       const step = event.key === "ArrowDown" ? 1 : -1;
       setActive((i) => (i + step + hits.length) % hits.length);
     } else if (event.key === "Enter" && hits[active]) {
-      router.push(hits[active].href);
+      event.preventDefault();
+      if (event.nativeEvent.isComposing) return;
       close();
+      router.push(hits[active].href);
     }
   }
 

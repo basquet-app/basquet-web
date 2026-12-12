@@ -12,7 +12,7 @@ type Props = { basket: Pick<Basket, "allocation" | "creatorFee" | "curator">; am
 export function BuySummary({ basket, amount, minAmount, balance }: Props) {
   const fee = useCreatorFee(basket, amount);
   const count = basket.allocation.length;
-  const shortfall = balance === undefined ? 0 : buyShortfall(amount, minAmount, balance);
+  const shortfall = balance === undefined || amount > ORDER_LIMIT ? 0 : buyShortfall(amount, minAmount, balance);
   return (
     <div className="w-full text-left text-small">
       <details className="group border-y border-line">

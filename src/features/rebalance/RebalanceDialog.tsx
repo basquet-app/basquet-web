@@ -4,6 +4,7 @@ import { useAuth } from "@/hooks/useAuth";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { ApiError, errorMessage } from "@/api/client";
+import { ExplorerLink } from "@/features/activity/ExplorerLink";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { useToast } from "@/components/toasts/useToast";
 import { Button } from "@/components/ui/Button";
@@ -31,6 +32,7 @@ type RebalanceDialogProps = {
 // Shows the mix now against the target and roughly what each stock sells or buys before anything trades; confirming sells and
 // buys back inside this one basket.
 export function RebalanceDialog({ open, onClose, basketId, basketName, rows, value, title, description, targetVersion }: RebalanceDialogProps) {
+  const [completed, setCompleted] = useState<{ txHash?: string | null }>();
   const [busy, setBusy] = useState(false);
   const [keys] = useState(intentKeys);
   const { signTrade } = useAuth();
@@ -50,7 +52,8 @@ export function RebalanceDialog({ open, onClose, basketId, basketName, rows, val
           ? { kind: "err", title: "Couldn’t rebalance", description: order.failureReason ?? `${basketName} wasn’t changed.` }
           : { kind: "ok", title: filled ? `${basketName} is back on target` : "Rebalancing", description: filled ? (traded ? `We ${traded}.` : undefined) : "It finishes in a minute. Your portfolio updates when it’s done." },
       );
-      onClose();
+      if (filled) setCompleted({ txHash: order.txHash });
+      else onClose();
       router.refresh();
     } catch (error) {
       // Nothing to trade is good news: the drift shown was older than the backend's prices.
@@ -64,17 +67,29 @@ export function RebalanceDialog({ open, onClose, basketId, basketName, rows, val
     }
   }
 
+  const close = () => {
+    setCompleted(undefined);
+    onClose();
+  };
   return (
-    <Dialog open={open} onClose={onClose} label={title} dismissible={!busy}>
-      <h2 className="text-status">{title}</h2>
-      <p className="text-center text-ink-2">{description}</p>
-      <WeightBars rows={rows} trades={trades} />
+    <Dialog open={open} onClose={close} label={completed ? "Rebalanced" : title} dismissible={!busy}>
+      <h2 className="text-status">{completed ? "Rebalanced" : title}</h2>
+      <p className="text-center text-ink-2">{completed ? `${basketName} was rebalanced to these targets.` : description}</p>
+      <WeightBars
+        rows={completed ? rows.map((r) => ({ ...r, actualBps: r.targetBps })) : rows}
+        trades={completed ? undefined : trades}
+        nowLabel={completed ? "target" : "now"}
+        targetOnly={Boolean(completed)}
+      />
+      <ExplorerLink hash={completed?.txHash} size="sm" />
+      {completed ? <Button size="lg" block onClick={close}>Done</Button> : <>
       <p className="w-full border-t border-line pt-3 text-small text-ink-2">
         {trades.length ? `About ${formatUsd(moving)} moves between stocks. Amounts are estimates.` : "Your holding is small, so nothing needs to trade. Your basket just follows the new weights from here."}
       </p>
       <Button size="lg" block loading={busy} onClick={confirm} className="mt-2">
         Rebalance {basketName}
       </Button>
+      </>}
     </Dialog>
   );
 }

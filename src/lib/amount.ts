@@ -39,11 +39,11 @@ type AmountCheck = {
 
 export function amountHint({ value, balance, min = 1, note, side = "Buy", holding = "this basket", showAvailable = true }: AmountCheck) {
   const n = parseFloat(value) || 0;
+  if (side === "Buy" && n > ORDER_LIMIT) return { text: `The most per order is ${formatUsd(ORDER_LIMIT)}.`, error: true };
   if (balance != null && n > balance) {
     const text = side === "Sell" ? `You hold ${formatUsd(balance)} of ${holding}. Lower the amount.` : `That’s more than your ${formatUsd(balance)} balance. Lower the amount or deposit more.`;
     return { text, error: true };
   }
-  if (side === "Buy" && n > ORDER_LIMIT) return { text: `The most per order is ${formatUsd(ORDER_LIMIT)}.`, error: true };
   if (value !== "" && n < min) return { text: `The minimum is ${formatUsd(min)}.`, error: true };
   if (note) return { text: note, error: false };
   if (balance != null && showAvailable) return { text: `${formatUsd(balance)} available`, error: false };

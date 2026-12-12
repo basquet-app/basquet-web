@@ -21,6 +21,19 @@ describe("Profile tabs", () => {
     expect(screen.getByRole("link", { name: BASKETS[1]!.name })).toBeInTheDocument();
   });
 
+  it("keeps post actions and notes without repeating the profile identity", async () => {
+    const post = POSTS[1]!;
+    renderAs(<ProfileTabs posts={[post]} created={[]} held={[]} mine={false} first="Leo" />);
+    expect(screen.queryByText(post.author.name)).toBeNull();
+    expect(screen.getByText(post.body)).toBeInTheDocument();
+    expect(screen.getByText(post.time)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Post options" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Add reaction" }));
+    expect(screen.getByRole("menu", { name: "Reactions" })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Copy Coffee & Code" }));
+    expect(openBuy).toHaveBeenLastCalledWith(post.subject.id, expect.anything());
+  });
+
   it("explains an empty tab on someone else's profile without a call to action", async () => {
     renderAs(<ProfileTabs posts={[]} created={[]} held={[]} mine={false} first="Leo" />);
     await userEvent.click(screen.getByRole("radio", { name: "Created" }));
@@ -40,9 +53,23 @@ describe("Live trades", () => {
     const trades = POSTS.slice(1, 3);
     renderAs(<LiveTrades trades={trades} />);
     expect(screen.getByRole("heading", { name: "Live" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "View feed" })).toHaveAttribute("href", "/feed");
+    expect(screen.getByText("5h ago")).toBeInTheDocument();
     const first = trades[0]!;
     await userEvent.click(screen.getByRole("button", { name: `Copy ${first.subject.name}` }));
     expect(openBuy).toHaveBeenCalledWith(first.subject.id, expect.anything());
+  });
+
+  it("opens Buy for your own Live rows, including sales, and excludes stocks", async () => {
+    const mine = POSTS[0]!;
+    const sale = { ...mine, id: "sale", action: "Sold" };
+    const stock = { ...mine, id: "stock", subject: { type: "stock" as const, id: "MU", name: "Micron" } };
+    renderAs(<LiveTrades trades={[mine, sale, stock]} />);
+    const buttons = screen.getAllByRole("button", { name: "Copy Chip Kings" });
+    expect(buttons).toHaveLength(2);
+    expect(screen.queryByRole("button", { name: "Copy Micron" })).toBeNull();
+    await userEvent.click(buttons[1]!);
+    expect(openBuy).toHaveBeenLastCalledWith("chip-kings", expect.anything());
   });
 
   it("renders nothing when there are no trades", () => {

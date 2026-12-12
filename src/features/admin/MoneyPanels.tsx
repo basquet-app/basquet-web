@@ -1,5 +1,5 @@
 import { Panel } from "@/components/data-display/Panel";
-import { TextLink } from "@/components/ui/TextLink";
+import { ExplorerLink } from "@/features/activity/ExplorerLink";
 import { timeAgo } from "@/lib/time-ago";
 import type { AdminOrder, AdminOverview, StatusCount } from "@/types/admin";
 import { usd } from "./Headline";
@@ -12,11 +12,7 @@ const tone = (status: string) => (status === "filled" ? ("up" as const) : status
 
 function orderRow(o: AdminOrder) {
   const who = o.handle ? `@${o.handle}` : "someone";
-  const tx = o.txHash ? (
-    <TextLink href={`https://basescan.org/tx/${o.txHash}`} target="_blank" rel="noreferrer">
-      view on Base
-    </TextLink>
-  ) : null;
+  const tx = <ExplorerLink hash={o.txHash} size="inline" />;
   return {
     label: `${o.kind} ${o.basketId} · ${usd(o.amount)}`,
     detail: (

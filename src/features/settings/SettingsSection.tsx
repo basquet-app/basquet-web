@@ -12,7 +12,7 @@ export function SettingsSection({ title, description, children }: SettingsSectio
     <section className="flex flex-col gap-5">
       <div>
         <h2 className="text-section">{title}</h2>
-        {description ? <p className="mt-1 text-small text-ink-2">{description}</p> : null}
+        {description ? <p className="mt-1.5 max-w-prose text-body text-ink-2">{description}</p> : null}
       </div>
       {children}
     </section>

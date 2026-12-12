@@ -1,6 +1,5 @@
 import { Panel } from "@/components/data-display/Panel";
-import { TextLink } from "@/components/ui/TextLink";
-import { txUrl } from "@/lib/explorer";
+import { ExplorerLink } from "@/features/activity/ExplorerLink";
 import { shortAddress } from "@/lib/identity";
 import { timeAgo } from "@/lib/time-ago";
 import type { AdminOverview } from "@/types/admin";
@@ -32,7 +31,7 @@ export function WithdrawalPanels({ data }: { data: AdminOverview }) {
                 {w.txHash ? (
                   <>
                     {" · "}
-                    <TextLink href={txUrl(w.txHash)}>Basescan</TextLink>
+                    <ExplorerLink hash={w.txHash} size="inline" />
                   </>
                 ) : null}
               </>

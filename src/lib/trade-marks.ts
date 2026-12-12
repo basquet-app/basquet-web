@@ -34,7 +34,7 @@ export function groupMarks(marks: ChartMark[], xOf: (index: number) => number | 
     const x = xOf(m.index);
     if (x === undefined) continue;
     const last = groups.at(-1);
-    const lastX = last ? xOf(last[0].index) : undefined;
+    const lastX = last ? xOf(last[last.length - 1].index) : undefined;
     if (last && lastX !== undefined && x - lastX < gap) last.push(m);
     else groups.push([m]);
   }

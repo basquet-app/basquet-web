@@ -4,6 +4,8 @@ import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useContext, type ReactNode } from "react";
 import { Dialog } from "@/components/dialogs/Dialog";
 import { useToast } from "@/components/toasts/useToast";
+import { ButtonLink } from "@/components/ui/ButtonLink";
+import { PRIVY_APP_ID } from "@/constants/env";
 import { Icon } from "@/components/ui/Icon";
 import { useFlow } from "@/hooks/useFlow";
 import { SessionContext, useSignedIn } from "@/hooks/useSignedIn";
@@ -31,18 +33,22 @@ export function DepositFlow({ children }: DepositFlowProps) {
       <Dialog open={flow.is("open")} onClose={flow.reset} label="Deposit">
         <div className="flex flex-col gap-1.5">
           <h2 className="text-status">Deposit</h2>
-          <p className="text-small text-ink-2">Send USDC on Base to this address. It arrives in about a minute.</p>
+          {wallet && <p className="text-small text-ink-2">Send USDC on Base to this address. It arrives in about a minute.</p>}
         </div>
         <UsdcAddress wallet={wallet ?? null} open={flow.is("open")} />
-        <p className="flex items-center gap-1.5 text-caption text-ink-3">
-          <Icon name="alert" size={14} className="text-down" />
-          Other tokens or networks can be lost.
-        </p>
-        <div className="flex w-full items-center gap-3 text-caption text-ink-3">
+        {!wallet ? (
+          <ButtonLink href="/settings/help" variant="tertiary" onClick={flow.reset}>Get help</ButtonLink>
+        ) : (
+          <p className="flex items-center gap-1.5 text-caption text-ink-2">
+            <Icon name="alert" size={14} className="text-down" />
+            Other tokens or networks can be lost.
+          </p>
+        )}
+        {wallet && PRIVY_APP_ID && <div className="flex w-full items-center gap-3 text-caption text-ink-3">
           <span className="h-px flex-1 bg-line" />
           or
           <span className="h-px flex-1 bg-line" />
-        </div>
+        </div>}
         <PrivyCardFunding wallet={wallet ?? null} beforeOpen={flow.reset} onStarted={cardStarted} />
       </Dialog>
     </>

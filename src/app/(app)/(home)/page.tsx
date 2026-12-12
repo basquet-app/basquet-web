@@ -1,7 +1,7 @@
 import { TopBar } from "@/components/navigation/TopBar";
 import { RefreshEvery } from "@/components/session/RefreshEvery";
 import { TwoColumn } from "@/components/layout/TwoColumn";
-import { TrendingBaskets } from "@/components/market/TrendingBaskets";
+import { TRENDING_ROWS, TrendingBaskets } from "@/components/market/TrendingBaskets";
 import { LiveTrades } from "@/features/home/LiveTrades";
 import { AllBaskets } from "@/features/home/AllBaskets";
 import { HomeGreeting } from "@/features/home/HomeGreeting";
@@ -21,7 +21,7 @@ export const instant = false;
 export default async function HomePage() {
   const [me, portfolio, series] = await Promise.all([viewer(), getPortfolio(), getPortfolioSeries()]);
   const ownedIds = portfolio.positions.map((p) => p.basketId);
-  const [baskets, trending, trades, all] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(3, ownedIds), listLiveTrades(), listBaskets()]);
+  const [baskets, trending, trades, all] = await Promise.all([getBasketsByIds(ownedIds), listTrendingBaskets(TRENDING_ROWS, ownedIds), listLiveTrades(), listBaskets()]);
   const guest = !me.handle;
   const positions = portfolio.positions.flatMap((p) => {
     const basket = baskets.find((b) => b.id === p.basketId);

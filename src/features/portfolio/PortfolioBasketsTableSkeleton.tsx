@@ -1,7 +1,6 @@
 import { Skeleton } from "@/components/data-display/Skeleton";
 import { SkeletonText } from "@/components/data-display/SkeletonText";
 import { SkeletonWords } from "@/components/data-display/SkeletonWords";
-import { SpheresSkeleton } from "@/components/market/SpheresSkeleton";
 
 const ROWS = 3;
 
@@ -20,7 +19,7 @@ export function PortfolioBasketsTableSkeleton() {
           <li key={i} className="divider-inset-26">
             <div className="my-1 grid grid-cols-positions items-center gap-4 px-3 py-2.5">
               <div className="flex min-w-0 items-center gap-3">
-                <SpheresSkeleton size={32} />
+                <Skeleton className="size-12 flex-none rounded-sm" />
                 <div className="min-w-0 flex-1">
                   <SkeletonText className="w-32" />
                   <span className="block text-small">

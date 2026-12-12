@@ -44,7 +44,9 @@ export async function waitForOrder(first: OrderDto, { sign, pollMs = POLL_MS }: 
 // connection), trying the same order again reuses it and can't buy twice.
 export async function placeOrder({ kind, basketId, amount, ticker, targetVersion, creatorFeeBps }: NewOrder, keys: IntentKeys, options: Wait = {}): Promise<OrderDto> {
   const body = { kind, basketId, ...(ticker ? { ticker } : {}), ...(targetVersion ? { targetVersion } : {}), ...(creatorFeeBps !== undefined ? { creatorFeeBps } : {}), ...(amount !== undefined ? { amount: amount === "all" ? "all" : toAmount(amount) } : {}) };
-  const { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey: keys.for(JSON.stringify(body)) });
+  // Preserve the web's manual Feed preference through asynchronous fills, including retries.
+  const idempotencyKey = `manual-feed:${keys.for(JSON.stringify(body))}`;
+  const { order } = await api<{ order: OrderDto }>("/orders", { method: "POST", body, idempotencyKey });
   keys.settled();
   return waitForOrder(order, { ...options, sign: options.sign && ((current) => options.sign!(current, body)) });
 }
@@ -70,5 +72,9 @@ export async function rebalanceAll(basketIds: string[], keys: IntentKeys, sign?:
   const failed = results.find((r) => r.status === "rejected");
   if (failed) throw failed.reason;
   keys.settled();
-  if (sign) await Promise.all(results.map((r, i) => (r.status === "fulfilled" ? waitForOrder(r.value.order, { sign: (order) => sign(order, { kind: "rebalance", basketId: basketIds[i] }) }) : null)));
+  const orders = results.flatMap((result) => result.status === "fulfilled" ? [result.value.order] : []);
+  if (!sign) return orders;
+  return Promise.all(orders.map((placed, i) => waitForOrder(placed, {
+    sign: (order) => sign(order, { kind: "rebalance", basketId: basketIds[i] }),
+  })));
 }

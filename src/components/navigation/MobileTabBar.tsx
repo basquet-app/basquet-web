@@ -19,7 +19,7 @@ function Tab({ item }: { item: NavItem }) {
       className={cn(
         "relative grid size-12 flex-none place-items-center rounded-full focus-ring",
         PRESSABLE,
-        active ? "bg-lime text-on-lime" : "bg-glass-2 text-ink-2 shadow-hairline hover:bg-glass-3 hover:text-ink",
+        active ? "bg-lime text-on-lime" : "text-ink-2 hover:bg-glass-3 hover:text-ink",
       )}
     >
       <Icon name={item.icon} size={22} />

@@ -36,3 +36,16 @@ export function smoothPath(points: Point[]) {
 export function areaPath(line: string, width: number, height: number) {
   return line ? `${line} L${width} ${height} L0 ${height} Z` : "";
 }
+
+// On a 50px chart many daily samples land on the same pixel. Average the
+// interior into equal time buckets, preserving the actual opening and close.
+export function trendSamples(values: number[]): number[] {
+  const buckets = 16;
+  if (values.length <= buckets + 2) return values;
+  const width = (values.length - 2) / buckets;
+  const middle = Array.from({ length: buckets }, (_, i) => {
+    const group = values.slice(1 + Math.floor(i * width), 1 + Math.floor((i + 1) * width));
+    return group.reduce((sum, value) => sum + value, 0) / group.length;
+  });
+  return [values[0]!, ...middle, values.at(-1)!];
+}

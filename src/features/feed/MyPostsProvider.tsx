@@ -18,7 +18,7 @@ type MyPostsProviderProps = {
 export function MyPostsProvider({ me, baskets, children }: MyPostsProviderProps) {
   const [posts, setPosts] = useState<Post[]>([]);
   const share = useCallback(
-    (trade: TradePost) => {
+    async (trade: TradePost) => {
       const basket = baskets.find((b) => b.id === trade.basketId);
       const id = `mine-${trade.orderId}`;
       const post: Post = {
@@ -32,8 +32,14 @@ export function MyPostsProvider({ me, baskets, children }: MyPostsProviderProps)
         reactions: [],
       };
       setPosts((list) => [post, ...list]);
-      // A post that fails to save disappears rather than pretending it was shared.
-      sharePost(trade).catch(() => setPosts((list) => list.filter((p) => p.id !== id)));
+      try {
+        const saved = (await sharePost(trade)).post;
+        setPosts((list) => list.map((p) => p.id === id ? { ...p, id: saved.id } : p));
+        return saved.id;
+      } catch (error) {
+        setPosts((list) => list.filter((p) => p.id !== id));
+        throw error;
+      }
     },
     [me, baskets],
   );

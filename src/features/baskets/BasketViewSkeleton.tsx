@@ -30,7 +30,7 @@ export function BasketViewSkeleton() {
       <TwoColumn
         mobileRail="hidden"
         main={
-          <div className="flex flex-col gap-10">
+          <div className="flex flex-col gap-5 lg:gap-6">
             <BasketHeroSkeleton />
             <PerformanceChartSkeleton ranges={["1H", "1D", "1M", "1Y"]} height="lg" priced />
             <section className="flex flex-col gap-3">

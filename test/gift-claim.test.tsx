@@ -57,11 +57,28 @@ describe("claiming a gift", () => {
     expect(api).toHaveBeenCalledWith("/gifts/AB12/claim", { method: "POST" });
   });
 
+  it("reveals the transaction only once a background purchase fills", async () => {
+    const txHash = "0x" + "f".repeat(64);
+    const order = { id: "o2", basketId: "chip-kings", status: "submitted" };
+    api.mockResolvedValueOnce({ order }).mockResolvedValueOnce({ order: { ...order, status: "filled", txHash } });
+    await claimPage(true);
+    fireEvent.click(screen.getByRole("button", { name: "Claim gift" }));
+    expect(await screen.findByText("On its way")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "View on Basescan" })).toBeNull();
+    const link = await screen.findByRole("link", { name: "View on Basescan" }, { timeout: 3500 });
+    expect(link).toHaveAttribute("href", `https://basescan.org/tx/${txHash}`);
+    expect(api).toHaveBeenCalledWith("/orders/o2");
+  });
+
   it("says it's in the portfolio once filled", async () => {
-    api.mockResolvedValue({ order: { id: "o1", basketId: "chip-kings", status: "filled" } });
+    const txHash = "0x" + "c".repeat(64);
+    api.mockResolvedValue({ order: { id: "o1", basketId: "chip-kings", status: "filled", txHash } });
     await claimPage(true);
     fireEvent.click(screen.getByRole("button", { name: "Claim gift" }));
     expect(await screen.findByText("It’s in your portfolio now.")).toBeInTheDocument();
+    const link = screen.getByRole("link", { name: "View on Basescan" });
+    expect(link).toHaveAttribute("href", `https://basescan.org/tx/${txHash}`);
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   it("never asks to turn on trading: the gift is bought from the sender's wallet", async () => {

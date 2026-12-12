@@ -1,14 +1,13 @@
+import Link from "next/link";
 import { FollowButton } from "@/components/social/FollowButton";
 import { Avatar } from "@/components/ui/Avatar";
-import { cn } from "@/lib/cn";
-import { formatPct } from "@/lib/format";
+import { Delta } from "@/components/ui/Delta";
 import { atHandle } from "@/lib/identity";
 import type { Person } from "@/types/person";
 import type { Leader } from "@/types/social";
 import { ProfileOptions } from "./ProfileOptions";
 import { XHandleLink } from "./XHandleLink";
 
-type Stat = { label: string; value: string; up?: boolean };
 type ProfileHeaderProps = {
   person: Person;
   xHandle?: string | null;
@@ -23,38 +22,49 @@ type ProfileHeaderProps = {
 
 const count = (n: number) => n.toLocaleString("en-US");
 
-// Photo, name, handle and their X account at a calm size, ⋯ for share, report and block, then the numbers in one line, like a profile on X.
 export function ProfileHeader({ person, xHandle, rank, followers, following, created, held, mine, blocked }: ProfileHeaderProps) {
-  const stats: Stat[] = [
-    ...(rank ? [{ label: "Return", value: formatPct(rank.returnPct), up: true }] : []),
-    { label: followers === 1 ? "Follower" : "Followers", value: count(followers) },
-    { label: "Following", value: count(following) },
-    { label: "Created", value: count(created) },
-    { label: "Holding", value: count(held) },
+  const stats = [
+    { label: followers === 1 ? "Follower" : "Followers", value: followers },
+    { label: "Following", value: following },
+    { label: "Created", value: created },
+    { label: "Holding", value: held },
   ];
   return (
-    <section className="flex flex-col gap-5 border-b border-line pb-8">
-      <div className="flex items-center gap-4">
-        <Avatar name={person.name} src={person.avatar} size="xl" />
+    <section className="profile-cover flex flex-col gap-5 rounded-lg p-4 sm:gap-6 sm:p-6">
+      <div className="flex items-center gap-3 sm:gap-4">
+        <Avatar name={person.name} src={person.avatar} size="2xl" className="size-14 ring-2 ring-canvas sm:size-18" />
         <div className="min-w-0 flex-1">
-          <h1 className="truncate text-heading">{person.name}</h1>
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-            <p className="truncate text-ink-2">{atHandle(person.handle)}</p>
+          <h1 className="text-title wrap-anywhere sm:text-heading">{person.name}</h1>
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-control text-ink-2">
+            <p className="wrap-anywhere">{atHandle(person.handle)}</p>
             {xHandle ? <XHandleLink handle={xHandle} /> : null}
           </div>
         </div>
-        <FollowButton person={person} size="md" className="min-w-32 max-sm:hidden" />
-        <ProfileOptions person={person} mine={mine} blocked={blocked} className="-mr-2" />
+        <FollowButton person={person} size="sm" className="min-w-24 max-sm:hidden" />
+        <ProfileOptions person={person} mine={mine} blocked={blocked} />
       </div>
-      <dl className="flex flex-wrap gap-x-6 gap-y-2">
-        {stats.map((s) => (
-          <div key={s.label} className="flex items-baseline gap-1.5">
-            <dd className={cn("font-semibold tabular-nums", s.up && "text-up")}>{s.value}</dd>
-            <dt className="text-ink-2">{s.label}</dt>
+      <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-4">
+        <dl className="flex flex-1 flex-wrap justify-between gap-x-2 gap-y-3 sm:flex-none sm:gap-x-8">
+          {stats.map(({ label, value }) => (
+            <div key={label} className="flex flex-col gap-0.5">
+              <dd className="text-section tabular-nums">{count(value)}</dd>
+              <dt className="text-caption text-ink-2 sm:text-small">{label}</dt>
+            </div>
+          ))}
+        </dl>
+        {rank ? (
+          <div className="flex min-w-0 items-center gap-2 max-sm:w-full max-sm:flex-wrap max-sm:border-t max-sm:border-line max-sm:pt-3 sm:flex-col sm:items-end sm:gap-0.5">
+            <span className="text-caption text-ink-2">Top basket</span>
+            <div className="flex min-w-0 items-center gap-2 text-control font-semibold">
+              {rank.basketId ? (
+                <Link className="wrap-anywhere hover:underline focus-ring" href={`/baskets/${rank.basketId}`}>{rank.basketName}</Link>
+              ) : <span className="wrap-anywhere">{rank.basketName}</span>}
+              <Delta value={rank.returnPct} size="sm" />
+            </div>
           </div>
-        ))}
-      </dl>
-      <FollowButton person={person} size="md" className="w-full sm:hidden" />
+        ) : null}
+      </div>
+      <FollowButton person={person} size="sm" className="w-full sm:hidden" />
     </section>
   );
 }

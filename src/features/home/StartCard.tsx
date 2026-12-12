@@ -1,5 +1,6 @@
 "use client";
 
+import { BasketFan } from "@/components/market/BasketMark";
 import { Spheres } from "@/components/market/Spheres";
 import { SignInButton } from "@/features/auth/SignInButton";
 import { BuyButton } from "@/features/trading/BuyButton";
@@ -13,8 +14,9 @@ export const START_AMOUNT = 5;
 export function StartCard({ basket, guest }: { basket: Basket; guest: boolean }) {
   const start = formatUsdShort(START_AMOUNT);
   return (
-    <section className="glass glass-rim flex flex-col gap-4 rounded-lg p-5">
-      <Spheres items={basket.allocation.slice(0, 4)} size={32} />
+    <section className="balance-figure flex flex-col gap-4 lg:pr-52">
+      <span className="absolute right-6 top-1/2 -translate-y-1/2"><BasketFan items={basket.allocation} /></span>
+      <div className="lg:hidden"><Spheres items={basket.allocation.slice(0, 4)} size={32} /></div>
       <div className="flex flex-col gap-1">
         <h2 className="text-title">Start with {start}</h2>
         <p className="text-control text-ink-2">

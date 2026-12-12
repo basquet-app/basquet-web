@@ -6,11 +6,11 @@ type TradeNoteFieldProps = {
   side: "Buy" | "Sell";
 };
 
-// Optional "why" on a finished trade; the trade is shared to Feed with or without it.
+// An optional note stays private unless the user chooses a sharing action.
 export function TradeNoteField({ value, onChange, side }: TradeNoteFieldProps) {
   return (
     <TextField
-      label="Add a note · shows on Feed"
+      label="Optional note"
       placeholder={side === "Sell" ? "Why did you sell?" : "Why did you buy?"}
       value={value}
       onChange={(e) => onChange(e.target.value)}

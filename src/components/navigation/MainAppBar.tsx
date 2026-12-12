@@ -33,12 +33,12 @@ export function MainAppBar({ title, action, flush }: MainAppBarProps) {
           <h1 className="truncate text-title">{title}</h1>
         ) : (
           <Link href="/" aria-label="Home" className="rounded-sm focus-ring">
-            <Logo size="md" />
+            <Logo size="md" className="max-[380px]:[&>span]:text-section max-[380px]:[&>svg]:size-6 max-[345px]:[&>span]:hidden" />
           </Link>
         )
       }
       right={
-        <div className="flex flex-none items-center gap-2">
+        <div className="flex flex-none items-center gap-2 max-[380px]:gap-1.5">
           {action}
           {/* Ask, search, the bell and the avatar. Same 36px as the avatar. */}
           <AskButton />

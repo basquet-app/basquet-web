@@ -1,38 +1,50 @@
 "use client";
 
 import { useState } from "react";
-import { BrandIcon } from "@/components/ui/BrandIcon";
-import { Button, type ButtonProps } from "@/components/ui/Button";
-import { SITE_URL } from "@/constants/env";
-import type { TradePost } from "@/features/feed/my-posts-context";
-import { xIntentUrl } from "@/lib/share";
-import { sharePost } from "@/services/client/posts";
+import { ShareToXButton } from "@/components/social/ShareToXButton";
+import { Button } from "@/components/ui/Button";
+import { useMyPosts, type TradePost } from "@/features/feed/my-posts-context";
+import { TradeNoteField } from "./TradeNoteField";
 
-type ShareTradeButtonProps = Omit<ButtonProps, "onClick" | "children"> & { trade: TradePost; text: string; fallbackPath: string };
+// X uses the basket link unless the user has explicitly published this trade to Feed.
+type Props = {
+  trade: TradePost;
+  text: string;
+  onNote: (note: string) => void;
+  postId?: string;
+  onPosted: (id: string) => void;
+};
 
-// Share to X with the trade's own page (/p/:id), which unfurls as the "@you bought …" card. If the post can't be saved, the
-// basket's link goes out instead.
-export function ShareTradeButton({ trade, text, fallbackPath, ...button }: ShareTradeButtonProps) {
+export function ShareTradeButton({ trade, text, onNote, postId, onPosted }: Props) {
+  const note = trade.body;
   const [busy, setBusy] = useState(false);
-  // Once posted, sharing again reuses it.
-  const [postId, setPostId] = useState<string | null>(null);
+  const [failed, setFailed] = useState(false);
+  const { share } = useMyPosts();
 
-  async function share() {
-    // Opened inside the click so it isn't blocked as a pop-up, then pointed at X once the post exists.
-    const tab = window.open("", "_blank");
-    if (tab) tab.opener = null;
+  async function publish() {
+    if (busy || postId) return;
     setBusy(true);
-    const id = postId ?? (await sharePost(trade).then((r) => r.post.id, () => null));
-    setBusy(false);
-    if (id) setPostId(id);
-    const url = xIntentUrl(text, `${SITE_URL}${id ? `/p/${id}` : fallbackPath}`);
-    if (tab) tab.location.href = url;
-    else window.open(url, "_blank", "noopener,noreferrer");
+    setFailed(false);
+    try {
+      onPosted(await share({ ...trade, body: note.trim() }));
+    } catch {
+      setFailed(true);
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
-    <Button variant="secondary" leading={<BrandIcon name="x" size={16} />} loading={busy} onClick={share} {...button}>
-      Share to X
-    </Button>
+    <div className="flex w-full flex-col gap-4">
+      {postId && <p className="text-small text-ink-2 wrap-anywhere">{note.trim() || text}</p>}
+      {!postId && <TradeNoteField value={note} onChange={onNote} side={trade.action === "Sold" ? "Sell" : "Buy"} />}
+      {failed && <p role="alert" className="text-small text-down">Couldn’t post. Try again.</p>}
+      <div className="flex flex-wrap justify-center gap-2">
+        <Button size="md" variant="primary" disabled={!!postId} loading={busy} onClick={publish}>
+          {postId ? "Posted to Feed" : "Post to Feed"}
+        </Button>
+        <ShareToXButton size="md" variant="tertiary" text={note.trim() || text} path={postId ? `/p/${postId}` : `/baskets/${trade.basketId}`} />
+      </div>
+    </div>
   );
 }

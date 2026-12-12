@@ -26,13 +26,13 @@ export function ExposurePanel({ items, stockCount }: ExposurePanelProps) {
   const focus = items[focusIndex];
   if (!items.length)
     return (
-      <Panel title="By stock">
+      <Panel title="By stock" className="exposure-panel">
         <EmptyNote bare icon="pie" title="No stocks yet" description="Once you own a basket, the stocks inside it show up here by weight." />
       </Panel>
     );
   return (
-    <Panel title="By stock">
-      <div className="flex items-center gap-4">
+    <Panel title="By stock" className="exposure-panel">
+      <div className="@container flex flex-wrap items-center justify-center gap-3">
         <AllocationDonut items={items} selected={selected} onSelect={setSelected}>
           {focus ? (
             <span className="flex flex-col items-center gap-1">
@@ -46,7 +46,7 @@ export function ExposurePanel({ items, stockCount }: ExposurePanelProps) {
             </span>
           )}
         </AllocationDonut>
-        <ul className="flex min-w-0 flex-1 flex-col">
+        <ul className="grid w-full grid-cols-2 gap-x-2 @min-[330px]:flex @min-[330px]:flex-1 @min-[330px]:flex-col">
           {items.map((it, i) => (
             <ExposureLegendRow
               key={it.label}

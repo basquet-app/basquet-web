@@ -27,7 +27,7 @@ export function SettingsRow({ icon, title, detail, end, href, onClick, danger }:
       </span>
       <span className="min-w-0 flex-1">
         <span className={cn("block text-control font-semibold", danger && "text-down")}>{title}</span>
-        {detail ? <span className="block text-small text-ink-2">{detail}</span> : null}
+        {detail ? <span className="mt-0.5 block text-small text-ink-2 wrap-anywhere">{detail}</span> : null}
       </span>
       {end}
       {href ? <Icon name="chevron-right" size={18} className="text-ink-3" /> : null}

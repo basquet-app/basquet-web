@@ -11,6 +11,7 @@ import { NOT_ELIGIBLE } from "@/constants/copy";
 import { isNotEligible } from "@/hooks/useSignedIn";
 import { claimGift } from "@/services/client/gifts";
 import type { ReceivedGift } from "@/types/gift";
+import { useClaimOrder } from "./useClaimOrder";
 import { GiftRow } from "./GiftRow";
 
 type ReceivedGiftsProps = {
@@ -19,49 +20,45 @@ type ReceivedGiftsProps = {
 
 // Gifts people sent you; unclaimed ones can be claimed right here.
 export function ReceivedGifts({ gifts }: ReceivedGiftsProps) {
-  const [claimed, setClaimed] = useState(() => new Set(gifts.filter((g) => g.status === "claimed").map((g) => g.id)));
-  const [claiming, setClaiming] = useState<string | null>(null);
+  return (
+    <ul className="flex flex-col">
+      {gifts.map((gift) => <ReceivedGiftRow key={gift.id} gift={gift} />)}
+    </ul>
+  );
+}
+
+function ReceivedGiftRow({ gift }: { gift: ReceivedGift }) {
+  const { order, setOrder } = useClaimOrder();
+  const [claiming, setClaiming] = useState(false);
   const toast = useToast();
   const router = useRouter();
+  const done = gift.status === "claimed" || !!order;
 
-  async function claim(g: ReceivedGift) {
-    setClaiming(g.id);
+  async function claim() {
+    setClaiming(true);
     try {
-      await claimGift(g.code);
-      setClaimed(new Set(claimed).add(g.id));
-      toast({ kind: "ok", title: `${g.basketName} is in your portfolio`, description: `${formatUsdShort(g.amount)} from ${atHandle(g.from.handle)}` });
+      const placed = await claimGift(gift.code);
+      setOrder(placed);
+      toast({ kind: "ok", title: "Gift claimed", description: `${formatUsdShort(gift.amount)} from ${atHandle(gift.from.handle)}` });
       router.refresh();
     } catch (error) {
       toast(isNotEligible(error) ? { kind: "err", ...NOT_ELIGIBLE } : { kind: "err", title: "Couldn’t claim this gift", description: errorMessage(error) });
     } finally {
-      setClaiming(null);
+      setClaiming(false);
     }
   }
 
   return (
-    <ul className="flex flex-col">
-      {gifts.map((g) => {
-        const done = claimed.has(g.id);
-        return (
-          <GiftRow
-            key={g.id}
-            person={g.from}
-            headline={`${g.from.name.split(" ")[0]} sent you`}
-            basketName={g.basketName}
-            items={g.items}
-            when={g.when}
-            amount={g.amount}
-            value={done ? (g.value ?? g.amount) : undefined}
-            action={
-              done ? null : (
-                <Button size="sm" loading={claiming === g.id} onClick={() => claim(g)}>
-                  Claim
-                </Button>
-              )
-            }
-          />
-        );
-      })}
-    </ul>
+    <GiftRow
+      person={gift.from}
+      headline={`${gift.from.name.split(" ")[0]} sent you`}
+      basketName={gift.basketName}
+      items={gift.items}
+      when={gift.when}
+      txHash={gift.txHash ?? (order?.status === "filled" ? order.txHash : null)}
+      amount={gift.amount}
+      value={done ? (gift.value ?? gift.amount) : undefined}
+      action={done ? null : <Button size="sm" loading={claiming} onClick={claim}>Claim</Button>}
+    />
   );
 }

@@ -2,14 +2,17 @@
 
 import { useSignInPrompt } from "@/features/auth/sign-in-modal-context";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { errorMessage } from "@/api/client";
-import type { OrderDto } from "@/api/types";
+import type { OrderDto, RecurringDto } from "@/api/types";
 import { NOT_ELIGIBLE } from "@/constants/copy";
 import { useToast } from "@/components/toasts/useToast";
 import { useFlow } from "@/hooks/useFlow";
 import { useAuth } from "@/hooks/useAuth";
 import { isNotEligible, useSignedIn } from "@/hooks/useSignedIn";
+import { toMoney } from "@/api/mappers";
+import { ORDER_LIMIT } from "@/lib/amount";
+import { api } from "@/api/browser";
 import { intentKeys } from "@/lib/intent-keys";
 import { track } from "@/lib/observability/analytics";
 import { isPending, placeOrder, startRecurring } from "@/services/client/orders";
@@ -28,9 +31,6 @@ type BuyOrderOptions = {
   ticker?: string;
 };
 
-// Long enough for the last progress steps to tick, one after the other, before the success screen replaces them.
-const SETTLE_MS = 900;
-
 // One buy or sell against the backend: amount, how often, then processing → done, still processing, or failed.
 export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, initialFrequency = "once", creatorFeeBps = 0, ticker }: BuyOrderOptions) {
   const flow = useFlow<"idle" | "processing" | "bought" | "pending" | "failed">("idle");
@@ -42,18 +42,50 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
   const [frequency, setFrequency] = useState(initialFrequency);
   const [placed, setPlaced] = useState<OrderDto>();
   const [error, setError] = useState<string>();
-  // True once the order is through, while the progress steps tick to the end before the success screen opens.
-  const [settled, setSettled] = useState(false);
+  const [plan, setPlan] = useState<RecurringDto>();
+  const [scheduleFailed, setScheduleFailed] = useState(false);
+  const [retrying, setRetrying] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const dismissed = useRef(false);
   const signedIn = useSignedIn();
   const router = useRouter();
   const signIn = useSignInPrompt();
   const value = parseFloat(amount) || 0;
 
+  // A dropped response can hide a successful save. Check existing active plans before retrying.
+  async function schedule(retry: boolean) {
+    const cadence = CADENCE[frequency];
+    try {
+      const existing = retry ? (await api<{ recurring: RecurringDto[] }>("/recurring")).recurring.find(
+        (r) => r.basketId === basketId && r.cadence === cadence && Number(r.amount) === value && r.status === "active"
+      ) : undefined;
+      const saved = existing ?? await startRecurring(basketId, value, cadence);
+      setPlan(saved);
+      setScheduleFailed(false);
+      if (!existing) track("recurring_started", { basketId, amount: value, cadence });
+    } catch {
+      setScheduleFailed(true);
+      toast({ kind: "err", title: "Couldn’t confirm the schedule", description: "Check recurring buys in Portfolio before trying again." });
+    }
+  }
+
+  async function retrySchedule() {
+    if (!scheduleFailed || retrying || !allowed()) return;
+    setRetrying(true);
+    await schedule(true);
+    setRetrying(false);
+    router.refresh();
+  }
+
   async function submit(side: "Buy" | "Sell" = "Buy") {
     if (!signedIn) return signIn();
     // Only a recurring buy needs Basquet's key (it runs while you're away); a one-off trade is signed here.
     if (side === "Buy" && CADENCE[frequency] && !allowed()) return;
-    setSettled(false);
+    if (busy || value < minAmount || value > balance || (side === "Buy" && value > ORDER_LIMIT)) return;
+    dismissed.current = false;
+    setBusy(true);
+    setPlan(undefined);
+    setScheduleFailed(false);
     flow.setStep("processing");
     try {
       // Selling everything you hold sends "all", so rounding never leaves dust behind.
@@ -64,21 +96,13 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
       setPlaced(order);
       track(`order_${order.status === "created" ? "submitted" : order.status}`, { kind: order.kind, basketId, amount: value });
       if (order.status === "failed") throw new Error(order.failureReason ?? "Nothing was charged. Try again in a moment.");
-      // The buy is done either way: a repeat that couldn't be set up is its own message, never "your order failed".
-      if (side === "Buy" && CADENCE[frequency]) {
-        await startRecurring(basketId, value, CADENCE[frequency])
-          .then(() => track("recurring_started", { basketId, amount: value, cadence: CADENCE[frequency] }))
-          .catch(() => toast({ kind: "err", title: "Couldn’t set up the recurring buy", description: "Your buy went through. Set up the recurring buy again from the basket." }));
-      }
-      if (!isPending(order)) {
-        setSettled(true);
-        await new Promise((resolve) => setTimeout(resolve, SETTLE_MS));
-      }
-      flow.setStep(isPending(order) ? "pending" : "bought");
+      if (side === "Buy" && CADENCE[frequency]) await schedule(false);
+      if (!dismissed.current) flow.setStep(isPending(order) ? "pending" : "bought");
     } catch (e) {
       setError(isNotEligible(e) ? NOT_ELIGIBLE.description : errorMessage(e, "Nothing was charged. Try again in a moment."));
-      flow.setStep("failed");
+      if (!dismissed.current) flow.setStep("failed");
     } finally {
+      setBusy(false);
       router.refresh();
     }
   }
@@ -90,8 +114,15 @@ export function useBuyOrder({ basketId, balance, minAmount, initialAmount = 5, i
     frequency,
     setFrequency,
     value,
-    settled,
+    busy,
+    dismissProcessing: () => { dismissed.current = true; flow.reset(); },
+    plan,
+    scheduleFailed,
+    retrying,
+    retrySchedule,
+    filledAmount: placed?.filled != null ? toMoney(placed.filled) : value,
     orderId: placed?.id,
+    txHash: placed?.txHash,
     /** What filled, stock by stock, once the order is done. */
     legs: placed?.legs,
     error,

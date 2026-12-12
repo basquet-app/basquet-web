@@ -18,7 +18,7 @@ type SellButtonProps = {
 };
 
 export function SellButton({ basketId, basketName, stockCount, proceeds, gain, size = "md" }: SellButtonProps) {
-  const { flow, error, orderId, confirm } = useSellAll({ kind: "sell", basketId });
+  const { flow, error, orderId, txHash, confirm } = useSellAll({ kind: "sell", basketId });
   const shared = { basketName, amount: proceeds, stockCount };
   return (
     <>
@@ -27,7 +27,7 @@ export function SellButton({ basketId, basketName, stockCount, proceeds, gain, s
       </Button>
       <ConfirmSellDialog open={flow.is("confirm")} onClose={flow.reset} onConfirm={confirm} basketName={basketName} stockCount={stockCount} proceeds={proceeds} gain={gain} />
       <ProcessingDialog open={flow.is("selling")} onClose={flow.reset} side="Sell" {...shared} />
-      <BoughtDialog open={flow.is("sold")} onClose={flow.reset} side="Sell" basketId={basketId} orderId={orderId} {...shared} />
+      <BoughtDialog open={flow.is("sold")} onClose={flow.reset} side="Sell" basketId={basketId} orderId={orderId} txHash={txHash} {...shared} />
       <OrderPendingDialog open={flow.is("pending")} onClose={flow.reset} basketName={basketName} side="Sell" />
       <OrderFailedDialog open={flow.is("failed")} onClose={flow.reset} onRetry={confirm} basketName={basketName} amount={proceeds} reason={error} />
     </>

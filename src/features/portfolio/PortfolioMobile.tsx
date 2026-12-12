@@ -2,7 +2,7 @@ import { EmptyPortfolio } from "./EmptyPortfolio";
 import Link from "next/link";
 import { ListRow } from "@/components/data-display/ListRow";
 import { SectionHead } from "@/components/data-display/SectionHead";
-import { Spheres } from "@/components/market/Spheres";
+import { BasketMark } from "@/components/market/BasketMark";
 import { Delta } from "@/components/ui/Delta";
 import { PrivateMoney } from "@/components/wallet/PrivateMoney";
 import { countStocks } from "@/lib/holdings";
@@ -40,7 +40,7 @@ export function PortfolioMobile({ portfolio, series, positions, exposure, movers
             <Link key={p.basketId} href={`/baskets/${p.basketId}`} className="rounded-md transition-colors hover:bg-glass focus-ring">
               <ListRow
                 className="px-2"
-                leading={<Spheres items={p.basket.allocation.slice(0, 3)} size={32} />}
+                leading={<BasketMark items={p.basket.allocation} />}
                 title={p.basket.name}
                 subtitle={`${p.basket.allocation.length} stocks · ${p.weight}%`}
                 end={

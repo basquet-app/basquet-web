@@ -9,7 +9,11 @@ type ChartMarksProps = { marks: ChartMark[]; points: Point[]; width: number };
 
 // B, S and G badges on the days you bought, sold or got a gift; same-day marks sit side by side, kept inside the chart's edges.
 export function ChartMarks({ marks, points, width }: ChartMarksProps) {
-  const shown = groupMarks(marks, (i) => points[i]?.[0], STEP * 3);
+  const shown = groupMarks(marks, (i) => {
+    const point = points[i];
+    // Cluster at the rendered edges too, where badge groups are shifted inwards.
+    return point && Math.max(STEP * 1.5, Math.min(width - STEP * 1.5, point[0]));
+  }, STEP * 3);
   return shown.map((m, i) => {
     const at = points[m.index];
     if (!at) return null;

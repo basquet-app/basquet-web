@@ -4,9 +4,13 @@
 @import "../styles/motion.css";
 @import "../styles/utilities.css";
 @import "../styles/layout.css";
+@import "../styles/chrome.css";
 @import "../styles/toasts.css";
+@import "../styles/receipt.css";
+@import "../styles/feedback.css";
+@import "../styles/markets.css";
 
-/* Segmented control thumb width and position */
+/* Segmented control indicator width and position */
 @source inline("seg-count-{1..6}");
 @source inline("seg-index-{0..5}");
 

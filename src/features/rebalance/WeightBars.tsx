@@ -5,11 +5,11 @@ import type { PreviewTrade } from "@/lib/rebalance-preview";
 import type { WeightPair } from "@/types/rebalance";
 import { pct } from "@/lib/drift";
 
-type WeightBarsProps = { rows: WeightPair[]; nowLabel?: string; targetLabel?: string; trades?: PreviewTrade[] };
+type WeightBarsProps = { rows: WeightPair[]; targetOnly?: boolean; nowLabel?: string; targetLabel?: string; trades?: PreviewTrade[] };
 
 // Each stock's share now against its target: the lime bar is now, the tick is the target. With trades, each row also says what
 // a rebalance would sell or buy of it.
-export function WeightBars({ rows, nowLabel = "now", targetLabel = "target", trades }: WeightBarsProps) {
+export function WeightBars({ rows, targetOnly, nowLabel = "now", targetLabel = "target", trades }: WeightBarsProps) {
   return (
     <ul className="flex w-full flex-col gap-3">
       {rows.map((r) => (
@@ -22,12 +22,12 @@ export function WeightBars({ rows, nowLabel = "now", targetLabel = "target", tra
                 <TradeTag trade={trades?.find((t) => t.ticker === r.ticker)} />
               </span>
               <span className="text-ink-2 tabular-nums">
-                {pct(r.actualBps)} {nowLabel} · {pct(r.targetBps)} {targetLabel}
+                {pct(r.actualBps)} {nowLabel}{!targetOnly && ` · ${pct(r.targetBps)} ${targetLabel}`}
               </span>
             </span>
             <svg viewBox="0 0 100 6" preserveAspectRatio="none" className="h-1.5 w-full" aria-hidden>
               <rect width="100" height="6" rx="3" className="fill-glass-3" />
-              <rect width={Math.min(100, r.actualBps / 100)} height="6" rx="3" className="fill-lime" />
+              <rect width={Math.min(100, r.actualBps / 100)} height="6" rx="3" className="weight-fill fill-lime" />
               <rect x={Math.min(99.4, r.targetBps / 100)} width="0.6" height="6" className="fill-ink" />
             </svg>
           </span>

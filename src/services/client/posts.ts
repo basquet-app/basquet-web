@@ -5,8 +5,7 @@ import type { Post } from "@/types/social";
 
 const post = (id: string) => `/posts/${encodeURIComponent(id)}`;
 
-// Share a filled trade to the feed with an optional note; Bought and Sold posts point at their order. The trade was already
-// posted when it filled, so this fills in that same post and returns it.
+// Publish a filled trade explicitly. A repeat request updates the same post.
 export function sharePost({ basketId, orderId, action, body }: { basketId: string; orderId: string; action: "Bought" | "Sold"; body: string }) {
   return api<{ post: { id: string } }>("/posts", { method: "POST", body: { action, subject: { type: "basket", id: basketId }, body, orderId } });
 }

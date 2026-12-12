@@ -21,7 +21,7 @@ export function SettingsSkeleton({ section }: { section?: SettingsSectionMeta })
       <AppBar left={<BackButton href="/menu" label="Back to menu" />} title={section?.label ?? "Settings"} />
       <div className="w-full max-w-240">
         <div className="grid items-start gap-6 lg:grid-cols-settings lg:gap-x-14">
-          <div className="hidden flex-col gap-1 lg:sticky lg:top-24 lg:flex lg:h-settings-nav">
+          <div className="hidden flex-col gap-1 lg:sticky lg:top-34 lg:flex lg:h-settings-nav">
             {SETTINGS_SECTIONS.map((s) => (
               <div key={s.key} className={TAB}>
                 <Skeleton className="size-4.5 rounded-full" />

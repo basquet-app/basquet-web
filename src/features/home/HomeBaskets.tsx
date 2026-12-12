@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Sparkline } from "@/components/charts/Sparkline";
 import { SectionHead } from "@/components/data-display/SectionHead";
-import { Spheres } from "@/components/market/Spheres";
+import { BasketMark } from "@/components/market/BasketMark";
 import { Delta } from "@/components/ui/Delta";
 import { TextLink } from "@/components/ui/TextLink";
 import { PrivateMoney } from "@/components/wallet/PrivateMoney";
@@ -21,10 +21,10 @@ export function HomeBaskets({ positions }: HomeBasketsProps) {
       {/* Separators start at the basket name; hover fills sit inset between them. */}
       <ul className="-mx-3 flex flex-col">
         {positions.map(({ basket, value, returnPct, driftBps }) => (
-          <li key={basket.id} className="divider-inset-24">
-            <Link href={`/baskets/${basket.id}`} className="my-1 grid grid-cols-fill-auto items-center gap-4 rounded-md px-3 py-2 transition-colors hover:bg-glass focus-ring sm:grid-cols-my-baskets sm:gap-6 sm:py-2.5">
-              <span className="flex min-w-0 items-center gap-4">
-                <Spheres items={basket.allocation.slice(0, 3)} size={28} />
+          <li key={basket.id} className="divider-inset-18">
+            <Link href={`/baskets/${basket.id}`} className="my-1 grid grid-cols-fill-auto items-center gap-4 rounded-sm px-3 py-2 transition-colors hover:bg-glass focus-ring sm:grid-cols-my-baskets sm:gap-6 sm:py-2.5">
+              <span className="flex min-w-0 items-center gap-3">
+                <BasketMark items={basket.allocation} />
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{basket.name}</span>
                   <span className="block truncate text-small text-ink-2">
